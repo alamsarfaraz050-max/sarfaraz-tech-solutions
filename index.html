@@ -830,6 +830,7 @@
         <a class="link" href="#services">Services</a>
         <a class="link" href="#demos">Live Demos</a>
         <a class="link" href="#bizdemo">Business Demo</a>
+        <a class="link" href="/samples/">Samples</a>
         <a class="link" href="#creatives">Creatives</a>
         <a class="link" href="#pricing">Pricing</a>
         <a class="link" href="#about">About</a>
@@ -902,6 +903,7 @@
             <p>OPD/IPD registration, token queue, patient records, bed tracking, and integrated pharmacy &amp; lab billing.</p>
             <div class="price"><small>Starting</small>₹25,000</div>
             <div class="card-btns"><button type="button" class="btn btn-outline btn-sm" data-inq="hms">Inquire Now</button><button type="button" class="btn btn-primary btn-sm" onclick="goDemo('hms')">Live Demo</button></div>
+            <div style="text-align:center;margin-top:10px"><a href="/hospital-software/" style="font-weight:700;font-size:.9rem">Full details &rarr;</a></div>
           </div>
           <div class="card service">
             <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/><path d="M2 3h3l2.6 12.2a1 1 0 001 .8h8.8a1 1 0 001-.8L20 7H6"/></svg></div>
@@ -909,6 +911,7 @@
             <p>Fast multi-counter checkout, GST/Non-GST invoicing, barcode/item stock sync, and daily profit analytics.</p>
             <div class="price"><small>Starting</small>₹8,000</div>
             <div class="card-btns"><button type="button" class="btn btn-outline btn-sm" data-inq="pos">Inquire Now</button><button type="button" class="btn btn-primary btn-sm" onclick="goDemo('pos')">Live Demo</button></div>
+            <div style="text-align:center;margin-top:10px"><a href="/pos-billing/" style="font-weight:700;font-size:.9rem">Full details &rarr;</a></div>
           </div>
           <div class="card service">
             <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5M9 10h.01M15 10h.01M9 13h.01M15 13h.01"/></svg></div>
@@ -923,6 +926,7 @@
             <p>Student profiles, quick attendance, fee receipts, pending dues alerts, and institute progress reports.</p>
             <div class="price"><small>Starting</small><s>₹11,999</s>₹10,000</div>
             <div class="card-btns"><button type="button" class="btn btn-outline btn-sm" data-inq="school">Inquire Now</button><button type="button" class="btn btn-primary btn-sm" onclick="goDemo('school')">Live Demo</button></div>
+            <div style="text-align:center;margin-top:10px"><a href="/school-software/" style="font-weight:700;font-size:.9rem">Full details &rarr;</a></div>
           </div>
           <div class="card service">
             <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M11 18h2"/></svg></div>
@@ -930,6 +934,7 @@
             <p>Branded Android applications with your business name, logo, live data sync, and custom workflow screens.</p>
             <div class="price"><small>Starting</small>₹15,000</div>
             <div class="card-btns"><button type="button" class="btn btn-outline btn-sm" data-inq="apk">Inquire Now</button><button type="button" class="btn btn-primary btn-sm" onclick="goDemo('apk')">Live Demo</button></div>
+            <div style="text-align:center;margin-top:10px"><a href="/android-app/" style="font-weight:700;font-size:.9rem">Full details &rarr;</a></div>
           </div>
           <div class="card service">
             <div class="icon"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6M14 4l-4 16"/></svg></div>
@@ -1389,6 +1394,11 @@
           <ul>
             <li><a href="#services">Services &amp; Pricing</a></li>
             <li><a href="#demos">Live Demos</a></li>
+            <li><a href="/samples/">Samples Gallery (22 businesses)</a></li>
+            <li><a href="/hospital-software/">Hospital Software</a></li>
+            <li><a href="/school-software/">School Software</a></li>
+            <li><a href="/pos-billing/">POS Billing</a></li>
+            <li><a href="/android-app/">Android App</a></li>
             <li><a href="#creatives">Posters &amp; Ad Videos</a></li>
             <li><a href="#compare">Custom vs Readymade</a></li>
             <li><a href="#process">How It Works</a></li>
@@ -2574,7 +2584,7 @@
       var WA_LBL = { en: "WhatsApp us", hi: "व्हाट्सऐप करें", hn: "WhatsApp karein" };
       var WA_IN = { en: "WhatsApp us", hi: "व्हाट्सऐप", hn: "WhatsApp" };
       var G = function (t, l, inl) { return '<a href="' + waLink(t) + '" target="_blank" rel="noopener">' + (inl ? WA_IN : WA_LBL)[l || "en"] + '</a>'; };
-      var P = '<a href="#pricing" data-go>', D = '<a href="#demos" data-go>', B = '<a href="#bizdemo" data-go>', Q = '<a href="#inquiry" data-go>', C = '<a href="#creatives" data-go>', AB = '<a href="#about" data-go>', E = "</a>";
+      var P = '<a href="#pricing" data-go>', D = '<a href="#demos" data-go>', B = '<a href="#bizdemo" data-go>', Q = '<a href="#inquiry" data-go>', C = '<a href="#creatives" data-go>', AB = '<a href="#about" data-go>', SG = '<a href="/samples/">', E = "</a>";
       var KB = [
         { id: "greet", kw: ["hi", "hello", "hey", "hii", "hiii", "namaste", "namaskar", "good morning", "good evening", "good afternoon", "नमस्ते", "नमस्कार", "हेलो", "हैलो", "प्रणाम", "salam", "assalamualaikum", "adaab"],
           a: { en: "Hello! I can help with prices, demos and how it works. What would you like to know?",
@@ -2659,9 +2669,9 @@
                hi: "मासिक प्लान: Starter ₹499 (10 पोस्ट + 5 रील), Growth ₹1,999, Business ₹4,999, Scale ₹9,999। " + P + "Pricing" + E + " खोलिए, प्लान पर टैप करके देखिए उसमें क्या-क्या है और वहीं से अपनी रिक्वेस्ट भेज दीजिए।",
                hn: "Monthly plans: Starter &#8377;499 (10 posts + 5 reels), Growth &#8377;1,999, Business &#8377;4,999, Scale &#8377;9,999. " + P + "Pricing" + E + " kholiye, plan par tap karke dekhiye usme kya-kya hai aur wahin se apni request bhej dijiye." } },
         { id: "demo", kw: ["demo", "demos", "sample", "samples", "trial", "try", "dikhao", "dikha", "dikhaiye", "example", "preview", "live", "डेमो", "सैंपल", "नमूना", "दिखाओ", "दिखाइए", "दिखाएँ", "लाइव"],
-          a: { en: "You can try everything first: " + D + "Live Demos" + E + " and the " + B + "business ERP + app demo" + E + " (22 business types). Demo screens use sample data.",
-               hi: "आप पहले सब कुछ आज़मा सकते हैं: " + D + "लाइव डेमो" + E + " और " + B + "बिज़नेस ERP + ऐप डेमो" + E + " (22 तरह के बिज़नेस)। डेमो में सैंपल डेटा है।",
-               hn: "Aap pehle sab kuch try kar sakte hain: " + D + "Live Demos" + E + " aur " + B + "business ERP + app demo" + E + " (22 business types). Demo mein sample data hai." } },
+          a: { en: "You can try everything first: " + D + "Live Demos" + E + " and the " + B + "business ERP + app demo" + E + " (22 business types). Also see the " + SG + "Samples Gallery" + E + ": website and software samples for 22 businesses. Demo screens use sample data.",
+               hi: "आप पहले सब कुछ आज़मा सकते हैं: " + D + "लाइव डेमो" + E + " और " + B + "बिज़नेस ERP + ऐप डेमो" + E + " (22 तरह के बिज़नेस)। " + SG + "सैंपल गैलरी" + E + " में 22 बिज़नेस के वेबसाइट और सॉफ़्टवेयर सैंपल भी देखें। डेमो में सैंपल डेटा है।",
+               hn: "Aap pehle sab kuch try kar sakte hain: " + D + "Live Demos" + E + " aur " + B + "business ERP + app demo" + E + " (22 business types). " + SG + "Samples Gallery" + E + " mein 22 businesses ke website aur software samples bhi dekh sakte hain. Demo mein sample data hai." } },
         { id: "email", kw: ["bulk email", "bulk", "email", "emails", "mail", "mailer", "newsletter", "promotional", "promotion", "email marketing", "campaign", "बल्क", "ईमेल", "मेल", "प्रमोशनल", "न्यूज़लेटर", "कैंपेन"],
           a: { en: "Yes, we run bulk and promotional email campaigns: designed HTML email, contact-list clean-up, scheduled sending, sender details and an unsubscribe link, plus a delivery and click report. Price depends on list size and number of campaigns. " + P + "Request an email quote" + E + ".",
                hi: "जी हाँ, हम बल्क और प्रमोशनल ईमेल कैंपेन चलाते हैं: डिज़ाइन किया हुआ HTML ईमेल, कॉन्टैक्ट लिस्ट की सफ़ाई, शेड्यूल्ड सेंडिंग, सेंडर की जानकारी और अनसब्सक्राइब लिंक, साथ में डिलीवरी और क्लिक रिपोर्ट। क़ीमत लिस्ट के साइज़ और कैंपेन की संख्या पर निर्भर करती है। " + P + "ईमेल कोटेशन माँगिए" + E + "।",
