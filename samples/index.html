@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Samples | Sarfaraz Tech Solutions</title>
+<meta name="description" content="Website, ERP and software samples by Sarfaraz Tech Solutions for 22 business categories.">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#14213D;--gold:#F5B82E;--ink:#1d2330;--muted:#667085;--bg:#f6f4ef;--line:#e5e1d8}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:var(--navy);color:#fff;padding:22px 20px 0}
+.in{max-width:1200px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700}
+.brand .m{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font:800 17px Montserrat}
+.brand small{display:block;color:#aab6d3;font-weight:500;font-size:12.5px}
+header h1{font:800 clamp(28px,5vw,46px)/1.1 Montserrat;margin:26px 0 10px}
+header h1 em{font-style:normal;color:var(--gold)}
+header p{color:#c5d0e6;max-width:640px;line-height:1.55;font-size:16px}
+.tabs{display:flex;gap:6px;margin-top:26px}
+.tab{padding:14px 22px;border:0;background:transparent;color:#aab6d3;font:700 15px Inter;cursor:pointer;border-radius:14px 14px 0 0}
+.tab.on{background:var(--bg);color:var(--navy)}
+.tab span{margin-left:6px;background:rgba(255,255,255,.14);border-radius:99px;padding:2px 9px;font-size:12px}
+.tab.on span{background:var(--gold);color:var(--navy)}
+main{max-width:1200px;margin:0 auto;padding:26px 20px 90px}
+.note{color:var(--muted);font-size:15px;margin-bottom:22px;line-height:1.5}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+.card{background:#fff;border:1px solid var(--line);border-radius:22px;overflow:hidden;cursor:pointer;transition:.2s;box-shadow:0 8px 24px rgba(20,33,61,.06);text-align:left;padding:0;font:inherit;color:inherit}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 36px rgba(20,33,61,.14)}
+.card .im{aspect-ratio:4/5;background:#eee;position:relative}
+.card img{width:100%;height:100%;object-fit:cover;display:block}
+.card .bd{position:absolute;right:12px;top:12px;background:rgba(20,33,61,.88);color:#fff;font:700 12px Inter;padding:6px 11px;border-radius:99px}
+.card .tx{padding:14px 16px 16px}
+.card .ct{font:700 12px Inter;letter-spacing:.8px;text-transform:uppercase}
+.card h3{font:800 18px Montserrat;margin:4px 0 4px;color:var(--navy)}
+.card p{font-size:14px;color:var(--muted);line-height:1.4}
+.card .go{display:inline-block;margin-top:10px;font:700 14px Inter;color:var(--navy)}
+.card .bt{display:flex;gap:8px;margin-top:12px}.card .bt a,.card .bt span{flex:1;text-align:center;padding:10px 8px;border-radius:12px;font:800 13.5px Inter;text-decoration:none}.card .bt .d{background:var(--gold);color:var(--navy)}.card .bt .v{background:#eef0f5;color:var(--navy)}
+.btn.dm{background:#fff}
+.cta{margin-top:44px;background:linear-gradient(115deg,#14213D,#22346a);border-radius:26px;color:#fff;padding:34px;display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between}
+.cta h2{font:800 clamp(24px,4vw,34px)/1.15 Montserrat}.cta h2 em{font-style:normal;color:var(--gold)}
+.cta p{color:#c5d0e6;margin-top:8px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);font:800 16px Inter;padding:15px 26px;border-radius:99px;text-decoration:none}
+.btn.o{background:transparent;border:2px solid rgba(255,255,255,.5);color:#fff;margin-left:8px}
+.lb{position:fixed;inset:0;background:rgba(10,19,37,.94);display:none;z-index:50;flex-direction:column}
+.lb.open{display:flex}
+.lh{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;color:#fff;gap:12px}
+.lh b{font:800 18px Montserrat}.lh small{display:block;color:#aab6d3;font-size:13px}
+.x{background:rgba(255,255,255,.12);border:0;color:#fff;width:42px;height:42px;border-radius:50%;font-size:22px;cursor:pointer}
+.sl{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding:0 20px;align-items:center;scrollbar-width:none}
+.sl::-webkit-scrollbar{display:none}
+.sl img{scroll-snap-align:center;height:min(78vh,92vw*1.25);aspect-ratio:4/5;border-radius:14px;flex:none;background:#222}
+.lf{display:flex;align-items:center;justify-content:center;gap:16px;padding:14px;color:#fff}
+.ar{background:rgba(255,255,255,.14);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer}
+.dt{display:flex;gap:7px}.dt i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3)}.dt i.on{width:24px;background:var(--gold)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+</style></head><body>
+<header><div class="in">
+<div class="brand"><span class="m">ST</span><div>Sarfaraz Tech Solutions<small>@sarfaraztechsolutions</small></div></div>
+<h1>Dekhiye aapka business <em>online kaisa</em> dikh sakta hai</h1>
+<p>22 business categories ke website samples aur ERP / software samples. Slides swipe karke dekhein, aur "Try live demo" par tap karke asli jaisa demo chalaa kar dekhein. Sab demo designs hain, aapke naam, logo aur zaroorat ke hisaab se bante hain.</p>
+<div class="tabs"><button class="tab on" data-t="web">Website Samples<span>22</span></button><button class="tab" data-t="erp">ERP &amp; Software Samples<span>15</span></button></div>
+</div></header>
+<main>
+<p class="note" id="note"></p>
+<div class="grid" id="grid"></div>
+<div class="cta"><div><h2>Aapka business bhi <em>aisa dikhna</em> chahiye?</h2><p>Free demo ke liye abhi message karein. Website, ERP, POS aur Android app, sab ek jagah.</p></div>
+<div><a class="btn" href="https://wa.me/919135041918" target="_blank" rel="noopener">WhatsApp 91350 41918</a><a class="btn o" href="https://www.instagram.com/sarfaraztechsolutions" target="_blank" rel="noopener">@sarfaraztechsolutions</a></div></div>
+</main>
+<footer>Sample designs and demo data. Brand names are fictional. &copy; Sarfaraz Tech Solutions</footer>
+<div class="lb" id="lb"><div class="lh"><div><b id="lt"></b><small id="ls"></small></div><div><a class="btn dm" style="padding:10px 18px;font-size:14px" id="ld">Try live demo</a> <a class="btn" style="padding:10px 18px;font-size:14px" id="lw" target="_blank" rel="noopener">Mujhe aisa chahiye</a> <button class="x" id="lx" aria-label="Close">&times;</button></div></div>
+<div class="sl" id="sl"></div><div class="lf"><button class="ar" id="lp">&#8249;</button><div class="dt" id="dt"></div><button class="ar" id="ln">&#8250;</button></div></div>
+<script>
+const D={"web": [{"id": "w01", "title": "Saanvi", "cat": "Fashion & Garments", "color": "#9e1d3b", "n": 7, "tag": "Elegant Ethnic Wear for Every You"}, {"id": "w02", "title": "Mithai Ghar", "cat": "Sweets & Mithai", "color": "#b84a0b", "n": 7, "tag": "Pure Mithai for Every Celebration"}, {"id": "w03", "title": "Grand Stay", "cat": "Hotels", "color": "#135d59", "n": 7, "tag": "Comfort Stays for Every Trip"}, {"id": "w04", "title": "Swarna", "cat": "Jewellery", "color": "#7d4f0a", "n": 7, "tag": "Timeless Gold for Every Bride"}, {"id": "w05", "title": "Glow Studio", "cat": "Salon & Beauty", "color": "#a51e60", "n": 7, "tag": "Beauty & Care for Every You"}, {"id": "w06", "title": "Iron Fit", "cat": "Gym & Fitness", "color": "#b31624", "n": 7, "tag": "Build Strength Every Day"}, {"id": "w07", "title": "Toppers Academy", "cat": "Coaching Institute", "color": "#1a45b8", "n": 7, "tag": "Learn Smart for Every Exam"}, {"id": "w08", "title": "Fresh Kirana", "cat": "Grocery Store", "color": "#286b2b", "n": 7, "tag": "Daily Needs, Delivered Fresh"}, {"id": "w09", "title": "Care Pharma", "cat": "Medical Store", "color": "#006d7a", "n": 7, "tag": "Health Care for Every Family"}, {"id": "w10", "title": "Luxe Beauty", "cat": "Cosmetics", "color": "#ad1457", "n": 7, "tag": "Makeup for Every Mood"}, {"id": "w11", "title": "Volt House", "cat": "Electricals", "color": "#b87400", "n": 7, "tag": "Power Up Every Home"}, {"id": "w12", "title": "Mobi World", "cat": "Mobile Shop", "color": "#4e34c2", "n": 7, "tag": "Latest Phones, Best Price"}, {"id": "w13", "title": "Home Craft", "cat": "Furniture", "color": "#7a4c22", "n": 7, "tag": "Furniture for Every Room"}, {"id": "w14", "title": "Bake House", "cat": "Bakery & Cafe", "color": "#b0582e", "n": 7, "tag": "Fresh Bakes for Every Occasion"}, {"id": "w15", "title": "Prime Estates", "cat": "Real Estate", "color": "#1b6187", "n": 7, "tag": "Find a Home for Every Dream"}, {"id": "w16", "title": "Spice Table", "cat": "Restaurant", "color": "#ab2f23", "n": 7, "tag": "Taste of India, Every Meal"}, {"id": "w17", "title": "Stitch Studio", "cat": "Tailor & Boutique", "color": "#74276f", "n": 7, "tag": "Custom Stitching for Every You"}, {"id": "w18", "title": "Tile Palace", "cat": "Tiles & Sanitary", "color": "#266a80", "n": 7, "tag": "Floors & Baths for Every Home"}, {"id": "w19", "title": "Bright Future", "cat": "School", "color": "#1b4cb5", "n": 7, "tag": "Admissions Open for Every Child"}, {"id": "w20", "title": "Wander Trips", "cat": "Travel & Tours", "color": "#096f94", "n": 7, "tag": "Holidays for Every Traveller"}, {"id": "w21", "title": "Step Up", "cat": "Footwear", "color": "#bd4c26", "n": 7, "tag": "Walk in Style, Every Step"}, {"id": "w22", "title": "Jan Seva", "cat": "Political Party", "color": "#d15d00", "n": 7, "tag": "Ward Seva for Every Citizen"}], "erp": [{"id": "sw_grocery", "title": "Kirana POS Billing", "cat": "Kirana / Grocery Store", "color": "#15803D", "n": 4, "tag": "Kirana ka billing ek click mein "}, {"id": "sw_medical", "title": "Medical Store Software", "cat": "Medical Store", "color": "#0F766E", "n": 4, "tag": "Medical store ka smart software "}, {"id": "sw_restaurant", "title": "Restaurant Billing KOT", "cat": "Restaurant", "color": "#991B1B", "n": 4, "tag": "Restaurant ka billing aur KOT "}, {"id": "sw_jewellery", "title": "Jewellery Billing Software", "cat": "Jewellery Shop", "color": "#4C2A85", "n": 4, "tag": "Jewellery ka billing aur stock "}, {"id": "sw_mobile", "title": "Mobile Shop Software", "cat": "Mobile Shop", "color": "#4338CA", "n": 4, "tag": "Mobile shop ka stock aur repair "}, {"id": "sw_furniture", "title": "Furniture Orders Software", "cat": "Furniture Showroom", "color": "#7C3A12", "n": 4, "tag": "Furniture showroom ka order aur quote "}, {"id": "sw_school", "title": "School Panel Software", "cat": "School", "color": "#1E40AF", "n": 4, "tag": "School ka poora management panel "}, {"id": "sw_coaching", "title": "Coaching Management", "cat": "Coaching Classes", "color": "#1D4ED8", "n": 4, "tag": "Coaching ka batch aur fees "}, {"id": "sw_gym", "title": "Gym Membership Software", "cat": "Gym", "color": "#1F2937", "n": 4, "tag": "Gym ka membership aur renewal "}, {"id": "sw_salon", "title": "Salon Booking Software", "cat": "Salon", "color": "#A21CAF", "n": 4, "tag": "Salon ki booking aur billing "}, {"id": "sw_hotel", "title": "Hotel Room Booking", "cat": "Hotel", "color": "#0F5C4D", "n": 4, "tag": "Hotel ki room booking aur billing "}, {"id": "sw_realestate", "title": "Real Estate CRM", "cat": "Real Estate", "color": "#1E293B", "n": 4, "tag": "Property dealer ka leads CRM "}, {"id": "sw_tailor", "title": "Tailor Boutique Orders", "cat": "Tailor / Boutique", "color": "#134E4A", "n": 4, "tag": "Tailor aur boutique ka naap aur orders "}, {"id": "sw_travel", "title": "Travel Bookings Software", "cat": "Travel Agency", "color": "#0369A1", "n": 4, "tag": "Travel agency ke bookings aur quotes "}, {"id": "sw_hms", "title": "Hospital Management HMS", "cat": "Hospital / Clinic", "color": "#0F766E", "n": 4, "tag": "Hospital ka poora HMS software "}]};
+const NOTE={web:"Photo-rich website designs, 7 slides har business ke liye: homepage, collections, products, reviews, FAQ aur contact.",erp:"ERP aur software samples: dashboard, billing screen, phone app aur features, 4 slides har business ke liye."};
+let cur='web';const $=s=>document.querySelector(s);
+function render(){
+  $('#note').textContent=NOTE[cur];
+  $('#grid').innerHTML=D[cur].map((c,i)=>`<div class="card" data-i="${i}"><div class="im"><img loading="lazy" src="img/${c.id}_1.jpg" alt="${c.title}"><span class="bd">${c.n} slides</span></div><div class="tx"><div class="ct" style="color:${c.color}">${c.cat}</div><h3>${c.title}</h3><p>${c.tag}</p><div class="bt"><span class="v">Slides dekhein</span><a class="d" href="demo/index.html?id=${c.id}">Try live demo</a></div></div></div>`).join('');
+}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();history.replaceState(null,'','#'+cur)});
+let items=[],pos=0;
+function open_(i){const c=D[cur][i];$('#lt').textContent=c.title;$('#ls').textContent=c.cat+' | '+c.n+' slides';
+  $('#ld').href='demo/index.html?id='+c.id;$('#lw').href='https://wa.me/919135041918?text='+encodeURIComponent('Hello, mujhe '+c.cat+' ke liye '+(cur==='web'?'website':'software')+' sample jaisa chahiye.');
+  $('#sl').innerHTML=Array.from({length:c.n},(_,k)=>`<img src="img/${c.id}_${k+1}.jpg" alt="${c.title} slide ${k+1}">`).join('');
+  $('#dt').innerHTML=Array.from({length:c.n},()=>'<i></i>').join('');
+  $('#lb').classList.add('open');document.body.style.overflow='hidden';$('#sl').scrollLeft=0;pos=0;dots();}
+function dots(){document.querySelectorAll('#dt i').forEach((d,k)=>d.classList.toggle('on',k===pos))}
+function go(k){const s=$('#sl'),im=s.querySelectorAll('img');pos=Math.max(0,Math.min(im.length-1,k));im[pos].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});dots()}
+$('#sl').addEventListener('scroll',()=>{const s=$('#sl'),im=s.querySelectorAll('img');if(!im.length)return;const w=im[0].offsetWidth+16;pos=Math.round(s.scrollLeft/w);dots()});
+$('#grid').onclick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)open_(+c.dataset.i)};
+const close_=()=>{$('#lb').classList.remove('open');document.body.style.overflow=''};
+$('#lx').onclick=close_;$('#lp').onclick=()=>go(pos-1);$('#ln').onclick=()=>go(pos+1);
+document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)});
+if(location.hash==='#erp'){cur='erp';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t==='erp'))}
+render();
+</script></body></html>
