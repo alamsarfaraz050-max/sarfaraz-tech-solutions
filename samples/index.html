@@ -1,14 +1,16 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Samples | Sarfaraz Tech Solutions</title>
-<meta name="description" content="Website, ERP and software samples by Sarfaraz Tech Solutions for 22 business categories.">
+<title>Website &amp; ERP Samples | Sarfaraz Tech Solutions</title>
+<meta name="description" content="See website samples for 22 business types and ERP / software samples for 15 businesses, with working live demos. Made by Sarfaraz Tech Solutions, New Delhi.">
+<link rel="canonical" href="https://sarfaraztechsolutions.in/samples/">
+<meta property="og:type" content="website"><meta property="og:title" content="Website &amp; ERP Samples | Sarfaraz Tech Solutions"><meta property="og:description" content="Browse sample websites and ERP software for your business type and try live demos."><meta property="og:url" content="https://sarfaraztechsolutions.in/samples/"><meta property="og:image" content="https://sarfaraztechsolutions.in/logo-sts.png">
 <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-:root{--navy:#14213D;--gold:#F5B82E;--ink:#1d2330;--muted:#667085;--bg:#f6f4ef;--line:#e5e1d8}
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--navy:#14213D;--gold:#F5B82E;--ink:#1d2330;--muted:#667085;--bg:#f6f4ef;--line:#e5e1d8}
 *{box-sizing:border-box;margin:0;padding:0}
 body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--ink)}
-header{background:var(--navy);color:#fff;padding:22px 20px 0}
+header{background:var(--navy);color:#fff;padding:22px 20px 64px}
 .in{max-width:1200px;margin:0 auto}
 .brand{display:flex;align-items:center;gap:12px;font-weight:700}
 .brand .m{width:42px;height:42px;border-radius:12px;background:var(--gold);color:var(--navy);display:flex;align-items:center;justify-content:center;font:800 17px Montserrat}
@@ -16,11 +18,18 @@ header{background:var(--navy);color:#fff;padding:22px 20px 0}
 header h1{font:800 clamp(28px,5vw,46px)/1.1 Montserrat;margin:26px 0 10px}
 header h1 em{font-style:normal;color:var(--gold)}
 header p{color:#c5d0e6;max-width:640px;line-height:1.55;font-size:16px}
-.tabs{display:flex;gap:6px;margin-top:26px}
-.tab{padding:14px 22px;border:0;background:transparent;color:#aab6d3;font:700 15px Inter;cursor:pointer;border-radius:14px 14px 0 0}
-.tab.on{background:var(--bg);color:var(--navy)}
-.tab span{margin-left:6px;background:rgba(255,255,255,.14);border-radius:99px;padding:2px 9px;font-size:12px}
-.tab.on span{background:var(--gold);color:var(--navy)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:-34px 0 26px;position:relative;z-index:2}
+.tab{display:flex;flex-direction:column;align-items:flex-start;gap:4px;text-align:left;padding:20px 22px;background:#fff;border:2px solid var(--line);border-radius:20px;cursor:pointer;font-family:Inter;color:var(--navy);box-shadow:0 10px 28px rgba(20,33,61,.10);transition:.2s;position:relative}
+.tab .mi{font-style:normal;font-size:28px;line-height:1}
+.tab b{font:800 19px Montserrat}
+.tab em{font-style:normal;color:var(--muted);font-size:13.5px;line-height:1.35}
+.tab span{margin-top:8px;background:#eef1f7;color:var(--navy);border-radius:99px;padding:4px 12px;font:700 12.5px Inter}
+.tab:hover{transform:translateY(-2px)}
+.tab.on{background:var(--navy);border-color:var(--gold);box-shadow:0 14px 34px rgba(20,33,61,.3)}
+.tab.on b{color:#fff}.tab.on em{color:#c5d0e6}.tab.on span{background:var(--gold);color:var(--navy)}
+.tab.on:after{content:"Selected";position:absolute;right:16px;top:16px;font:800 11px Inter;letter-spacing:.6px;text-transform:uppercase;color:var(--navy);background:var(--gold);padding:4px 10px;border-radius:99px}
+.sec{font:800 clamp(22px,3.4vw,28px) Montserrat;color:var(--navy);margin:6px 0 6px;padding-left:12px;border-left:5px solid var(--gold)}
+@media(max-width:640px){.modes{grid-template-columns:1fr;margin-top:-26px}.tab{padding:16px 18px}.tab.on:after{top:14px}}
 main{max-width:1200px;margin:0 auto;padding:26px 20px 90px}
 .note{color:var(--muted);font-size:15px;margin-bottom:22px;line-height:1.5}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
@@ -53,14 +62,19 @@ main{max-width:1200px;margin:0 auto;padding:26px 20px 90px}
 .ar{background:rgba(255,255,255,.14);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:20px;cursor:pointer}
 .dt{display:flex;gap:7px}.dt i{width:8px;height:8px;border-radius:99px;background:rgba(255,255,255,.3)}.dt i.on{width:24px;background:var(--gold)}
 footer{text-align:center;color:var(--muted);font-size:13px;padding:0 20px 40px}
+.waf{position:fixed;right:18px;bottom:18px;z-index:54;background:#25D366;color:#fff;font:800 14px Inter;padding:12px 18px;border-radius:99px;text-decoration:none;box-shadow:0 8px 22px rgba(0,0,0,.25)}
 </style><link rel="icon" type="image/png" href="/logo-sts.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
 <header><div class="in">
 <a class="brand" href="/" style="color:inherit;text-decoration:none"><img src="/logo-sts.png" width="48" height="48" alt="Sarfaraz Tech Solutions logo" style="border-radius:50%;flex:none;display:block"><div>Sarfaraz Tech Solutions<small>@sarfaraztechsolutions</small></div></a>
 <h1>See how your business could <em>look online</em></h1>
 <p>22 business categories with website samples and ERP / software samples. Swipe through the slides, and tap "Try live demo" to run a working demo. These are sample designs; yours is built with your name, logo and requirements.</p>
-<div class="tabs"><button class="tab on" data-t="web">Website Samples<span>22</span></button><button class="tab" data-t="erp">ERP &amp; Software Samples<span>15</span></button></div>
 </div></header>
 <main>
+<div class="modes" role="tablist" aria-label="Choose a sample type">
+<button class="tab on" data-t="web" role="tab"><i class="mi">&#127760;</i><b>Website Samples</b><em>Photo-rich websites with menu, cart and order demo</em><span>22 samples</span></button>
+<button class="tab" data-t="erp" role="tab"><i class="mi">&#128187;</i><b>ERP &amp; Software Samples</b><em>Billing, stock, reports and dashboard software</em><span>15 samples</span></button>
+</div>
+<h2 class="sec" id="sec"></h2>
 <p class="note" id="note"></p>
 <div class="grid" id="grid"></div>
 <div class="cta"><div><h2>Want your business to <em>look like this</em>?</h2><p>Message us now for a free demo. Website, ERP, POS and Android apps, all in one place.</p></div>
@@ -74,7 +88,7 @@ const D={"web": [{"id": "w01", "title": "Saanvi", "cat": "Fashion & Garments", "
 const NOTE={web:"Photo-rich website designs, 7 slides for each business: homepage, collections, products, reviews, FAQ and contact.",erp:"ERP and software samples: dashboard, billing screen, phone app and features, 4 slides for each business."};
 let cur='web';const $=s=>document.querySelector(s);
 function render(){
-  $('#note').textContent=NOTE[cur];
+  $('#note').textContent=NOTE[cur];$('#sec').textContent=cur==='web'?'Website Samples (22)':'ERP & Software Samples (15)';
   $('#grid').innerHTML=D[cur].map((c,i)=>`<div class="card" data-i="${i}"><div class="im"><img loading="lazy" src="img/${c.id}_1.jpg" alt="${c.title}"><span class="bd">${c.n} slides</span></div><div class="tx"><div class="ct" style="color:${c.color}">${c.cat}</div><h3>${c.title}</h3><p>${c.tag}</p><div class="bt"><span class="v">View slides</span><a class="d" href="demo/index.html?id=${c.id}">Try live demo</a></div></div></div>`).join('');
 }
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();history.replaceState(null,'','#'+cur)});
@@ -83,14 +97,17 @@ function open_(i){const c=D[cur][i];$('#lt').textContent=c.title;$('#ls').textCo
   $('#ld').href='demo/index.html?id='+c.id;$('#lw').href='https://wa.me/919135041918?text='+encodeURIComponent('Hello, I would like a '+(cur==='web'?'website':'software')+' like this sample for my '+c.cat+' business.');$('#lw').setAttribute('data-req','');$('#lw').setAttribute('data-biz',c.biz||c.cat);$('#lw').setAttribute('data-service',(cur==='web'?'Custom Software / Web Portal':(c.id==='sw_hms'?'Hospital & Clinic Management System':(c.id==='sw_school'||c.id==='sw_coaching')?'School & Coaching Management System':['sw_grocery','sw_medical','sw_restaurant','sw_jewellery','sw_mobile'].includes(c.id)?'Shop & Retail Billing Software':'Custom Software / Web Portal')));$('#lw').setAttribute('data-note','Sample: '+(c.brand||c.name||c.cat)+' ('+c.id+')');$('#lw').setAttribute('data-title','I want this');
   $('#sl').innerHTML=Array.from({length:c.n},(_,k)=>`<img src="img/${c.id}_${k+1}.jpg" alt="${c.title} slide ${k+1}">`).join('');
   $('#dt').innerHTML=Array.from({length:c.n},()=>'<i></i>').join('');
-  $('#lb').classList.add('open');document.body.style.overflow='hidden';$('#sl').scrollLeft=0;pos=0;dots();}
+  $('#lb').classList.add('open');document.body.style.overflow='hidden';if(!(history.state&&history.state.lb))history.pushState({lb:1},'');$('#sl').scrollLeft=0;pos=0;dots();}
 function dots(){document.querySelectorAll('#dt i').forEach((d,k)=>d.classList.toggle('on',k===pos))}
 function go(k){const s=$('#sl'),im=s.querySelectorAll('img');pos=Math.max(0,Math.min(im.length-1,k));im[pos].scrollIntoView({behavior:'smooth',inline:'center',block:'nearest'});dots()}
 $('#sl').addEventListener('scroll',()=>{const s=$('#sl'),im=s.querySelectorAll('img');if(!im.length)return;const w=im[0].offsetWidth+16;pos=Math.round(s.scrollLeft/w);dots()});
 $('#grid').onclick=e=>{if(e.target.closest('a'))return;const c=e.target.closest('.card');if(c)open_(+c.dataset.i)};
-const close_=()=>{$('#lb').classList.remove('open');document.body.style.overflow=''};
+const hide_=()=>{$('#lb').classList.remove('open');document.body.style.overflow=''};
+const close_=()=>{if(history.state&&history.state.lb)history.back();else hide_()};
+addEventListener('popstate',hide_);
+if(history.state&&history.state.lb)history.replaceState(null,'');
 $('#lx').onclick=close_;$('#lp').onclick=()=>go(pos-1);$('#ln').onclick=()=>go(pos+1);
 document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)});
 if(location.hash==='#erp'){cur='erp';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t==='erp'))}
 render();
-</script><script src="/req.js"></script></body></html>
+</script><a class="waf" href="https://wa.me/919135041918?text=Hello%2C%20I%20saw%20your%20samples%20and%20want%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a><script src="/req.js"></script><script src="/chat.js" defer></script></body></html>
