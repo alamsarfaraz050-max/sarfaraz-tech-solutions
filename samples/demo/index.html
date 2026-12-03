@@ -104,6 +104,9 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{background:color-mix
 <script>
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)];
 const NUM='919135041918';
+const POS_IDS=['sw_grocery','sw_medical','sw_restaurant','sw_jewellery','sw_mobile'];
+const svcFor=S=>S.id==='sw_hms'?'Hospital & Clinic Management System':(S.id==='sw_school'||S.id==='sw_coaching')?'School & Coaching Management System':POS_IDS.includes(S.id)?'Shop & Retail Billing Software':'Custom Software / Web Portal';
+function reqBtn(el,service,biz,note){el.setAttribute('data-req','');el.setAttribute('data-service',service);el.setAttribute('data-biz',biz);el.setAttribute('data-note',note);el.setAttribute('data-title','Mujhe aisa chahiye')}
 const inr=n=>'Rs. '+Math.round(n).toLocaleString('en-IN');
 const waLink=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._);toast._=setTimeout(()=>t.classList.remove('show'),2400)}
@@ -115,7 +118,7 @@ function web(S){
   document.title=S.brand+' | Live Demo';
   document.documentElement.style.setProperty('--a',S.a);document.documentElement.style.setProperty('--b',S.b);
   $('#dt').textContent=`${S.cat} website demo: browse, add and place a sample order`;
-  $('#dwa').href=waLink(`Hello, mujhe ${S.cat} ke liye aisi website chahiye (demo: ${S.brand}).`);
+  $('#dwa').href=waLink(`Hello, mujhe ${S.cat} ke liye aisi website chahiye (demo: ${S.brand}).`);reqBtn($('#dwa'),'Custom Software / Web Portal',S.cat,'Website demo: '+S.brand+' ('+id+')');
   const mult=[1,1.5,2.2],suf=['Classic','Premium','Signature'];
   const items=[];
   S.cats.forEach((c,ci)=>mult.forEach((m,mi)=>{
@@ -172,7 +175,7 @@ function erp(S){
   document.title=S.name+' | Live Demo';
   document.documentElement.style.setProperty('--a',S.a);document.documentElement.style.setProperty('--b',S.b);
   $('#dt').textContent=`${S.biz} software demo: click around, add records, make a bill`;
-  $('#dwa').href=waLink(`Hello, mujhe ${S.biz} ke liye aisa software chahiye (demo: ${S.name}).`);
+  $('#dwa').href=waLink(`Hello, mujhe ${S.biz} ke liye aisa software chahiye (demo: ${S.name}).`);reqBtn($('#dwa'),svcFor(S),S.biz,'Software demo: '+S.name+' ('+id+')');
   const EM={chart:'&#128202;',cart:'&#128722;',basket:'&#129530;',users:'&#128101;',tag:'&#127991;',cross:'&#10133;',calendar:'&#128197;',bowl:'&#127869;',fork:'&#127860;',truck:'&#128666;',diamond:'&#128142;',phone:'&#128241;',bolt:'&#9889;',sofa:'&#128715;',book:'&#128216;',check:'&#9989;',scissors:'&#9986;',bed:'&#128719;',building:'&#127970;',plane:'&#9992;'};
   const views=['dash','work','rec','feat','rep'];let cur='dash',bill=[],recs=S.phone[1].map(r=>({a:r[0],b:r[1],c:r[2]})),rng=7;
   const side=S.side.slice(0,5);
@@ -204,7 +207,7 @@ function erp(S){
     }else if(cur==='feat'){
       m.innerHTML=`<div class="mh"><h2>${lab(3)}</h2><span class="tag">${S.price}</span></div>
       <div class="kp">${S.feats.map(f=>`<div class="k"><small>${f[1]}</small><b style="font-size:18px;line-height:1.3">${f[2]}</b></div>`).join('')}</div>
-      <div class="cd"><h4>Aapke business ke liye customize</h4><p style="color:#667085;line-height:1.6">Naam, logo, rang aur modules aapki zaroorat ke hisaab se. Mobile app aur WhatsApp bill bhi jodein.</p><a class="btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" href="${waLink('Hello, mujhe '+S.biz+' ke liye software chahiye.')}">WhatsApp par quote lein</a></div>`;
+      <div class="cd"><h4>Aapke business ke liye customize</h4><p style="color:#667085;line-height:1.6">Naam, logo, rang aur modules aapki zaroorat ke hisaab se. Mobile app aur WhatsApp bill bhi jodein.</p><a class="btn" style="display:block;text-align:center;text-decoration:none" target="_blank" rel="noopener" data-req data-service="${svcFor(S)}" data-biz="${S.biz}" data-note="Software demo: ${S.name} (${id})" data-title="Quote ke liye request bhejein" href="${waLink('Hello, mujhe '+S.biz+' ke liye software chahiye.')}">Quote ke liye request bhejein</a></div>`;
     }else{
       m.innerHTML=`<div class="mh"><h2>${lab(4)}</h2><span class="tg"><button data-r="7" class="${rng===7?'on':''}">7 din</button><button data-r="28" class="${rng===28?'on':''}">28 din</button><button id="csv">CSV download</button></span></div>
       <div class="cd"><h4>${S.chart[0]}</h4>${sparkChart()}</div>
@@ -228,4 +231,4 @@ function erp(S){
   });
   render();
 }
-</script></body></html>
+</script><script src="/req.js"></script></body></html>

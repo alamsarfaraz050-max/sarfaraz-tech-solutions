@@ -80,7 +80,7 @@ function render(){
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{cur=b.dataset.t;document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x===b));render();history.replaceState(null,'','#'+cur)});
 let items=[],pos=0;
 function open_(i){const c=D[cur][i];$('#lt').textContent=c.title;$('#ls').textContent=c.cat+' | '+c.n+' slides';
-  $('#ld').href='demo/index.html?id='+c.id;$('#lw').href='https://wa.me/919135041918?text='+encodeURIComponent('Hello, mujhe '+c.cat+' ke liye '+(cur==='web'?'website':'software')+' sample jaisa chahiye.');
+  $('#ld').href='demo/index.html?id='+c.id;$('#lw').href='https://wa.me/919135041918?text='+encodeURIComponent('Hello, mujhe '+c.cat+' ke liye '+(cur==='web'?'website':'software')+' sample jaisa chahiye.');$('#lw').setAttribute('data-req','');$('#lw').setAttribute('data-biz',c.biz||c.cat);$('#lw').setAttribute('data-service',(cur==='web'?'Custom Software / Web Portal':(c.id==='sw_hms'?'Hospital & Clinic Management System':(c.id==='sw_school'||c.id==='sw_coaching')?'School & Coaching Management System':['sw_grocery','sw_medical','sw_restaurant','sw_jewellery','sw_mobile'].includes(c.id)?'Shop & Retail Billing Software':'Custom Software / Web Portal')));$('#lw').setAttribute('data-note','Sample: '+(c.brand||c.name||c.cat)+' ('+c.id+')');$('#lw').setAttribute('data-title','Mujhe aisa chahiye');
   $('#sl').innerHTML=Array.from({length:c.n},(_,k)=>`<img src="img/${c.id}_${k+1}.jpg" alt="${c.title} slide ${k+1}">`).join('');
   $('#dt').innerHTML=Array.from({length:c.n},()=>'<i></i>').join('');
   $('#lb').classList.add('open');document.body.style.overflow='hidden';$('#sl').scrollLeft=0;pos=0;dots();}
@@ -93,4 +93,4 @@ $('#lx').onclick=close_;$('#lp').onclick=()=>go(pos-1);$('#ln').onclick=()=>go(p
 document.addEventListener('keydown',e=>{if(!$('#lb').classList.contains('open'))return;if(e.key==='Escape')close_();if(e.key==='ArrowRight')go(pos+1);if(e.key==='ArrowLeft')go(pos-1)});
 if(location.hash==='#erp'){cur='erp';document.querySelectorAll('.tab').forEach(x=>x.classList.toggle('on',x.dataset.t==='erp'))}
 render();
-</script></body></html>
+</script><script src="/req.js"></script></body></html>
