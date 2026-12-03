@@ -106,10 +106,13 @@ table{width:100%;border-collapse:collapse;font-size:15px}th{background:color-mix
 .sb:hover .br b,.sb:hover button b,.sb:focus-within .br b,.sb:focus-within button b{opacity:1}.sb:hover .ft2,.sb:focus-within .ft2{opacity:.7}
 }
 @media(max-width:820px){.sb .br,.sb .ft2{display:none}.sb button b{font-weight:600}.erp .wa-float{bottom:82px}.erp #chatFab{bottom:140px!important}.db .pill{font-size:10.5px}}
+.reqbar{margin:0 0 0;background:var(--navy);color:#fff;display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:18px 210px 18px 24px}.reqbar b{display:block;font:800 17px Montserrat}.reqbar span{display:block;color:#c5d0e6;font-size:13.5px;margin-top:2px}.rqb{background:var(--gold);color:var(--navy);font:800 15px Inter;padding:13px 22px;border-radius:99px;text-decoration:none}
+@media(max-width:820px){.reqbar{padding:16px 16px 130px}.erp .reqbar{margin-bottom:70px}.rqb{width:100%;text-align:center}}
+@media print{.reqbar{display:none}}
 @media print{.db,.sb,.md .row2{display:none!important}}
 </style><link rel="icon" type="image/png" href="/logo-sts.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
-<div class="db"><a href="/" class="lg" aria-label="Sarfaraz Tech Solutions home"><img src="/logo-sts.png" width="34" height="34" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span id="dt">Sample by Sarfaraz Tech Solutions</span><span class="sp"></span><a href="../" id="bk">&larr; All samples</a><a class="wa" id="dwa" target="_blank" rel="noopener">I want this</a></div>
-<a class="wa-float" id="wf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a><div id="root"></div>
+<div class="db"><a href="/" class="lg" aria-label="Sarfaraz Tech Solutions home"><img src="/logo-sts.png" width="34" height="34" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span id="dt">Sample by Sarfaraz Tech Solutions</span><span class="sp"></span><a href="../" id="bk">&larr; All samples</a><a class="wa" id="dwa" target="_blank" rel="noopener">Submit Requirement</a></div>
+<a class="wa-float" id="wf" target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a><div id="root"></div><div class="reqbar"><div><b>Like this? Get it made for your business.</b><span>Tell us what you need. We reply on WhatsApp or call.</span></div><a class="rqb" id="rqb" href="#">Submit Your Requirement Request</a></div>
 <div class="toast" id="toast"></div>
 <script src="demo-data.js"></script>
 <script>
@@ -117,7 +120,7 @@ const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelecto
 const NUM='919135041918';
 const POS_IDS=['sw_grocery','sw_medical','sw_restaurant','sw_jewellery','sw_mobile'];
 const svcFor=S=>S.id==='sw_hms'?'Hospital & Clinic Management System':(S.id==='sw_school'||S.id==='sw_coaching')?'School & Coaching Management System':POS_IDS.includes(S.id)?'Shop & Retail Billing Software':'Custom Software / Web Portal';
-function reqBtn(el,service,biz,note){el.setAttribute('data-req','');el.setAttribute('data-service',service);el.setAttribute('data-biz',biz);el.setAttribute('data-note',note);el.setAttribute('data-title','I want this')}
+function reqBtn(el,service,biz,note){el.setAttribute('data-req','');el.setAttribute('data-service',service);el.setAttribute('data-biz',biz);el.setAttribute('data-note',note);el.setAttribute('data-title','Submit Your Requirement Request')}
 const inr=n=>'Rs. '+Math.round(n).toLocaleString('en-IN');
 const waLink=t=>`https://wa.me/${NUM}?text=${encodeURIComponent(t)}`;
 function toast(m){const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast._);toast._=setTimeout(()=>t.classList.remove('show'),2400)}
@@ -129,7 +132,7 @@ function web(S){
   document.title=S.brand+' | Live Demo';
   document.documentElement.style.setProperty('--a',S.a);document.documentElement.style.setProperty('--b',S.b);
   $('#dt').textContent=`${S.cat} website demo: browse, add and place a sample order`;
-  $('#wf').href=waLink(`Hello, I am viewing the website demo (${S.brand}) and have a question.`);$('#dwa').href=waLink(`Hello, I would like a website like this for my ${S.cat} business (demo: ${S.brand}).`);reqBtn($('#dwa'),'Custom Software / Web Portal',S.cat,'Website demo: '+S.brand+' ('+id+')');
+  $('#wf').href=waLink(`Hello, I am viewing the website demo (${S.brand}) and have a question.`);reqBtn($('#rqb'),'Custom Software / Web Portal',S.cat,'Website demo: '+S.brand+' ('+id+')');$('#dwa').href=waLink(`Hello, I would like a website like this for my ${S.cat} business (demo: ${S.brand}).`);reqBtn($('#dwa'),'Custom Software / Web Portal',S.cat,'Website demo: '+S.brand+' ('+id+')');
   const mult=[1,1.5,2.2],suf=['Classic','Premium','Signature'];
   const items=[];
   S.cats.forEach((c,ci)=>mult.forEach((m,mi)=>{
@@ -186,7 +189,7 @@ function erp(S){
   document.title=S.name+' | Live Demo';
   document.documentElement.style.setProperty('--a',S.a);document.documentElement.style.setProperty('--b',S.b);
   $('#dt').textContent=`${S.biz} software demo: click around, add records, make a bill`;
-  document.body.classList.add('erp');$('#wf').href=waLink(`Hello, I am viewing the software demo (${S.name}) and have a question.`);$('#dwa').href=waLink(`Hello, I would like software like this for my ${S.biz} business (demo: ${S.name}).`);reqBtn($('#dwa'),svcFor(S),S.biz,'Software demo: '+S.name+' ('+id+')');
+  document.body.classList.add('erp');$('#wf').href=waLink(`Hello, I am viewing the software demo (${S.name}) and have a question.`);reqBtn($('#rqb'),svcFor(S),S.biz,'Software demo: '+S.name+' ('+id+')');$('#dwa').href=waLink(`Hello, I would like software like this for my ${S.biz} business (demo: ${S.name}).`);reqBtn($('#dwa'),svcFor(S),S.biz,'Software demo: '+S.name+' ('+id+')');
   const EM={chart:'&#128202;',cart:'&#128722;',basket:'&#129530;',users:'&#128101;',tag:'&#127991;',cross:'&#10133;',calendar:'&#128197;',bowl:'&#127869;',fork:'&#127860;',truck:'&#128666;',diamond:'&#128142;',phone:'&#128241;',bolt:'&#9889;',sofa:'&#128715;',book:'&#128216;',check:'&#9989;',scissors:'&#9986;',bed:'&#128719;',building:'&#127970;',plane:'&#9992;'};
   const views=['dash','work','rec','feat','rep'];let cur='dash',bill=[],recs=S.phone[1].map(r=>({a:r[0],b:r[1],c:r[2]})),rng=7;
   const side=S.side.slice(0,5);
