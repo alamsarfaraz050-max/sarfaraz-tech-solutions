@@ -25,6 +25,7 @@
       '<label for="stsqM">Anything else? (optional)</label><textarea id="stsqM" rows="2" maxlength="300"></textarea>' +
       '<div class="hp" aria-hidden="true"><input id="stsqW" tabindex="-1" autocomplete="off"></div>' +
       '<p class="err" id="stsqR" role="alert"></p><button class="go" type="submit" id="stsqG">Send Request</button>' +
+      '<p style="margin:10px 0 0;font-size:12px;color:#6b7893;text-align:center">Your details are used only to contact you. <a href="/privacy/" target="_blank" rel="noopener">Privacy Policy</a></p>' +
       '<a class="wa" id="stsqA" target="_blank" rel="noopener">Or send directly on WhatsApp</a><p class="fine">We will call or WhatsApp you shortly. A free sample is made before you start.</p></div><div id="stsqD" hidden></div></form>';
     document.body.appendChild(dlg);
     dlg.querySelector(".x").onclick = function () { dlg.close(); };
