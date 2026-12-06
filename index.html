@@ -27,7 +27,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
 
   <script type="application/ld+json">
   {
@@ -808,37 +808,7 @@
     .skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 200; font-weight: 700; }
     .skip:focus { left: 8px; }
     :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-      .wc-row{display:flex;gap:34px;align-items:center;max-width:900px;margin:0 auto}.wc-row video{width:230px;max-width:42%;height:auto;aspect-ratio:390/720;border-radius:22px;border:6px solid #111;background:#000;flex:none}.wc-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}.wc-list li{padding-left:30px;position:relative;font-weight:600}.wc-list li:before{content:"\2713";position:absolute;left:0;top:0;width:22px;height:22px;border-radius:50%;background:var(--primary-soft);color:var(--primary);display:grid;place-items:center;font-size:.8rem;font-weight:800}@media(max-width:700px){.wc-row{flex-direction:column;gap:20px}.wc-row video{max-width:70%;width:220px}}
-
-    /* v27 visual upgrade */
-    .hero{position:relative;overflow:hidden;background:radial-gradient(900px 420px at 88% 8%,rgba(20,86,214,.16),transparent 60%),radial-gradient(700px 380px at 6% 96%,rgba(240,196,90,.18),transparent 60%),linear-gradient(180deg,#eef4ff 0%,var(--bg) 100%)}
-    .hero:before{content:"";position:absolute;inset:0;background-image:radial-gradient(rgba(14,63,163,.09) 1px,transparent 1.2px);background-size:22px 22px;mask-image:linear-gradient(90deg,transparent 35%,#000 100%);-webkit-mask-image:linear-gradient(90deg,transparent 35%,#000 100%);pointer-events:none}
-    .hero .container{position:relative}
-    .hero h1{background:linear-gradient(90deg,#0b1f4a,#0b1f4a 55%,#1456d6);-webkit-background-clip:text;background-clip:text}
-    .hv{position:relative;min-height:430px}
-    .hv .preview{position:absolute;left:0;top:34px;width:84%;box-shadow:0 30px 60px rgba(11,31,74,.22);border-radius:18px;transform:rotate(-2deg)}
-    .hv .ph{position:absolute;width:132px;aspect-ratio:300/555;border-radius:20px;border:4px solid #111;object-fit:cover;background:#000;box-shadow:0 22px 40px rgba(11,31,74,.35);animation:hvf 6s ease-in-out infinite}
-    .hv .ph.p1{right:2%;top:0;transform:rotate(7deg)}.hv .ph.p2{right:24%;bottom:-8px;transform:rotate(-5deg);animation-delay:-2s;width:116px}.hv .ph.p3{right:-3%;bottom:6px;transform:rotate(11deg);animation-delay:-4s;width:104px}
-    @keyframes hvf{50%{translate:0 -10px}}
-    .hv .tag{position:absolute;z-index:3;background:#fff;border:1px solid var(--line);border-radius:99px;padding:9px 14px;font:700 .82rem/1 Inter,system-ui,sans-serif;color:var(--navy);box-shadow:0 10px 24px rgba(11,31,74,.16);display:flex;align-items:center;gap:7px;white-space:nowrap}
-    .hv .tag i{width:9px;height:9px;border-radius:50%;background:#16a34a;box-shadow:0 0 0 4px rgba(22,163,74,.18)}
-    .hv .t1{left:2%;top:0}.hv .t2{left:6%;bottom:8px}.hv .t2 i{background:#f0a020;box-shadow:0 0 0 4px rgba(240,160,32,.2)}
-    .wbar{background:linear-gradient(90deg,#6a0f1c,#8a1a2c 50%,#6a0f1c);color:#ffecc0;border-bottom:3px solid #d9a93a}
-    .wbar a{color:#ffecc0;display:flex;gap:14px;align-items:center;justify-content:center;flex-wrap:wrap;padding:13px 16px;font-weight:600;font-size:.95rem;text-align:center}
-    .wbar a:hover{color:#fff}.wbar b{color:#f6cf6a}.wbar em{font-style:normal;background:linear-gradient(#f0c45a,#d79b26);color:#3a1c16;font-weight:800;padding:6px 14px;border-radius:99px;font-size:.85rem}
-    #wedding-cards{background:radial-gradient(700px 320px at 12% 0,rgba(240,196,90,.22),transparent 60%),linear-gradient(180deg,#fff8ea,#fbefd6);border-top:3px double #e6c673;border-bottom:3px double #e6c673;position:relative;overflow:hidden}
-    #wedding-cards .section-title h2{font-family:"Playfair Display",Georgia,serif;color:#7a1424}
-    #wedding-cards .section-title p{color:#7a5a4a}
-    #wedding-cards .wc-list li:before{background:#7a1424;color:#ffecc0}
-    #wedding-cards .btn-primary{background:linear-gradient(#8a1a2c,#6a0f1c);border-color:#6a0f1c;color:#ffecc0}
-    #wedding-cards .btn-outline{border-color:#8a1a2c;color:#7a1424}
-    .wc-strip{display:flex;gap:14px;justify-content:center;margin:34px auto 0;max-width:980px;padding:0 6px;flex-wrap:nowrap;overflow:hidden}
-    .wc-strip a{flex:1 1 0;min-width:0;max-width:150px;display:block;transition:transform .25s}.wc-strip a:hover{transform:translateY(-8px) rotate(-1.5deg)}
-    .wc-strip img{width:100%;aspect-ratio:300/555;object-fit:cover;border-radius:16px;border:3px solid #1a1010;box-shadow:0 14px 28px rgba(60,10,20,.3);display:block;background:#000}
-    .wc-badges{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}.wc-badges span{background:#fff;border:1px solid #e6c673;color:#7a1424;border-radius:99px;padding:6px 12px;font-weight:700;font-size:.82rem}
-    @media(max-width:700px){.hv{min-height:360px}.hv .preview{width:92%}.hv .ph{width:96px}.hv .ph.p2{width:86px;right:30%}.hv .ph.p3{display:none}.wc-strip{gap:8px}.wc-strip a:nth-child(n+5){display:none}}
-    @media(prefers-reduced-motion:reduce){.hv .ph{animation:none}}
-</style>
+  </style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -892,29 +862,20 @@
             <span><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>Direct Developer Support</span>
           </div>
         </div>
-        <div class="hv" aria-hidden="true">
-          <span class="tag t1"><i></i>Built for your business</span>
-          <div class="preview">
-            <div class="win-bar"><i></i><i></i><i></i><b>Sample dashboard</b></div>
-            <div class="preview-body">
-              <div class="kpis">
-                <div class="kpi"><small>Today's Bills</small><strong>128</strong></div>
-                <div class="kpi"><small>Sales</small><strong>₹48,200</strong></div>
-                <div class="kpi"><small>Low Stock</small><strong>6</strong></div>
-              </div>
-              <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:70%"></i></div>
-              <div class="preview-note">Sample preview of a custom dashboard</div>
+        <div class="preview" aria-hidden="true">
+          <div class="win-bar"><i></i><i></i><i></i><b>Sample dashboard</b></div>
+          <div class="preview-body">
+            <div class="kpis">
+              <div class="kpi"><small>Today's Bills</small><strong>128</strong></div>
+              <div class="kpi"><small>Sales</small><strong>₹48,200</strong></div>
+              <div class="kpi"><small>Low Stock</small><strong>6</strong></div>
             </div>
+            <div class="bars"><i style="height:40%"></i><i style="height:62%"></i><i style="height:48%"></i><i style="height:78%"></i><i style="height:58%"></i><i style="height:90%"></i><i style="height:70%"></i></div>
+            <div class="preview-note">Sample preview of a custom dashboard</div>
           </div>
-          <img class="ph p1" src="/wedding-cards/thumbs/07.jpg" alt="" width="132" height="244" loading="eager" decoding="async">
-          <img class="ph p2" src="/wedding-cards/thumbs/65.jpg" alt="" width="116" height="214" loading="lazy" decoding="async">
-          <img class="ph p3" src="/wedding-cards/thumbs/41.jpg" alt="" width="104" height="192" loading="lazy" decoding="async">
-          <span class="tag t2"><i></i>Wedding cards &#8377;99</span>
         </div>
       </div>
     </div>
-
-    <div class="wbar"><a href="/wedding-cards/"><span>&#10022; <b>New:</b> Digital wedding cards, 76 designs</span><span>Any design only <b>&#8377;99</b> &middot; same-day delivery &middot; reels from &#8377;199</span><em>See designs &rarr;</em></a></div>
 
     <section id="problems">
       <div class="container">
@@ -1138,33 +1099,6 @@
           <button type="button" class="g-item" data-cat="biz" data-src="portfolio/biz-party.jpg" data-cap="Political Party / Leader: ward campaign poster (generic sample)"><img src="portfolio/biz-party.jpg" width="720" height="900" loading="lazy" alt="Sample Political Party / Leader: ward campaign poster (generic sample) by Sarfaraz Tech Solutions" /></button>
         </div>
         <p class="price-note">The software posters are our own brand's work. The "By Business" posters are sample designs with demo brand names: fashion, sweets, hotel, jewellery, salon, gym, coaching, grocery, medical, cosmetics, electrical, mobile, furniture, bakery, real estate, restaurant, tailor, tiles, school, travel, footwear and political party (a generic sample, no real party or leader). We create a free sample for your business. <a href="#" data-wa="Hello Sarfaraz Tech Solutions, I would like to see more ad video and poster samples.">Ask us on WhatsApp &rarr;</a></p>
-      </div>
-    </section>
-
-    <section id="wedding-cards">
-      <div class="container">
-        <div class="section-title">
-          <h2>Digital Wedding Cards &amp; Invitations</h2>
-          <p>Interactive wedding invites your guests open on WhatsApp. 76 designs to choose from: Nikah, Walima, Haldi, Mehendi, Sangeet, Hindu mandap, Royal Rajasthani and more. Any design only &#8377;99, delivered the same day.</p>
-        </div>
-        <div class="wc-row">
-          <video src="/wedding-cards/demo.mp4" poster="/wedding-cards/poster.jpg" muted loop playsinline controls controlsList="nodownload noplaybackrate" disablePictureInPicture oncontextmenu="return false" preload="none" width="390" height="720"></video>
-          <div>
-            <ul class="wc-list">
-              <li>Story reveal, falling petals and live countdown</li>
-              <li>Doors, curtains, gates, scrolls and envelopes that open</li>
-              <li>Google Maps, add-to-calendar and WhatsApp RSVP</li>
-              <li>Hindu, Muslim, Sikh, Christian and regional designs</li>
-              <li><strong>Any design: only &#8377;99. Delivered the same day.</strong></li>
-            </ul>
-            <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:16px">
-              <a class="btn btn-primary" href="/wedding-cards/">See all 76 designs &rarr;</a>
-              <a class="btn btn-outline" href="/wedding-cards/#designs">Order for &#8377;99</a>
-            </div>
-            <div class="wc-badges"><span>Reels from &#8377;199</span><span>Same-day delivery</span><span>View-only samples</span></div>
-          </div>
-        </div>
-        <div class="wc-strip" aria-label="Sample wedding card designs"><a href="/wedding-cards/#07"><img src="/wedding-cards/thumbs/07.jpg" alt="Royal Rajasthani wedding card design" loading="lazy" width="150" height="277"></a><a href="/wedding-cards/#01"><img src="/wedding-cards/thumbs/01.jpg" alt="Nikah wedding card design" loading="lazy" width="150" height="277"></a><a href="/wedding-cards/#59"><img src="/wedding-cards/thumbs/59.jpg" alt="Hindu mandap wedding card design" loading="lazy" width="150" height="277"></a><a href="/wedding-cards/#41"><img src="/wedding-cards/thumbs/41.jpg" alt="Haldi card design" loading="lazy" width="150" height="277"></a><a href="/wedding-cards/#47"><img src="/wedding-cards/thumbs/47.jpg" alt="Mehendi card design" loading="lazy" width="150" height="277"></a><a href="/wedding-cards/#53"><img src="/wedding-cards/thumbs/53.jpg" alt="Sangeet card design" loading="lazy" width="150" height="277"></a></div>
       </div>
     </section>
 
@@ -1461,7 +1395,6 @@
             <li><a href="#services">Services &amp; Pricing</a></li>
             <li><a href="#demos">Live Demos</a></li>
             <li><a href="/samples/">Samples Gallery (22 businesses)</a></li>
-            <li><a href="/wedding-cards/">Digital Wedding Cards</a></li>
             <li><a href="/hospital-software/">Hospital Software</a></li>
             <li><a href="/school-software/">School Software</a></li>
             <li><a href="/pos-billing/">POS Billing</a></li>
