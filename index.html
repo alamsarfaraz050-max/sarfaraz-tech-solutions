@@ -808,7 +808,16 @@
     .skip { position: absolute; left: -999px; top: 8px; background: var(--navy); color: #fff; padding: 10px 16px; border-radius: 8px; z-index: 200; font-weight: 700; }
     .skip:focus { left: 8px; }
     :focus-visible { outline: 3px solid #f59e0b; outline-offset: 2px; }
-  </style>
+  
+    /* wedding cards promo */
+    .wcb{display:flex;gap:28px;align-items:center;max-width:1000px;margin:26px auto 0;background:linear-gradient(120deg,#fff 0%,#fff8ea 100%);border:1px solid #ecd9a6;border-radius:20px;padding:22px 26px;box-shadow:var(--shadow)}
+    .wcb-ph{display:flex;align-items:flex-end;flex:none}.wcb-ph img{width:92px;aspect-ratio:300/555;object-fit:cover;border-radius:14px;border:3px solid #1a1010;background:#000;box-shadow:0 10px 22px rgba(11,31,74,.25)}
+    .wcb-ph img:nth-child(1){transform:rotate(-6deg);margin-right:-14px}.wcb-ph img:nth-child(2){width:106px;z-index:2}.wcb-ph img:nth-child(3){transform:rotate(6deg);margin-left:-14px}
+    .wcb-tag{display:inline-block;background:#7a1424;color:#ffecc0;font-weight:800;font-size:.7rem;letter-spacing:.08em;padding:4px 10px;border-radius:99px}
+    .wcb h3{margin:8px 0 6px;font-size:1.3rem;color:var(--navy)}.wcb p{margin:0 0 14px;color:var(--muted)}
+    .wcb .btn{display:inline-block}
+    @media(max-width:640px){.wcb{flex-direction:column;text-align:center;padding:20px 16px}.wcb-ph img{width:74px}.wcb-ph img:nth-child(2){width:86px}}
+</style>
 </head>
 <body>
   <!-- Google Tag Manager (noscript) -->
@@ -1037,6 +1046,16 @@
         </div>
 
         <div class="cr-cta"><a class="btn btn-primary" href="#pricing" onclick="goPricing('creatives');return false;">See Plans &amp; Rates</a><span>Monthly plans from ₹499. Posts and posters from ₹49, reels from ₹199.</span></div>
+
+                <div class="wcb">
+          <div class="wcb-ph" aria-hidden="true"><img src="/wedding-cards/thumbs/07.jpg" alt="" width="92" height="170" loading="lazy"><img src="/wedding-cards/thumbs/01.jpg" alt="" width="106" height="196" loading="lazy"><img src="/wedding-cards/thumbs/41.jpg" alt="" width="92" height="170" loading="lazy"></div>
+          <div>
+            <span class="wcb-tag">NEW &middot; DIGITAL WEDDING CARDS</span>
+            <h3>Interactive wedding invitations, only &#8377;99</h3>
+            <p>76 designs for Nikah, Haldi, Mehendi, Sangeet, Hindu and more. Opens on WhatsApp with map, countdown and RSVP. Delivered the same day.</p>
+            <a class="btn btn-primary" href="/wedding-cards/">See wedding card designs &rarr;</a>
+          </div>
+        </div>
 
         <div class="reel-box">
           <div class="reel-video">

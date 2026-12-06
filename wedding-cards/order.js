@@ -27,13 +27,14 @@ async function previewHTML(f){var I=window.WC_ITEMS||[],it=I.filter(function(x){
  if(f.tm){D.time=f.tm;var t=parseT(f.tm);if(t)D.t24=t}
  if(f.v){D.venue=f.v.split(",")[0].trim();D.addr=f.v;D.mapq=f.v}
  return txt.replace(/\/\*D\*\/[\s\S]*?\/\*D\*\//,function(){return"/*D*/"+JSON.stringify(D).replace(/</g,"\\u003c")+"/*D*/"})}
-function readF(){var q=function(i){return dlg.querySelector(i)};return{g:q("#woG").value.trim(),b:q("#woBr").value.trim(),par:q("#woP").value.trim(),dt:q("#woDt").value,tm:q("#woT").value.trim(),v:q("#woV").value.trim(),num:q("#woD").value}}
+function pj(q){var c=function(v){return v.replace(/^\s*(s\/o|d\/o|son of|daughter of)\s*/i,'').trim()},s=c(q('#woPs').value),d=c(q('#woPd').value),a=[];if(s)a.push('S/O '+s);if(d)a.push('D/O '+d);return{ps:s,pd:d,par:a.join(' \u00b7 ')}}
+function readF(){var q=function(i){return dlg.querySelector(i)};return{g:q("#woG").value.trim(),b:q("#woBr").value.trim(),par:pj(q).par,dt:q("#woDt").value,tm:q("#woT").value.trim(),v:q("#woV").value.trim(),num:q("#woD").value}}
 async function showPreview(hostId){var h=dlg.querySelector(hostId);h.innerHTML='<p class="sub">Making your preview...</p>';try{var html=await previewHTML(readF());h.innerHTML='<div class="pvw"><iframe title="Your card preview" sandbox="allow-scripts allow-same-origin" srcdoc=""></iframe></div><p class="fine">This is how your card will look with your names (sample watermark removed in the final card). Tap the card to open it.</p>';h.querySelector("iframe").srcdoc=html}catch(e){h.innerHTML='<p class="err">Could not make the preview. You can still place the order.</p>'}}
 function build(){if(dlg)return;dlg=document.createElement("dialog");dlg.className="wo";
 dlg.innerHTML='<form novalidate><button type="button" class="x" aria-label="Close">&times;</button><h3>Order your wedding card</h3><p class="sub">&#8377;99 &middot; delivered the same day. Fill what you know now; we will confirm the rest on WhatsApp.</p><div id="woB">'+
 '<label for="woD">Design</label><select id="woD"></select>'+
 '<div class="sec">Couple</div><div class="r2"><div><label for="woG">Groom name *</label><input id="woG" maxlength="40" autocomplete="off"></div><div><label for="woBr">Bride name *</label><input id="woBr" maxlength="40" autocomplete="off"></div></div>'+
-'<label for="woP">Parents / family line (optional)</label><input id="woP" maxlength="120" placeholder="Son of Mr & Mrs ... , Daughter of Mr & Mrs ...">'+
+'<div class="r2"><div><label for="woPs">Groom is S/O (optional)</label><input id="woPs" maxlength="70" autocomplete="off" placeholder="Mr & Mrs ..."></div><div><label for="woPd">Bride is D/O (optional)</label><input id="woPd" maxlength="70" autocomplete="off" placeholder="Mr & Mrs ..."></div></div>'+
 '<div class="sec">Wedding</div><div class="r2"><div><label for="woDt">Main date *</label><input id="woDt" type="date"></div><div><label for="woT">Time</label><input id="woT" maxlength="30" placeholder="7:00 PM onwards"></div></div>'+
 '<label for="woV">Venue and city *</label><input id="woV" maxlength="140" placeholder="Venue name, city">'+
 '<label for="woMp">Google Maps link (optional)</label><input id="woMp" maxlength="200" placeholder="https://maps.app.goo.gl/...">'+
@@ -54,7 +55,7 @@ if(dlg.showModal){if(!dlg.open)dlg.showModal()}else dlg.setAttribute("open","");
 try{(window.dataLayer=window.dataLayer||[]).push({event:"request_open",source:"wedding_order"})}catch(e){}
 setTimeout(function(){q("#woG").focus()},60)}
 async function send(e){e.preventDefault();var q=function(i){return dlg.querySelector(i)},err=q("#woR"),btn=q("#woGo"),I=window.WC_ITEMS||[];
-var f={g:q("#woG").value.trim(),b:q("#woBr").value.trim(),par:q("#woP").value.trim(),dt:q("#woDt").value,tm:q("#woT").value.trim(),v:q("#woV").value.trim(),mp:q("#woMp").value.trim(),fd:q("#woFd").value.trim(),lang:q("#woL").value,dc:q("#woDc").value.trim(),n:q("#woN").value.trim(),ph:phoneN(q("#woPh").value),em:q("#woE").value.trim(),nt:q("#woNt").value.trim(),web:q("#woW").value,num:q("#woD").value};
+var f={g:q("#woG").value.trim(),b:q("#woBr").value.trim(),par:pj(q).par,ps:pj(q).ps,pd:pj(q).pd,dt:q("#woDt").value,tm:q("#woT").value.trim(),v:q("#woV").value.trim(),mp:q("#woMp").value.trim(),fd:q("#woFd").value.trim(),lang:q("#woL").value,dc:q("#woDc").value.trim(),n:q("#woN").value.trim(),ph:phoneN(q("#woPh").value),em:q("#woE").value.trim(),nt:q("#woNt").value.trim(),web:q("#woW").value,num:q("#woD").value};
 var fns=[].slice.call(dlg.querySelectorAll("#woF input:checked")).map(function(x){return x.value});
 if(f.g.length<2||f.b.length<2){err.textContent="Please enter both the groom and bride names.";q("#woG").focus();return}
 if(!f.dt){err.textContent="Please select the main wedding date.";q("#woDt").focus();return}
@@ -65,7 +66,7 @@ if(f.em&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.em)){err.textContent="That emai
 if(f.web){dlg.close();return}
 if(Date.now()-last<30000){err.textContent="Please wait a few seconds before sending again.";return}
 err.textContent="";var item=I.filter(function(x){return String(x.n)===f.num})[0];var dn=item?("#"+String(item.n).padStart(2,"0")+" "+item.name):"Not decided";
-var L=["Design: "+dn,"Groom: "+f.g,"Bride: "+f.b];if(f.par)L.push("Family: "+f.par);L.push("Date: "+f.dt+" ("+fmtDate(f.dt)+")");if(f.tm)L.push("Time: "+f.tm);L.push("Venue: "+f.v);if(f.mp)L.push("Map: "+f.mp);if(fns.length)L.push("Functions: "+fns.join(", "));if(f.fd)L.push("Function dates: "+f.fd);L.push("Language: "+f.lang);if(f.dc)L.push("Dress: "+f.dc);if(f.nt)L.push("Note: "+f.nt);L.push("Client: "+f.n+" / "+f.ph);
+var L=["Design: "+dn,"Groom: "+f.g,"Bride: "+f.b];if(f.ps)L.push("Groom parents: S/O "+f.ps);if(f.pd)L.push("Bride parents: D/O "+f.pd);L.push("Date: "+f.dt+" ("+fmtDate(f.dt)+")");if(f.tm)L.push("Time: "+f.tm);L.push("Venue: "+f.v);if(f.mp)L.push("Map: "+f.mp);if(fns.length)L.push("Functions: "+fns.join(", "));if(f.fd)L.push("Function dates: "+f.fd);L.push("Language: "+f.lang);if(f.dc)L.push("Dress: "+f.dc);if(f.nt)L.push("Note: "+f.nt);L.push("Client: "+f.n+" / "+f.ph);
 var text=L.join("\n"),one=L.join(" | ");
 var data={name:f.n,phone:f.ph,email:f.em||"noemail@sarfaraztechsolutions.in",businessType:"Other / Custom Business",service:"Digital Wedding Card (Rs 99)",details:("WEDDING ORDER | "+one+" | Sent from /wedding-cards/").slice(0,990),website:f.web};
 btn.disabled=true;btn.textContent="Sending...";var ctl=new AbortController(),tm=setTimeout(function(){ctl.abort()},25000);

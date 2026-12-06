@@ -528,7 +528,7 @@
     return '<div class="wbn">' + wedThumb(w) + '<div><span class="wtag">WEDDING CARD ORDER</span><h3>Design ' + esc(wedLabel(w)) + '</h3><p><b>' + esc(w.couple) + '</b></p><p>' + esc((w.o.date || "") + (w.o.venue ? " · " + w.o.venue : "")) + '</p>' + (w.n ? '<a target="_blank" rel="noopener" href="/wedding-cards/#' + w.n + '">Open this design</a>' : "") + '</div></div>';
   }
   function wedRows(w) {
-    var keys = ["groom", "bride", "family", "date", "time", "venue", "map", "functions", "function dates", "language", "dress", "note", "client"], h = '<dl class="kv">';
+    var keys = ["groom", "bride", "groom parents", "bride parents", "family", "date", "time", "venue", "map", "functions", "function dates", "language", "dress", "note", "client"], h = '<dl class="kv">';
     keys.forEach(function (k) { if (w.o[k]) h += '<dt>' + esc(k.charAt(0).toUpperCase() + k.slice(1)) + '</dt><dd>' + esc(w.o[k]) + '</dd>'; });
     return h + '</dl>';
   }
