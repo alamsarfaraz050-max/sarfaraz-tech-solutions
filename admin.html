@@ -676,7 +676,7 @@
       call({ action: "publishCard", slug: m.slug, html: m.html }).then(function (j) {
         var wa = "", L = window._cardLead;
         if (j.ok && L) {
-          var ph = digits(L.phone), msg = "Hello " + L.name + ", your digital wedding card is ready \ud83d\udc8d\n" + j.url + "\n\nPlease tap the link, check the names, date and venue, and tell us if anything needs changing.";
+          var ph = digits(L.phone), msg = "Hello " + L.name + ", your digital wedding card is ready \ud83d\udc8d\n" + j.url + "\n\nPlease tap the link and check the names, date, venue and functions." + (m.rsvp ? "\n\nRSVP: when a guest taps RSVP on the card, their reply comes on WhatsApp number +" + m.rsvp + (m.fns ? " (functions: " + m.fns + ")" : "") + ". Please keep that WhatsApp active." : "") + "\n\nOne round of changes is free. Send all changes together in one message.";
           if (/^\d{10}$/.test(ph)) wa = "https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg);
           if ((L.notes || "").indexOf(j.url) < 0) { L.notes = (L.notes ? L.notes + "\n" : "") + "Card: " + j.url; call({ action: "update", id: L.id, status: L.status, followup: L.followup, amount: L.amount, notes: L.notes }).catch(function () {}); }
         }
