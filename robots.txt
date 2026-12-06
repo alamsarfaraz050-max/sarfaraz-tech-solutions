@@ -1,4 +1,6 @@
 User-agent: *
 Allow: /
+Disallow: /admin-cards/
+Disallow: /c/
 
 Sitemap: https://sarfaraztechsolutions.in/sitemap.xml

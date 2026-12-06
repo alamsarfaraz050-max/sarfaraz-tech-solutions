@@ -256,6 +256,7 @@
       <button type="button" id="tabLeads" class="on"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span class="lbl">Requests</span><span class="cnt" id="cntNew">0</span></button>
       <button type="button" id="tabChats"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="lbl">Chats</span><span class="cnt" id="cntChat">0</span></button>
       <button type="button" id="tabQa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="lbl">Q &amp; A Log</span><span class="cnt" id="cntQa">0</span></button>
+      <button type="button" id="tabCards"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg><span class="lbl">Wedding Cards</span></button>
     </nav>
     <div class="s-foot">
       <button type="button" id="refreshBtn"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 11-2.1-9.4L23 10"/></svg><span>Refresh</span></button>
@@ -297,6 +298,7 @@
       </table></div>
     </section>
 
+    <section class="card hide" id="cardsView" style="padding:0;overflow:hidden"><iframe id="cardsFrame" title="Card Maker" src="about:blank" style="width:100%;height:calc(100vh - 150px);min-height:680px;border:0;display:block;background:#0a1022"></iframe></section>
     <section class="card hide" id="qaView">
       <div class="toolbar">
         <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="qaQ" placeholder="Search questions or answers" aria-label="Search questions and answers" /></div>
@@ -390,9 +392,10 @@
   }
   function heading() {
     if (tab === "leads") { $("pageTitle").textContent = "Requests"; $("pageSub").textContent = leads.length + " total \u00b7 " + count("New") + " new \u00b7 " + leads.filter(isDue).length + " follow-ups due"; }
+    else if (tab === "cards") { $("pageTitle").textContent = "Wedding Cards"; $("pageSub").textContent = "Make a client card, publish it, and send the link"; }
     else if (tab === "qa") { $("pageTitle").textContent = "Questions & Answers"; $("pageSub").textContent = chats.length + " questions asked on the website, with the automatic reply given"; }
     else { $("pageTitle").textContent = "Website chats"; $("pageSub").textContent = sessions().length + " conversations from the chat assistant"; }
-    $("csvBtn").classList.toggle("hide", tab === "chats");
+    $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards");
   }
   var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 }, PAGE = 25, shown = 25, fRecv = "", fFu = "", cFrom = "", cTo = "", sortBy = "new";
   var IC_WA = '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1121 11.5z"/></svg>';
@@ -528,13 +531,15 @@
     STATUSES.forEach(function (s) { chips += '<button type="button" data-s="' + esc(s) + '" class="' + (s === cur ? "on" : "") + '">' + esc(s) + '</button>'; });
     var msg = "Hello " + l.name + ", this is Sarfaraz from Sarfaraz Tech Solutions. Thank you for your request (" + l.id + "). ";
     $("drawer").innerHTML = '<div class="d-head"><span class="av">' + ini(l.name) + '</span><div><h2>' + esc(l.name) + '</h2><div class="sub">' + esc(l.id) + ' &middot; ' + esc(l.ts) + '</div></div><button class="x" id="dClose" type="button" aria-label="Close">' + ICON_X + '</button></div>' +
-      '<div class="d-body"><div class="acts">' + (/^\d{10}$/.test(ph) ? '<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(msg) + '">WhatsApp</a><a class="btn out sm" href="tel:+91' + ph + '">Call</a>' : '') + (l.email ? '<a class="btn out sm" href="mailto:' + esc(l.email) + '">Email</a>' : '') + '</div>' +
+      '<div class="d-body"><div class="acts">' + (/^\d{10}$/.test(ph) ? '<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(msg) + '">WhatsApp</a><a class="btn out sm" href="tel:+91' + ph + '">Call</a>' : '') + (l.email ? '<a class="btn out sm" href="mailto:' + esc(l.email) + '">Email</a>' : '') + (/^WEDDING ORDER/.test(l.details || "") ? '<button class="btn sm" type="button" id="dMake">Make this card</button>' : '') + '<button class="btn out sm" type="button" id="dRcpt">Receipt</button></div>' +
       '<div class="sec" style="margin-top:0">Request</div><dl class="kv"><dt>Phone</dt><dd>' + esc(l.phone) + '</dd><dt>Email</dt><dd>' + esc(l.email) + '</dd><dt>Business</dt><dd>' + esc(l.biz) + '</dd><dt>Service</dt><dd>' + esc(l.service) + '</dd><dt>Details</dt><dd>' + esc(l.details) + '</dd>' + (l.mail ? '<dt>Email sent</dt><dd>' + esc(l.mail) + '</dd>' : '') + '</dl>' +
       '<div class="sec">Status</div><div class="chips" id="dChips">' + chips + '</div>' +
       '<div class="sec">Follow-up</div><div class="two"><div><label for="dFu" style="margin-top:0">Follow-up date</label><input type="date" id="dFu" value="' + esc(l.followup) + '" /></div><div><label for="dAmt" style="margin-top:0">Quoted amount (&#8377;)</label><input type="text" inputmode="numeric" id="dAmt" value="' + esc(l.amount) + '" /></div></div>' +
       '<div class="sec">Notes</div><textarea id="dNotes" maxlength="1000" placeholder="Call summary, what was promised...">' + esc(l.notes) + '</textarea></div>' +
       '<div class="d-foot"><p class="err" id="dErr"></p><button class="btn block" style="margin-top:0" id="dSave" type="button">Save changes</button></div>';
     $("drawerBg").classList.remove("hide"); $("dClose").onclick = closeDrawer;
+    if ($("dRcpt")) $("dRcpt").onclick = function () { openReceipt(l); };
+    if ($("dMake")) $("dMake").onclick = function () { window._cardLead = l; window.openInCards(l.details); };
     $("dChips").onclick = function (e) { var b = e.target.closest("button"); if (!b) return; cur = b.getAttribute("data-s"); [].forEach.call($("dChips").children, function (c) { c.classList.toggle("on", c === b); }); };
     $("dSave").onclick = function () {
       var prev = { status: l.status, followup: l.followup, amount: l.amount, notes: l.notes };
@@ -618,10 +623,32 @@
   $("qaQ").addEventListener("input", renderQa); $("qaTopic").addEventListener("change", renderQa);
 
   /* ---- tabs, csv ---- */
+  var cardsLoaded = false, frameReady = false, pendingOrder = "";
   function setTab(t) {
-    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa");
-    $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); renderTiles(); heading();
+    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards");
+    $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); $("tabCards").classList.toggle("on", t === "cards"); renderTiles(); heading();
+    $("tiles").classList.toggle("hide", t === "cards"); $("insights").classList.add("hide");
+    if (t === "cards" && !cardsLoaded) { cardsLoaded = true; $("cardsFrame").src = "/admin-cards/maker.html"; }
   }
+  $("tabCards").addEventListener("click", function () { setTab("cards"); });
+  function sendOrder() { if (pendingOrder && frameReady) { $("cardsFrame").contentWindow.postMessage({ type: "sts-order", text: pendingOrder }, location.origin); pendingOrder = ""; } }
+  window.addEventListener("message", function (e) {
+    if (e.origin !== location.origin || !e.data || typeof e.data !== "object") return;
+    var m = e.data, fr = $("cardsFrame").contentWindow;
+    if (m.type === "sts-ready") { frameReady = true; sendOrder(); }
+    if (m.type === "sts-publish") {
+      call({ action: "publishCard", slug: m.slug, html: m.html }).then(function (j) {
+        var wa = "", L = window._cardLead;
+        if (j.ok && L) {
+          var ph = digits(L.phone), msg = "Hello " + L.name + ", your digital wedding card is ready \ud83d\udc8d\n" + j.url + "\n\nPlease tap the link, check the names, date and venue, and tell us if anything needs changing.";
+          if (/^\d{10}$/.test(ph)) wa = "https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg);
+          if ((L.notes || "").indexOf(j.url) < 0) { L.notes = (L.notes ? L.notes + "\n" : "") + "Card: " + j.url; call({ action: "update", id: L.id, status: L.status, followup: L.followup, amount: L.amount, notes: L.notes }).catch(function () {}); }
+        }
+        fr.postMessage({ type: "sts-published", ok: !!j.ok, url: j.url || "", existed: !!j.existed, note: j.note || "", error: j.error || "", wa: wa }, location.origin); })
+        .catch(function (er) { fr.postMessage({ type: "sts-published", ok: false, error: (er && er.message) || "Could not reach the server." }, location.origin); });
+    }
+  });
+  window.openInCards = function (text) { closeDrawer(); pendingOrder = text; setTab("cards"); sendOrder(); };
   $("tabLeads").addEventListener("click", function () { setTab("leads"); }); $("tabChats").addEventListener("click", function () { setTab("chats"); }); $("tabQa").addEventListener("click", function () { setTab("qa"); });
   $("csvBtn").addEventListener("click", function () {
     if (tab === "qa") {
@@ -635,6 +662,55 @@
     var out = [cols.join(",")]; visibleLeads().forEach(function (l) { out.push(cols.map(function (c) { return cell(l[c]); }).join(",")); });
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + out.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = "STS-requests-" + today() + ".csv"; document.body.appendChild(a); a.click(); a.remove();
   });
+
+
+  /* ---- payment receipt (image to send on WhatsApp) ---- */
+  var rcDlg = null, rcLead = null, rcLogo = null;
+  (function () { var im = new Image(); im.onload = function () { rcLogo = im; }; im.src = "/logo-sts.png"; })();
+  function rcNo(l, d) { return "RCPT-" + String(l.id || "X").replace(/[^A-Za-z0-9]/g, "").slice(-6).toUpperCase() + "-" + d.replace(/-/g, "").slice(2); }
+  function rcDraw(f) {
+    var c = document.createElement("canvas"); c.width = 900; c.height = 1260; var x = c.getContext("2d");
+    x.fillStyle = "#fffaf0"; x.fillRect(0, 0, 900, 1260);
+    x.strokeStyle = "#d9a93a"; x.lineWidth = 6; x.strokeRect(24, 24, 852, 1212); x.lineWidth = 1.5; x.strokeRect(38, 38, 824, 1184);
+    x.fillStyle = "#6a0f1c"; x.fillRect(38, 38, 824, 150);
+    if (rcLogo) x.drawImage(rcLogo, 70, 66, 92, 92);
+    x.fillStyle = "#ffecc0"; x.font = "bold 40px Georgia, serif"; x.fillText("Sarfaraz Tech Solutions", 184, 112);
+    x.font = "22px Arial, sans-serif"; x.fillText("New Delhi  |  sarfaraztechsolutions.in  |  WhatsApp 9135041918", 184, 152);
+    x.fillStyle = "#6a0f1c"; x.font = "bold 46px Georgia, serif"; x.textAlign = "center"; x.fillText("PAYMENT RECEIPT", 450, 270); x.textAlign = "left";
+    var rows = [["Receipt no.", f.no], ["Date", f.date], ["Received from", f.name], ["Phone", f.phone], ["For", f.desc], ["Request ID", f.rid], ["Payment mode", f.mode + (f.ref ? "  (Ref: " + f.ref + ")" : "")]];
+    var y = 340; x.font = "26px Arial, sans-serif";
+    rows.forEach(function (r) { x.fillStyle = "#8a6a5a"; x.fillText(r[0], 80, y); x.fillStyle = "#2a1a14"; x.font = "bold 26px Arial, sans-serif"; var t = String(r[1] || "-"), w = 440; while (x.measureText(t).width > w && t.length > 4) t = t.slice(0, -2); if (t !== String(r[1] || "-")) t += "..."; x.fillText(t, 340, y); x.font = "26px Arial, sans-serif"; x.strokeStyle = "#eadcc0"; x.lineWidth = 1; x.beginPath(); x.moveTo(80, y + 18); x.lineTo(820, y + 18); x.stroke(); y += 66; });
+    x.fillStyle = "#fbefd6"; x.fillRect(80, y + 10, 740, 120); x.strokeStyle = "#d9a93a"; x.lineWidth = 2; x.strokeRect(80, y + 10, 740, 120);
+    x.fillStyle = "#6a0f1c"; x.font = "bold 28px Arial, sans-serif"; x.fillText("Amount received", 110, y + 82); x.font = "bold 64px Georgia, serif"; x.textAlign = "right"; x.fillText("₹" + f.amt, 790, y + 98); x.textAlign = "left";
+    x.fillStyle = "#16a34a"; x.font = "bold 30px Arial, sans-serif"; x.fillText("✓ PAID", 80, y + 190);
+    x.fillStyle = "#8a6a5a"; x.font = "21px Arial, sans-serif"; x.fillText("Thank you for choosing Sarfaraz Tech Solutions.", 80, y + 250);
+    x.fillText("This is a payment receipt. It is not a GST tax invoice.", 80, y + 286);
+    x.fillText("Changes: one round free, each further round ₹49.", 80, y + 322);
+    x.fillStyle = "#6a0f1c"; x.font = "italic 24px Georgia, serif"; x.textAlign = "center"; x.fillText("Computer generated receipt. No signature required.", 450, 1186); x.textAlign = "left";
+    return c;
+  }
+  function rcForm() { var q = function (i) { return rcDlg.querySelector(i); }; var d = q("#rcDate").value || today(); return { no: rcNo(rcLead, d), date: d.split("-").reverse().join("-"), name: q("#rcName").value.trim() || rcLead.name, phone: q("#rcPh").value.trim(), desc: q("#rcDesc").value.trim() || "Service", rid: rcLead.id, mode: q("#rcMode").value, ref: q("#rcRef").value.trim(), amt: (q("#rcAmt").value.trim() || "0").replace(/[^0-9.,]/g, "") }; }
+  function rcRefresh() { rcDlg.querySelector("#rcImg").src = rcDraw(rcForm()).toDataURL("image/png"); }
+  function openReceipt(l) {
+    rcLead = l;
+    if (!rcDlg) {
+      rcDlg = document.createElement("dialog"); rcDlg.style.cssText = "border:0;border-radius:16px;padding:0;max-width:940px;width:calc(100% - 20px);max-height:calc(100vh - 20px);overflow:auto";
+      rcDlg.innerHTML = '<div style="padding:18px;display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:18px" id="rcGrid"><div><h2 style="margin:0 0 10px">Payment receipt</h2>' +
+        '<label for="rcName">Client name</label><input id="rcName" type="text"><label for="rcPh">Phone</label><input id="rcPh" type="text"><label for="rcDesc">For</label><input id="rcDesc" type="text"><label for="rcAmt">Amount (&#8377;)</label><input id="rcAmt" type="text" inputmode="numeric">' +
+        '<label for="rcMode">Payment mode</label><select id="rcMode"><option>UPI</option><option>Cash</option><option>Bank transfer</option></select><label for="rcRef">UPI ref / UTR (optional)</label><input id="rcRef" type="text"><label for="rcDate">Date</label><input id="rcDate" type="date">' +
+        '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px"><button class="btn sm" type="button" id="rcDl">Download image</button><a class="btn wa sm" id="rcWa" target="_blank" rel="noopener">WhatsApp client</a><button class="btn out sm" type="button" id="rcX">Close</button></div><p style="font-size:12px;color:#6b7893;margin-top:10px">Download the image, then attach it in WhatsApp. The WhatsApp button opens the chat with a thank-you message.</p></div>' +
+        '<div style="background:#f3efe6;border-radius:12px;padding:10px;display:grid;place-items:center"><img id="rcImg" alt="Receipt preview" style="max-width:100%;max-height:78vh;border-radius:8px;box-shadow:0 8px 24px rgba(0,0,0,.2)"></div></div>';
+      document.body.appendChild(rcDlg);
+      rcDlg.querySelector("#rcX").onclick = function () { rcDlg.close(); };
+      [].forEach.call(rcDlg.querySelectorAll("input,select"), function (e) { e.addEventListener("input", rcRefresh); e.addEventListener("change", rcRefresh); });
+      rcDlg.querySelector("#rcDl").onclick = function () { var f = rcForm(), a = document.createElement("a"); a.href = rcDraw(f).toDataURL("image/png"); a.download = f.no + ".png"; document.body.appendChild(a); a.click(); a.remove(); };
+      rcDlg.querySelector("#rcWa").addEventListener("click", function () { var f = rcForm(), ph = digits(f.phone); this.href = /^\d{10}$/.test(ph) ? "https://wa.me/91" + ph + "?text=" + encodeURIComponent("Hello " + f.name + ", we have received your payment of ₹" + f.amt + " for " + f.desc + ". Receipt no. " + f.no + ". Thank you! – Sarfaraz Tech Solutions") : "#"; });
+    }
+    var q = function (i) { return rcDlg.querySelector(i); }, svc = /wedding/i.test((l.service || "") + (l.details || ""));
+    q("#rcName").value = l.name || ""; q("#rcPh").value = digits(l.phone); q("#rcDesc").value = svc ? "Digital wedding card" : (l.service || ""); q("#rcAmt").value = svc ? "99" : (String(l.amount || "").replace(/\D/g, "")); q("#rcRef").value = ""; q("#rcDate").value = today(); q("#rcMode").value = "UPI";
+    if (rcDlg.showModal) { if (!rcDlg.open) rcDlg.showModal(); } else rcDlg.setAttribute("open", "");
+    setTimeout(rcRefresh, 80);
+  }
 
   if (token) { start(); }
   setInterval(function () { if (token && !document.hidden && $("drawerBg").classList.contains("hide")) load(); }, 120000);
