@@ -672,6 +672,13 @@
     if (e.origin !== location.origin || !e.data || typeof e.data !== "object") return;
     var m = e.data, fr = $("cardsFrame").contentWindow;
     if (m.type === "sts-ready") { frameReady = true; sendOrder(); }
+    if (m.type === "sts-prices-get") {
+      call({ action: "getPrices" }).then(function (j) { fr.postMessage({ type: "sts-prices", ok: !!j.ok, prices: j.prices, error: j.error || "" }, location.origin); }).catch(function (er) { fr.postMessage({ type: "sts-prices", ok: false, error: (er && er.message) || "Could not reach the server." }, location.origin); });
+    }
+    if (m.type === "sts-prices-set") {
+      var pp = m.prices || {};
+      call({ action: "setPrices", base: pp.base, lux: pp.lux, lux_from: pp.lux_from, mrp_base: pp.mrp_base, mrp_lux: pp.mrp_lux, over: pp.over }).then(function (j) { fr.postMessage({ type: "sts-prices", ok: !!j.ok, saved: !!j.ok, prices: j.prices, error: j.error || "" }, location.origin); }).catch(function (er) { fr.postMessage({ type: "sts-prices", ok: false, error: (er && er.message) || "Could not reach the server." }, location.origin); });
+    }
     if (m.type === "sts-publish") {
       call({ action: "publishCard", slug: m.slug, html: m.html }).then(function (j) {
         var wa = "", L = window._cardLead;
