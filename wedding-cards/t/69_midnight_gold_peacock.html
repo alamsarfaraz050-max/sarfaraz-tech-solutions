@@ -107,7 +107,16 @@ const D=/*D*/{"sample": true, "num": "69", "name": "Midnight Gold Peacock", "kin
 const ph=document.getElementById('ph'),win=document.getElementById('win'),bars=document.getElementById('bars'),cover=document.getElementById('cover'),det=document.getElementById('det');
 function fit(){ph.style.setProperty('--u',(ph.clientWidth/390)+'px')}fit();addEventListener('resize',fit);
 if(D.sample){['contextmenu','dragstart','selectstart','copy','cut'].forEach(e=>document.addEventListener(e,x=>{if(!x.target.closest('input,textarea'))x.preventDefault()}));
-document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(((e.ctrlKey||e.metaKey)&&['s','u','p','c','a'].includes(k))||e.key==='F12')e.preventDefault()})}else{document.getElementById('wm').style.display='none';document.documentElement.style.userSelect='auto'}
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();if(((e.ctrlKey||e.metaKey)&&['s','u','p','c','a'].includes(k))||e.key==='F12')e.preventDefault()});
+{const sh=document.createElement('div');sh.style.cssText='position:fixed;inset:0;z-index:2147483000;background:#050505 url(/wedding-cards/wm.png) center/120px no-repeat;display:none;color:#c9a14a;font:600 13px system-ui;text-align:center';sh.innerHTML='<div style="position:absolute;left:0;right:0;bottom:12%;padding:0 20px">Sample preview. Screenshots are not allowed.<br>Order this card at sarfaraztechsolutions.in</div>';document.documentElement.appendChild(sh);
+const stl=document.createElement('style');stl.textContent='@media print{html,body{display:none!important}}';document.head.appendChild(stl);
+let tmr=0;const cover=ms=>{sh.style.display='block';clearTimeout(tmr);tmr=setTimeout(()=>{sh.style.display='none'},ms)};
+const blk=e=>{const k=(e.key||'').toLowerCase();if(k==='printscreen'||k==='snapshot'||(e.metaKey&&e.shiftKey&&['s','3','4','5'].includes(k))||(e.ctrlKey&&e.shiftKey&&k==='s')){cover(2500);try{navigator.clipboard.writeText('Sample preview')}catch(x){}}};
+document.addEventListener('keydown',blk,true);document.addEventListener('keyup',blk,true);
+if(window.top===window){window.addEventListener('blur',()=>{sh.style.display='block'});window.addEventListener('focus',()=>{sh.style.display='none'})}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)sh.style.display='block';else if(window.top!==window)sh.style.display='none'});
+window.addEventListener('pointerdown',()=>{if(window.top===window)sh.style.display='none'},true)}
+}else{document.getElementById('wm').style.display='none';document.documentElement.style.userSelect='auto'}
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const MON=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'],MONL=['January','February','March','April','May','June','July','August','September','October','November','December'],WD=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
 const dObj=iso=>new Date(iso+'T00:00:00');
