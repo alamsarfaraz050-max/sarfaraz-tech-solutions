@@ -2900,5 +2900,9 @@
     loadDraft();
     showStep(step);
   </script>
+<script>
+/* Wedding card orders always use the full order form on the designs page */
+document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('.rate[data-item^="Wedding card"],a[data-service^="Digital Wedding Card"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();location.href="/wedding-cards/#order"},true);
+</script>
 </body>
 </html>
