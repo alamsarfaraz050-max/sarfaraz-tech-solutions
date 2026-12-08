@@ -192,6 +192,7 @@ document.querySelectorAll('.stage-tab').forEach(b=>b.onclick=()=>{document.query
 function addExtras(){const g=$('grid');I.forEach((x,i)=>{if(x.extra&&!g.querySelector('[data-i="'+i+'"]')){const n2=String(x.n).padStart(2,'0'),b=document.createElement('button');b.className='tc';b.dataset.i=i;b.setAttribute('aria-label','Preview '+x.name);b.innerHTML='<span class="th"><img src="thumbs/'+n2+'.jpg" alt="" loading="lazy" width="300" height="555" draggable="false"><i class="th-price" data-pn="'+x.n+'"></i><i class="th-pv">Live Preview</i></span><span class="tc-meta"><b></b><small></small></span>';b.querySelector('b').textContent=x.name;b.querySelector('small').textContent=x.cat;b.onclick=()=>openM(i);g.appendChild(b)}});if(window.STSPricesApply)STSPricesApply()}
 window.addEventListener('sts-designs',()=>{addExtras();apply()});addExtras();apply();
 $('heroOrder').onclick=()=>WCOrder.open({});
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a[data-req]');if(!t||(t.getAttribute('data-service')||'').indexOf('Digital Wedding Card')!==0)return;e.preventDefault();e.stopImmediatePropagation();var n=t.getAttribute('data-num');WCOrder.open(n?{num:n}:{})},true);
 const h=location.hash.replace('#','');if(/^\d+$/.test(h)){const k=I.findIndex(x=>x.n===+h);if(k>=0)openM(k)}
 </script><script src="/chat.js" defer></script>
 </body></html>
