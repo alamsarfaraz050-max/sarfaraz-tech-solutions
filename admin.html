@@ -23,6 +23,18 @@
   .wbn h3 { margin:0 0 4px; font-size:1.05rem; color:#7a1424; }
   .wbn p { margin:0 0 3px; font-size:.86rem; color:#4a3a30; }
   .wbn a { font-weight:700; font-size:.84rem; color:var(--blue); }
+  #wcTabs{display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid var(--line)}#wcTabs button{border:0;background:none;padding:10px 16px;font-weight:800;color:#5b6a8a;cursor:pointer;border-bottom:3px solid transparent;font-size:.95rem}#wcTabs button.on{color:#0d1b3d;border-bottom-color:#2f6bff}
+  #desPanel,#prPanel{padding:16px}.dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}.dcard{border:1px solid var(--line);border-radius:14px;padding:10px;background:#fff;display:flex;gap:10px}.dcard.off{opacity:.55}.dcard img{width:48px;height:88px;object-fit:cover;border-radius:8px;background:#222;border:1px solid #1a1010}.dcard .b{flex:1;min-width:0;font-size:.8rem;color:#5b6a8a}.dcard .b b{display:block;color:#0d1b3d;font-size:.9rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .dcard .tg{display:flex;flex-wrap:wrap;gap:4px;margin:6px 0}.dcard .tg label{font-size:.7rem;display:inline-flex;gap:3px;align-items:center;border:1px solid var(--line);border-radius:99px;padding:2px 7px;cursor:pointer}.dcard .tg label.on{background:#dbe8ff;border-color:#2f6bff;color:#1c4fb0;font-weight:700}.dcard .tg input{display:none}
+  .dform{border:1.5px dashed #9db4e8;border-radius:14px;padding:14px;margin:0 0 16px;background:#f6f9ff}.dform .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-top:8px}.dform label,.pform label{display:block;font-size:.78rem;font-weight:700;color:#4b5a7a;margin-bottom:3px}.dform input,.dform select,.pform input,.pform textarea{width:100%;padding:9px 10px;border:1px solid var(--line);border-radius:9px;font:inherit;box-sizing:border-box}
+  .pform{max-width:560px}.pform .row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:8px}.stk{position:sticky;bottom:0;background:#fff;border-top:1px solid var(--line);padding:10px 16px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+  #ordPanel{padding:16px}#cardsView .oh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}#cardsView .oh h3{margin:0;font-size:1.1rem;color:#0d1b3d}#cardsView .oh .sp{flex:1}
+  #cardsView .ob{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.85rem}#cardsView .ob.pri{background:#0d1b3d;color:#fff;border-color:#0d1b3d}#cardsView .ob.ok{background:#16a34a;color:#fff;border-color:#16a34a}#cardsView .ob.wa{background:#25D366;color:#fff;border-color:#25D366}#cardsView .ob.amb{background:#f59e0b;color:#fff;border-color:#f59e0b}
+  #ordPanel .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}#ordPanel .pp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f7f9ff}#ordPanel .pp b{display:block;font-size:1.5rem;color:#0d1b3d}#ordPanel .pp span{font-size:.78rem;color:#5b6a8a}#ordPanel .pp.hot{background:#fff4dc;border-color:#f0c45a}#ordPanel .pp.hot b{color:#8a5a00}
+  #cardsView .sum{font-size:.88rem;color:#4b5a7a;margin-bottom:12px}#ordPanel .ord{display:flex;gap:12px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff;flex-wrap:wrap}
+  #ordPanel .ord img{width:46px;height:84px;object-fit:cover;border-radius:8px;border:1px solid #1a1010;background:#222}#ordPanel .ord .bd{flex:1;min-width:230px}#ordPanel .ord b.n{font-size:1rem;color:#0d1b3d}#ordPanel .ord .s{font-size:.82rem;color:#5b6a8a;margin-top:2px}
+  #ordPanel .ch{white-space:nowrap;display:inline-block;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:800;margin:6px 6px 0 0}#ordPanel .ch-r{background:#fde2e2;color:#b3261e}#ordPanel .ch-a{background:#fff0c9;color:#8a5a00}#ordPanel .ch-g{background:#d9f5e1;color:#14703a}#ordPanel .ch-b{background:#dbe8ff;color:#1c4fb0}#ordPanel .ch-n{background:#e9ecf3;color:#52607f}
+  #ordPanel .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#cardsView .empty2{padding:26px;text-align:center;color:#5b6a8a}
   #cardsBar { display:flex; align-items:center; gap:12px; padding:10px 14px; background:#fff7ea; border-bottom:1px solid #e6c673; flex-wrap:wrap; }
   #cardsBar img { width:30px; height:56px; object-fit:cover; border-radius:6px; border:1px solid #1a1010; background:#222; }
   #cardsBar .t { flex:1; min-width:200px; font-size:.9rem; color:#4a3a30; } #cardsBar .t b { color:#7a1424; }
@@ -312,7 +324,7 @@
       </table></div>
     </section>
 
-    <section class="card hide" id="cardsView" style="padding:0;overflow:hidden"><div id="cardsBar" class="hide"></div><iframe id="cardsFrame" title="Card Maker" src="about:blank" style="width:100%;height:calc(100vh - 200px);min-height:680px;border:0;display:block;background:#0a1022"></iframe></section>
+    <section class="card hide" id="cardsView" style="padding:0;overflow:hidden"><div id="wcTabs"><button type="button" data-t="orders" class="on">Orders</button><button type="button" data-t="designs">Designs</button><button type="button" data-t="prices">Prices</button></div><div id="ordPanel"></div><div id="desPanel" class="hide"></div><div id="prPanel" class="hide"></div><div id="mkWrap" class="hide"><div id="cardsBar" class="hide"></div><iframe id="cardsFrame" title="Card Maker" src="about:blank" style="width:100%;height:calc(100vh - 200px);min-height:680px;border:0;display:block;background:#0a1022"></iframe></div></section>
     <section class="card hide" id="qaView">
       <div class="toolbar">
         <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="qaQ" placeholder="Search questions or answers" aria-label="Search questions and answers" /></div>
@@ -326,6 +338,8 @@
 <div class="dbg hide" id="drawerBg"><aside class="drawer" id="drawer" role="dialog" aria-modal="true"></aside></div>
 <div class="toast hide" id="toast" role="status"></div>
 
+<script src="/wedding-cards/prices.js"></script>
+<script src="/wedding-cards/items.js"></script>
 <script>
 (function () {
   "use strict";
@@ -402,11 +416,11 @@
     $("cntNew").textContent = leads.filter(function (l) { return l.status === "New"; }).length;
     $("cntChat").textContent = sessions().length; $("cntQa").textContent = chats.length;
     [["tabLeads","cntNew"],["tabChats","cntChat"],["tabQa","cntQa"]].forEach(function (p) { $(p[0]).classList.toggle("has-new", (parseInt($(p[1]).textContent, 10) || 0) > 0); });
-    renderTiles(); renderChips(); renderLeads(); renderChats(); renderQa(); heading();
+    renderTiles(); renderChips(); renderLeads(); renderChats(); renderQa(); heading(); if (tab === "cards" && !mkOpen) renderOrders();
   }
   function heading() {
     if (tab === "leads") { $("pageTitle").textContent = "Requests"; $("pageSub").textContent = leads.length + " total \u00b7 " + count("New") + " new \u00b7 " + leads.filter(isDue).length + " follow-ups due"; }
-    else if (tab === "cards") { $("pageTitle").textContent = "Wedding Cards"; $("pageSub").textContent = "Make a client card, publish it, and send the link"; }
+    else if (tab === "cards") { $("pageTitle").textContent = "Wedding Cards"; $("pageSub").textContent = "Order \u2192 payment received \u2192 make card \u2192 send link"; }
     else if (tab === "qa") { $("pageTitle").textContent = "Questions & Answers"; $("pageSub").textContent = chats.length + " questions asked on the website, with the automatic reply given"; }
     else { $("pageTitle").textContent = "Website chats"; $("pageSub").textContent = sessions().length + " conversations from the chat assistant"; }
     $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards");
@@ -520,7 +534,7 @@
     var d = l.details || ""; if (!/^WEDDING ORDER/.test(d)) return null;
     var o = {}; d.split(" | ").forEach(function (p) { var m = p.match(/^\s*([A-Za-z ]+?)\s*:\s*(.+?)\s*$/); if (m) o[m[1].toLowerCase()] = m[2]; });
     var dm = (o.design || "").match(/^#?(\d{1,3})\s*(.*)$/);
-    return { o: o, n: dm ? ("0" + dm[1]).slice(-2) : "", name: dm ? dm[2] : (o.design || "Not decided"), couple: (o.groom || "?") + " & " + (o.bride || "?") };
+    return { o: o, n: dm ? (dm[1].length < 2 ? "0" + dm[1] : dm[1]) : "", name: dm ? dm[2] : (o.design || "Not decided"), couple: (o.groom || "?") + " & " + (o.bride || "?") };
   }
   function wedThumb(w, cls) { return w.n ? '<img ' + (cls ? 'class="' + cls + '" ' : "") + 'src="/wedding-cards/thumbs/' + w.n + '.jpg" alt="Design ' + w.n + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span style="width:34px;height:62px;border-radius:6px;border:1px dashed #b9c4dc;display:inline-block;flex:none"></span>'; }
   function wedLabel(w) { return w.n ? "#" + w.n + " " + w.name : "Design not chosen"; }
@@ -528,7 +542,7 @@
     return '<div class="wbn">' + wedThumb(w) + '<div><span class="wtag">WEDDING CARD ORDER</span><h3>Design ' + esc(wedLabel(w)) + '</h3><p><b>' + esc(w.couple) + '</b></p><p>' + esc((w.o.date || "") + (w.o.venue ? " · " + w.o.venue : "")) + '</p>' + (w.n ? '<a target="_blank" rel="noopener" href="/wedding-cards/#' + w.n + '">Open this design</a>' : "") + '</div></div>';
   }
   function wedRows(w) {
-    var keys = ["groom", "bride", "groom parents", "bride parents", "family", "date", "time", "venue", "map", "functions", "function dates", "language", "dress", "note", "client"], h = '<dl class="kv">';
+    var keys = ["groom", "bride", "groom parents", "bride parents", "family", "date", "time", "venue", "map", "functions", "function dates", "payment", "language", "dress", "note", "client"], h = '<dl class="kv">';
     keys.forEach(function (k) { if (w.o[k]) h += '<dt>' + esc(k.charAt(0).toUpperCase() + k.slice(1)) + '</dt><dd>' + esc(w.o[k]) + '</dd>'; });
     return h + '</dl>';
   }
@@ -658,14 +672,16 @@
     tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards");
     $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); $("tabCards").classList.toggle("on", t === "cards"); renderTiles(); heading();
     $("tiles").classList.toggle("hide", t === "cards"); $("insights").classList.add("hide");
-    if (t === "cards" && !cardsLoaded) { cardsLoaded = true; $("cardsFrame").src = "/admin-cards/maker.html"; }
+    if (t === "cards") showMk(mkOpen);
   }
-  $("tabCards").addEventListener("click", function () { window._cardLead = null; updateBar(); setTab("cards"); });
+  $("tabCards").addEventListener("click", function () { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); });
+  var mkOpen = false;
+  function showMk(on) { mkOpen = on; $("wcTabs").classList.toggle("hide", on); if (on) { ["ordPanel","desPanel","prPanel"].forEach(function (i) { $(i).classList.add("hide"); }); } else { showWc(wcT); return; } $("ordPanel").classList.add("hide"); $("mkWrap").classList.toggle("hide", !on); if (on && !cardsLoaded) { cardsLoaded = true; $("cardsFrame").src = "/admin-cards/maker.html"; } if (!on) renderOrders(); }
   function updateBar() {
     var bar = $("cardsBar"), l = window._cardLead, w = l && wedInfo(l);
-    if (!w) { bar.classList.add("hide"); bar.innerHTML = ""; return; }
-    bar.innerHTML = wedThumb(w) + '<div class="t">Making card for <b>' + esc(l.name) + '</b> (' + esc(l.id) + ') &middot; Design <b>' + esc(wedLabel(w)) + '</b> &middot; ' + esc(w.couple) + '</div><button type="button" id="cbBack">&larr; Back to requests</button>';
-    bar.classList.remove("hide"); $("cbBack").onclick = function () { window._cardLead = null; updateBar(); setTab("leads"); };
+    if (!mkOpen) { bar.classList.add("hide"); bar.innerHTML = ""; return; }
+    bar.innerHTML = (w ? wedThumb(w) + '<div class="t">Making card for <b>' + esc(l.name) + '</b> (' + esc(l.id) + ') &middot; Design <b>' + esc(wedLabel(w)) + '</b> &middot; ' + esc(w.couple) + '</div>' : '<div class="t">Blank card (no client order)</div>') + '<button type="button" id="cbBack">&larr; Back to orders</button>';
+    bar.classList.remove("hide"); $("cbBack").onclick = function () { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); };
   }
   function sendOrder() { if (pendingOrder && frameReady) { $("cardsFrame").contentWindow.postMessage({ type: "sts-order", text: pendingOrder }, location.origin); pendingOrder = ""; } }
   window.addEventListener("message", function (e) {
@@ -691,7 +707,156 @@
         .catch(function (er) { fr.postMessage({ type: "sts-published", ok: false, error: (er && er.message) || "Could not reach the server." }, location.origin); });
     }
   });
-  window.openInCards = function (text) { closeDrawer(); pendingOrder = text; setTab("cards"); updateBar(); sendOrder(); };
+  window.openInCards = function (text) { closeDrawer(); pendingOrder = text; mkOpen = true; setTab("cards"); updateBar(); sendOrder(); };
+  /* ---- Card orders (payment + delivery in a few clicks) ---- */
+  function ordState(l) {
+    var n = l.notes || "";
+    var urlm = n.match(/Card: (https?:\/\/\S+)/);
+    return { paid: /(^|\n)PAID\b/.test(n) || l.status === "Won", claim: /PAYMENT CLAIMED/.test(n), url: urlm ? urlm[1] : "", sent: /(^|\n)SENT\b/.test(n) };
+  }
+  function ordPrice(l, w) { var q = parseFloat(String(l.amount || "").replace(/[^0-9.]/g, "")); if (q) return q; return window.STSPrice ? window.STSPrice(+w.n || 0) : 99; }
+  function saveLead(l, msg) { saveCache(); renderOrders(); return call({ action: "update", id: l.id, status: l.status, followup: l.followup, amount: l.amount, notes: l.notes }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); toast(msg || "Saved"); }).catch(function (e) { toast("Not saved: " + (e.message || "try again")); }); }
+  var ordAll = false;
+  function renderOrders() {
+    var P = $("ordPanel"); if (!P) return;
+    var os = leads.filter(function (l) { return wedInfo(l); }), todo = os.filter(function (l) { return !ordState(l).sent || (isCod(l) && !ordState(l).paid); });
+    var list = ordAll ? os : todo;
+    function isCodL(l) { return isCod(l); }
+    var nClaim = todo.filter(function (l) { var s = ordState(l); return !isCod(l) && !s.paid && s.claim; }).length, nPay = todo.filter(function (l) { return !isCod(l) && !ordState(l).paid; }).length, nMake = todo.filter(function (l) { var s = ordState(l); return (s.paid || isCod(l)) && !s.url; }).length, nSend = todo.filter(function (l) { var s = ordState(l); return s.url && !s.sent; }).length, nCol = todo.filter(function (l) { var s = ordState(l); return isCod(l) && !s.paid && s.sent; }).length;
+    var h = '<div class="oh"><h3>Card orders</h3><span class="sp"></span><button class="ob" id="oAll" type="button">' + (ordAll ? "Show only pending" : "Show completed too") + '</button><button class="ob" id="oRef" type="button">Refresh</button><button class="ob" id="oBlank" type="button">+ Blank card</button></div>';
+    h += '<div class="pipe"><div class="pp ' + (nPay ? "hot" : "") + '"><b>' + nPay + '</b><span>Waiting for payment' + (nClaim ? ' (' + nClaim + ' says paid)' : '') + '</span></div><div class="pp ' + (nMake ? "hot" : "") + '"><b>' + nMake + '</b><span>Ready to make</span></div><div class="pp ' + (nSend ? "hot" : "") + '"><b>' + nSend + '</b><span>Card ready to send</span></div><div class="pp"><b>' + nCol + '</b><span>COD: collect payment</span></div></div>';
+    list.forEach(function (l) {
+      var w = wedInfo(l), s = ordState(l), cod = isCod(l), amt = ordPrice(l, w), ph = digits(l.phone), ok = /^\d{10}$/.test(ph), pay, card, acts = "";
+      pay = s.paid ? '<span class="ch ch-g">&#10003; Paid &#8377;' + amt + '</span>' : cod ? '<span class="ch ch-b">Pay on delivery &#8377;' + amt + '</span>' : s.claim ? '<span class="ch ch-a">Client says paid - verify in UPI</span>' : '<span class="ch ch-r">Unpaid &#8377;' + amt + '</span>';
+      card = s.sent ? '<span class="ch ch-g">&#10003; Card sent</span>' : s.url ? '<span class="ch ch-b">Card ready</span>' : '<span class="ch ch-n">Card not made</span>';
+      if (!cod && !s.paid) acts += '<button class="ob ' + (s.claim ? "ok" : "pri") + '" data-a="paid" type="button">&#10003; I received &#8377;' + amt + ' - mark paid</button>';
+      if ((s.paid || cod) && !s.url) acts += '<button class="ob pri" data-a="make" type="button">Make card &rarr;</button>';
+      if (s.url && !s.sent) acts += '<button class="ob wa" data-a="send" type="button">Send card on WhatsApp</button>';
+      if (cod && !s.paid && s.url) acts += '<button class="ob ' + (s.sent ? "ok" : "") + '" data-a="paid" type="button">&#10003; Payment collected &#8377;' + amt + '</button>';
+      if (!s.paid && !cod && !s.url) acts += '<button class="ob" data-a="make" type="button">Make card</button>';
+      if (!s.paid && !cod && ok) acts += '<a class="ob wa" target="_blank" rel="noopener" data-a="remind" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + l.name + ", thank you for your wedding card order (" + l.id + ", " + wedLabel(w) + ").\nPlease pay Rs " + amt + " by UPI to 9135041918@upi (Sarfaraz Tech Solutions) and send the payment screenshot here. We will start right away.") + '" style="text-decoration:none">Payment reminder</a>';
+      if (s.url) acts += '<button class="ob" data-a="make" type="button">Edit card</button><a class="ob" target="_blank" rel="noopener" href="' + esc(s.url) + '" style="text-decoration:none">Open card</a>';
+      if (ok && s.url && s.sent) acts += '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + l.name + ", your digital wedding card 💍\n" + s.url) + '" style="text-decoration:none">Send again</a>';
+      h += '<div class="ord" data-id="' + esc(l.id) + '">' + wedThumb(w) + '<div class="bd"><b class="n">' + esc(w.couple) + '</b><div class="s">' + esc(wedLabel(w)) + ' &middot; ' + esc((w.o.date || "") + (w.o.venue ? " · " + w.o.venue : "")) + '</div><div class="s">Client: <b>' + esc(l.name) + '</b> &middot; ' + esc(l.phone) + ' &middot; ' + esc(l.id) + '</div><div>' + pay + card + '</div><div class="acts">' + acts + '</div></div></div>';
+    });
+    if (!list.length) h += '<div class="empty2">' + (os.length ? "All card orders are done. &#127881;" : "No wedding card orders yet. New orders from the website show up here.") + '</div>';
+    P.innerHTML = h;
+  }
+  function isCod(l) { var w = wedInfo(l); return !!(w && /delivery/i.test(w.o.payment || "")); }
+  /* ---- Wedding Cards sub-tabs: Designs + Prices ---- */
+  var wcT = "orders", DS = null, PS = null, dsQ = "", dsCat = "";
+  function showWc(t) {
+    wcT = t; $("ordPanel").classList.toggle("hide", t !== "orders"); $("desPanel").classList.toggle("hide", t !== "designs"); $("prPanel").classList.toggle("hide", t !== "prices");
+    [].forEach.call($("wcTabs").children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); });
+    if (t === "orders") renderOrders(); if (t === "designs") loadDesigns(); if (t === "prices") loadPrices();
+  }
+  $("wcTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showWc(b.getAttribute("data-t")); });
+  function cacheSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+  function loadDesigns() {
+    if (DS) { renderDesigns(); return; }
+    $("desPanel").innerHTML = '<p class="sum">Loading designs...</p>';
+    call({ action: "getDesigns" }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); DS = j.designs; renderDesigns(); }).catch(function (e) { $("desPanel").innerHTML = '<p class="sum">Could not load designs: ' + esc(e.message || "") + '. Please deploy the new Apps Script code (Code.gs) first.</p>'; });
+  }
+  function allDesigns() {
+    var L = (window.WC_LIST || []).map(function (x) { return { n: +x.n, name: x.name, cat: x.cat, t: x.t || [], k: x.k }; });
+    (DS.extra || []).forEach(function (e) { if (!L.some(function (x) { return x.n === +e.n; })) L.push({ n: +e.n, name: e.name, cat: e.cat || "New Designs", t: e.t || [], k: e.k, extra: 1 }); });
+    return L.sort(function (a, b) { return a.n - b.n; });
+  }
+  function dTrad(x) { var o = (DS.over || {})[x.n]; return o && o.t && o.t.length ? o.t : x.t; }
+  function dHidden(n) { return (DS.hidden || []).map(Number).indexOf(+n) > -1; }
+  function renderDesigns() {
+    var L = allDesigns(), cats = [], mx = 0; L.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); mx = Math.max(mx, x.n); });
+    var vis = L.filter(function (x) { return (!dsCat || x.cat === dsCat) && (!dsQ || (x.name + " " + x.cat + " #" + x.n).toLowerCase().indexOf(dsQ) > -1); });
+    var nh = L.filter(function (x) { return dHidden(x.n); }).length;
+    var h = '<div class="oh"><h3>Designs</h3><span class="sp"></span><span class="sub" style="font-size:.85rem;color:#5b6a8a">' + L.length + ' designs &middot; ' + nh + ' hidden</span></div>';
+    h += '<details class="dform"' + (window._dfOpen ? " open" : "") + '><summary style="cursor:pointer;font-weight:800;color:#0d1b3d">+ Launch a new design</summary>' +
+      '<p class="sub" style="font-size:.82rem;color:#5b6a8a;margin:6px 0 0">Upload the finished card HTML and a thumbnail. It goes live in the gallery in 1-2 minutes. (Needs the GitHub token in Apps Script.)</p>' +
+      '<div class="row"><div><label>Design number</label><input id="nfN" type="number" min="1" value="' + (mx + 1) + '"></div><div><label>Design name</label><input id="nfName" maxlength="60" placeholder="Rose Gold Garden"></div><div><label>Category</label><input id="nfCat" list="nfCats" value="New Designs"><datalist id="nfCats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + '</datalist></div>' +
+      '<div><label>Style (for Card Maker)</label><select id="nfK"><option value="hindu">Hindu wedding</option><option value="nikah">Nikah</option><option value="walima">Walima / Reception</option><option value="sikh">Sikh Anand Karaj</option><option value="christian">Christian</option><option value="haldi">Haldi</option><option value="mehendi">Mehendi</option><option value="sangeet">Sangeet</option><option value="regional">Regional</option></select></div></div>' +
+      '<div style="margin-top:8px"><label>Suitable for</label><div class="tg" id="nfT" style="display:flex;gap:8px;flex-wrap:wrap">' + ["Hindu", "Muslim", "Sikh", "Christian"].map(function (t) { return '<label style="font-weight:600"><input type="checkbox" value="' + t + '"> ' + t + '</label>'; }).join("") + '</div></div>' +
+      '<div class="row"><div><label>Card file (.html)</label><input id="nfH" type="file" accept=".html,text/html"></div><div><label>Thumbnail image (JPG/PNG)</label><input id="nfI" type="file" accept="image/*"></div></div>' +
+      '<label style="margin-top:8px;font-weight:600"><input type="checkbox" id="nfR" style="width:auto"> Replace if this number already exists</label>' +
+      '<p class="err" id="nfE" style="color:#b3261e;font-weight:700;margin:8px 0 0"></p><button class="ob pri" id="nfGo" type="button" style="margin-top:8px">Publish design</button></details>';
+    h += '<div class="oh"><input id="dsQ" placeholder="Search designs" value="' + esc(dsQ) + '" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px;min-width:200px"><select id="dsC" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px"><option value="">All categories</option>' + cats.map(function (c) { return '<option' + (c === dsCat ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select></div>';
+    h += '<div class="dgrid">' + vis.map(function (x) {
+      var nn = ("0" + x.n).slice(-2), tr = dTrad(x), off = dHidden(x.n);
+      return '<div class="dcard' + (off ? " off" : "") + '" data-n="' + x.n + '"><img src="/wedding-cards/thumbs/' + nn + '.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div class="b"><b>#' + nn + ' ' + esc(x.name) + '</b>' + esc(x.cat) + (x.extra ? ' &middot; <b style="display:inline;color:#14703a">New</b>' : '') +
+        '<div class="tg">' + ["Hindu", "Muslim", "Sikh", "Christian"].map(function (t) { var on = tr.indexOf(t) > -1; return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-t="' + t + '"' + (on ? " checked" : "") + '>' + t + '</label>'; }).join("") + '</div>' +
+        '<button class="ob" data-d="tog" type="button">' + (off ? "Show in gallery" : "Hide from gallery") + '</button>' + (x.extra ? ' <button class="ob" data-d="del" type="button" style="color:#b3261e">Remove</button>' : '') + '</div></div>';
+    }).join("") + '</div>' + (vis.length ? "" : '<div class="empty2">No designs match.</div>');
+    h += '<div class="stk"><span id="dsInfo" class="sub" style="color:#5b6a8a;font-size:.85rem">Changes are saved only when you press Save.</span><span class="sp" style="flex:1"></span><button class="ob pri" id="dsSave" type="button">Save changes</button></div>';
+    $("desPanel").innerHTML = h;
+  }
+  $("desPanel").addEventListener("input", function (e) { if (e.target.id === "dsQ") { dsQ = e.target.value.trim().toLowerCase(); var p = e.target.selectionStart; window._dfOpen = false; renderDesigns(); var q = $("dsQ"); q.focus(); try { q.setSelectionRange(p, p); } catch (x) {} } });
+  $("desPanel").addEventListener("change", function (e) {
+    var t = e.target;
+    if (t.id === "dsC") { dsCat = t.value; renderDesigns(); return; }
+    var card = t.closest(".dcard"); if (card && t.getAttribute("data-t")) {
+      var n = +card.getAttribute("data-n"), x = allDesigns().filter(function (y) { return y.n === n; })[0], cur = dTrad(x).slice(), v = t.getAttribute("data-t"), i = cur.indexOf(v);
+      if (t.checked && i < 0) cur.push(v); if (!t.checked && i > -1) cur.splice(i, 1);
+      DS.over = DS.over || {}; DS.over[n] = Object.assign({}, DS.over[n], { t: cur }); t.parentNode.classList.toggle("on", t.checked); $("dsInfo").textContent = "Unsaved changes. Press Save.";
+    }
+  });
+  $("desPanel").addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    if (b.id === "dsSave") {
+      b.disabled = true; b.textContent = "Saving...";
+      call({ action: "setDesigns", hidden: DS.hidden, over: DS.over }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Saved. The gallery updates in a few seconds."); }).catch(function (er) { toast("Not saved: " + (er.message || "try again")); }).then(function () { renderDesigns(); });
+      return;
+    }
+    var card = b.closest(".dcard"), d = b.getAttribute("data-d");
+    if (card && d === "tog") { var n = +card.getAttribute("data-n"), H = (DS.hidden || []).map(Number), i = H.indexOf(n); if (i > -1) H.splice(i, 1); else H.push(n); DS.hidden = H; renderDesigns(); $("dsInfo").textContent = "Unsaved changes. Press Save."; return; }
+    if (card && d === "del") { if (!confirm("Remove this design from the gallery?")) return; call({ action: "removeDesign", n: +card.getAttribute("data-n") }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not remove"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Removed"); renderDesigns(); }).catch(function (er) { toast(er.message || "Could not remove"); }); return; }
+    if (b.id === "nfGo") newDesign(b);
+  });
+  function thumbData(file) {
+    return new Promise(function (res, rej) {
+      var fr = new FileReader(); fr.onload = function () { var im = new Image(); im.onload = function () { var W = 300, H = 555, c = document.createElement("canvas"); c.width = W; c.height = H; var x = c.getContext("2d"), s = Math.max(W / im.width, H / im.height), w = im.width * s, h = im.height * s; x.fillStyle = "#111"; x.fillRect(0, 0, W, H); x.drawImage(im, (W - w) / 2, (H - h) / 2, w, h); res(c.toDataURL("image/jpeg", 0.82)); }; im.onerror = function () { rej(new Error("Could not read the image")); }; im.src = fr.result; }; fr.onerror = function () { rej(new Error("Could not read the image")); }; fr.readAsDataURL(file);
+    });
+  }
+  function newDesign(b) {
+    var er = $("nfE"); er.textContent = ""; window._dfOpen = true;
+    var n = +$("nfN").value, name = $("nfName").value.trim(), hf = $("nfH").files[0], tf = $("nfI").files[0], t = [].map.call(document.querySelectorAll("#nfT input:checked"), function (x) { return x.value; });
+    if (!(n >= 1)) { er.textContent = "Enter a design number."; return; } if (name.length < 3) { er.textContent = "Enter the design name."; return; } if (!hf) { er.textContent = "Choose the card .html file."; return; } if (!tf) { er.textContent = "Choose a thumbnail image."; return; } if (!t.length) { er.textContent = "Tick at least one tradition it suits."; return; }
+    b.disabled = true; b.textContent = "Publishing...";
+    Promise.all([hf.text(), thumbData(tf)]).then(function (r) {
+      return call({ action: "addDesign", n: n, name: name, cat: $("nfCat").value.trim(), k: $("nfK").value, t: t, html: r[0], thumb: r[1], replace: $("nfR").checked });
+    }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not publish"); DS = j.designs; cacheSet("sts_designs_v1", DS); window._dfOpen = false; toast(j.note || "Published"); renderDesigns(); }).catch(function (e) { er.textContent = e.message || "Could not publish."; b.disabled = false; b.textContent = "Publish design"; });
+  }
+  function loadPrices() {
+    if (PS) { renderPrices(); return; } $("prPanel").innerHTML = '<p class="sum">Loading prices...</p>';
+    call({ action: "getPrices" }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); PS = j.prices; renderPrices(); }).catch(function (e) { $("prPanel").innerHTML = '<p class="sum">Could not load prices: ' + esc(e.message || "") + '. Please deploy the new Apps Script code (Code.gs) first.</p>'; });
+  }
+  function renderPrices() {
+    var P = PS, ov = Object.keys(P.over || {}).map(function (k) { return k + "=" + P.over[k]; }).join("\n");
+    $("prPanel").innerHTML = '<div class="oh"><h3>Card prices</h3></div><div class="pform"><p class="sum">The <b>offer price</b> is what the customer pays. The <b>MRP</b> is shown cut (&#8377;199 &rarr; &#8377;99). Leave MRP empty for no cut price.</p>' +
+      '<div class="row"><div><label>Classic offer price (&#8377;)</label><input id="pB" type="number" min="1" value="' + esc(P.base) + '"></div><div><label>Classic MRP (&#8377;)</label><input id="pBm" type="number" min="0" value="' + (P.mrp_base || "") + '"></div></div>' +
+      '<div class="row"><div><label>Luxury / Story / Watercolor offer (&#8377;)</label><input id="pL" type="number" min="1" value="' + esc(P.lux) + '"></div><div><label>Luxury MRP (&#8377;)</label><input id="pLm" type="number" min="0" value="' + (P.mrp_lux || "") + '"></div></div>' +
+      '<div class="row"><div><label>Luxury price starts from design number</label><input id="pF" type="number" min="1" value="' + esc(P.lux_from) + '"></div><div></div></div>' +
+      '<label style="margin-top:10px">Special price for single designs (one per line, like 12=129)</label><textarea id="pO" rows="3">' + esc(ov) + '</textarea>' +
+      '<p class="err" id="pE" style="color:#b3261e;font-weight:700"></p><button class="ob pri" id="pS" type="button">Save prices</button></div>';
+  }
+  $("prPanel").addEventListener("click", function (e) {
+    if (e.target.id !== "pS") return; var b = e.target, over = {};
+    String($("pO").value).split(/\n/).forEach(function (l) { var m = l.match(/^\s*(\d+)\s*[=:,]\s*(\d+)\s*$/); if (m) over[m[1]] = +m[2]; });
+    b.disabled = true; b.textContent = "Saving...";
+    call({ action: "setPrices", base: +$("pB").value, lux: +$("pL").value, lux_from: +$("pF").value, mrp_base: +$("pBm").value || 0, mrp_lux: +$("pLm").value || 0, over: over }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); PS = j.prices; cacheSet("sts_prices_v1", PS); toast("Prices saved. The website now shows them."); renderPrices(); }).catch(function (er) { $("pE").textContent = er.message || "Could not save"; b.disabled = false; b.textContent = "Save prices"; });
+  });
+  $("ordPanel").addEventListener("click", function (e) {
+    var t = e.target.closest("button,a"); if (!t) return;
+    if (t.id === "oAll") { ordAll = !ordAll; renderOrders(); return; }
+    if (t.id === "oRef") { load(); toast("Refreshing..."); setTimeout(renderOrders, 1800); return; }
+    if (t.id === "oBlank") { window._cardLead = null; pendingOrder = ""; mkOpen = true; setTab("cards"); updateBar(); return; }
+    var row = t.closest(".ord"), a = t.getAttribute("data-a"); if (!row || !a) return;
+    var l = leads.filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!l) return; var w = wedInfo(l), s = ordState(l);
+    if (a === "paid") { var amt = ordPrice(l, w); l.notes = (l.notes ? l.notes + "\n" : "") + "PAID Rs " + amt + " " + today(); l.status = "Won"; l.amount = String(amt); saveLead(l, "Marked paid"); return; }
+    if (a === "make") { window._cardLead = l; window.openInCards(l.details); return; }
+    if (a === "send") {
+      var ph = digits(l.phone), msg = "Hello " + l.name + ", your digital wedding card is ready \ud83d\udc8d\n" + s.url + "\n\nPlease tap the link and check the names, date, venue and functions. Tell me if anything needs a change.";
+      if (/^\d{10}$/.test(ph)) window.open("https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg), "_blank"); else { try { navigator.clipboard.writeText(msg); } catch (x) {} toast("No valid number. Message copied."); }
+      l.notes = (l.notes ? l.notes + "\n" : "") + "SENT " + today(); saveLead(l, "Marked as sent"); return;
+    }
+  });
   $("tabLeads").addEventListener("click", function () { setTab("leads"); }); $("tabChats").addEventListener("click", function () { setTab("chats"); }); $("tabQa").addEventListener("click", function () { setTab("qa"); });
   $("csvBtn").addEventListener("click", function () {
     if (tab === "qa") {
