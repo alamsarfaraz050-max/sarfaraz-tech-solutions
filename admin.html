@@ -739,6 +739,14 @@
       if (ok && s.url && s.sent) acts += '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + l.name + ", your digital wedding card 💍\n" + s.url) + '" style="text-decoration:none">Send again</a>';
       h += '<div class="ord" data-id="' + esc(l.id) + '">' + wedThumb(w) + '<div class="bd"><b class="n">' + esc(w.couple) + '</b><div class="s">' + esc(wedLabel(w)) + ' &middot; ' + esc((w.o.date || "") + (w.o.venue ? " · " + w.o.venue : "")) + '</div><div class="s">Client: <b>' + esc(l.name) + '</b> &middot; ' + esc(l.phone) + ' &middot; ' + esc(l.id) + '</div><div>' + pay + card + '</div><div class="acts">' + acts + '</div></div></div>';
     });
+    var inc = leads.filter(function (l) { return !wedInfo(l) && /wedding card/i.test(l.service || "") && !/(^|\n)(PAID|SENT)\b/.test(l.notes || "") && l.status !== "Lost" && l.status !== "Won"; });
+    if (inc.length) {
+      h += '<div class="oh" style="margin-top:14px"><h3>Incomplete requests (no wedding details)</h3></div><p class="sub" style="color:#5b6a8a;font-size:.85rem;margin:0 0 8px">These came from an older form. Ask the client to fill the order form so you get design, payment and wedding details.</p>';
+      inc.forEach(function (l) {
+        var ph = digits(l.phone), ok = /^\d{10}$/.test(ph), m = "Hello " + l.name + ", this is Sarfaraz from Sarfaraz Tech Solutions. Thank you for your wedding card request. To start your card, please fill the short order form (design, payment and wedding details): https://sarfaraztechsolutions.in/wedding-cards/ - tap Order Your Card. Or reply here with the couple names, date, venue and the design number you like.";
+        h += '<div class="ord" data-id="' + esc(l.id) + '"><span style="width:34px;height:62px;display:inline-block;background:#eef1f7;border-radius:6px"></span><div class="bd"><b class="n">' + esc(l.name) + ' &middot; ' + esc(l.phone) + '</b><div class="s">Design not chosen &middot; wedding details missing &middot; ' + recvInfo(l) + '</div><div class="tg"><span class="ch ch-r">No details</span><span class="ch ch-r">Unpaid</span></div><div class="acts">' + (ok ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(m) + '" style="text-decoration:none">Ask details on WhatsApp</a>' : "") + '</div></div></div>';
+      });
+    }
     if (!list.length) h += '<div class="empty2">' + (os.length ? "All card orders are done. &#127881;" : "No wedding card orders yet. New orders from the website show up here.") + '</div>';
     P.innerHTML = h;
   }
