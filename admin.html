@@ -242,6 +242,15 @@
     .nav button { padding:8px 9px; gap:6px; font-size:.86rem; } .nav button svg { display:none; } .nav button { font-size:.8rem; } .nav .cnt { display:none; } .s-foot button { padding:8px; }
   }
 </style>
+<style id="cleanReq">
+#insights{display:none!important}
+#tiles{grid-template-columns:repeat(4,1fr)!important}
+#tiles>*:nth-child(3),#tiles>*:nth-child(6){display:none!important}
+#leadsView .fbar{display:none}#leadsView .fbar.open{display:block}
+#leadsView thead th:nth-child(5),#leadsView thead th:nth-child(6),#leadsView tbody td:nth-child(5),#leadsView tbody td:nth-child(6){display:none}
+#fToggle{white-space:nowrap}
+@media(max-width:700px){#tiles{grid-template-columns:repeat(2,1fr)!important}}
+</style>
 </head>
 <body>
 <div id="lbar" class="hide" aria-hidden="true"></div>
@@ -299,7 +308,7 @@
       <div class="toolbar">
         <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="q" placeholder="Search name, phone, business or service" aria-label="Search requests" /></div>
         <select id="stSel" aria-label="Status filter"></select>
-        <select id="sortSel" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="fu">Follow-up soonest</option><option value="amt">Quote: high to low</option><option value="name">Name A to Z</option></select>
+        <button type="button" class="btn out sm" id="fToggle">Filters</button><select id="sortSel" aria-label="Sort"><option value="new">Newest first</option><option value="old">Oldest first</option><option value="fu">Follow-up soonest</option><option value="amt">Quote: high to low</option><option value="name">Name A to Z</option></select>
       </div>
       <div class="fbar">
         <div class="frow"><span class="flbl">Received</span><span class="frow" id="gRecv"></span><span class="cust hide" id="cust"><input type="date" id="cFrom" aria-label="From date" /> to <input type="date" id="cTo" aria-label="To date" /></span></div>
@@ -555,7 +564,7 @@
       var msg = "Hello " + l.name + ", this is Sarfaraz from Sarfaraz Tech Solutions. Thank you for your request (" + l.id + "). ";
       h += '<tr data-id="' + esc(l.id) + '" tabindex="0"' + (l.status === "New" ? ' class="is-new"' : "") + '><td><div class="who"><span class="av">' + ini(l.name) + '</span><div><b>' + esc(l.name) + '</b><span class="sub">' + (wi ? esc(wi.couple) : esc(l.biz)) + '</span></div></div></td>' +
         '<td data-h="Phone">' + esc(l.phone) + '</td><td data-h="Service">' + (wi ? '<div class="wd">' + wedThumb(wi) + '<div><span class="wtag">WEDDING CARD</span><b>' + esc(wedLabel(wi)) + '</b></div></div>' : esc(l.service)) + '<div class="sub">' + recvInfo(l) + '</div></td>' +
-        '<td class="c-st"><span class="pill ' + sk(l.status) + '">' + esc(l.status) + '</span></td>' +
+        '<td class="c-st"><span class="pill ' + sk(l.status) + '">' + esc(l.status) + '</span>' + (fi.t ? '<div class="sub" style="margin-top:4px">Follow-up: ' + esc(fi.t) + '</div>' : '') + '</td>' +
         '<td data-h="Follow-up">' + (fi.t ? '<span class="fu ' + fi.c + '">' + esc(fi.t) + '</span>' + (fi.s ? '<div class="sub">' + esc(fi.s) + '</div>' : "") : '<span class="sub">-</span>') + '</td>' +
         '<td data-h="Quote">' + (inr(l.amount) ? '<b>' + inr(l.amount) + '</b>' : '<span class="sub">-</span>') + '</td>' +
         '<td class="c-act">' + (ok ? '<a class="ico wa" target="_blank" rel="noopener" aria-label="WhatsApp ' + esc(l.name) + '" title="WhatsApp" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(msg) + '">' + IC_WA + '</a><a class="ico" aria-label="Call ' + esc(l.name) + '" title="Call" href="tel:+91' + ph + '">' + IC_TEL + '</a>' : "") + '</td>' +
@@ -867,6 +876,7 @@
       l.notes = (l.notes ? l.notes + "\n" : "") + "SENT " + today(); saveLead(l, "Marked as sent"); return;
     }
   });
+  var fT_ = $("fToggle"); if (fT_) fT_.addEventListener("click", function () { var b = document.querySelector("#leadsView .fbar"); b.classList.toggle("open"); fT_.textContent = b.classList.contains("open") ? "Hide filters" : "Filters"; });
   $("tabLeads").addEventListener("click", function () { setTab("leads"); }); $("tabChats").addEventListener("click", function () { setTab("chats"); }); $("tabQa").addEventListener("click", function () { setTab("qa"); });
   $("csvBtn").addEventListener("click", function () {
     if (tab === "qa") {
