@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Nikkah Ceremony — Mughal Heritage Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --gold: #8c6a32;
+    --gold-dark: #5f451c;
+    --ink: #3c2f24;
+    --rose: #9b5b5c;
+    --parchment: #f7f1e3;
+  }
+  body {
+    background: #1a1510;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+  }
+  .phone-shell {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--parchment);
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+  }
+  /* Opening Monogram Curtain Overlay */
+  .cover-overlay {
+    position: fixed;
+    inset: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    z-index: 50;
+    background: url('../s/mughal-heritage-nikkah.webp') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    transition: opacity 0.9s ease, transform 0.9s ease;
+    cursor: pointer;
+  }
+  .cover-overlay::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 45%, rgba(247,241,227,0.55) 0%, rgba(45,32,20,0.52) 100%);
+  }
+  .cover-overlay.opened {
+    opacity: 0;
+    transform: scale(1.06);
+    pointer-events: none;
+  }
+  .crest-wrap {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    padding: 28px;
+    animation: floatSlow 3.2s ease-in-out infinite;
+  }
+  .crest-ring {
+    width: 170px;
+    height: 170px;
+    border-radius: 50%;
+    border: 2px solid var(--gold);
+    background: rgba(249,243,230,0.92);
+    box-shadow: 0 12px 35px rgba(45,32,20,0.28), inset 0 0 0 6px rgba(140,106,50,0.18);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 20px;
+  }
+  .crest-initials {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px;
+    font-weight: 600;
+    color: var(--gold-dark);
+    letter-spacing: 3px;
+    line-height: 1;
+  }
+  .crest-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-top: 6px;
+  }
+  .tap-pill {
+    display: inline-block;
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8c6a32, #b99352);
+    color: #fffdf7;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    box-shadow: 0 8px 22px rgba(95,69,28,0.45);
+  }
+  @keyframes floatSlow {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-6px); }
+  }
+  /* Hero Card */
+  .hero-page {
+    min-height: 100vh;
+    background: url('../s/mughal-heritage-nikkah.webp') center top/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 18vh 36px 26vh;
+    text-align: center;
+    position: relative;
+  }
+  .bismillah {
+    font-family: 'Amiri', serif;
+    font-size: 24px;
+    color: var(--gold-dark);
+    margin-bottom: 12px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: all 0.9s ease 0.2s;
+  }
+  .invite-lead {
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+    color: #6b563c;
+    margin-bottom: 10px;
+    font-family: 'Montserrat', sans-serif;
+    font-weight: 400;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: all 0.9s ease 0.45s;
+  }
+  .ceremony-title {
+    font-size: 23px;
+    letter-spacing: 4px;
+    font-weight: 600;
+    color: var(--gold-dark);
+    text-transform: uppercase;
+    margin-bottom: 6px;
+    opacity: 0;
+    transform: translateY(14px);
+    transition: all 0.9s ease 0.65s;
+  }
+  .of-word {
+    font-style: italic;
+    font-size: 17px;
+    color: var(--rose);
+    margin-bottom: 6px;
+    opacity: 0;
+    transition: all 0.9s ease 0.8s;
+  }
+  .couple-names {
+    font-family: 'Great Vibes', cursive;
+    font-size: 50px;
+    color: #4a351d;
+    line-height: 1.15;
+    margin: 6px 0 14px;
+    text-shadow: 0 2px 10px rgba(140,106,50,0.15);
+    opacity: 0;
+    transform: scale(0.95);
+    transition: all 1s ease 0.95s;
+  }
+  .blessing-copy {
+    font-size: 15px;
+    line-height: 1.65;
+    color: #5c4b39;
+    max-width: 280px;
+    margin-bottom: 16px;
+    opacity: 0;
+    transition: all 1s ease 1.15s;
+  }
+  .date-block {
+    border-top: 1px solid rgba(140,106,50,0.35);
+    border-bottom: 1px solid rgba(140,106,50,0.35);
+    padding: 10px 18px;
+    font-size: 14px;
+    line-height: 1.6;
+    color: #4a351d;
+    font-weight: 600;
+    opacity: 0;
+    transition: all 1s ease 1.35s;
+  }
+  .revealed .bismillah,
+  .revealed .invite-lead,
+  .revealed .ceremony-title,
+  .revealed .of-word,
+  .revealed .couple-names,
+  .revealed .blessing-copy,
+  .revealed .date-block {
+    opacity: 1;
+    transform: none;
+  }
+  /* Content Sections */
+  .section {
+    padding: 40px 26px;
+    text-align: center;
+    background: linear-gradient(180deg, #f8f2e4 0%, #f2e8d4 100%);
+    border-top: 1px solid rgba(140,106,50,0.22);
+  }
+  .sec-tag {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--rose);
+    margin-bottom: 8px;
+  }
+  .sec-title {
+    font-family: 'Great Vibes', cursive;
+    font-size: 38px;
+    color: var(--gold-dark);
+    margin-bottom: 18px;
+  }
+  .countdown {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    max-width: 340px;
+    margin: 0 auto 22px;
+  }
+  .cd-box {
+    background: rgba(255,252,245,0.88);
+    border: 1px solid rgba(140,106,50,0.32);
+    border-radius: 12px;
+    padding: 12px 6px;
+  }
+  .cd-num { font-size: 26px; font-weight: 700; color: var(--gold-dark); line-height: 1.1; }
+  .cd-lbl { font-family: 'Montserrat', sans-serif; font-size: 9px; letter-spacing: 1.5px; text-transform: uppercase; color: #7a664b; margin-top: 4px; }
+  .event-card {
+    background: rgba(255,252,246,0.92);
+    border: 1px solid rgba(140,106,50,0.28);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    text-align: left;
+    box-shadow: 0 6px 20px rgba(95,69,28,0.06);
+  }
+  .event-name { font-size: 20px; font-weight: 700; color: var(--gold-dark); }
+  .event-meta { font-family: 'Montserrat', sans-serif; font-size: 12px; color: #6e5a42; margin-top: 4px; }
+  .btn-gold {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 999px;
+    background: linear-gradient(135deg, #8c6a32, #b18a49);
+    color: #fff;
+    text-decoration: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    border: none;
+    cursor: pointer;
+    margin: 6px 4px;
+  }
+  .btn-outline {
+    background: transparent;
+    color: var(--gold-dark);
+    border: 1.5px solid var(--gold);
+  }
+  .rsvp-form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    max-width: 340px;
+    margin: 0 auto;
+    text-align: left;
+  }
+  .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(140,106,50,0.35);
+    background: #fffdf8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .music-fab {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 60;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(140,106,50,0.45);
+    background: rgba(255,250,240,0.92);
+    color: var(--gold-dark);
+    font-size: 16px;
+    cursor: pointer;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.2);
+  }
+  .footer {
+    padding: 24px;
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: #7c674d;
+    background: #ede1ca;
+  }
+</style>
+</head>
+<body>
+<button class="music-fab" id="musicBtn" title="Toggle Music">&#9835;</button>
+<div class="phone-shell">
+  <div class="cover-overlay" id="coverOverlay">
+    <div class="crest-wrap">
+      <div class="crest-ring">
+        <div class="crest-initials" id="crestInitials">A &amp; H</div>
+        <div class="crest-sub">Nikkah Invite</div>
+      </div>
+      <div class="tap-pill">Tap to Open</div>
+    </div>
+  </div>
+
+  <section class="hero-page" id="heroSection">
+    <div class="bismillah">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1614;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1605;&#1616;</div>
+    <div class="invite-lead">We invite you to celebrate with us the</div>
+    <div class="ceremony-title">Nikkah Ceremony</div>
+    <div class="of-word">of</div>
+    <div class="couple-names" id="coupleNames">Ali &amp; Hiba</div>
+    <p class="blessing-copy">We look forward to sharing our children's auspicious moment with you, as they begin their journey together with your love and duas.</p>
+    <div class="date-block" id="heroDateBlock">
+      Sunday, 20 December 2026 &bull; 8:00 PM Onwards<br>
+      The Royal Marquee, New Delhi
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-tag">Counting Every Moment</div>
+    <div class="sec-title">Save the Date</div>
+    <div class="countdown">
+      <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+      <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+    </div>
+    <button class="btn-gold" id="calBtn">Add to Calendar</button>
+    <a class="btn-gold btn-outline" id="mapBtn" target="_blank" rel="noopener">Open in Maps</a>
+  </section>
+
+  <section class="section">
+    <div class="sec-tag">Celebration Schedule</div>
+    <div class="sec-title">Wedding Events</div>
+    <div class="event-card">
+      <div class="event-name">Mehendi &amp; Dholki</div>
+      <div class="event-meta">Friday, 18 December 2026 &bull; 7:00 PM &bull; Family Residence</div>
+    </div>
+    <div class="event-card">
+      <div class="event-name">Nikkah Ceremony &amp; Dinner</div>
+      <div class="event-meta" id="nikkahMeta">Sunday, 20 December 2026 &bull; 8:00 PM &bull; The Royal Marquee</div>
+    </div>
+    <div class="event-card">
+      <div class="event-name">Dawat-e-Walima</div>
+      <div class="event-meta">Monday, 21 December 2026 &bull; 8:00 PM &bull; Grand Courtyard Lawn</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-tag">With Love &amp; Duas</div>
+    <div class="sec-title">RSVP &amp; Wishes</div>
+    <form class="rsvp-form" id="rsvpForm">
+      <input type="text" id="gName" placeholder="Your Full Name" required>
+      <select id="gAttend">
+        <option value="Joyfully Attending">Joyfully Attending</option>
+        <option value="Sending Duas from Afar">Sending Duas from Afar</option>
+      </select>
+      <textarea id="gMsg" rows="3" placeholder="Write your blessings & duas..."></textarea>
+      <button type="submit" class="btn-gold">Send RSVP on WhatsApp</button>
+    </form>
+  </section>
+
+  <footer class="footer">Crafted by Sarfaraz Tech Solutions</footer>
+</div>
+<script>
+
+function getParams() {
+  const u = new URLSearchParams(window.location.search);
+  const o = window.__STS_OVERRIDE__ || {};
+  return {
+    groom: o.groom || u.get('groom') || '',
+    bride: o.bride || u.get('bride') || '',
+    date: o.date || u.get('date') || '',
+    time: o.time || u.get('time') || '',
+    venue: o.venue || u.get('venue') || '',
+    city: o.city || u.get('city') || '',
+    wa: o.wa || u.get('wa') || ''
+  };
+}
+
+function showToast(msg) {
+  let t = document.getElementById('stsToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'stsToast';
+    t.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;color:#f9fafb;padding:11px 20px;border-radius:999px;font-size:13px;font-family:Inter,sans-serif;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .25s ease;pointer-events:none;white-space:nowrap;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 3000);
+}
+
+function downloadICS(title, dateISO, venue, desc) {
+  const start = new Date(dateISO);
+  if (isNaN(start.getTime())) { showToast('Calendar event ready!'); return; }
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = d => d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+  const end = new Date(start.getTime() + 4 * 3600 * 1000);
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Sarfaraz Tech Solutions//Wedding Invite//EN',
+    'BEGIN:VEVENT',
+    'DTSTART:' + fmt(start),
+    'DTEND:' + fmt(end),
+    'SUMMARY:' + title,
+    'LOCATION:' + venue,
+    'DESCRIPTION:' + desc,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wedding-invitation.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('Calendar invite downloaded!');
+}
+
+const AmbientMusic = (() => {
+  let ctx = null, playing = false, timer = null;
+  const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+  let idx = 0;
+  function playTone() {
+    if (!playing || !ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 2.5);
+    idx++;
+  }
+  return {
+    start() {
+      try {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        if (playing) return;
+        playing = true;
+        playTone();
+        timer = setInterval(playTone, 1700);
+      } catch (e) {}
+    },
+    stop() {
+      playing = false;
+      clearInterval(timer);
+    },
+    toggle() {
+      if (playing) { this.stop(); return false; }
+      this.start(); return true;
+    },
+    isPlaying() { return playing; }
+  };
+})();
+
+const CONFIG = {
+  groom: 'Ali',
+  bride: 'Hiba',
+  dateISO: '2026-12-20T20:00:00+05:30',
+  dateText: 'Sunday, 20 December 2026 • 8:00 PM Onwards',
+  venue: 'The Royal Marquee, New Delhi',
+  wa: '919999999999'
+};
+const p = getParams();
+if (p.groom) CONFIG.groom = p.groom;
+if (p.bride) CONFIG.bride = p.bride;
+if (p.date) CONFIG.dateISO = p.date;
+if (p.venue) CONFIG.venue = p.venue + (p.city ? ', ' + p.city : '');
+if (p.wa) CONFIG.wa = p.wa;
+
+document.getElementById('coupleNames').textContent = CONFIG.groom + ' & ' + CONFIG.bride;
+document.getElementById('crestInitials').textContent = CONFIG.groom[0].toUpperCase() + ' & ' + CONFIG.bride[0].toUpperCase();
+document.getElementById('heroDateBlock').innerHTML = CONFIG.dateText + '<br>' + CONFIG.venue;
+document.getElementById('nikkahMeta').textContent = CONFIG.dateText + ' • ' + CONFIG.venue;
+document.getElementById('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.venue);
+
+document.getElementById('coverOverlay').addEventListener('click', () => {
+  document.getElementById('coverOverlay').classList.add('opened');
+  document.getElementById('heroSection').classList.add('revealed');
+  AmbientMusic.start();
+});
+document.getElementById('musicBtn').addEventListener('click', () => {
+  const on = AmbientMusic.toggle();
+  document.getElementById('musicBtn').style.opacity = on ? '1' : '0.5';
+});
+document.getElementById('calBtn').addEventListener('click', () => {
+  downloadICS('Nikkah of ' + CONFIG.groom + ' & ' + CONFIG.bride, CONFIG.dateISO, CONFIG.venue, 'Nikkah Ceremony Invitation');
+});
+function tick() {
+  const diff = Math.max(0, new Date(CONFIG.dateISO).getTime() - Date.now());
+  const d = Math.floor(diff / 86400000);
+  const h = Math.floor((diff % 86400000) / 3600000);
+  const m = Math.floor((diff % 3600000) / 60000);
+  const s = Math.floor((diff % 60000) / 1000);
+  document.getElementById('cdD').textContent = String(d).padStart(2,'0');
+  document.getElementById('cdH').textContent = String(h).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(m).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(s).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = document.getElementById('gName').value.trim();
+  const a = document.getElementById('gAttend').value;
+  const m = document.getElementById('gMsg').value.trim();
+  const txt = `Assalamu Alaikum! RSVP for ${CONFIG.groom} & ${CONFIG.bride} Nikkah:%0AName: ${n}%0AStatus: ${a}%0AWishes: ${m || 'Mubarak!'}`;
+  showToast('Opening WhatsApp RSVP...');
+  window.open('https://wa.me/' + CONFIG.wa + '?text=' + txt, '_blank');
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,1356 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Wedding Invitation — Ana &amp; Luka | Botanical Wax-Seal Envelope</title>
+  <meta name="description" content="Joyfully invite you to the wedding of Ana &amp; Luka. Interactive Botanical Wax-Seal Digital Wedding Invitation crafted by Sarfaraz Tech Solutions." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #FAF6F1;
+      --paper: #EAE1D5;
+      --paper-light: #F1E9DE;
+      --paper-shadow: #D7CBB9;
+      --ink: #4A3E35;
+      --ink-soft: #7E7064;
+      --gold: #B69564;
+      --gold-line: rgba(182, 149, 100, 0.38);
+      --olive-deep: #3B4333;
+      --champagne: #F5EFE6;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #E8E0D4 0%, #D9CFC0 100%);
+      color: var(--ink);
+      font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .card-shell {
+      position: relative;
+      width: 100%;
+      max-width: 448px;
+      min-height: 100vh;
+      background: var(--ivory);
+      box-shadow: 0 28px 80px rgba(46, 38, 30, 0.22), 0 0 0 1px rgba(182, 149, 100, 0.2);
+      overflow: hidden;
+    }
+
+    /* Floating Studio Bar (auto-hidden when ?mode=client) */
+    .studio-bar {
+      position: fixed;
+      top: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 24px);
+      max-width: 424px;
+      z-index: 70;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .studio-group {
+      display: flex;
+      gap: 6px;
+      pointer-events: auto;
+    }
+
+    .studio-btn {
+      background: rgba(250, 246, 241, 0.88);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(182, 149, 100, 0.45);
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      padding: 6px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 4px 12px rgba(46, 38, 30, 0.08);
+      transition: all 0.2s ease;
+    }
+
+    .studio-btn:hover {
+      background: #FFFFFF;
+      border-color: var(--olive-deep);
+    }
+
+    .studio-btn.active {
+      background: var(--olive-deep);
+      color: var(--champagne);
+      border-color: var(--olive-deep);
+    }
+
+    .sts-badge {
+      pointer-events: auto;
+      background: rgba(59, 67, 51, 0.92);
+      color: var(--champagne);
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.1em;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid rgba(182, 149, 100, 0.45);
+    }
+
+    /* ============================================================
+       ENVELOPE WAX-SEAL COVER SCREEN
+       ============================================================ */
+    .envelope-screen {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      background-color: var(--paper);
+      background-image:
+        radial-gradient(circle at 22% 18%, rgba(255,255,255,0.45) 0%, transparent 55%),
+        radial-gradient(circle at 80% 82%, rgba(165,146,120,0.18) 0%, transparent 55%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+      perspective: 1200px;
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Tactile cotton paper grain overlay */
+    .paper-grain {
+      position: absolute;
+      inset: 0;
+      opacity: 0.38;
+      pointer-events: none;
+      mix-blend-mode: multiply;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 220 220' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.82' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+    }
+
+    /* Diagonal folded cotton envelope flaps */
+    .env-flap-top {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 54%;
+      background: linear-gradient(180deg, #F3ECE2 0%, #EAE1D4 100%);
+      clip-path: polygon(0 0, 100% 0, 100% 42%, 50% 98%, 0 42%);
+      filter: drop-shadow(0 12px 18px rgba(74, 62, 53, 0.16));
+      transform-origin: top center;
+      transition: transform 0.9s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.7s ease;
+      z-index: 3;
+    }
+
+    .env-flap-bottom {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 56%;
+      background: linear-gradient(0deg, #E7DEC9 0%, #EFE7DB 100%);
+      clip-path: polygon(0 100%, 100% 100%, 100% 24%, 50% 6%, 0 24%);
+      box-shadow: inset 0 8px 24px rgba(110, 92, 72, 0.08);
+      z-index: 2;
+    }
+
+    .env-crease-left,
+    .env-crease-right {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    .env-crease-left {
+      background: linear-gradient(128deg, rgba(255,255,255,0.28) 49.4%, rgba(120,102,84,0.12) 49.8%, transparent 51%);
+    }
+
+    .env-crease-right {
+      background: linear-gradient(232deg, rgba(255,255,255,0.24) 49.4%, rgba(120,102,84,0.12) 49.8%, transparent 51%);
+    }
+
+    .wax-seal-btn {
+      position: relative;
+      z-index: 10;
+      width: 144px;
+      height: 144px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 12px;
+      transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
+    }
+
+    .wax-seal-btn:hover {
+      transform: scale(1.05);
+    }
+
+    .wax-seal-btn:active {
+      transform: scale(0.95);
+    }
+
+    .wax-seal-img {
+      width: 136px;
+      height: 136px;
+      object-fit: contain;
+      filter: drop-shadow(0 12px 22px rgba(74, 62, 53, 0.24));
+      animation: sealBreath 3.6s ease-in-out infinite;
+    }
+
+    @keyframes sealBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.035); }
+    }
+
+    .tap-hint {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 10;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      animation: hintFade 2.6s ease-in-out infinite;
+    }
+
+    @keyframes hintFade {
+      0%, 100% { opacity: 0.55; }
+      50% { opacity: 1; }
+    }
+
+    /* Opening Animation State */
+    .envelope-screen.opening .env-flap-top {
+      transform: rotateX(165deg);
+      opacity: 0.25;
+    }
+
+    .envelope-screen.opening .wax-seal-btn {
+      transform: scale(1.22) translateY(-18px);
+      opacity: 0;
+    }
+
+    .envelope-screen.opening .tap-hint {
+      opacity: 0;
+    }
+
+    .envelope-screen.fade-out {
+      opacity: 0;
+      transform: scale(1.03);
+      pointer-events: none;
+    }
+
+    .envelope-screen.hidden {
+      display: none;
+    }
+
+    /* ============================================================
+       MAIN EDITORIAL STORY CONTENT
+       ============================================================ */
+    .story-wrap {
+      display: none;
+      opacity: 0;
+      transition: opacity 0.9s ease;
+    }
+
+    .story-wrap.visible {
+      display: block;
+      opacity: 1;
+    }
+
+    .header-art-wrap {
+      width: 100%;
+      overflow: hidden;
+      background: var(--ivory);
+    }
+
+    .header-art {
+      display: block;
+      width: 100%;
+      height: auto;
+      transform-origin: top center;
+      animation: chandelierSway 7.5s ease-in-out infinite;
+    }
+
+    @keyframes chandelierSway {
+      0%, 100% { transform: rotate(0deg) scale(1.01); }
+      50% { transform: rotate(0.4deg) scale(1.01); }
+    }
+
+    .section-pad {
+      padding: 18px 26px 34px;
+      text-align: center;
+      position: relative;
+    }
+
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.9s cubic-bezier(0.22, 1, 0.36, 1), transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .reveal.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .kicker {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      line-height: 1.75;
+    }
+
+    .couple-display {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: clamp(46px, 13vw, 56px);
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      line-height: 1.04;
+      margin: 18px 0 10px;
+    }
+
+    .couple-amp {
+      display: block;
+      font-style: italic;
+      font-size: 32px;
+      color: var(--gold);
+      letter-spacing: 0;
+      margin: 4px 0;
+    }
+
+    .thin-rule {
+      width: 48px;
+      height: 1px;
+      background: var(--gold);
+      margin: 18px auto;
+      opacity: 0.65;
+    }
+
+    .hero-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 22px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .hero-venue {
+      font-size: 10.5px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+    }
+
+    .banquet-wrap {
+      margin-top: 14px;
+    }
+
+    .full-art {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+
+    /* Countdown Section */
+    .countdown-section {
+      padding: 40px 24px 44px;
+      text-align: center;
+      position: relative;
+      border-top: 1px solid rgba(182, 149, 100, 0.22);
+      border-bottom: 1px solid rgba(182, 149, 100, 0.22);
+      background: linear-gradient(180deg, #FAF6F1 0%, #F5EFE6 100%);
+    }
+
+    .editorial-h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 400;
+      font-size: 36px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 8px;
+      margin-bottom: 24px;
+    }
+
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .cd-col {
+      padding: 6px 4px;
+      position: relative;
+    }
+
+    .cd-col:not(:last-child)::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      top: 18%;
+      height: 64%;
+      width: 1px;
+      background: rgba(182, 149, 100, 0.32);
+    }
+
+    .cd-val {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 38px;
+      font-weight: 400;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 8.5px;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-top: 8px;
+    }
+
+    /* Venue Section */
+    .venue-section {
+      padding: 46px 26px 46px;
+      text-align: center;
+      background: var(--ivory);
+    }
+
+    .map-frame {
+      position: relative;
+      width: 100%;
+      height: 220px;
+      border-radius: 14px;
+      overflow: hidden;
+      border: 1px solid rgba(182, 149, 100, 0.35);
+      margin: 6px 0 22px;
+      background: linear-gradient(160deg, #DCEAF0 0%, #E7EFF1 48%, #EFECE2 48%, #F4EFE4 100%);
+      box-shadow: 0 10px 28px rgba(74, 62, 53, 0.08);
+      text-decoration: none;
+      display: block;
+    }
+
+    .map-svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .map-pill-label {
+      position: absolute;
+      bottom: 12px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(250, 246, 241, 0.94);
+      border: 1px solid rgba(182, 149, 100, 0.45);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      white-space: nowrap;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    }
+
+    .venue-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .venue-address {
+      font-size: 12px;
+      color: var(--ink-soft);
+      line-height: 1.65;
+      max-width: 290px;
+      margin: 0 auto 22px;
+    }
+
+    .editorial-btn-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-width: 310px;
+      margin: 0 auto;
+    }
+
+    .editorial-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+      padding: 13px 18px;
+      border: 1px solid rgba(74, 62, 53, 0.42);
+      background: transparent;
+      color: var(--ink);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 10.5px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .editorial-btn:hover {
+      background: var(--olive-deep);
+      border-color: var(--olive-deep);
+      color: var(--champagne);
+    }
+
+    /* Dark Olive Watercolor Timeline Section */
+    .timeline-section {
+      position: relative;
+      padding: 54px 28px 58px;
+      text-align: center;
+      color: var(--champagne);
+      background-color: var(--olive-deep);
+      background-image: url("../s/107-olive-wash.webp");
+      background-size: cover;
+      background-position: center;
+      overflow: hidden;
+    }
+
+    .timeline-section::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(44, 51, 38, 0.56) 0%, rgba(44, 51, 38, 0.46) 50%, rgba(36, 42, 31, 0.64) 100%);
+      pointer-events: none;
+    }
+
+    .timeline-inner {
+      position: relative;
+      z-index: 2;
+    }
+
+    .timeline-kicker {
+      font-size: 10px;
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      color: rgba(245, 239, 230, 0.78);
+      margin-bottom: 8px;
+    }
+
+    .timeline-date-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 34px;
+      font-weight: 400;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 34px;
+    }
+
+    .timeline-list {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+      max-width: 330px;
+      margin: 0 auto;
+    }
+
+    .tl-item {
+      position: relative;
+      padding-bottom: 24px;
+      border-bottom: 1px solid rgba(245, 239, 230, 0.18);
+    }
+
+    .tl-item:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .tl-time {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.24em;
+      color: #DFC79E;
+      margin-bottom: 6px;
+    }
+
+    .tl-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 23px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #FFFFFF;
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .tl-desc {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 16.5px;
+      font-weight: 300;
+      color: rgba(245, 239, 230, 0.88);
+      line-height: 1.45;
+    }
+
+    /* RSVP Section */
+    .rsvp-section {
+      padding: 46px 26px 38px;
+      background: var(--ivory);
+      text-align: center;
+    }
+
+    .rsvp-box {
+      max-width: 356px;
+      margin: 0 auto;
+      text-align: left;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 9.5px;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink-soft);
+      margin-bottom: 6px;
+    }
+
+    .input {
+      width: 100%;
+      padding: 11px 12px;
+      border: 1px solid rgba(182, 149, 100, 0.45);
+      background: #FFFFFF;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 13px;
+      color: var(--ink);
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+
+    .input:focus {
+      border-color: var(--olive-deep);
+    }
+
+    .radio-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .radio-pill {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 10px 8px;
+      border: 1px solid rgba(182, 149, 100, 0.42);
+      background: #FFFFFF;
+      font-size: 11.5px;
+      color: var(--ink);
+      cursor: pointer;
+    }
+
+    .radio-pill input {
+      accent-color: var(--olive-deep);
+    }
+
+    .olive-submit-btn {
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--olive-deep);
+      color: var(--champagne);
+      border: 1px solid var(--olive-deep);
+      font-family: 'Montserrat', sans-serif;
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .olive-submit-btn:hover {
+      background: #2C3325;
+    }
+
+    .footer-brand {
+      text-align: center;
+      padding: 18px 20px 36px;
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      color: var(--ink-soft);
+      border-top: 1px solid rgba(182, 149, 100, 0.2);
+    }
+
+    .footer-brand strong {
+      color: var(--olive-deep);
+      font-weight: 600;
+    }
+
+    /* Customize Drawer */
+    .drawer-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(34, 30, 26, 0.56);
+      backdrop-filter: blur(4px);
+      z-index: 90;
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+    }
+
+    .drawer-overlay.open {
+      display: flex;
+    }
+
+    .drawer-sheet {
+      width: 100%;
+      max-width: 448px;
+      max-height: 85vh;
+      overflow-y: auto;
+      background: var(--ivory);
+      border-top-left-radius: 22px;
+      border-top-right-radius: 22px;
+      border-top: 2px solid var(--gold);
+      padding: 20px 20px 28px;
+    }
+
+    .drawer-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .drawer-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 24px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .close-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid rgba(182, 149, 100, 0.45);
+      background: #FFFFFF;
+      color: var(--ink);
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .drawer-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .drawer-full {
+      grid-column: 1 / -1;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(80px);
+      background: var(--olive-deep);
+      color: var(--champagne);
+      font-size: 12px;
+      font-weight: 500;
+      padding: 11px 20px;
+      border-radius: 999px;
+      z-index: 120;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+      opacity: 0;
+      transition: all 0.3s ease;
+      white-space: nowrap;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <!-- Floating Studio Bar (auto-hidden when ?mode=client) -->
+  <div class="studio-bar" id="studioBar">
+    <div class="studio-group">
+      <button type="button" class="studio-btn" id="openEditBtn">✎ Edit</button>
+      <button type="button" class="studio-btn" id="autoScrollBtn">▶ Animate</button>
+      <button type="button" class="studio-btn" id="soundBtn" title="Toggle Ambient Chime">♪</button>
+    </div>
+    <div class="sts-badge">STS Studio</div>
+  </div>
+
+  <main class="card-shell">
+    <!-- =======================================================
+         1. TEXTURED COTTON ENVELOPE WITH BOTANICAL WAX SEAL
+         ======================================================= -->
+    <section class="envelope-screen" id="envelopeScreen" aria-label="Tap wax seal to open wedding invitation">
+      <div class="paper-grain"></div>
+      <div class="env-crease-left"></div>
+      <div class="env-crease-right"></div>
+      <div class="env-flap-bottom"></div>
+      <div class="env-flap-top"></div>
+
+      <button type="button" class="wax-seal-btn" id="waxSealBtn" aria-label="Tap the seal to open">
+        <img class="wax-seal-img" src="../s/107-wax-seal.webp" alt="Handmade pearl-ivory botanical wax seal" />
+      </button>
+
+      <p class="tap-hint">Tap the seal to open</p>
+    </section>
+
+    <!-- =======================================================
+         2. EDITORIAL SCROLLABLE INVITATION STORY
+         ======================================================= -->
+    <article class="story-wrap" id="storyWrap">
+      <!-- Top Botanical Foliage & Crystal Chandelier -->
+      <div class="header-art-wrap">
+        <img class="header-art" src="../s/107-header-chandelier.webp" alt="Watercolor olive foliage and golden crystal chandelier" />
+      </div>
+
+      <!-- Hero Couple & Banquet Table -->
+      <section class="section-pad reveal">
+        <p class="kicker">Joyfully Invite You<br />To Their Wedding</p>
+        <h1 class="couple-display">
+          <span id="heroBride">Ana</span>
+          <span class="couple-amp">&amp;</span>
+          <span id="heroGroom">Luka</span>
+        </h1>
+        <div class="thin-rule"></div>
+        <p class="hero-date" id="heroDate">July 31, 2027</p>
+        <p class="hero-venue" id="heroVenueShort">Villa San Giacomo · Positano</p>
+
+        <div class="banquet-wrap">
+          <img class="full-art" src="../s/107-hero-banquet.webp" alt="Watercolor illustration of rustic luxury wedding banquet table" />
+        </div>
+      </section>
+
+      <!-- Editorial Countdown -->
+      <section class="countdown-section reveal">
+        <p class="kicker">To The Most Special Day<br />Of Our Lives</p>
+        <h2 class="editorial-h2">Countdown</h2>
+        <div class="cd-row">
+          <div class="cd-col"><div class="cd-val" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-col"><div class="cd-val" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-col"><div class="cd-val" id="cdMins">00</div><div class="cd-lbl">Minutes</div></div>
+          <div class="cd-col"><div class="cd-val" id="cdSecs">00</div><div class="cd-lbl">Seconds</div></div>
+        </div>
+      </section>
+
+      <!-- The Venue & Interactive Map Card -->
+      <section class="venue-section reveal">
+        <p class="kicker">Where We'll Celebrate The Day</p>
+        <h2 class="editorial-h2" style="margin-bottom: 18px;">The Venue</h2>
+
+        <a href="https://maps.google.com/?q=Villa+San+Giacomo,+Via+Santa+Croce,+16,+84017+Positano+SA,+Italy" target="_blank" rel="noopener noreferrer" class="map-frame" id="mapCardLink" aria-label="Open Venue in Google Maps">
+          <svg class="map-svg" viewBox="0 0 400 220" xmlns="http://www.w3.org/2000/svg" preserveAspectRatio="xMidYMid slice">
+            <rect width="400" height="220" fill="#D5E8EE" />
+            <!-- Stylized coastline & terraced roads -->
+            <path d="M 0,115 Q 75,100 140,126 T 275,112 T 400,72 L 400,0 L 0,0 Z" fill="#EFEBE0" />
+            <path d="M 0,92 Q 95,68 185,96 T 345,54 L 400,32" fill="none" stroke="#FFFFFF" stroke-width="5" opacity="0.88" />
+            <path d="M 30,20 Q 120,56 210,42 T 370,15" fill="none" stroke="#FFFFFF" stroke-width="3" opacity="0.7" />
+            <path d="M 110,0 Q 130,60 155,115" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.65" />
+            <path d="M 245,0 Q 252,55 240,104" fill="none" stroke="#FFFFFF" stroke-width="2.5" opacity="0.65" />
+            <!-- Soft botanical park patches -->
+            <ellipse cx="75" cy="48" rx="42" ry="22" fill="#DCE4D2" opacity="0.75" />
+            <ellipse cx="322" cy="36" rx="48" ry="24" fill="#DCE4D2" opacity="0.7" />
+            <!-- Location Pin -->
+            <g transform="translate(200, 94)">
+              <circle cx="0" cy="0" r="24" fill="#761C20" opacity="0.14">
+                <animate attributeName="r" values="14;28;14" dur="2.4s" repeatCount="indefinite" />
+                <animate attributeName="opacity" values="0.28;0.04;0.28" dur="2.4s" repeatCount="indefinite" />
+              </circle>
+              <path d="M0,-24 C-11,-24 -18,-16 -18,-6 C-18,7 0,24 0,24 C0,24 18,7 18,-6 C18,-16 11,-24 0,-24 Z" fill="#8A2B2B" stroke="#FAF6F1" stroke-width="2.2" />
+              <circle cx="0" cy="-7" r="5.5" fill="#FAF6F1" />
+            </g>
+          </svg>
+          <span class="map-pill-label" id="mapPillText">Open in Google Maps ↗</span>
+        </a>
+
+        <h3 class="venue-name" id="venueTitle">Villa San Giacomo</h3>
+        <p class="venue-address" id="venueAddress">Via Santa Croce, 16, 84017 Positano SA, Italy</p>
+
+        <div class="editorial-btn-stack">
+          <a href="https://maps.google.com/?q=Villa+San+Giacomo,+Via+Santa+Croce,+16,+84017+Positano+SA,+Italy" target="_blank" rel="noopener noreferrer" class="editorial-btn" id="directionsBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>
+            <span>Get Directions</span>
+          </a>
+          <button type="button" class="editorial-btn" id="addCalBtn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            <span>Add To Calendar</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Dark Olive-Moss Watercolor Timeline -->
+      <section class="timeline-section reveal">
+        <div class="timeline-inner">
+          <p class="timeline-kicker">Wedding Day</p>
+          <h2 class="timeline-date-title" id="timelineDate">July 31, 2027</h2>
+
+          <div class="timeline-list">
+            <div class="tl-item">
+              <p class="tl-time">14:00</p>
+              <h3 class="tl-title">Guest Arrival &amp; Welcome Drinks</h3>
+              <p class="tl-desc">Guests arrive and enjoy light refreshments before the ceremony begins.</p>
+            </div>
+            <div class="tl-item">
+              <p class="tl-time">14:30</p>
+              <h3 class="tl-title">Ceremony</h3>
+              <p class="tl-desc">The wedding ceremony with vows, ring exchange, and official signing.</p>
+            </div>
+            <div class="tl-item">
+              <p class="tl-time">15:15</p>
+              <h3 class="tl-title">Group Photos</h3>
+              <p class="tl-desc">Family and friends gather for formal and candid photographs.</p>
+            </div>
+            <div class="tl-item">
+              <p class="tl-time">16:00</p>
+              <h3 class="tl-title">Cocktail Hour</h3>
+              <p class="tl-desc">Drinks, appetizers, and live music while the couple takes portraits.</p>
+            </div>
+            <div class="tl-item">
+              <p class="tl-time">18:30</p>
+              <h3 class="tl-title">Reception Dinner &amp; Dancing</h3>
+              <p class="tl-desc">Candlelit dinner beneath the chandeliers followed by toasts and dancing.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Editorial WhatsApp RSVP -->
+      <section class="rsvp-section reveal">
+        <p class="kicker">Kindly Respond</p>
+        <h2 class="editorial-h2" style="margin-bottom: 22px;">R.S.V.P.</h2>
+
+        <form class="rsvp-box" id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Full Name</label>
+            <input class="input" id="guestName" type="text" placeholder="e.g. Elena Rossi &amp; Guest" required />
+          </div>
+          <div class="field">
+            <label for="guestCount">Guests Attending</label>
+            <select class="input" id="guestCount">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4+ Family Members">4+ Family Members</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>Attendance</label>
+            <div class="radio-row">
+              <label class="radio-pill"><input type="radio" name="attending" value="Joyfully Accepts" checked /> Joyfully Accepts</label>
+              <label class="radio-pill"><input type="radio" name="attending" value="Regretfully Declines" /> Sends Blessings</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestNote">Dietary Note or Wishes (Optional)</label>
+            <input class="input" id="guestNote" type="text" placeholder="Vegetarian / Wishing you endless joy!" />
+          </div>
+          <button type="submit" class="olive-submit-btn">Send RSVP on WhatsApp</button>
+        </form>
+      </section>
+
+      <footer class="footer-brand">
+        <p>Botanical Wax-Seal Envelope · Design #107</p>
+        <p style="margin-top: 4px;">Crafted by <strong>Sarfaraz Tech Solutions</strong> · sarfaraztechsolutions.in</p>
+      </footer>
+    </article>
+  </main>
+
+  <!-- Live Customize Drawer -->
+  <div class="drawer-overlay" id="editDrawer" role="dialog" aria-modal="true" aria-label="Customize Card Details">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <h3 class="drawer-title">Customize Invitation</h3>
+        <button type="button" class="close-btn" id="closeEditBtn" aria-label="Close">×</button>
+      </div>
+      <form id="customizerForm" class="drawer-grid">
+        <div class="field">
+          <label for="inBride">Partner 1 / Bride</label>
+          <input class="input" id="inBride" type="text" value="Ana" />
+        </div>
+        <div class="field">
+          <label for="inGroom">Partner 2 / Groom</label>
+          <input class="input" id="inGroom" type="text" value="Luka" />
+        </div>
+        <div class="field">
+          <label for="inDate">Wedding Date Label</label>
+          <input class="input" id="inDate" type="text" value="July 31, 2027" />
+        </div>
+        <div class="field">
+          <label for="inIsoDate">Countdown Date</label>
+          <input class="input" id="inIsoDate" type="date" value="2027-07-31" />
+        </div>
+        <div class="field drawer-full">
+          <label for="inVenue">Venue Name</label>
+          <input class="input" id="inVenue" type="text" value="Villa San Giacomo" />
+        </div>
+        <div class="field drawer-full">
+          <label for="inCity">City / Short Location</label>
+          <input class="input" id="inCity" type="text" value="Positano" />
+        </div>
+        <div class="field drawer-full">
+          <label for="inAddress">Full Venue Address</label>
+          <input class="input" id="inAddress" type="text" value="Via Santa Croce, 16, 84017 Positano SA, Italy" />
+        </div>
+        <div class="field drawer-full">
+          <label for="inPhone">WhatsApp RSVP Number (with country code)</label>
+          <input class="input" id="inPhone" type="text" value="919135041918" />
+        </div>
+        <div class="drawer-full" style="display: flex; gap: 8px; margin-top: 6px;">
+          <button type="submit" class="olive-submit-btn" style="margin-top: 0; flex: 1;">Apply Changes</button>
+          <button type="button" class="editorial-btn" id="copyShareBtn" style="width: auto; padding: 12px 14px;">Copy Link</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const state = {
+        bride: 'Ana',
+        groom: 'Luka',
+        date: 'July 31, 2027',
+        isoDate: '2027-07-31',
+        venue: 'Villa San Giacomo',
+        city: 'Positano',
+        address: 'Via Santa Croce, 16, 84017 Positano SA, Italy',
+        mapUrl: '',
+        rsvpPhone: '919135041918',
+        mode: 'studio'
+      };
+
+      const params = new URLSearchParams(window.location.search);
+      Object.keys(state).forEach((k) => {
+        if (params.get(k)) state[k] = params.get(k);
+      });
+
+      const el = (id) => document.getElementById(id);
+
+      function showToast(msg) {
+        const t = el('toastBox');
+        t.textContent = msg;
+        t.classList.add('show');
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => t.classList.remove('show'), 2800);
+      }
+
+      function syncDOM() {
+        document.title = `Wedding Invitation — ${state.bride} & ${state.groom}`;
+        el('heroBride').textContent = state.bride;
+        el('heroGroom').textContent = state.groom;
+        el('heroDate').textContent = state.date;
+        el('heroVenueShort').textContent = `${state.venue} · ${state.city}`;
+        el('venueTitle').textContent = state.venue;
+        el('venueAddress').textContent = state.address;
+        el('timelineDate').textContent = state.date;
+        el('mapPillText').textContent = `${state.venue} · Open Maps ↗`;
+
+        const mapHref = state.mapUrl || `https://maps.google.com/?q=${encodeURIComponent(state.venue + ', ' + state.address)}`;
+        el('mapCardLink').href = mapHref;
+        el('directionsBtn').href = mapHref;
+
+        el('inBride').value = state.bride;
+        el('inGroom').value = state.groom;
+        el('inDate').value = state.date;
+        el('inIsoDate').value = state.isoDate;
+        el('inVenue').value = state.venue;
+        el('inCity').value = state.city;
+        el('inAddress').value = state.address;
+        el('inPhone').value = state.rsvpPhone;
+
+        if (state.mode === 'client') {
+          el('studioBar').style.display = 'none';
+        }
+      }
+      syncDOM();
+
+      // Gentle ambient harp chord via Web Audio API
+      let audioCtx = null;
+      let chimeOn = false;
+      function playHarpChord() {
+        if (!chimeOn) return;
+        try {
+          if (!audioCtx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            audioCtx = new AC();
+          }
+          if (audioCtx.state === 'suspended') audioCtx.resume();
+          const freqs = [392.0, 493.88, 587.33, 783.99, 987.77];
+          freqs.forEach((f, idx) => {
+            const osc = audioCtx.createOscillator();
+            const g = audioCtx.createGain();
+            osc.type = 'sine';
+            osc.frequency.value = f;
+            const t0 = audioCtx.currentTime + idx * 0.11;
+            g.gain.setValueAtTime(0.0001, t0);
+            g.gain.exponentialRampToValueAtTime(0.04, t0 + 0.05);
+            g.gain.exponentialRampToValueAtTime(0.0001, t0 + 1.5);
+            osc.connect(g);
+            g.connect(audioCtx.destination);
+            osc.start(t0);
+            osc.stop(t0 + 1.6);
+          });
+        } catch (e) {}
+      }
+
+      el('soundBtn').addEventListener('click', () => {
+        chimeOn = !chimeOn;
+        el('soundBtn').classList.toggle('active', chimeOn);
+        if (chimeOn) {
+          playHarpChord();
+          showToast('Ambient harp chime ON');
+        } else {
+          showToast('Ambient harp chime OFF');
+        }
+      });
+
+      // Wax-Seal Envelope Open Sequence
+      let opened = false;
+      function openEnvelope() {
+        if (opened) return;
+        opened = true;
+        playHarpChord();
+        const env = el('envelopeScreen');
+        const story = el('storyWrap');
+        env.classList.add('opening');
+        setTimeout(() => env.classList.add('fade-out'), 520);
+        setTimeout(() => {
+          env.classList.add('hidden');
+          story.classList.add('visible');
+          window.scrollTo({ top: 0, behavior: 'instant' });
+          initReveal();
+        }, 1100);
+      }
+
+      el('waxSealBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openEnvelope();
+      });
+      el('envelopeScreen').addEventListener('click', openEnvelope);
+
+      // Scroll Reveal
+      function initReveal() {
+        const els = document.querySelectorAll('.reveal');
+        if (!('IntersectionObserver' in window)) {
+          els.forEach((n) => n.classList.add('in-view'));
+          return;
+        }
+        const obs = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add('in-view');
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          { threshold: 0.1 }
+        );
+        els.forEach((n) => obs.observe(n));
+      }
+
+      // Auto-Scroll Animate Mode
+      let scrolling = false;
+      let rafId = null;
+      function stopScroll() {
+        scrolling = false;
+        el('autoScrollBtn').classList.remove('active');
+        el('autoScrollBtn').textContent = '▶ Animate';
+        if (rafId) cancelAnimationFrame(rafId);
+      }
+
+      function stepScroll() {
+        if (!scrolling) return;
+        const maxY = document.documentElement.scrollHeight - window.innerHeight;
+        if (window.scrollY >= maxY - 2) {
+          stopScroll();
+          return;
+        }
+        window.scrollBy(0, 1.35);
+        rafId = requestAnimationFrame(stepScroll);
+      }
+
+      el('autoScrollBtn').addEventListener('click', () => {
+        if (scrolling) {
+          stopScroll();
+          return;
+        }
+        const waitMs = opened ? 100 : 1250;
+        if (!opened) openEnvelope();
+        scrolling = true;
+        el('autoScrollBtn').classList.add('active');
+        el('autoScrollBtn').textContent = '❚❚ Stop';
+        setTimeout(() => {
+          if (scrolling) rafId = requestAnimationFrame(stepScroll);
+        }, waitMs);
+      });
+
+      window.addEventListener('wheel', () => { if (scrolling) stopScroll(); }, { passive: true });
+      window.addEventListener('touchstart', () => { if (scrolling) stopScroll(); }, { passive: true });
+
+      // Live Countdown
+      function tickCountdown() {
+        const target = new Date(`${state.isoDate}T14:00:00`).getTime();
+        const diff = Math.max(0, target - Date.now());
+        el('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        el('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        el('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        el('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tickCountdown();
+      setInterval(tickCountdown, 1000);
+
+      // Add to Calendar (.ics)
+      el('addCalBtn').addEventListener('click', () => {
+        const dClean = state.isoDate.replace(/-/g, '');
+        const ics = [
+          'BEGIN:VCALENDAR',
+          'VERSION:2.0',
+          'PRODID:-//Sarfaraz Tech Solutions//Botanical Wax-Seal Invite//EN',
+          'BEGIN:VEVENT',
+          `DTSTART:${dClean}T140000`,
+          `DTEND:${dClean}T230000`,
+          `SUMMARY:Wedding of ${state.bride} & ${state.groom}`,
+          `LOCATION:${state.venue}, ${state.address}`,
+          'DESCRIPTION:Guest Arrival 14:00 · Ceremony 14:30 · Cocktail Hour 16:00 · Reception Dinner 18:30',
+          'END:VEVENT',
+          'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${state.bride}-${state.groom}-Wedding.ics`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        setTimeout(() => URL.revokeObjectURL(url), 1000);
+        showToast('Calendar invite (.ics) downloaded!');
+      });
+
+      // WhatsApp RSVP
+      el('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = el('guestName').value.trim();
+        const count = el('guestCount').value;
+        const status = document.querySelector('input[name="attending"]:checked').value;
+        const note = el('guestNote').value.trim();
+        if (!name) return;
+
+        const lines = [
+          `RSVP for ${state.bride} & ${state.groom}'s Wedding:`,
+          `Name: ${name}`,
+          `Response: ${status}`,
+          `Guests: ${count}`
+        ];
+        if (note) lines.push(`Note: ${note}`);
+        const wa = `https://wa.me/${state.rsvpPhone.replace(/\D/g, '')}?text=${encodeURIComponent(lines.join('\n'))}`;
+        window.open(wa, '_blank', 'noopener,noreferrer');
+        showToast(`Thank you, ${name}! Opening WhatsApp RSVP...`);
+      });
+
+      // Customize Drawer
+      const drawer = el('editDrawer');
+      el('openEditBtn').addEventListener('click', () => drawer.classList.add('open'));
+      el('closeEditBtn').addEventListener('click', () => drawer.classList.remove('open'));
+      drawer.addEventListener('click', (e) => { if (e.target === drawer) drawer.classList.remove('open'); });
+
+      el('customizerForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        state.bride = el('inBride').value.trim() || 'Ana';
+        state.groom = el('inGroom').value.trim() || 'Luka';
+        state.date = el('inDate').value.trim();
+        state.isoDate = el('inIsoDate').value || '2027-07-31';
+        state.venue = el('inVenue').value.trim();
+        state.city = el('inCity').value.trim();
+        state.address = el('inAddress').value.trim();
+        state.rsvpPhone = el('inPhone').value.trim();
+        syncDOM();
+        tickCountdown();
+        drawer.classList.remove('open');
+        showToast('Invitation updated!');
+      });
+
+      el('copyShareBtn').addEventListener('click', () => {
+        const q = new URLSearchParams({
+          bride: el('inBride').value.trim(),
+          groom: el('inGroom').value.trim(),
+          date: el('inDate').value.trim(),
+          isoDate: el('inIsoDate').value,
+          venue: el('inVenue').value.trim(),
+          city: el('inCity').value.trim(),
+          address: el('inAddress').value.trim(),
+          rsvpPhone: el('inPhone').value.trim(),
+          mode: 'client'
+        });
+        const link = `https://sarfaraztechsolutions.in/wedding-cards/t/107-botanical-wax-seal-envelope.html?${q.toString()}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(link).then(() => showToast('Client link copied!')).catch(() => fallbackCopy(link));
+        } else {
+          fallbackCopy(link);
+        }
+      });
+
+      function fallbackCopy(txt) {
+        const ta = document.createElement('textarea');
+        ta.value = txt;
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand('copy'); showToast('Client link copied!'); } catch (e) {}
+        ta.remove();
+      }
+    })();
+  </script>
+</body>
+</html>

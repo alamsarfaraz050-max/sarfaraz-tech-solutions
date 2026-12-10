@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Udaipur Lake Palace Jharokha — Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pri:#8b5a2b;--acc:#c28e42;--bg:#fbf5e9;--ink:#35291e}
+body{background:#161310;color:var(--ink);font-family:'Cormorant Garamond',serif;display:flex;justify-content:center;min-height:100vh}
+.shell{width:100%;max-width:440px;min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden;box-shadow:0 20px 70px rgba(0,0,0,.65)}
+.bg-layer{position:absolute;inset:0;background:url('../s/udaipur-lake-palace-arch.webp') center top/cover no-repeat;z-index:0}
+.cover{position:fixed;inset:0;max-width:440px;margin:0 auto;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;transition:opacity .85s ease,transform .85s ease;overflow:hidden}
+.cover::after{content:'';position:absolute;inset:0;background:radial-gradient(circle,rgba(250,245,235,.48),rgba(25,18,12,.56));z-index:1}
+.cover.opened{opacity:0;transform:scale(1.06);pointer-events:none}
+.crest{position:relative;z-index:2;text-align:center}
+.ring{width:162px;height:162px;border-radius:50%;border:2px solid var(--acc);background:rgba(255,252,245,.93);box-shadow:0 12px 32px rgba(0,0,0,.28),inset 0 0 0 6px rgba(180,140,70,.18);display:flex;flex-direction:column;align-items:center;justify-content:center;margin:0 auto 18px}
+.initials{font-size:48px;font-weight:700;color:var(--pri);letter-spacing:3px;line-height:1}
+.ring small{font-family:'Montserrat',sans-serif;font-size:9px;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-top:6px}
+.pill{display:inline-block;padding:10px 26px;border-radius:999px;background:linear-gradient(135deg,var(--pri),var(--acc));color:#fff;font:600 11px Montserrat,sans-serif;letter-spacing:2.4px;text-transform:uppercase;box-shadow:0 8px 22px rgba(0,0,0,.35)}
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;padding:17vh 36px 24vh;text-align:center}
+.hero-inner{position:relative;z-index:2}
+.top-blessing{font-size:15px;font-weight:700;letter-spacing:1.2px;color:var(--pri);margin-bottom:10px}
+.lead{font:400 11px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;color:#6b5740;margin-bottom:8px}
+.ceremony{font-size:22px;letter-spacing:3.5px;font-weight:700;color:var(--pri);text-transform:uppercase}
+.names{font-family:'Great Vibes',cursive;font-size:50px;color:var(--pri);line-height:1.15;margin:10px 0 12px}
+.copy{font-size:15px;line-height:1.6;color:#524232;max-width:270px;margin:0 auto 14px}
+.date-box{border-top:1px solid rgba(150,120,70,.38);border-bottom:1px solid rgba(150,120,70,.38);padding:9px 14px;font-size:14px;font-weight:600;color:var(--pri);line-height:1.55}
+.sec{padding:38px 24px;text-align:center;background:var(--bg);border-top:1px solid rgba(150,120,70,.22)}
+.sec-h{font-family:'Great Vibes',cursive;font-size:38px;color:var(--pri);margin-bottom:16px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:330px;margin:0 auto 18px}
+.cd div{background:#fffdf9;border:1px solid rgba(150,120,70,.32);border-radius:10px;padding:11px 4px}
+.cd b{display:block;font-size:24px;color:var(--pri)}
+.cd span{font:500 9px Montserrat,sans-serif;text-transform:uppercase;letter-spacing:1.3px;color:#7a6750}
+.ev{background:#fffdf9;border:1px solid rgba(150,120,70,.28);border-radius:14px;padding:15px 18px;margin-bottom:11px;text-align:left}
+.ev h4{font-size:19px;color:var(--pri)}
+.ev p{font:400 12px Montserrat,sans-serif;color:#685745;margin-top:3px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--pri);color:#fff;text-decoration:none;font:600 11px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;border:none;cursor:pointer;margin:4px}
+.btn-o{background:transparent;color:var(--pri);border:1.5px solid var(--pri)}
+.rsvp{display:flex;flex-direction:column;gap:10px;max-width:330px;margin:0 auto}
+.rsvp input,.rsvp select,.rsvp textarea{padding:11px 13px;border-radius:10px;border:1px solid rgba(150,120,70,.35);background:#fff;font:400 13px Montserrat,sans-serif}
+.fab{position:fixed;top:14px;right:14px;z-index:60;width:38px;height:38px;border-radius:50%;border:1px solid var(--acc);background:rgba(255,252,245,.92);color:var(--pri);font-size:16px;cursor:pointer}
+.foot{padding:20px;text-align:center;font:400 11px Montserrat,sans-serif;color:#75634d;background:rgba(0,0,0,.04)}
+</style></head><body>
+<button class="fab" id="musicBtn">&#9835;</button>
+<div class="shell">
+  <div class="cover" id="cover"><div class="bg-layer"></div><div class="crest"><div class="ring"><div class="initials" id="init">R &amp; M</div><small>Royal Wedding</small></div><div class="pill">Tap to Open</div></div></div>
+  <section class="hero"><div class="bg-layer"></div><div class="hero-inner">
+    <div class="top-blessing">Shree Ganeshaya Namah</div>
+    <div class="lead">Together with their families</div>
+    <div class="ceremony">Royal Wedding</div>
+    <div class="names" id="names">Rohan &amp; Meera</div>
+    <p class="copy">Request the honor of your presence and blessings as they begin their forever journey together.</p>
+    <div class="date-box" id="dateBox">Sunday, 20 Dec 2026 • 7:30 PM<br>City Palace Courtyard, Udaipur</div>
+  </div></section>
+  <section class="sec"><div class="sec-h">Save the Date</div>
+    <div class="cd"><div><b id="d">00</b><span>Days</span></div><div><b id="h">00</b><span>Hours</span></div><div><b id="m">00</b><span>Mins</span></div><div><b id="s">00</b><span>Secs</span></div></div>
+    <button class="btn" id="calBtn">Add to Calendar</button><a class="btn btn-o" id="mapBtn" target="_blank" rel="noopener">Open in Maps</a>
+  </section>
+  <section class="sec"><div class="sec-h">Celebrations</div>
+    <div class="ev"><h4>Mehendi &amp; Sangeet</h4><p>Evening Celebrations • 6:30 PM Onwards</p></div>
+    <div class="ev"><h4>Royal Wedding</h4><p id="evMain">Sunday, 20 Dec 2026 • 7:30 PM • City Palace Courtyard, Udaipur</p></div>
+    <div class="ev"><h4>Grand Royal Feast</h4><p>Dinner &amp; Blessings • 9:00 PM Onwards</p></div>
+  </section>
+  <section class="sec"><div class="sec-h">RSVP &amp; Blessings</div>
+    <form class="rsvp" id="rsvpForm"><input id="gn" placeholder="Your Full Name" required><select id="ga"><option>Joyfully Attending</option><option>Sending Blessings from Afar</option></select><textarea id="gm" rows="3" placeholder="Write your wishes..."></textarea><button type="submit" class="btn">Send RSVP on WhatsApp</button></form>
+  </section>
+  <footer class="foot">Crafted by Sarfaraz Tech Solutions</footer>
+</div>
+<script>
+function getParams() {
+  const u = new URLSearchParams(window.location.search);
+  const o = window.__STS_OVERRIDE__ || {};
+  return {
+    groom: o.groom || u.get('groom') || '',
+    bride: o.bride || u.get('bride') || '',
+    date: o.date || u.get('date') || '',
+    venue: o.venue || u.get('venue') || '',
+    city: o.city || u.get('city') || '',
+    wa: o.wa || u.get('wa') || ''
+  };
+}
+function showToast(msg) {
+  let t = document.getElementById('stsToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'stsToast';
+    t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font:500 12px Inter,sans-serif;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.35);';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.opacity = '0', 2800);
+}
+function downloadICS(title, dateISO, venue) {
+  const start = new Date(dateISO);
+  if (isNaN(start.getTime())) { showToast('Calendar invite ready!'); return; }
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+  const end = new Date(start.getTime() + 4*3600*1000);
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+fmt(start),'DTEND:'+fmt(end),'SUMMARY:'+title,'LOCATION:'+venue,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+  a.download = 'wedding-invite.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  showToast('Calendar invite downloaded!');
+}
+const AmbientMusic = (() => {
+  let ctx = null, playing = false, timer = null, idx = 0;
+  const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+  function tone() {
+    if (!playing || !ctx) return;
+    const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(notes[idx++ % notes.length], now);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.04, now+0.4); g.gain.exponentialRampToValueAtTime(0.0001, now+2.3);
+    osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now+2.4);
+  }
+  return {
+    start() { try { if (!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)(); if (ctx.state==='suspended') ctx.resume(); if (playing) return; playing=true; tone(); timer=setInterval(tone,1700); } catch(e){} },
+    stop() { playing=false; clearInterval(timer); },
+    toggle() { if (playing) { this.stop(); return false; } this.start(); return true; }
+  };
+})();
+
+const C={groom:"Rohan",bride:"Meera",dateISO:'2026-12-28T19:30:00+05:30',dateText:"Sunday, 20 Dec 2026 \u2022 7:30 PM",venue:"City Palace Courtyard, Udaipur",wa:'919999999999'};
+const p=getParams(); if(p.groom)C.groom=p.groom; if(p.bride)C.bride=p.bride; if(p.venue)C.venue=p.venue+(p.city?', '+p.city:''); if(p.wa)C.wa=p.wa;if(p.date){C.dateISO=p.date;try{const _d=new Date(p.date);if(!isNaN(_d)){C.dateShort=_d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Kolkata'});C.dateText=_d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'Asia/Kolkata'})}}catch(e){}}/*#PD#*/
+document.getElementById('names').textContent=C.groom+' & '+C.bride;
+document.getElementById('init').textContent=C.groom[0].toUpperCase()+' & '+C.bride[0].toUpperCase();
+document.getElementById('dateBox').innerHTML=C.dateText+'<br>'+C.venue;
+document.getElementById('evMain').textContent=C.dateText+' • '+C.venue;
+document.getElementById('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.venue);
+document.getElementById('cover').addEventListener('click',()=>{document.getElementById('cover').classList.add('opened');AmbientMusic.start();});
+document.getElementById('musicBtn').addEventListener('click',()=>{const on=AmbientMusic.toggle();document.getElementById('musicBtn').style.opacity=on?'1':'0.5';});
+document.getElementById('calBtn').addEventListener('click',()=>downloadICS(C.groom+' & '+C.bride+' Wedding',C.dateISO,C.venue));
+function tick(){const df=Math.max(0,new Date(C.dateISO)-Date.now());document.getElementById('d').textContent=String(Math.floor(df/864e5)).padStart(2,'0');document.getElementById('h').textContent=String(Math.floor(df%864e5/36e5)).padStart(2,'0');document.getElementById('m').textContent=String(Math.floor(df%36e5/6e4)).padStart(2,'0');document.getElementById('s').textContent=String(Math.floor(df%6e4/1e3)).padStart(2,'0');}
+tick();setInterval(tick,1000);
+document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const t=`RSVP for ${C.groom} & ${C.bride}:%0AName: ${document.getElementById('gn').value}%0AStatus: ${document.getElementById('ga').value}%0AWishes: ${document.getElementById('gm').value||'Congratulations!'}`;showToast('Opening WhatsApp RSVP...');window.open('https://wa.me/'+C.wa+'?text='+t,'_blank');});
+</script></body></html>

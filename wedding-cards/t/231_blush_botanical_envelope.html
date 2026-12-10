@@ -1,0 +1,470 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>Blush &amp; Sage Botanical — Envelope Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  :root {
+    --sage: #5c7056;
+    --sage-dark: #43543e;
+    --blush: #f7ece8;
+    --ivory: #fbf7f4;
+    --ink: #3c3631;
+    --muted: #7b7067;
+  }
+  body {
+    background: #232822;
+    color: var(--ink);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    display: flex;
+    justify-content: center;
+    min-height: 100vh;
+  }
+  .phone-shell {
+    width: 100%;
+    max-width: 440px;
+    min-height: 100vh;
+    background: var(--ivory);
+    position: relative;
+    overflow-x: hidden;
+    box-shadow: 0 24px 80px rgba(0,0,0,0.65);
+  }
+  /* Envelope Cover */
+  .env-overlay {
+    position: fixed;
+    inset: 0;
+    max-width: 440px;
+    margin: 0 auto;
+    z-index: 60;
+    background: url('../s/blush-botanical-envelope-cover.webp') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    padding-bottom: 13vh;
+    cursor: pointer;
+    transition: transform 1.1s cubic-bezier(0.77,0,0.175,1), opacity 0.9s ease;
+  }
+  .env-overlay.opened {
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .env-pill {
+    background: rgba(255,250,247,0.92);
+    color: var(--sage-dark);
+    border: 1px solid rgba(92,112,86,0.35);
+    padding: 11px 28px;
+    border-radius: 999px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    box-shadow: 0 10px 28px rgba(0,0,0,0.18);
+    animation: gentleBob 2.5s ease-in-out infinite;
+  }
+  @keyframes gentleBob {
+    0%,100% { transform: translateY(0); }
+    50% { transform: translateY(-5px); }
+  }
+  .hero-botanical {
+    min-height: 100vh;
+    background: url('../s/blush-botanical-envelope.webp') center/cover no-repeat;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 190px 36px 140px;
+    text-align: center;
+  }
+  .kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3.2px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 14px;
+  }
+  .names-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 56px;
+    color: #4b423b;
+    line-height: 1.05;
+  }
+  .amp { font-size: 32px; color: var(--sage); margin: 4px 0; font-style: italic; }
+  .hero-date {
+    margin-top: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    letter-spacing: 2.5px;
+    text-transform: uppercase;
+    color: var(--sage-dark);
+    line-height: 1.8;
+  }
+  .section {
+    padding: 44px 26px;
+    text-align: center;
+    background: var(--ivory);
+  }
+  .sec-script {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: var(--sage-dark);
+    margin-bottom: 8px;
+  }
+  .sec-sub {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    letter-spacing: 2.6px;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 22px;
+  }
+  .cd-row {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    margin-bottom: 10px;
+  }
+  .cd-unit { min-width: 62px; }
+  .cd-val { font-size: 34px; font-weight: 400; color: var(--ink); line-height: 1; }
+  .cd-lbl { font-family: 'Montserrat', sans-serif; font-size: 9px; letter-spacing: 2px; text-transform: uppercase; color: var(--muted); margin-top: 6px; }
+  /* Iconic Sage Green Arch Venue Card */
+  .venue-arch {
+    background: var(--sage);
+    color: #f8f5f0;
+    border-radius: 190px 190px 24px 24px;
+    padding: 58px 26px 34px;
+    max-width: 350px;
+    margin: 0 auto;
+    box-shadow: 0 18px 40px rgba(67,84,62,0.24);
+  }
+  .venue-arch .sec-script { color: #fff; font-size: 44px; }
+  .venue-arch .sec-sub { color: rgba(255,255,255,0.78); margin-bottom: 16px; }
+  .venue-name { font-size: 24px; font-style: italic; margin-bottom: 6px; }
+  .venue-addr { font-family: 'Montserrat', sans-serif; font-size: 12px; opacity: 0.88; line-height: 1.6; margin-bottom: 22px; }
+  .btn-ivory {
+    display: block;
+    width: 100%;
+    padding: 13px;
+    border-radius: 999px;
+    background: #fbf7f4;
+    color: var(--sage-dark);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: none;
+    cursor: pointer;
+    margin-bottom: 10px;
+  }
+  .btn-ivory-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.65);
+  }
+  .day-list { max-width: 320px; margin: 0 auto; text-align: left; }
+  .day-row {
+    display: flex;
+    gap: 18px;
+    padding: 14px 0;
+    border-bottom: 1px solid rgba(92,112,86,0.18);
+  }
+  .day-time { font-size: 20px; color: var(--sage-dark); min-width: 64px; font-weight: 600; }
+  .day-title { font-family: 'Montserrat', sans-serif; font-size: 12px; letter-spacing: 2px; text-transform: uppercase; font-weight: 600; color: var(--ink); }
+  .day-desc { font-size: 15px; color: var(--muted); margin-top: 3px; }
+  .story-card {
+    background: #f4ece6;
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .story-yr { font-size: 26px; color: var(--sage-dark); font-style: italic; }
+  .story-h { font-family: 'Montserrat', sans-serif; font-size: 11px; letter-spacing: 2px; text-transform: uppercase; color: var(--ink); font-weight: 600; margin: 4px 0; }
+  .story-p { font-size: 15px; color: var(--muted); line-height: 1.55; }
+  .rsvp-form { display: flex; flex-direction: column; gap: 11px; max-width: 330px; margin: 0 auto; }
+  .rsvp-form input, .rsvp-form select, .rsvp-form textarea {
+    padding: 12px 14px;
+    border-radius: 10px;
+    border: 1px solid rgba(92,112,86,0.3);
+    background: #fff;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 13px;
+  }
+  .btn-sage {
+    padding: 13px;
+    border-radius: 999px;
+    background: var(--sage);
+    color: #fff;
+    border: none;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .music-fab {
+    position: fixed;
+    top: 16px;
+    right: 16px;
+    z-index: 70;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(92,112,86,0.4);
+    background: rgba(251,247,244,0.92);
+    color: var(--sage-dark);
+    font-size: 16px;
+    cursor: pointer;
+  }
+  .footer { padding: 22px; text-align: center; font-family: 'Montserrat', sans-serif; font-size: 11px; color: var(--muted); background: #efe7e1; }
+</style>
+</head>
+<body>
+<button class="music-fab" id="musicBtn" title="Toggle Music">&#9835;</button>
+<div class="phone-shell">
+  <div class="env-overlay" id="envOverlay">
+    <div class="env-pill">Tap Ribbon to Open</div>
+  </div>
+
+  <section class="hero-botanical">
+    <div class="kicker">We Joyfully Invite You<br>To Our Wedding</div>
+    <div class="names-script" id="brideName">Ananya</div>
+    <div class="amp">&amp;</div>
+    <div class="names-script" id="groomName">Kabir</div>
+    <div class="hero-date" id="heroDate">
+      December 28, 2026<br>
+      The Glasshouse Gardens, New Delhi
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-script">Countdown</div>
+    <div class="sec-sub">To The Most Special Day of Our Lives</div>
+    <div class="cd-row">
+      <div class="cd-unit"><div class="cd-val" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+      <div class="cd-unit"><div class="cd-val" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+      <div class="cd-unit"><div class="cd-val" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+      <div class="cd-unit"><div class="cd-val" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="venue-arch">
+      <div class="sec-script">The Venue</div>
+      <div class="sec-sub">Where We'll Celebrate Our Love</div>
+      <div class="venue-name" id="venueName">The Glasshouse Gardens</div>
+      <div class="venue-addr" id="venueAddr">Chhatarpur Farms, New Delhi</div>
+      <button class="btn-ivory" id="calBtn">Add to Calendar</button>
+      <a class="btn-ivory btn-ivory-outline" id="mapBtn" target="_blank" rel="noopener">Get Directions</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-script">Wedding Day</div>
+    <div class="sec-sub" id="dayDateSub">December 28, 2026</div>
+    <div class="day-list">
+      <div class="day-row"><div class="day-time">16:30</div><div><div class="day-title">Ceremony</div><div class="day-desc">Vows, rings, and the moment we say yes.</div></div></div>
+      <div class="day-row"><div class="day-time">19:00</div><div><div class="day-title">Dinner</div><div class="day-desc">A seated candlelit dinner under the stars.</div></div></div>
+      <div class="day-row"><div class="day-time">21:00</div><div><div class="day-title">Celebration &amp; Dance</div><div class="day-desc">Our first dance, then the floor is all yours.</div></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-script">Our Love Story</div>
+    <div class="sec-sub">How It All Began</div>
+    <div class="story-card">
+      <div class="story-yr">2023</div>
+      <div class="story-h">The Day We Met</div>
+      <div class="story-p">A rainy afternoon, one free seat in a cozy cafe, and a conversation that lasted for hours.</div>
+    </div>
+    <div class="story-card">
+      <div class="story-yr">2025</div>
+      <div class="story-h">The Proposal</div>
+      <div class="story-p">Under fairy lights and garden roses, one heartfelt question changed our lives forever.</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="sec-script">RSVP</div>
+    <div class="sec-sub">Kindly Confirm Your Presence</div>
+    <form class="rsvp-form" id="rsvpForm">
+      <input type="text" id="gName" placeholder="Your Full Name *" required>
+      <select id="gAttend">
+        <option value="Joyfully Attending">Joyfully Attending</option>
+        <option value="Sending Love from Afar">Sending Love from Afar</option>
+      </select>
+      <textarea id="gMsg" rows="3" placeholder="Leave a sweet note for the couple..."></textarea>
+      <button type="submit" class="btn-sage">Send RSVP on WhatsApp</button>
+    </form>
+  </section>
+
+  <footer class="footer">Crafted by Sarfaraz Tech Solutions</footer>
+</div>
+<script>
+
+function getParams() {
+  const u = new URLSearchParams(window.location.search);
+  const o = window.__STS_OVERRIDE__ || {};
+  return {
+    groom: o.groom || u.get('groom') || '',
+    bride: o.bride || u.get('bride') || '',
+    date: o.date || u.get('date') || '',
+    time: o.time || u.get('time') || '',
+    venue: o.venue || u.get('venue') || '',
+    city: o.city || u.get('city') || '',
+    wa: o.wa || u.get('wa') || ''
+  };
+}
+
+function showToast(msg) {
+  let t = document.getElementById('stsToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'stsToast';
+    t.style.cssText = 'position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#111827;color:#f9fafb;padding:11px 20px;border-radius:999px;font-size:13px;font-family:Inter,sans-serif;z-index:9999;box-shadow:0 10px 30px rgba(0,0,0,.35);opacity:0;transition:opacity .25s ease;pointer-events:none;white-space:nowrap;';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg;
+  t.style.opacity = '1';
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => { t.style.opacity = '0'; }, 3000);
+}
+
+function downloadICS(title, dateISO, venue, desc) {
+  const start = new Date(dateISO);
+  if (isNaN(start.getTime())) { showToast('Calendar event ready!'); return; }
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = d => d.getUTCFullYear() + pad(d.getUTCMonth()+1) + pad(d.getUTCDate()) + 'T' + pad(d.getUTCHours()) + pad(d.getUTCMinutes()) + '00Z';
+  const end = new Date(start.getTime() + 4 * 3600 * 1000);
+  const ics = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Sarfaraz Tech Solutions//Wedding Invite//EN',
+    'BEGIN:VEVENT',
+    'DTSTART:' + fmt(start),
+    'DTEND:' + fmt(end),
+    'SUMMARY:' + title,
+    'LOCATION:' + venue,
+    'DESCRIPTION:' + desc,
+    'END:VEVENT',
+    'END:VCALENDAR'
+  ].join('\r\n');
+  const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'wedding-invitation.ics';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  showToast('Calendar invite downloaded!');
+}
+
+const AmbientMusic = (() => {
+  let ctx = null, playing = false, timer = null;
+  const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+  let idx = 0;
+  function playTone() {
+    if (!playing || !ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(notes[idx % notes.length], now);
+    gain.gain.setValueAtTime(0.0001, now);
+    gain.gain.exponentialRampToValueAtTime(0.045, now + 0.45);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + 2.4);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 2.5);
+    idx++;
+  }
+  return {
+    start() {
+      try {
+        if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
+        if (ctx.state === 'suspended') ctx.resume();
+        if (playing) return;
+        playing = true;
+        playTone();
+        timer = setInterval(playTone, 1700);
+      } catch (e) {}
+    },
+    stop() {
+      playing = false;
+      clearInterval(timer);
+    },
+    toggle() {
+      if (playing) { this.stop(); return false; }
+      this.start(); return true;
+    },
+    isPlaying() { return playing; }
+  };
+})();
+
+const CONFIG = {
+  bride: 'Ananya',
+  groom: 'Kabir',
+  dateISO: '2026-12-28T16:30:00+05:30',
+  dateText: 'December 28, 2026',
+  venueName: 'The Glasshouse Gardens',
+  venueAddr: 'Chhatarpur Farms, New Delhi',
+  wa: '919999999999'
+};
+const p = getParams();
+if (p.bride) CONFIG.bride = p.bride;
+if (p.groom) CONFIG.groom = p.groom;
+if (p.date) CONFIG.dateISO = p.date;
+if (p.venue) CONFIG.venueName = p.venue;
+if (p.city) CONFIG.venueAddr = p.city;
+if (p.wa) CONFIG.wa = p.wa;
+
+document.getElementById('brideName').textContent = CONFIG.bride;
+document.getElementById('groomName').textContent = CONFIG.groom;
+document.getElementById('heroDate').innerHTML = CONFIG.dateText + '<br>' + CONFIG.venueName;
+document.getElementById('venueName').textContent = CONFIG.venueName;
+document.getElementById('venueAddr').textContent = CONFIG.venueAddr;
+document.getElementById('dayDateSub').textContent = CONFIG.dateText;
+document.getElementById('mapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(CONFIG.venueName + ' ' + CONFIG.venueAddr);
+
+document.getElementById('envOverlay').addEventListener('click', () => {
+  document.getElementById('envOverlay').classList.add('opened');
+  AmbientMusic.start();
+});
+document.getElementById('musicBtn').addEventListener('click', () => {
+  const on = AmbientMusic.toggle();
+  document.getElementById('musicBtn').style.opacity = on ? '1' : '0.5';
+});
+document.getElementById('calBtn').addEventListener('click', () => {
+  downloadICS(CONFIG.bride + ' & ' + CONFIG.groom + ' Wedding', CONFIG.dateISO, CONFIG.venueName + ', ' + CONFIG.venueAddr, 'Blush & Sage Botanical Wedding Invitation');
+});
+function tick() {
+  const diff = Math.max(0, new Date(CONFIG.dateISO).getTime() - Date.now());
+  document.getElementById('cdD').textContent = String(Math.floor(diff/86400000)).padStart(2,'0');
+  document.getElementById('cdH').textContent = String(Math.floor((diff%86400000)/3600000)).padStart(2,'0');
+  document.getElementById('cdM').textContent = String(Math.floor((diff%3600000)/60000)).padStart(2,'0');
+  document.getElementById('cdS').textContent = String(Math.floor((diff%60000)/1000)).padStart(2,'0');
+}
+tick(); setInterval(tick, 1000);
+document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const n = document.getElementById('gName').value.trim();
+  const a = document.getElementById('gAttend').value;
+  const m = document.getElementById('gMsg').value.trim();
+  const txt = `Wedding RSVP for ${CONFIG.bride} & ${CONFIG.groom}:%0AName: ${n}%0AStatus: ${a}%0ANote: ${m || 'So excited to celebrate!'}`;
+  showToast('Opening WhatsApp RSVP...');
+  window.open('https://wa.me/' + CONFIG.wa + '?text=' + txt, '_blank');
+});
+</script>
+</body>
+</html>

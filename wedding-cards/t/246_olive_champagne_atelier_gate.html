@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Olive & Champagne Atelier Gate — Interactive Wedding Invitation</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--pri:#4b5333;--acc:#b5944c;--bg:#f8f5ec;--ink:#2d241b}
+body{background:#111;color:var(--ink);font-family:'Cormorant Garamond',serif;display:flex;justify-content:center;min-height:100vh}
+.shell{width:100%;max-width:440px;min-height:100vh;background:var(--bg);position:relative;overflow-x:hidden;box-shadow:0 20px 70px rgba(0,0,0,.7)}
+.gate{position:fixed;inset:0;max-width:440px;margin:0 auto;z-index:60;overflow:hidden;cursor:pointer}
+.gate.opened{pointer-events:none}
+.door{position:absolute;top:0;bottom:0;width:50%;background-image:url('../s/olive-champagne-atelier-gate-cover.webp');background-size:200% 100%;transition:transform 1.2s cubic-bezier(.77,0,.175,1),opacity .8s ease .7s}
+.dl{left:0;background-position:left center}.dr{right:0;background-position:right center}
+.gate.opened .dl{transform:translateX(-105%);opacity:0}.gate.opened .dr{transform:translateX(105%);opacity:0}
+.seal{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);z-index:5;width:108px;height:108px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ebd08c,var(--acc) 65%,#6d4d16 100%);border:3px solid rgba(255,246,220,.7);box-shadow:0 12px 30px rgba(0,0,0,.55);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#fffdf6;text-align:center;transition:all .45s ease}
+.seal b{font-size:15px}.seal span{font:600 9px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;opacity:.92}
+.gate.opened .seal{transform:translate(-50%,-50%) scale(1.25);opacity:0}
+.hero{min-height:100vh;position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:90px 44px 80px;text-align:center}
+.bg-layer{position:absolute;inset:0;background:url('../s/olive-champagne-atelier-gate.webp') center/cover no-repeat;z-index:0}
+.hi{position:relative;z-index:2}
+.kicker{font:500 11px Montserrat,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--acc);margin-bottom:12px}
+.script{font-family:'Great Vibes',cursive;font-size:52px;color:var(--pri);line-height:1.1}
+.par{font-size:14px;color:#5e503f;font-style:italic;margin:5px 0 12px}
+.amp{font-family:'Great Vibes',cursive;font-size:34px;color:var(--acc)}
+.cue{margin-top:22px;font:500 10px Montserrat,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--pri);opacity:.78}
+.sec{padding:38px 24px;text-align:center;background:var(--bg);border-top:1px solid rgba(180,145,70,.28);border-left:8px solid var(--pri);border-right:8px solid var(--pri)}
+.sh{font-family:'Great Vibes',cursive;font-size:39px;color:var(--pri);margin-bottom:10px}
+.sp{font-size:15px;color:#524435;max-width:300px;margin:0 auto 14px;line-height:1.55}
+.sw{position:relative;width:210px;height:190px;margin:12px auto 14px;user-select:none;touch-action:none}
+.su,.sc{position:absolute;inset:0;clip-path:path('M105 178 C105 178 16 122 16 62 C16 30 42 12 69 12 C86 12 98 22 105 33 C112 22 124 12 141 12 C168 12 194 30 194 62 C194 122 105 178 105 178 Z')}
+.su{display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(circle,#fffdf8,#efe2c8);padding:16px}
+.su b{font-size:18px;color:var(--pri)}.su small{font:500 11px Montserrat,sans-serif;color:#665745;margin-top:3px}
+.sc{width:210px;height:190px;cursor:grab}
+.hint{font:500 11px Montserrat,sans-serif;color:var(--acc);margin-bottom:12px}
+.btn{display:inline-block;padding:11px 22px;border-radius:999px;background:var(--pri);color:#fffaf0;font:600 11px Montserrat,sans-serif;letter-spacing:2px;text-transform:uppercase;border:1px solid var(--acc);text-decoration:none;cursor:pointer;margin:4px}
+.cd{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:320px;margin:0 auto}
+.cd div{background:#fffdf9;border:1px solid rgba(180,145,70,.35);border-radius:10px;padding:11px 4px}
+.cd b{display:block;font-size:23px;color:var(--pri)}.cd span{font:500 9px Montserrat,sans-serif;text-transform:uppercase;color:#7a6750}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:14px}
+.tile{background:#fffdf9;border:1px solid rgba(180,145,70,.3);border-radius:12px;padding:12px 10px}
+.tile h4{font-size:15px;color:var(--pri);margin-bottom:3px}.tile p{font:400 11px Montserrat,sans-serif;color:#625342}
+.rsvp{display:flex;flex-direction:column;gap:10px;max-width:320px;margin:0 auto}
+.rsvp input,.rsvp select,.rsvp textarea{padding:11px 13px;border-radius:10px;border:1px solid rgba(0,0,0,.18);background:#fff;font:400 13px Montserrat,sans-serif}
+.fab{position:fixed;top:14px;right:14px;z-index:70;width:38px;height:38px;border-radius:50%;border:1px solid var(--acc);background:var(--pri);color:#f4d996;font-size:16px;cursor:pointer}
+.foot{padding:20px;text-align:center;font:400 11px Montserrat,sans-serif;color:#e4d4b0;background:var(--pri)}
+</style></head><body>
+<button class="fab" id="musicBtn">&#9835;</button>
+<div class="shell">
+  <div class="gate" id="gate"><div class="door dl"></div><div class="door dr"></div><div class="seal"><b>Tap to Open</b><span>Royal Invite</span></div></div>
+  <section class="hero"><div class="bg-layer"></div><div class="hi">
+    <div class="kicker">We're Getting Married</div>
+    <div class="script" id="gName">Karan</div>
+    <div class="par">With Blessings of Parents &amp; Elders</div>
+    <div class="amp">&amp;</div>
+    <div class="script" id="bName">Sanya</div>
+    <div class="cue">&#8595; Scroll to Explore &#8595;</div>
+  </div></section>
+  <section class="sec"><div class="sh">Scratch to Reveal</div><p class="sp">Rub the velvet heart below to reveal our wedding date!</p>
+    <div class="sw"><div class="su"><small>You're Invited!</small><b id="rDate">Jan 31, 2027</b><small>Sunday • 6:30 PM</small></div><canvas class="sc" id="sCvs" width="210" height="190"></canvas></div>
+    <div class="hint" id="sHint">Rub with finger or mouse to reveal</div>
+    <button class="btn" id="calBtn">Save the Date</button>
+  </section>
+  <section class="sec"><div class="sh">Counting Down</div>
+    <div class="cd"><div><b id="d">00</b><span>Days</span></div><div><b id="h">00</b><span>Hours</span></div><div><b id="m">00</b><span>Mins</span></div><div><b id="s">00</b><span>Secs</span></div></div>
+  </section>
+  <section class="sec"><div class="sh">Venue &amp; Details</div><p class="sp" id="vLbl">Banyan Tree Lawn, Goa</p>
+    <a class="btn" id="mapBtn" target="_blank" rel="noopener">Open in Maps</a>
+    <div class="grid2"><div class="tile"><h4>Menu</h4><p>Royal Indian &amp; Continental</p></div><div class="tile"><h4>Dress Code</h4><p>Regal Ethnic &amp; Jewel Tones</p></div><div class="tile"><h4>Pre-Wedding</h4><p>Mehendi, Haldi &amp; Sangeet</p></div><div class="tile"><h4>Hospitality</h4><p>Valet &amp; Guest Concierge</p></div></div>
+  </section>
+  <section class="sec"><div class="sh">RSVP</div>
+    <form class="rsvp" id="rsvpForm"><input id="gn" placeholder="Your Full Name *" required><select id="ga"><option>Will Attend with Family</option><option>Will Attend Solo</option><option>Sending Best Wishes</option></select><textarea id="gm" rows="3" placeholder="Write your wishes..."></textarea><button type="submit" class="btn">Send RSVP on WhatsApp</button></form>
+  </section>
+  <footer class="foot">Crafted by Sarfaraz Tech Solutions</footer>
+</div>
+<script>
+function getParams() {
+  const u = new URLSearchParams(window.location.search);
+  const o = window.__STS_OVERRIDE__ || {};
+  return {
+    groom: o.groom || u.get('groom') || '',
+    bride: o.bride || u.get('bride') || '',
+    date: o.date || u.get('date') || '',
+    venue: o.venue || u.get('venue') || '',
+    city: o.city || u.get('city') || '',
+    wa: o.wa || u.get('wa') || ''
+  };
+}
+function showToast(msg) {
+  let t = document.getElementById('stsToast');
+  if (!t) {
+    t = document.createElement('div');
+    t.id = 'stsToast';
+    t.style.cssText = 'position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#111827;color:#fff;padding:10px 18px;border-radius:999px;font:500 12px Inter,sans-serif;z-index:9999;opacity:0;transition:opacity .25s;pointer-events:none;white-space:nowrap;box-shadow:0 10px 28px rgba(0,0,0,.35);';
+    document.body.appendChild(t);
+  }
+  t.textContent = msg; t.style.opacity = '1';
+  clearTimeout(window._tt); window._tt = setTimeout(() => t.style.opacity = '0', 2800);
+}
+function downloadICS(title, dateISO, venue) {
+  const start = new Date(dateISO);
+  if (isNaN(start.getTime())) { showToast('Calendar invite ready!'); return; }
+  const pad = n => String(n).padStart(2, '0');
+  const fmt = d => d.getUTCFullYear()+pad(d.getUTCMonth()+1)+pad(d.getUTCDate())+'T'+pad(d.getUTCHours())+pad(d.getUTCMinutes())+'00Z';
+  const end = new Date(start.getTime() + 4*3600*1000);
+  const ics = ['BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT','DTSTART:'+fmt(start),'DTEND:'+fmt(end),'SUMMARY:'+title,'LOCATION:'+venue,'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([ics], {type:'text/calendar'}));
+  a.download = 'wedding-invite.ics';
+  document.body.appendChild(a); a.click(); a.remove();
+  showToast('Calendar invite downloaded!');
+}
+const AmbientMusic = (() => {
+  let ctx = null, playing = false, timer = null, idx = 0;
+  const notes = [261.63, 329.63, 392.00, 493.88, 523.25, 392.00, 329.63, 293.66];
+  function tone() {
+    if (!playing || !ctx) return;
+    const now = ctx.currentTime, osc = ctx.createOscillator(), g = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.setValueAtTime(notes[idx++ % notes.length], now);
+    g.gain.setValueAtTime(0.0001, now); g.gain.exponentialRampToValueAtTime(0.04, now+0.4); g.gain.exponentialRampToValueAtTime(0.0001, now+2.3);
+    osc.connect(g); g.connect(ctx.destination); osc.start(now); osc.stop(now+2.4);
+  }
+  return {
+    start() { try { if (!ctx) ctx = new (window.AudioContext||window.webkitAudioContext)(); if (ctx.state==='suspended') ctx.resume(); if (playing) return; playing=true; tone(); timer=setInterval(tone,1700); } catch(e){} },
+    stop() { playing=false; clearInterval(timer); },
+    toggle() { if (playing) { this.stop(); return false; } this.start(); return true; }
+  };
+})();
+
+const C={groom:"Karan",bride:"Sanya",dateISO:'2027-01-20T19:30:00+05:30',dateShort:"Jan 31, 2027",venue:"Banyan Tree Lawn, Goa",wa:'919999999999'};
+const p=getParams(); if(p.groom)C.groom=p.groom; if(p.bride)C.bride=p.bride; if(p.venue)C.venue=p.venue+(p.city?', '+p.city:''); if(p.wa)C.wa=p.wa;if(p.date){C.dateISO=p.date;try{const _d=new Date(p.date);if(!isNaN(_d)){C.dateShort=_d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Kolkata'});C.dateText=_d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'Asia/Kolkata'})}}catch(e){}}/*#PD#*/
+document.getElementById('gName').textContent=C.groom; document.getElementById('bName').textContent=C.bride;
+document.getElementById('vLbl').textContent=C.venue; document.getElementById('mapBtn').href='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(C.venue);
+document.getElementById('gate').addEventListener('click',()=>{document.getElementById('gate').classList.add('opened');AmbientMusic.start();});
+document.getElementById('musicBtn').addEventListener('click',()=>{const on=AmbientMusic.toggle();document.getElementById('musicBtn').style.opacity=on?'1':'0.5';});
+document.getElementById('calBtn').addEventListener('click',()=>downloadICS(C.groom+' & '+C.bride+' Wedding',C.dateISO,C.venue));
+(function(){
+  const c=document.getElementById('sCvs'),x=c.getContext('2d');
+  x.fillStyle="#4b5333"; x.fillRect(0,0,210,190);
+  for(let i=0;i<36;i++){x.fillStyle='rgba(235,205,135,.55)';x.beginPath();x.arc(Math.random()*210,Math.random()*190,1+Math.random()*2,0,Math.PI*2);x.fill();}
+  x.fillStyle='#f6dea0';x.font='600 12px Montserrat,sans-serif';x.textAlign='center';x.fillText('SCRATCH HERE',105,98);
+  let dr=false,dn=false;
+  function pos(e){const r=c.getBoundingClientRect(),t=e.touches?e.touches[0]:e;return{x:(t.clientX-r.left)*(c.width/r.width),y:(t.clientY-r.top)*(c.height/r.height)};}
+  function rub(e){if(!dr||dn)return;e.preventDefault();const q=pos(e);x.globalCompositeOperation='destination-out';x.beginPath();x.arc(q.x,q.y,21,0,Math.PI*2);x.fill();const dd=x.getImageData(0,0,210,190).data;let cl=0;for(let i=3;i<dd.length;i+=16)if(dd[i]===0)cl++;if(cl/(dd.length/16)>0.4){dn=true;x.clearRect(0,0,210,190);document.getElementById('sHint').textContent='Our Forever Begins!';showToast('Date Revealed: '+C.dateShort);}}
+  c.addEventListener('mousedown',e=>{dr=true;rub(e);});window.addEventListener('mouseup',()=>dr=false);c.addEventListener('mousemove',rub);
+  c.addEventListener('touchstart',e=>{dr=true;rub(e);},{passive:false});c.addEventListener('touchend',()=>dr=false);c.addEventListener('touchmove',rub,{passive:false});
+})();
+function tick(){const df=Math.max(0,new Date(C.dateISO)-Date.now());document.getElementById('d').textContent=String(Math.floor(df/864e5)).padStart(2,'0');document.getElementById('h').textContent=String(Math.floor(df%864e5/36e5)).padStart(2,'0');document.getElementById('m').textContent=String(Math.floor(df%36e5/6e4)).padStart(2,'0');document.getElementById('s').textContent=String(Math.floor(df%6e4/1e3)).padStart(2,'0');}
+tick();setInterval(tick,1000);
+document.getElementById('rsvpForm').addEventListener('submit',e=>{e.preventDefault();const t=`RSVP for ${C.groom} & ${C.bride}:%0AName: ${document.getElementById('gn').value}%0AStatus: ${document.getElementById('ga').value}%0AWishes: ${document.getElementById('gm').value||'Congratulations!'}`;showToast('Opening WhatsApp RSVP...');window.open('https://wa.me/'+C.wa+'?text='+t,'_blank');});
+</script></body></html>
