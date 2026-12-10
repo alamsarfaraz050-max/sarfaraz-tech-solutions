@@ -241,6 +241,12 @@
     .side { padding:8px 10px; gap:4px; } .s-brand { padding-right:2px; } .s-brand svg { width:30px !important; height:30px !important; }
     .nav button { padding:8px 9px; gap:6px; font-size:.86rem; } .nav button svg { display:none; } .nav button { font-size:.8rem; } .nav .cnt { display:none; } .s-foot button { padding:8px; }
   }
+  #lgTabs button{border:0;background:none;padding:10px 16px;font-weight:800;color:#5b6a8a;cursor:pointer;border-bottom:3px solid transparent;font-size:.95rem}#lgTabs button.on{color:#0d1b3d;border-bottom-color:#2f6bff}
+  #ledgerView .oh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}#ledgerView .oh h3{margin:0;font-size:1.1rem;color:#0d1b3d}#ledgerView .oh .sp{flex:1}#ledgerView .sum{font-size:.88rem;color:#4b5a7a;margin-bottom:12px}
+  #ledgerView .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}#ledgerView .pp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f7f9ff}#ledgerView .pp b{display:block;font-size:1.4rem;color:#0d1b3d}#ledgerView .pp span{font-size:.78rem;color:#5b6a8a}#ledgerView .pp.hot{background:#fff4dc;border-color:#f0c45a}
+  #ledgerView .ord{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}#ledgerView .ord .bd{flex:1;min-width:0}#ledgerView .ord b.n{font-size:1rem;color:#0d1b3d}#ledgerView .ord .s{font-size:.82rem;color:#5b6a8a;margin-top:2px;word-break:break-word}
+  #ledgerView .ch{white-space:nowrap;display:inline-block;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:800;margin:6px 6px 0 0}#ledgerView .ch-r{background:#fde2e2;color:#b3261e}#ledgerView .ch-a{background:#fff0c9;color:#8a5a00}#ledgerView .ch-g{background:#d9f5e1;color:#14703a}#ledgerView .ch-b{background:#dbe8ff;color:#1c4fb0}#ledgerView .ch-n{background:#e9ecf3;color:#52607f}
+  #ledgerView .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#ledgerView .ob{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.85rem;color:#0d1b3d}#ledgerView .ob.pri{background:#0d1b3d;color:#fff;border-color:#0d1b3d}#ledgerView .ob.wa{background:#25d366;color:#fff;border-color:#25d366}#ledgerView .empty2{padding:26px;text-align:center;color:#5b6a8a}
 </style>
 <style id="cleanReq">
 #insights{display:none!important}
@@ -292,6 +298,7 @@
       <button type="button" id="tabChats"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="lbl">Chats</span><span class="cnt" id="cntChat">0</span></button>
       <button type="button" id="tabQa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="lbl">Q &amp; A Log</span><span class="cnt" id="cntQa">0</span></button>
       <button type="button" id="tabCards"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg><span class="lbl">Wedding Cards</span></button>
+      <button type="button" id="tabLedger"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg><span class="lbl">Ledger</span></button>
     </nav>
     <div class="s-foot">
       <button type="button" id="refreshBtn"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 11-2.1-9.4L23 10"/></svg><span>Refresh</span></button>
@@ -334,6 +341,7 @@
     </section>
 
     <section class="card hide" id="cardsView" style="padding:0;overflow:hidden"><div id="wcTabs"><button type="button" data-t="orders" class="on">Orders</button><button type="button" data-t="designs">Designs</button><button type="button" data-t="prices">Prices</button></div><div id="ordPanel"></div><div id="desPanel" class="hide"></div><div id="prPanel" class="hide"></div><div id="mkWrap" class="hide"><div id="cardsBar" class="hide"></div><iframe id="cardsFrame" title="Card Maker" src="about:blank" style="width:100%;height:calc(100vh - 200px);min-height:680px;border:0;display:block;background:#f4efe4"></iframe></div></section>
+    <section class="card hide" id="ledgerView" style="padding:0;overflow:hidden"><div id="lgTabs" style="display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><button type="button" data-t="Deliveries" class="on">Delivered cards</button><button type="button" data-t="Payments">Payments</button><button type="button" data-t="Projects">Projects</button><button type="button" data-t="Backup">Backup</button></div><div id="lgP" style="padding:16px"></div></section>
     <section class="card hide" id="qaView">
       <div class="toolbar">
         <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="qaQ" placeholder="Search questions or answers" aria-label="Search questions and answers" /></div>
@@ -432,9 +440,10 @@
   function heading() {
     if (tab === "leads") { $("pageTitle").textContent = "Requests"; $("pageSub").textContent = leads.length + " total \u00b7 " + count("New") + " new \u00b7 " + leads.filter(isDue).length + " follow-ups due"; }
     else if (tab === "cards") { $("pageTitle").textContent = "Wedding Cards"; $("pageSub").textContent = "Order \u2192 payment received \u2192 make card \u2192 send link"; }
+    else if (tab === "ledger") { $("pageTitle").textContent = "Ledger"; $("pageSub").textContent = "Delivered cards \u00b7 payments \u00b7 projects \u00b7 backup"; }
     else if (tab === "qa") { $("pageTitle").textContent = "Questions & Answers"; $("pageSub").textContent = chats.length + " questions asked on the website, with the automatic reply given"; }
     else { $("pageTitle").textContent = "Website chats"; $("pageSub").textContent = sessions().length + " conversations from the chat assistant"; }
-    $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards");
+    $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards" || tab === "ledger");
   }
   var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 }, PAGE = 25, shown = 25, fRecv = "", fFu = "", cFrom = "", cTo = "", sortBy = "new";
   var IC_WA = '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1121 11.5z"/></svg>';
@@ -680,9 +689,9 @@
   /* ---- tabs, csv ---- */
   var cardsLoaded = false, frameReady = false, pendingOrder = "";
   function setTab(t) {
-    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards");
+    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards"); $("ledgerView").classList.toggle("hide", t !== "ledger"); $("tabLedger").classList.toggle("on", t === "ledger");
     $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); $("tabCards").classList.toggle("on", t === "cards"); renderTiles(); heading();
-    $("tiles").classList.toggle("hide", t === "cards"); $("insights").classList.add("hide");
+    $("tiles").classList.toggle("hide", t === "cards" || t === "ledger"); $("insights").classList.add("hide");
     if (t === "cards") showMk(mkOpen);
   }
   $("tabCards").addEventListener("click", function () { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); });
@@ -868,12 +877,12 @@
     if (t.id === "oBlank") { window._cardLead = null; pendingOrder = ""; mkOpen = true; setTab("cards"); updateBar(); return; }
     var row = t.closest(".ord"), a = t.getAttribute("data-a"); if (!row || !a) return;
     var l = allLeads.filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!l) return; var w = wedInfo(l), s = ordState(l);
-    if (a === "paid") { var amt = ordPrice(l, w); l.notes = (l.notes ? l.notes + "\n" : "") + "PAID Rs " + amt + " " + today(); l.status = "Won"; l.amount = String(amt); saveLead(l, "Marked paid"); return; }
+    if (a === "paid") { window.STSL.askPayment(l, w); return; }
     if (a === "make") { window._cardLead = l; window.openInCards(l.details); return; }
     if (a === "send") {
       var ph = digits(l.phone), msg = "Hello " + l.name + ", your digital wedding card is ready \ud83d\udc8d\n" + s.url + "\n\nPlease tap the link and check the names, date, venue and functions. Tell me if anything needs a change.";
       if (/^\d{10}$/.test(ph)) window.open("https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg), "_blank"); else { try { navigator.clipboard.writeText(msg); } catch (x) {} toast("No valid number. Message copied."); }
-      l.notes = (l.notes ? l.notes + "\n" : "") + "SENT " + today(); saveLead(l, "Marked as sent"); return;
+      l.notes = (l.notes ? l.notes + "\n" : "") + "SENT " + today(); saveLead(l, "Marked as sent"); window.STSL.logDelivery(l); return;
     }
   });
   var fT_ = $("fToggle"); if (fT_) fT_.addEventListener("click", function () { var b = document.querySelector("#leadsView .fbar"); b.classList.toggle("open"); fT_.textContent = b.classList.contains("open") ? "Hide filters" : "Filters"; });
@@ -939,6 +948,144 @@
     if (rcDlg.showModal) { if (!rcDlg.open) rcDlg.showModal(); } else rcDlg.setAttribute("open", "");
     setTimeout(rcRefresh, 80);
   }
+
+  /* ================= v60 Ledger: Delivered cards, Payments, Projects, Backup ================= */
+  var LG = { Deliveries: null, Payments: null, Projects: null }, lgT = "Deliveries", lgF = { q: "", from: "", to: "", x: "" };
+  var STAGES = ["Demo shared", "Quoted", "Advance received", "In progress", "Delivered", "Support / AMC", "Lost"];
+  var SERVS = ["School / Coaching panel", "Hospital / Clinic (HMS)", "Company ERP & Accounts", "POS / Retail billing", "Android app (APK)", "Website", "Other"];
+  var METHODS = ["UPI", "Cash", "Bank transfer", "Pay on delivery", "Other"];
+  function inr0(n) { return "₹" + Math.round(+n || 0).toLocaleString("en-IN"); }
+  function num0(v) { return parseFloat(String(v || "").replace(/[^0-9.]/g, "")) || 0; }
+  function csvDl(name, cols, rows) {
+    function c(v) { v = String(v == null ? "" : v).replace(/"/g, '""'); if (/^[=+\-@]/.test(v)) v = "'" + v; return '"' + v + '"'; }
+    var o = [cols.map(c).join(",")]; rows.forEach(function (r) { o.push(cols.map(function (k) { return c(r[k]); }).join(",")); });
+    var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + o.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = name + "-" + today() + ".csv"; document.body.appendChild(a); a.click(); a.remove();
+  }
+  function lgLoad(name, force) {
+    if (LG[name] && !force) { lgRender(); return Promise.resolve(); }
+    $("lgP").innerHTML = '<div class="empty2">Loading...</div>';
+    return call({ action: "ledgerList", sheet: name }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); LG[name] = j.rows || []; lgRender(); }).catch(function (e) { $("lgP").innerHTML = '<div class="empty2">Could not load: ' + esc(e.message || "error") + ' <br><br>Deploy the latest Code.gs (New version) and refresh.</div>'; });
+  }
+  function lgSave(name, rec) { return call({ action: "ledgerSave", sheet: name, rec: rec }).then(function (j) { if (!j.ok) throw new Error(j.error || "Not saved"); var a = LG[name] || (LG[name] = []), i = -1; a.forEach(function (r, k) { if (r.ID === j.row.ID) i = k; }); if (i >= 0) a[i] = j.row; else a.unshift(j.row); return j.row; }); }
+  /* generic modal form */
+  function lgForm(title, fields, vals, onSave) {
+    var d = document.getElementById("lgDlg"); if (d) d.remove();
+    d = document.createElement("dialog"); d.id = "lgDlg"; d.style.cssText = "border:0;border-radius:16px;padding:0;max-width:520px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)";
+    var h = '<form method="dialog" style="padding:18px"><h2 style="margin:0 0 12px;font-size:1.15rem;color:#0d1b3d">' + esc(title) + '</h2><div style="display:grid;gap:10px">';
+    fields.forEach(function (f) {
+      var v = vals && vals[f.k] != null ? vals[f.k] : (f.def || ""), id = "lgf_" + f.k.replace(/\W/g, "_");
+      h += '<label style="font-size:.8rem;font-weight:700;color:#4b5a7a">' + esc(f.l) + (f.req ? " *" : "") + '<br>';
+      if (f.t === "select") h += '<select id="' + id + '" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem">' + f.o.map(function (o) { return '<option' + (o === v ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select>';
+      else if (f.t === "area") h += '<textarea id="' + id + '" rows="3" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem">' + esc(v) + '</textarea>';
+      else h += '<input id="' + id + '" type="' + (f.t || "text") + '" value="' + esc(v) + '" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem"' + (f.t === "number" ? ' inputmode="decimal"' : "") + '>';
+      h += '</label>';
+    });
+    h += '</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button value="cancel" class="ob" style="border:1px solid #cfd8ea;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="lgOk" class="ob pri" style="border:0;background:#0d1b3d;color:#fff;border-radius:99px;padding:9px 20px;font-weight:700;cursor:pointer">Save</button></div></form>';
+    d.innerHTML = h; document.body.appendChild(d); d.showModal();
+    d.querySelector("#lgOk").onclick = function () {
+      var o = {}, bad = ""; fields.forEach(function (f) { var v = d.querySelector("#lgf_" + f.k.replace(/\W/g, "_")).value.trim(); if (f.req && !v) bad = f.l; o[f.k] = v; });
+      if (bad) { toast(bad + " is required"); return; }
+      d.querySelector("#lgOk").disabled = true; Promise.resolve(onSave(o)).then(function () { d.close(); d.remove(); }).catch(function (e) { d.querySelector("#lgOk").disabled = false; toast("Not saved: " + (e.message || "try again")); });
+    };
+  }
+  function inRange(dt, f, t) { dt = String(dt || "").slice(0, 10); if (f && dt < f) return false; if (t && dt > t) return false; return true; }
+  function lgBar(extraHtml, countTxt) {
+    return '<div class="oh" style="gap:8px"><input id="lgQ" type="search" placeholder="Search name, phone, ID, link, UTR..." value="' + esc(lgF.q) + '" style="flex:1;min-width:180px;padding:9px 12px;border:1px solid #cfd8ea;border-radius:10px"><label style="font-size:.75rem;font-weight:700;color:#5b6a8a">From <input id="lgFrom" type="date" value="' + lgF.from + '" style="padding:7px;border:1px solid #cfd8ea;border-radius:8px"></label><label style="font-size:.75rem;font-weight:700;color:#5b6a8a">To <input id="lgTo" type="date" value="' + lgF.to + '" style="padding:7px;border:1px solid #cfd8ea;border-radius:8px"></label>' + extraHtml + '</div><div class="sum" id="lgCnt">' + countTxt + '</div>';
+  }
+  function lgRows() {
+    var rows = LG[lgT] || [], q = lgF.q.toLowerCase();
+    return rows.filter(function (r) {
+      var dt = r["Delivered On"] || r.Date || r.Created;
+      if (!inRange(dt, lgF.from, lgF.to)) return false;
+      if (lgF.x) { if (lgT === "Payments" && r.Method !== lgF.x) return false; if (lgT === "Projects" && r.Stage !== lgF.x) return false; if (lgT === "Deliveries" && r.Payment !== lgF.x) return false; }
+      return !q || Object.keys(r).some(function (k) { return String(r[k]).toLowerCase().indexOf(q) > -1; });
+    });
+  }
+  function lgRender() {
+    var P = $("lgP"); if (!P) return; var rows = lgRows(), h = "";
+    [].forEach.call($("lgTabs").children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === lgT); });
+    if (lgT === "Backup") {
+      P.innerHTML = '<div style="padding:6px 2px"><h3 style="margin:0 0 6px;color:#0d1b3d">Backup</h3><p class="sum">Downloads one file with every request, chat, payment, delivery, project, design setting and price. Do this once a week and keep it in Google Drive / email.</p><button class="ob pri" id="lgBk" type="button">Download full backup (.json)</button> <button class="ob" id="lgBkC" type="button">Download requests as CSV</button></div>'; return;
+    }
+    if (lgT === "Deliveries") {
+      var paid = rows.filter(function (r) { return r.Payment === "Paid"; }).length, sum = rows.reduce(function (a, r) { return a + num0(r.Amount); }, 0);
+      h = '<div class="oh"><h3>Delivered cards</h3><span class="sp"></span><button class="ob" id="lgImp" type="button">Import old delivered orders</button><button class="ob" id="lgCsv" type="button">Export CSV</button><button class="ob pri" id="lgAdd" type="button">+ Add delivery</button></div>' +
+        lgBar('<select id="lgX" style="padding:8px;border:1px solid #cfd8ea;border-radius:8px"><option value="">All payments</option><option' + (lgF.x === "Paid" ? " selected" : "") + '>Paid</option><option' + (lgF.x === "COD pending" ? " selected" : "") + '>COD pending</option></select>', rows.length + " delivered · " + paid + " paid · " + inr0(sum) + " total");
+      rows.forEach(function (r) {
+        var ph = digits(r.Phone), ok = /^\d{10}$/.test(ph);
+        h += '<div class="ord" data-id="' + esc(r.ID) + '"><div class="bd"><b class="n">' + esc(r.Title || r.Client) + '</b><div class="s">' + esc(r.Design) + (r["Event Date"] ? " · Event " + esc(r["Event Date"]) : "") + '</div><div class="s">Client: <b>' + esc(r.Client) + '</b> · ' + esc(r.Phone) + ' · ' + esc(r["Request ID"] || r.ID) + ' · Delivered ' + esc(r["Delivered On"]) + '</div>' + (r.Note ? '<div class="s">Note: ' + esc(r.Note) + '</div>' : "") + '<div><span class="ch ' + (r.Payment === "Paid" ? "ch-g" : "ch-a") + '">' + esc(r.Payment || "-") + ' ' + inr0(r.Amount) + '</span></div><div class="acts">' +
+          (r.Link ? '<a class="ob" target="_blank" rel="noopener" href="' + esc(r.Link) + '" style="text-decoration:none">Open card</a>' : "") + (ok && r.Link ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + r.Client + ", your digital invitation:\n" + r.Link) + '" style="text-decoration:none">Send again</a>' : "") +
+          '<button class="ob" data-lg="edit" type="button">Edit</button><button class="ob" data-lg="del" type="button">Delete</button></div></div></div>';
+      });
+    } else if (lgT === "Payments") {
+      var tod = today(), mon = tod.slice(0, 7), A = LG.Payments || [], s = function (f) { return A.filter(f).reduce(function (a, r) { return a + num0(r.Amount); }, 0); };
+      h = '<div class="oh"><h3>Payments received</h3><span class="sp"></span><button class="ob" id="lgCsv" type="button">Export CSV</button><button class="ob pri" id="lgAdd" type="button">+ Add payment</button></div>' +
+        '<div class="pipe"><div class="pp"><b>' + inr0(s(function (r) { return r.Date === tod; })) + '</b><span>Today</span></div><div class="pp"><b>' + inr0(s(function (r) { return String(r.Date).slice(0, 7) === mon; })) + '</b><span>This month</span></div><div class="pp"><b>' + inr0(s(function () { return true; })) + '</b><span>All time</span></div><div class="pp"><b>' + inr0(rows.reduce(function (a, r) { return a + num0(r.Amount); }, 0)) + '</b><span>In current filter</span></div></div>' +
+        lgBar('<select id="lgX" style="padding:8px;border:1px solid #cfd8ea;border-radius:8px"><option value="">All methods</option>' + METHODS.map(function (m) { return '<option' + (lgF.x === m ? " selected" : "") + '>' + m + '</option>'; }).join("") + '</select>', rows.length + " payments");
+      rows.forEach(function (r) {
+        h += '<div class="ord" data-id="' + esc(r.ID) + '"><div class="bd"><b class="n">' + inr0(r.Amount) + ' · ' + esc(r.Client) + '</b><div class="s">' + esc(r.Item) + ' · ' + esc(r.Method) + (r["UTR / Ref"] ? " · UTR " + esc(r["UTR / Ref"]) : "") + '</div><div class="s">' + esc(r.Date) + ' · ' + esc(r.Phone) + ' · ' + esc(r["Request ID"] || r.ID) + (r.Note ? " · " + esc(r.Note) : "") + '</div><div class="acts"><button class="ob" data-lg="edit" type="button">Edit</button><button class="ob" data-lg="del" type="button">Delete</button></div></div></div>';
+      });
+    } else {
+      var due = rows.filter(function (r) { return r["Next Follow-up"] && r["Next Follow-up"] <= today() && r.Stage !== "Delivered" && r.Stage !== "Lost"; }).length;
+      var bal = rows.reduce(function (a, r) { return a + Math.max(0, num0(r.Quote) - num0(r.Received)); }, 0);
+      h = '<div class="oh"><h3>Projects (school, HMS, ERP, POS, app, website)</h3><span class="sp"></span><button class="ob" id="lgCsv" type="button">Export CSV</button><button class="ob pri" id="lgAdd" type="button">+ New project</button></div>' +
+        '<div class="pipe"><div class="pp"><b>' + rows.length + '</b><span>Projects</span></div><div class="pp ' + (due ? "hot" : "") + '"><b>' + due + '</b><span>Follow-ups due</span></div><div class="pp"><b>' + inr0(bal) + '</b><span>Balance to collect</span></div></div>' +
+        lgBar('<select id="lgX" style="padding:8px;border:1px solid #cfd8ea;border-radius:8px"><option value="">All stages</option>' + STAGES.map(function (m) { return '<option' + (lgF.x === m ? " selected" : "") + '>' + m + '</option>'; }).join("") + '</select>', rows.length + " projects");
+      rows.forEach(function (r) {
+        var ph = digits(r.Phone), ok = /^\d{10}$/.test(ph), b = Math.max(0, num0(r.Quote) - num0(r.Received)), od = r["Next Follow-up"] && r["Next Follow-up"] <= today() && r.Stage !== "Delivered" && r.Stage !== "Lost";
+        h += '<div class="ord" data-id="' + esc(r.ID) + '"><div class="bd"><b class="n">' + esc(r.Client) + ' · ' + esc(r.Service) + '</b><div class="s">' + esc(r.Phone) + ' · ' + esc(r.ID) + ' · Created ' + esc(r.Created) + '</div><div><span class="ch ' + (r.Stage === "Delivered" ? "ch-g" : r.Stage === "Lost" ? "ch-n" : "ch-b") + '">' + esc(r.Stage) + '</span><span class="ch ch-n">Quote ' + inr0(r.Quote) + '</span><span class="ch ch-g">Received ' + inr0(r.Received) + '</span>' + (b ? '<span class="ch ch-r">Balance ' + inr0(b) + '</span>' : "") + (od ? '<span class="ch ch-a">Follow-up due ' + esc(r["Next Follow-up"]) + '</span>' : (r["Next Follow-up"] ? '<span class="ch ch-n">Follow-up ' + esc(r["Next Follow-up"]) + '</span>' : "")) + '</div>' + (r.Note ? '<div class="s">' + esc(r.Note) + '</div>' : "") + '<div class="acts">' +
+          (r["Demo Link"] ? '<a class="ob" target="_blank" rel="noopener" href="' + esc(r["Demo Link"]) + '" style="text-decoration:none">Demo</a>' : "") + (r["Live Link"] ? '<a class="ob" target="_blank" rel="noopener" href="' + esc(r["Live Link"]) + '" style="text-decoration:none">Live</a>' : "") +
+          (ok ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + r.Client + ", this is Sarfaraz from Sarfaraz Tech Solutions regarding your " + r.Service + " project." + (b ? " Balance pending: Rs " + Math.round(b) + "." : "") + (r["Demo Link"] ? "\nDemo: " + r["Demo Link"] : "")) + '" style="text-decoration:none">WhatsApp</a>' : "") +
+          '<button class="ob" data-lg="edit" type="button">Edit</button><button class="ob" data-lg="del" type="button">Delete</button></div></div></div>';
+      });
+    }
+    if (!rows.length) h += '<div class="empty2">Nothing here yet.</div>';
+    P.innerHTML = h;
+  }
+  function lgFields() {
+    if (lgT === "Payments") return [{ k: "Date", l: "Date", t: "date", def: today(), req: 1 }, { k: "Client", l: "Client name", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Item", l: "For (card / project)" }, { k: "Amount", l: "Amount (₹)", t: "number", req: 1 }, { k: "Method", l: "Method", t: "select", o: METHODS }, { k: "UTR / Ref", l: "UTR / reference no." }, { k: "Request ID", l: "Request ID (optional)" }, { k: "Note", l: "Note", t: "area" }];
+    if (lgT === "Deliveries") return [{ k: "Delivered On", l: "Delivered on", t: "date", def: today(), req: 1 }, { k: "Client", l: "Client name", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Title", l: "Couple / title" }, { k: "Design", l: "Design" }, { k: "Event Date", l: "Event date" }, { k: "Link", l: "Card link" }, { k: "Amount", l: "Amount (₹)", t: "number" }, { k: "Payment", l: "Payment", t: "select", o: ["Paid", "COD pending"] }, { k: "Request ID", l: "Request ID (optional)" }, { k: "Note", l: "Note", t: "area" }];
+    return [{ k: "Client", l: "Client / organisation", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Service", l: "Service", t: "select", o: SERVS }, { k: "Stage", l: "Stage", t: "select", o: STAGES }, { k: "Quote", l: "Quote (₹)", t: "number" }, { k: "Received", l: "Received so far (₹)", t: "number" }, { k: "Next Follow-up", l: "Next follow-up", t: "date" }, { k: "Demo Link", l: "Demo link" }, { k: "Live Link", l: "Live link" }, { k: "Note", l: "Notes", t: "area" }];
+  }
+  function lgOpenForm(rec) {
+    lgForm((rec ? "Edit " : "Add ") + (lgT === "Deliveries" ? "delivery" : lgT === "Payments" ? "payment" : "project"), lgFields(), rec || {}, function (o) { if (rec) o.ID = rec.ID; return lgSave(lgT, o).then(function () { toast("Saved"); lgRender(); }); });
+  }
+  function lgImport() {
+    var have = {}; (LG.Deliveries || []).forEach(function (r) { if (r["Request ID"]) have[r["Request ID"]] = 1; });
+    var todo = allLeads.filter(function (l) { var w = wedInfo(l); return w && ordState(l).sent && !have[l.id]; });
+    if (!todo.length) { toast("Nothing to import. All delivered orders are already in the list."); return; }
+    if (!confirm("Import " + todo.length + " delivered orders into this list?")) return;
+    var i = 0; (function next() { if (i >= todo.length) { toast("Imported " + todo.length); lgRender(); return; } var l = todo[i++]; lgSave("Deliveries", deliveryRec(l)).then(next).catch(function (e) { toast("Stopped: " + e.message); }); })();
+  }
+  function deliveryRec(l) { var w = wedInfo(l), s = ordState(l); return { "Request ID": l.id, Client: l.name, Phone: l.phone, Title: w.couple, Design: wedLabel(w), "Event Date": w.o.date || "", Link: s.url, Amount: String(ordPrice(l, w)), Payment: (s.paid ? "Paid" : "COD pending"), "Delivered On": today() }; }
+  /* record a payment from the Orders screen (asks method + UTR) */
+  function askPayment(l, w, done) {
+    var claimUtr = (String(l.notes || "").match(/UTR\/ref\s+(\S+)/) || [])[1] || "";
+    lgForm("Payment received - " + (w ? w.couple : l.name), [{ k: "Amount", l: "Amount received (₹)", t: "number", def: String(ordPrice(l, w)), req: 1 }, { k: "Method", l: "Method", t: "select", o: METHODS }, { k: "UTR / Ref", l: "UTR / reference no.", def: claimUtr }, { k: "Date", l: "Date", t: "date", def: today(), req: 1 }, { k: "Note", l: "Note", t: "area" }], {}, function (o) {
+      l.notes = (l.notes ? l.notes + "\n" : "") + "PAID Rs " + o.Amount + " " + o.Date + " via " + o.Method + (o["UTR / Ref"] ? " UTR " + o["UTR / Ref"] : ""); l.status = "Won"; l.amount = String(o.Amount);
+      var rec = { Date: o.Date, "Request ID": l.id, Client: l.name, Phone: l.phone, Item: (w ? wedLabel(w) + " - " + w.couple : l.service || ""), Amount: o.Amount, Method: o.Method, "UTR / Ref": o["UTR / Ref"], Note: o.Note };
+      return saveLead(l, "Payment saved").then(function () { return lgSave("Payments", rec).catch(function () { toast("Payment noted on order, but ledger not updated. Deploy latest Code.gs."); }); });
+    });
+  }
+  function logDelivery(l) { try { lgSave("Deliveries", deliveryRec(l)).catch(function () {}); } catch (e) {} }
+  window.STSL = { askPayment: askPayment, logDelivery: logDelivery };
+  $("tabLedger").addEventListener("click", function () { setTab("ledger"); lgLoad(lgT === "Backup" ? "Deliveries" : lgT); });
+  $("lgTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var t = b.getAttribute("data-t"); lgT = t; lgF = { q: "", from: "", to: "", x: "" }; if (t === "Backup") lgRender(); else lgLoad(t); });
+  $("lgP").addEventListener("input", function (e) { var t = e.target; if (t.id === "lgQ") lgF.q = t.value; else if (t.id === "lgFrom") lgF.from = t.value; else if (t.id === "lgTo") lgF.to = t.value; else return; var pos = t.selectionStart; lgRender(); var n = $(t.id); if (n) { n.focus(); try { n.setSelectionRange(pos, pos); } catch (x) {} } });
+  $("lgP").addEventListener("change", function (e) { if (e.target.id === "lgX") { lgF.x = e.target.value; lgRender(); } });
+  $("lgP").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "lgAdd") { lgOpenForm(null); return; }
+    if (t.id === "lgImp") { lgImport(); return; }
+    if (t.id === "lgBkC") { csvDl("STS-requests", ["id", "ts", "name", "phone", "email", "biz", "service", "status", "followup", "amount", "notes", "details"], allLeads); return; }
+    if (t.id === "lgBk") { t.disabled = true; t.textContent = "Preparing..."; call({ action: "backup" }).then(function (j) { if (!j.ok) throw new Error(j.error || "failed"); var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([JSON.stringify(j.data, null, 1)], { type: "application/json" })); a.download = "STS-backup-" + today() + ".json"; document.body.appendChild(a); a.click(); a.remove(); toast("Backup downloaded"); }).catch(function (er) { toast("Backup failed: " + er.message + " (deploy latest Code.gs)"); }).then(function () { t.disabled = false; t.textContent = "Download full backup (.json)"; }); return; }
+    if (t.id === "lgCsv") { var cols = LEDGERS_H[lgT]; csvDl("STS-" + lgT.toLowerCase(), cols, lgRows()); return; }
+    var row = t.closest(".ord"), a = t.getAttribute("data-lg"); if (!row || !a) return;
+    var rec = (LG[lgT] || []).filter(function (r) { return r.ID === row.getAttribute("data-id"); })[0]; if (!rec) return;
+    if (a === "edit") lgOpenForm(rec);
+    if (a === "del") { if (!confirm("Delete this entry permanently?")) return; call({ action: "ledgerDelete", sheet: lgT, id: rec.ID }).then(function (j) { if (!j.ok) throw new Error("not found"); LG[lgT] = LG[lgT].filter(function (r) { return r.ID !== rec.ID; }); lgRender(); toast("Deleted"); }).catch(function (er) { toast("Not deleted: " + er.message); }); }
+  });
+  var LEDGERS_H = { Payments: ["ID", "Date", "Request ID", "Client", "Phone", "Item", "Amount", "Method", "UTR / Ref", "Note"], Deliveries: ["ID", "Delivered On", "Request ID", "Client", "Phone", "Title", "Design", "Event Date", "Link", "Amount", "Payment", "Note"], Projects: ["ID", "Created", "Client", "Phone", "Service", "Stage", "Quote", "Received", "Next Follow-up", "Demo Link", "Live Link", "Note"] };
 
   if (token) { start(); }
   setInterval(function () { if (token && !document.hidden && $("drawerBg").classList.contains("hide")) load(); }, 120000);
