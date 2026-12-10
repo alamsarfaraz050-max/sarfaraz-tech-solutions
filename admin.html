@@ -242,6 +242,7 @@
     .nav button { padding:8px 9px; gap:6px; font-size:.86rem; } .nav button svg { display:none; } .nav button { font-size:.8rem; } .nav .cnt { display:none; } .s-foot button { padding:8px; }
   }
   #lgTabs button{border:0;background:none;padding:10px 16px;font-weight:800;color:#5b6a8a;cursor:pointer;border-bottom:3px solid transparent;font-size:.95rem}#lgTabs button.on{color:#0d1b3d;border-bottom-color:#2f6bff}
+  #wsView .oh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}#wsView .oh h3{margin:0;font-size:1.1rem;color:#0d1b3d}#wsView .oh .sp{flex:1}#wsView .sum{font-size:.88rem;color:#4b5a7a;margin-bottom:12px}#wsView .ord{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}#wsView .ord .bd{flex:1;min-width:0}#wsView .ord b.n{font-size:1rem;color:#0d1b3d}#wsView .ord .s{font-size:.82rem;color:#5b6a8a;margin-top:2px;word-break:break-word}#wsView .ch{display:inline-block;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:800;margin:6px 6px 0 0}#wsView .ch-r{background:#fde2e2;color:#b3261e}#wsView .ch-g{background:#d9f5e1;color:#14703a}#wsView .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#wsView .ob{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.85rem;color:#0d1b3d}#wsView .ob.pri{background:#0d1b3d;color:#fff;border-color:#0d1b3d}#wsView .empty2{padding:26px;text-align:center;color:#5b6a8a}
   #ledgerView .oh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:12px}#ledgerView .oh h3{margin:0;font-size:1.1rem;color:#0d1b3d}#ledgerView .oh .sp{flex:1}#ledgerView .sum{font-size:.88rem;color:#4b5a7a;margin-bottom:12px}
   #ledgerView .pipe{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:14px}#ledgerView .pp{border:1px solid var(--line);border-radius:12px;padding:10px 12px;background:#f7f9ff}#ledgerView .pp b{display:block;font-size:1.4rem;color:#0d1b3d}#ledgerView .pp span{font-size:.78rem;color:#5b6a8a}#ledgerView .pp.hot{background:#fff4dc;border-color:#f0c45a}
   #ledgerView .ord{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}#ledgerView .ord .bd{flex:1;min-width:0}#ledgerView .ord b.n{font-size:1rem;color:#0d1b3d}#ledgerView .ord .s{font-size:.82rem;color:#5b6a8a;margin-top:2px;word-break:break-word}
@@ -299,6 +300,7 @@
       <button type="button" id="tabQa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="lbl">Q &amp; A Log</span><span class="cnt" id="cntQa">0</span></button>
       <button type="button" id="tabCards"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg><span class="lbl">Wedding Cards</span></button>
       <button type="button" id="tabLedger"><svg viewBox="0 0 24 24"><path d="M4 4h16v16H4z"/><path d="M4 9h16M9 4v16"/></svg><span class="lbl">Ledger</span></button>
+      <button type="button" id="tabWs"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="12" rx="2"/><path d="M8 20h8M12 16v4"/></svg><span class="lbl">Client Panels</span></button>
     </nav>
     <div class="s-foot">
       <button type="button" id="refreshBtn"><svg viewBox="0 0 24 24"><path d="M23 4v6h-6"/><path d="M20.5 15a9 9 0 11-2.1-9.4L23 10"/></svg><span>Refresh</span></button>
@@ -342,6 +344,7 @@
 
     <section class="card hide" id="cardsView" style="padding:0;overflow:hidden"><div id="wcTabs"><button type="button" data-t="orders" class="on">Orders</button><button type="button" data-t="designs">Designs</button><button type="button" data-t="prices">Prices</button></div><div id="ordPanel"></div><div id="desPanel" class="hide"></div><div id="prPanel" class="hide"></div><div id="mkWrap" class="hide"><div id="cardsBar" class="hide"></div><iframe id="cardsFrame" title="Card Maker" src="about:blank" style="width:100%;height:calc(100vh - 200px);min-height:680px;border:0;display:block;background:#f4efe4"></iframe></div></section>
     <section class="card hide" id="ledgerView" style="padding:0;overflow:hidden"><div id="lgTabs" style="display:flex;gap:6px;padding:10px 16px 0;border-bottom:1px solid var(--line);flex-wrap:wrap"><button type="button" data-t="Deliveries" class="on">Delivered cards</button><button type="button" data-t="Payments">Payments</button><button type="button" data-t="Projects">Projects</button><button type="button" data-t="Backup">Backup</button></div><div id="lgP" style="padding:16px"></div></section>
+    <section class="card hide" id="wsView" style="padding:16px"><div id="wsP"></div></section>
     <section class="card hide" id="qaView">
       <div class="toolbar">
         <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="qaQ" placeholder="Search questions or answers" aria-label="Search questions and answers" /></div>
@@ -356,7 +359,7 @@
 <div class="toast hide" id="toast" role="status"></div>
 
 <script src="/wedding-cards/prices.js"></script>
-<script src="/wedding-cards/items.js"></script>
+<script src="/wedding-cards/items.js"></script><script src="/wedding-cards/prem-fields.js"></script>
 <script>
 (function () {
   "use strict";
@@ -440,10 +443,11 @@
   function heading() {
     if (tab === "leads") { $("pageTitle").textContent = "Requests"; $("pageSub").textContent = leads.length + " total \u00b7 " + count("New") + " new \u00b7 " + leads.filter(isDue).length + " follow-ups due"; }
     else if (tab === "cards") { $("pageTitle").textContent = "Wedding Cards"; $("pageSub").textContent = "Order \u2192 payment received \u2192 make card \u2192 send link"; }
+    else if (tab === "ws") { $("pageTitle").textContent = "Client Panels"; $("pageSub").textContent = "Create a branded panel with login for a school, clinic or business in minutes"; }
     else if (tab === "ledger") { $("pageTitle").textContent = "Ledger"; $("pageSub").textContent = "Delivered cards \u00b7 payments \u00b7 projects \u00b7 backup"; }
     else if (tab === "qa") { $("pageTitle").textContent = "Questions & Answers"; $("pageSub").textContent = chats.length + " questions asked on the website, with the automatic reply given"; }
     else { $("pageTitle").textContent = "Website chats"; $("pageSub").textContent = sessions().length + " conversations from the chat assistant"; }
-    $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards" || tab === "ledger");
+    $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards" || tab === "ledger" || tab === "ws");
   }
   var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 }, PAGE = 25, shown = 25, fRecv = "", fFu = "", cFrom = "", cTo = "", sortBy = "new";
   var IC_WA = '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1121 11.5z"/></svg>';
@@ -556,7 +560,7 @@
     var dm = (o.design || "").match(/^#?(\d{1,3})\s*(.*)$/);
     return { o: o, n: dm ? (dm[1].length < 2 ? "0" + dm[1] : dm[1]) : "", name: dm ? dm[2] : (o.design || "Not decided"), couple: (o.groom || "?") + " & " + (o.bride || "?") };
   }
-  function wedThumb(w, cls) { return w.n ? '<img ' + (cls ? 'class="' + cls + '" ' : "") + 'src="/wedding-cards/thumbs/' + w.n + '.jpg" alt="Design ' + w.n + '" loading="lazy" onerror="this.style.visibility=\'hidden\'">' : '<span style="width:34px;height:62px;border-radius:6px;border:1px dashed #b9c4dc;display:inline-block;flex:none"></span>'; }
+  function wedThumb(w, cls) { return w.n ? '<img ' + (cls ? 'class="' + cls + '" ' : "") + 'src="/wedding-cards/thumbs/' + w.n + '.webp" alt="Design ' + w.n + '" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'.webp\',\'.jpg\')}else this.style.visibility=\'hidden\'">' : '<span style="width:34px;height:62px;border-radius:6px;border:1px dashed #b9c4dc;display:inline-block;flex:none"></span>'; }
   function wedLabel(w) { return w.n ? "#" + w.n + " " + w.name : "Design not chosen"; }
   function wedBanner(w) {
     return '<div class="wbn">' + wedThumb(w) + '<div><span class="wtag">WEDDING CARD ORDER</span><h3>Design ' + esc(wedLabel(w)) + '</h3><p><b>' + esc(w.couple) + '</b></p><p>' + esc((w.o.date || "") + (w.o.venue ? " · " + w.o.venue : "")) + '</p>' + (w.n ? '<a target="_blank" rel="noopener" href="/wedding-cards/#' + w.n + '">Open this design</a>' : "") + '</div></div>';
@@ -689,9 +693,9 @@
   /* ---- tabs, csv ---- */
   var cardsLoaded = false, frameReady = false, pendingOrder = "";
   function setTab(t) {
-    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards"); $("ledgerView").classList.toggle("hide", t !== "ledger"); $("tabLedger").classList.toggle("on", t === "ledger");
+    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards"); $("ledgerView").classList.toggle("hide", t !== "ledger"); $("wsView").classList.toggle("hide", t !== "ws"); $("tabWs").classList.toggle("on", t === "ws"); $("tabLedger").classList.toggle("on", t === "ledger");
     $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); $("tabCards").classList.toggle("on", t === "cards"); renderTiles(); heading();
-    $("tiles").classList.toggle("hide", t === "cards" || t === "ledger"); $("insights").classList.add("hide");
+    $("tiles").classList.toggle("hide", t === "cards" || t === "ledger" || t === "ws"); $("insights").classList.add("hide");
     if (t === "cards") showMk(mkOpen);
   }
   $("tabCards").addEventListener("click", function () { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); });
@@ -721,7 +725,7 @@
         if (j.ok && L) {
           var ph = digits(L.phone), msg = "Hello " + L.name + ", your digital wedding card is ready \ud83d\udc8d\n" + j.url + "\n\nPlease tap the link and check the names, date, venue and functions." + (m.rsvp ? "\n\nRSVP: when a guest taps RSVP on the card, their reply comes on WhatsApp number +" + m.rsvp + (m.fns ? " (functions: " + m.fns + ")" : "") + ". Please keep that WhatsApp active." : "") + "\n\nOne round of changes is free. Send all changes together in one message.";
           if (/^\d{10}$/.test(ph)) wa = "https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg);
-          if ((L.notes || "").indexOf(j.url) < 0) { L.notes = (L.notes ? L.notes + "\n" : "") + "Card: " + j.url; call({ action: "update", id: L.id, status: L.status, followup: L.followup, amount: L.amount, notes: L.notes }).catch(function () {}); }
+          if ((L.notes || "").indexOf(j.url) < 0) { L.notes = (L.notes ? L.notes + "\n" : "") + "Card: " + j.url; call({ action: "update", id: L.id, status: L.status, followup: L.followup, amount: L.amount, notes: L.notes }).catch(function () {}); } afterPublish(L, j.url);
         }
         fr.postMessage({ type: "sts-published", ok: !!j.ok, url: j.url || "", existed: !!j.existed, note: j.note || "", error: j.error || "", wa: wa }, location.origin); })
         .catch(function (er) { fr.postMessage({ type: "sts-published", ok: false, error: (er && er.message) || "Could not reach the server." }, location.origin); });
@@ -786,11 +790,91 @@
     call({ action: "getDesigns" }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); DS = j.designs; renderDesigns(); }).catch(function (e) { $("desPanel").innerHTML = '<p class="sum">Could not load designs: ' + esc(e.message || "") + '. Please deploy the new Apps Script code (Code.gs) first.</p>'; });
   }
   function allDesigns() {
-    var L = (window.WC_LIST || []).map(function (x) { return { n: +x.n, name: x.name, cat: x.cat, t: x.t || [], k: x.k }; });
+    var L = (window.WC_LIST || []).map(function (x) { return { n: +x.n, name: x.name, cat: x.cat, t: x.t || [], k: x.k, pm: x.pm, f: x.f }; });
     (DS.extra || []).forEach(function (e) { if (!L.some(function (x) { return x.n === +e.n; })) L.push({ n: +e.n, name: e.name, cat: e.cat || "New Designs", t: e.t || [], k: e.k, extra: 1 }); });
     return L.sort(function (a, b) { return a.n - b.n; });
   }
   function dTrad(x) { var o = (DS.over || {})[x.n]; return o && o.t && o.t.length ? o.t : x.t; }
+  function dPinIdx(n) { return (DS.pin || []).map(Number).indexOf(+n); }
+  var PREM_LOADER = "(function(){var Z=window.__PREM,P=Z&&Z.cfg;if(!P)return;\nvar M=(P.m||[]).filter(function(a){return a&&a[0]&&a[0]!==a[1]});\nvar N=(P.n||[]).filter(function(a){return a&&a[0]&&a[1]&&a[0]!==a[1]});\nvar D=P.d?new Date(P.d):null;if(D&&isNaN(D))D=null;\nvar ML=[\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\"September\",\"October\",\"November\",\"December\"],WL=[\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"];\nfunction ist(){var t=new Date(D.getTime()+19800000);return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate(),w:t.getUTCDay()}}\nvar MW=\"(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\";\nvar WW=\"(?:(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sun|Mon|Tues|Tue|Wed|Thurs|Thu|Fri|Sat)\\\\b(,?\\\\s*))?\";\nvar R1=new RegExp(WW+\"(?:(\\\\d{1,2})(?:st|nd|rd|th)?\\\\s+\"+MW+\"\\\\.?,?\\\\s+(\\\\d{4})|\"+MW+\"\\\\.?\\\\s+(\\\\d{1,2})(?:st|nd|rd|th)?,?\\\\s+(\\\\d{4}))(?:(\\\\s*[\\\\u2022\\\\u00b7|\\\\-\\\\u2013,]\\\\s*)(\\\\d{1,2}:\\\\d{2}\\\\s*[AaPp][Mm]))?\",\"gi\");\nvar R2=new RegExp(\"\\\\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)(\\\\s*[\\\\u2022\\\\u00b7|\\\\-\\\\u2013]\\\\s*)(\\\\d{1,2}:\\\\d{2}\\\\s*[AaPp][Mm])\",\"gi\");\nfunction cs(src,o){return src===src.toUpperCase()&&/[A-Z]/.test(src)?o.toUpperCase():o}\nfunction dateFix(s){if(!D)return s;var t=ist();\ns=s.replace(R1,function(m,wd,sep,d1,m1,y1,m2,d2,y2,ts,tm){var mon=m1||m2,short=mon.length<=4&&mon.toLowerCase()!==\"june\"&&mon.toLowerCase()!==\"july\"&&!(/^may$/i.test(mon)&&false);var mn=short?ML[t.m].slice(0,3):ML[t.m];if(/^sept$/i.test(mon))mn=\"Sept\";mn=cs(mon,mn);\nvar o=\"\";if(wd){var wf=wd.length>4||/^(Tues|Thurs)$/i.test(wd)&&false;var w=wd.length>3&&!/^(Tues|Thurs)$/i.test(wd)?WL[t.w]:WL[t.w].slice(0,3);o=cs(wd,w)+(sep||\"\")}\nvar ord=/(\\d)(st|nd|rd|th)\\b/.test(m);\nif(d1)o+=t.d+\" \"+mn+\" \"+t.y;else o+=mn+\" \"+t.d+\",\"+\" \"+t.y;\nif(ts&&tm)o+=ts+(P.tm||tm);return o});\ns=s.replace(R2,function(m,wd,sep,tm){return cs(wd,WL[t.w])+sep+(P.tm||tm)});return s}\nvar W=new WeakMap();\nfunction fix(v){var c=v.replace(/\\s+/g,\" \").trim(),o=v;if(D&&/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/i.test(c)){return v.replace(c,cs(c,WL[ist().w]))}if(c){for(var i=0;i<M.length;i++){if(c===M[i][0]){o=v.replace(c,M[i][1]);c=M[i][1];v=o;break}}}\nfor(var j=0;j<N.length;j++){if(o.indexOf(N[j][0])>-1)o=o.split(N[j][0]).join(N[j][1])}\nreturn dateFix(o)}\nfunction run(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);\nL.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName))return;var v=n.nodeValue;if(W.get(n)===v)return;var o=fix(v);if(o!==v){W.set(n,o);n.nodeValue=o}})}\nfunction go(){try{run();document.title=fix(document.title)}catch(e){}}\nvar busy=0;try{new MutationObserver(function(){if(busy)return;busy=1;setTimeout(function(){busy=0;go()},60)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}\ngo();window.addEventListener(\"load\",go);setTimeout(go,400);setTimeout(go,1500)})();\n";
+  function premItem(n) { return (window.WC_LIST || []).filter(function (x) { return +x.n === +n && x.pm; })[0]; }
+  function pad2(n) { return n < 10 ? "0" + n : "" + n; }
+  function t12(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; var h = +m[1], ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; }
+  function jsonSafe(o) { return JSON.stringify(o).replace(/</g, "\\u003c").replace(/\*\//g, "*\\/"); }
+  function slugOf(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 22); }
+  function premBuild(x, f, texts, slug, demo) {
+    var o = { groom: f.groom, bride: f.bride, venue: f.venue, city: f.city || "", wa: "91" + f.wa, date: f.date + "T" + (f.time || "19:00") + ":00+05:30" };
+    var m = []; (demo.t || []).forEach(function (d, i) { var v = texts[i]; if (v != null && v !== "" && v !== d) m.push([d, v]); });
+    var n = []; if (demo.g) n.push([demo.g, f.groom]); if (demo.b) n.push([demo.b, f.bride]);
+    var cfg = { m: m, n: n, d: o.date, tm: t12(f.time) };
+    var marker = { prem: 1, n: x.n, slug: slug, form: f, texts: texts };
+    return fetch("/wedding-cards/t/" + x.f + ".html", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Design file not found on the website"); return r.text(); }).then(function (h) {
+      h = h.replace(/\.\.\/(s|thumbs)\//g, "/wedding-cards/$1/");
+      var cm = h.match(/JSON\.parse\(atob\("([A-Za-z0-9+\/=]+)"\)\)/);
+      if (cm) {
+        try {
+          var C = JSON.parse(atob(cm[1])), dt = new Date(o.date), WLn = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], MLn = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"], q = new Date(dt.getTime() + 19800000);
+          C.groom = f.groom; C.bride = f.bride; C.venue = f.venue; C.city = f.city || ""; C.dateISO = o.date;
+          C.dateText = WLn[q.getUTCDay()] + ", " + q.getUTCDate() + " " + MLn[q.getUTCMonth()] + " " + q.getUTCFullYear() + (t12(f.time) ? " • " + t12(f.time) : "");
+          var js = JSON.stringify(C).replace(/[\u0080-￿]/g, function (c) { return "\\u" + ("0000" + c.charCodeAt(0).toString(16)).slice(-4); });
+          h = h.replace(cm[0], function () { return 'JSON.parse(atob("' + btoa(js) + '"))'; });
+          delete o.date;
+        } catch (e) {}
+      }
+      var pre2 = "";
+      if (/mode:\s*'studio'|isClientMode/.test(h)) {
+        var q2 = new Date(new Date(o.date).getTime() + 19800000), WL2 = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], ML2 = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+        var qs = { mode: "client", groom: f.groom, bride: f.bride, venue: f.venue, city: f.city || " ", date: WL2[q2.getUTCDay()] + ", " + q2.getUTCDate() + " " + ML2[q2.getUTCMonth()] + " " + q2.getUTCFullYear(), isoDate: q2.getUTCFullYear() + "-" + pad2(q2.getUTCMonth() + 1) + "-" + pad2(q2.getUTCDate()), iso: o.date, day: WL2[q2.getUTCDay()], rsvpPhone: o.wa, rsvp: o.wa };
+        if (/params\.get\('iso'\)/.test(h)) { qs.time = t12(f.time); qs.date = ML2[q2.getUTCMonth()] + " " + q2.getUTCDate() + ", " + q2.getUTCFullYear(); }
+        pre2 = "try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(" + jsonSafe(qs) + ").toString())}catch(e){};";
+      }
+      var head = "<script>" + pre2 + "window.__STS_OVERRIDE__=" + jsonSafe(o) + ";window.__PREM={cfg:" + jsonSafe(cfg) + ",d:/*D*/" + jsonSafe(marker) + "/*D*/};<\/script>";
+      var ix = h.search(/<head[^>]*>/i); if (ix < 0) throw new Error("Unexpected design file");
+      h = h.replace(/<head[^>]*>/i, function (t) { return t + head; });
+      var bi = h.lastIndexOf("</body>"); var ld = "<script>" + PREM_LOADER + "<\/script>";
+      h = bi > -1 ? h.slice(0, bi) + ld + h.slice(bi) : h + ld;
+      var ti = f.groom + " & " + f.bride; h = h.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(ti) + " | Wedding Invitation</title>");
+      return h;
+    });
+  }
+  function premDialog(x, lead, pre, w) {
+    var demo = (window.PREM_FIELDS || {})[x.n] || { g: "", b: "", t: [] }, pf = pre && pre.form || {}, pt = pre && pre.texts || [];
+    var o = (w && w.o) || {}, ph = lead ? digits(lead.phone).slice(-10) : "", od = "";
+    if (o.date) { var dd = new Date(o.date); if (!isNaN(dd)) od = dd.getFullYear() + "-" + pad2(dd.getMonth() + 1) + "-" + pad2(dd.getDate()); }
+    var tm = pf.time || (/^\d{1,2}:\d{2}$/.test(o.time || "") ? o.time : "19:30");
+    var rs = digits(o["rsvp number"] || "").slice(-10) || ph;
+    var F = [{ k: "groom", l: "Groom name", req: 1, def: pf.groom || o.groom || "" }, { k: "bride", l: "Bride name", req: 1, def: pf.bride || o.bride || "" },
+      { k: "date", l: "Wedding date", t: "date", req: 1, def: pf.date || od }, { k: "time", l: "Time (main event)", t: "time", def: tm },
+      { k: "venue", l: "Venue name", req: 1, def: pf.venue || o.venue || "" }, { k: "city", l: "City / area", req: 1, def: pf.city || "" },
+      { k: "wa", l: "RSVP WhatsApp number (10 digits) - replies come here", req: 1, def: pf.wa || rs }];
+    (demo.t || []).forEach(function (d, i) { F.push({ k: "t" + i, l: "Card text: " + d.slice(0, 40) + (d.length > 40 ? "..." : ""), t: d.length > 60 ? "area" : "text", def: pt[i] != null && pt[i] !== "" ? pt[i] : d }); });
+    lgForm((pre ? "Edit card" : "Make card") + " - #" + x.n + " " + x.name, F, {}, function (v) {
+      var wa = (v.wa || "").replace(/\D/g, "").slice(-10); if (wa.length !== 10) throw new Error("Enter a valid 10-digit RSVP number");
+      var f = { groom: v.groom, bride: v.bride, date: v.date, time: v.time || "19:30", venue: v.venue, city: v.city, wa: wa };
+      var texts = (demo.t || []).map(function (d, i) { var s = v["t" + i]; return s == null || s === "" ? d : s; });
+      var cu = pre && pre.url ? pre.url.match(/\/c\/([a-z0-9-]+)\/?/) : null;
+      var slug = pre && pre.slug || (cu && cu[1]) || (slugOf(f.groom + "-" + f.bride) + "-" + Math.random().toString(36).slice(2, 5));
+      return premBuild(x, f, texts, slug, demo).then(function (html) {
+        return call({ action: "publishCard", slug: slug, html: html, music: null });
+      }).then(function (j) {
+        if (!j.ok) throw new Error(j.error || "Could not publish");
+        if (lead) { if ((lead.notes || "").indexOf(j.url) < 0) { lead.notes = (lead.notes ? lead.notes + "\n" : "") + "Card: " + j.url; saveLead(lead, "Card is live: " + j.url); } afterPublish(lead, j.url); }
+        try { navigator.clipboard.writeText(j.url).catch(function () {}); } catch (e) {}
+        toast("Card live in 1-2 minutes. Link copied.");
+        if (!lead) window.prompt("Client card link (copied):", j.url);
+      });
+    });
+    var dlg = document.getElementById("lgDlg"); if (dlg) { dlg.style.maxHeight = "92vh"; dlg.style.overflow = "auto"; var ok = dlg.querySelector("#lgOk"); if (ok) ok.textContent = pre ? "Update card" : "Make & publish card"; }
+  }
+  function premMake(l, w, x) {
+    var s = ordState(l), m = s.url && s.url.match(/\/c\/([a-z0-9-]+)\/?/);
+    if (!m) { premDialog(x, l, null, w); return; }
+    fetch("/c/" + m[1] + "/", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) {
+      var mm = h.match(/\/\*D\*\/([\s\S]*?)\/\*D\*\//), pre = null; try { pre = mm ? JSON.parse(mm[1]) : null; } catch (e) {}
+      if (pre) pre.url = s.url; premDialog(x, l, pre || { url: s.url, slug: m[1] }, w);
+    }).catch(function () { premDialog(x, l, { url: s.url, slug: m[1] }, w); });
+  }
+  function clientLink(x) { premDialog(x, null, null, null); }
   function dHidden(n) { return (DS.hidden || []).map(Number).indexOf(+n) > -1; }
   function renderDesigns() {
     var L = allDesigns(), cats = [], mx = 0; L.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); mx = Math.max(mx, x.n); });
@@ -807,10 +891,10 @@
       '<p class="err" id="nfE" style="color:#b3261e;font-weight:700;margin:8px 0 0"></p><button class="ob pri" id="nfGo" type="button" style="margin-top:8px">Publish design</button></details>';
     h += '<div class="oh"><input id="dsQ" placeholder="Search designs" value="' + esc(dsQ) + '" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px;min-width:200px"><select id="dsC" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px"><option value="">All categories</option>' + cats.map(function (c) { return '<option' + (c === dsCat ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select></div>';
     h += '<div class="dgrid">' + vis.map(function (x) {
-      var nn = ("0" + x.n).slice(-2), tr = dTrad(x), off = dHidden(x.n);
-      return '<div class="dcard' + (off ? " off" : "") + '" data-n="' + x.n + '"><img src="/wedding-cards/thumbs/' + nn + '.jpg" alt="" loading="lazy" onerror="this.style.visibility=\'hidden\'"><div class="b"><b>#' + nn + ' ' + esc(x.name) + '</b>' + esc(x.cat) + (x.extra ? ' &middot; <b style="display:inline;color:#14703a">New</b>' : '') +
+      var nn = String(x.n).padStart(2, "0"), tr = dTrad(x), off = dHidden(x.n), pn = dPinIdx(x.n);
+      return '<div class="dcard' + (off ? " off" : "") + '" data-n="' + x.n + '"><img src="/wedding-cards/thumbs/' + nn + '.webp" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'.webp\',\'.jpg\')}else this.style.visibility=\'hidden\'"><div class="b"><b>' + (pn > -1 ? '<span style="color:#b45309">&#128204;</span> ' : '') + '#' + nn + ' ' + esc(x.name) + '</b>' + esc(x.cat) + (x.extra ? ' &middot; <b style="display:inline;color:#14703a">New</b>' : '') +
         '<div class="tg">' + ["Hindu", "Muslim", "Sikh", "Christian"].map(function (t) { var on = tr.indexOf(t) > -1; return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-t="' + t + '"' + (on ? " checked" : "") + '>' + t + '</label>'; }).join("") + '</div>' +
-        '<button class="ob" data-d="tog" type="button">' + (off ? "Show in gallery" : "Hide from gallery") + '</button>' + (x.extra ? ' <button class="ob" data-d="del" type="button" style="color:#b3261e">Remove</button>' : '') + '</div></div>';
+        '<button class="ob" data-d="tog" type="button">' + (off ? "Show in gallery" : "Hide from gallery") + '</button> <button class="ob" data-d="pin" type="button" style="' + (pn > -1 ? "background:#fef3c7;border-color:#f59e0b" : "") + '">' + (pn > -1 ? "&#128204; Pinned #" + (pn + 1) + " (unpin)" : "&#128204; Show first") + '</button>' + (x.pm ? ' <button class="ob" data-d="clink" type="button">&#128279; Client link</button>' : '') + (x.extra ? ' <button class="ob" data-d="del" type="button" style="color:#b3261e">Remove</button>' : '') + '</div></div>';
     }).join("") + '</div>' + (vis.length ? "" : '<div class="empty2">No designs match.</div>');
     h += '<div class="stk"><span id="dsInfo" class="sub" style="color:#5b6a8a;font-size:.85rem">Changes are saved only when you press Save.</span><span class="sp" style="flex:1"></span><button class="ob pri" id="dsSave" type="button">Save changes</button></div>';
     $("desPanel").innerHTML = h;
@@ -829,11 +913,13 @@
     var b = e.target.closest("button"); if (!b) return;
     if (b.id === "dsSave") {
       b.disabled = true; b.textContent = "Saving...";
-      call({ action: "setDesigns", hidden: DS.hidden, over: DS.over }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Saved. The gallery updates in a few seconds."); }).catch(function (er) { toast("Not saved: " + (er.message || "try again")); }).then(function () { renderDesigns(); });
+      call({ action: "setDesigns", hidden: DS.hidden, over: DS.over, pin: DS.pin || [] }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Saved. The gallery updates in a few seconds."); }).catch(function (er) { toast("Not saved: " + (er.message || "try again")); }).then(function () { renderDesigns(); });
       return;
     }
     var card = b.closest(".dcard"), d = b.getAttribute("data-d");
     if (card && d === "tog") { var n = +card.getAttribute("data-n"), H = (DS.hidden || []).map(Number), i = H.indexOf(n); if (i > -1) H.splice(i, 1); else H.push(n); DS.hidden = H; renderDesigns(); $("dsInfo").textContent = "Unsaved changes. Press Save."; return; }
+    if (card && d === "pin") { var pn2 = +card.getAttribute("data-n"), P = (DS.pin || []).map(Number), pi = P.indexOf(pn2); if (pi > -1) P.splice(pi, 1); else P.unshift(pn2); DS.pin = P; renderDesigns(); $("dsInfo").textContent = "Unsaved changes. Press Save."; return; }
+    if (card && d === "clink") { var cn = +card.getAttribute("data-n"); clientLink(allDesigns().filter(function (y) { return y.n === cn; })[0]); return; }
     if (card && d === "del") { if (!confirm("Remove this design from the gallery?")) return; call({ action: "removeDesign", n: +card.getAttribute("data-n") }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not remove"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Removed"); renderDesigns(); }).catch(function (er) { toast(er.message || "Could not remove"); }); return; }
     if (b.id === "nfGo") newDesign(b);
   });
@@ -878,7 +964,7 @@
     var row = t.closest(".ord"), a = t.getAttribute("data-a"); if (!row || !a) return;
     var l = allLeads.filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!l) return; var w = wedInfo(l), s = ordState(l);
     if (a === "paid") { window.STSL.askPayment(l, w); return; }
-    if (a === "make") { window._cardLead = l; window.openInCards(l.details); return; }
+    if (a === "make") { var px = premItem(w.n); if (px) { premMake(l, w, px); return; } window._cardLead = l; window.openInCards(l.details); return; }
     if (a === "send") {
       var ph = digits(l.phone), msg = "Hello " + l.name + ", your digital wedding card is ready \ud83d\udc8d\n" + s.url + "\n\nPlease tap the link and check the names, date, venue and functions. Tell me if anything needs a change.";
       if (/^\d{10}$/.test(ph)) window.open("https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg), "_blank"); else { try { navigator.clipboard.writeText(msg); } catch (x) {} toast("No valid number. Message copied."); }
@@ -953,6 +1039,9 @@
   var LG = { Deliveries: null, Payments: null, Projects: null }, lgT = "Deliveries", lgF = { q: "", from: "", to: "", x: "" };
   var STAGES = ["Demo shared", "Quoted", "Advance received", "In progress", "Delivered", "Support / AMC", "Lost"];
   var SERVS = ["School / Coaching panel", "Hospital / Clinic (HMS)", "Company ERP & Accounts", "POS / Retail billing", "Android app (APK)", "Website", "Other"];
+  var HANDOVER = ["Client email / accounts created", "Data loaded / set up", "Domain or hosting in client name", "Training given", "Login details sent", "Final payment received"];
+  function projOpts() { return ["None"].concat((LG.Projects || []).map(function (p) { return p.ID + " \u00b7 " + p.Client; })); }
+  function projGot(p) { return num0(p.Received) + (LG.Payments || []).filter(function (x) { return x["Project ID"] === p.ID; }).reduce(function (a, x) { return a + num0(x.Amount); }, 0); }
   var METHODS = ["UPI", "Cash", "Bank transfer", "Pay on delivery", "Other"];
   function inr0(n) { return "₹" + Math.round(+n || 0).toLocaleString("en-IN"); }
   function num0(v) { return parseFloat(String(v || "").replace(/[^0-9.]/g, "")) || 0; }
@@ -962,6 +1051,7 @@
     var a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["﻿" + o.join("\n")], { type: "text/csv;charset=utf-8" })); a.download = name + "-" + today() + ".csv"; document.body.appendChild(a); a.click(); a.remove();
   }
   function lgLoad(name, force) {
+    if (name === "Projects" && !LG.Payments) { return lgLoad("Payments", true).then(function () { return lgLoad("Projects", force); }); }
     if (LG[name] && !force) { lgRender(); return Promise.resolve(); }
     $("lgP").innerHTML = '<div class="empty2">Loading...</div>';
     return call({ action: "ledgerList", sheet: name }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); LG[name] = j.rows || []; lgRender(); }).catch(function (e) { $("lgP").innerHTML = '<div class="empty2">Could not load: ' + esc(e.message || "error") + ' <br><br>Deploy the latest Code.gs (New version) and refresh.</div>'; });
@@ -976,6 +1066,7 @@
       var v = vals && vals[f.k] != null ? vals[f.k] : (f.def || ""), id = "lgf_" + f.k.replace(/\W/g, "_");
       h += '<label style="font-size:.8rem;font-weight:700;color:#4b5a7a">' + esc(f.l) + (f.req ? " *" : "") + '<br>';
       if (f.t === "select") h += '<select id="' + id + '" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem">' + f.o.map(function (o) { return '<option' + (o === v ? " selected" : "") + '>' + esc(o) + '</option>'; }).join("") + '</select>';
+      else if (f.t === "checks") { var cv = String(v).split("|"); h += '<span id="' + id + '" style="display:grid;gap:6px;margin-top:4px">' + f.o.map(function (o) { return '<label style="font-weight:600;color:#2b3550;display:flex;gap:8px;align-items:center"><input type="checkbox" value="' + esc(o) + '"' + (cv.indexOf(o) > -1 ? " checked" : "") + '> ' + esc(o) + '</label>'; }).join("") + "</span>"; }
       else if (f.t === "area") h += '<textarea id="' + id + '" rows="3" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem">' + esc(v) + '</textarea>';
       else h += '<input id="' + id + '" type="' + (f.t || "text") + '" value="' + esc(v) + '" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem"' + (f.t === "number" ? ' inputmode="decimal"' : "") + '>';
       h += '</label>';
@@ -983,7 +1074,7 @@
     h += '</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button value="cancel" class="ob" style="border:1px solid #cfd8ea;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="lgOk" class="ob pri" style="border:0;background:#0d1b3d;color:#fff;border-radius:99px;padding:9px 20px;font-weight:700;cursor:pointer">Save</button></div></form>';
     d.innerHTML = h; document.body.appendChild(d); d.showModal();
     d.querySelector("#lgOk").onclick = function () {
-      var o = {}, bad = ""; fields.forEach(function (f) { var v = d.querySelector("#lgf_" + f.k.replace(/\W/g, "_")).value.trim(); if (f.req && !v) bad = f.l; o[f.k] = v; });
+      var o = {}, bad = ""; fields.forEach(function (f) { var el = d.querySelector("#lgf_" + f.k.replace(/\W/g, "_")), v = f.t === "checks" ? [].map.call(el.querySelectorAll("input:checked"), function (x) { return x.value; }).join("|") : el.value.trim(); if (f.req && !v) bad = f.l; o[f.k] = v; });
       if (bad) { toast(bad + " is required"); return; }
       d.querySelector("#lgOk").disabled = true; Promise.resolve(onSave(o)).then(function () { d.close(); d.remove(); }).catch(function (e) { d.querySelector("#lgOk").disabled = false; toast("Not saved: " + (e.message || "try again")); });
     };
@@ -1001,11 +1092,14 @@
       return !q || Object.keys(r).some(function (k) { return String(r[k]).toLowerCase().indexOf(q) > -1; });
     });
   }
+  function abStatus() {
+    call({ action: "backupStatus" }).then(function (j) { var st = $("abs"), b = $("abt"); if (!st) return; if (!j.ok) { st.textContent = "not set up yet"; b.textContent = "Enable"; b.dataset.on = "1"; st.title = j.error || ""; if (j.error) $("abx").insertAdjacentHTML("beforeend", '<br><small style="color:#b3261e">' + esc(j.error) + '</small>'); return; } st.textContent = j.on ? "ON" : "OFF"; b.textContent = j.on ? "Turn off" : "Turn on"; b.dataset.on = j.on ? "0" : "1"; }).catch(function () {});
+  }
   function lgRender() {
     var P = $("lgP"); if (!P) return; var rows = lgRows(), h = "";
     [].forEach.call($("lgTabs").children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === lgT); });
     if (lgT === "Backup") {
-      P.innerHTML = '<div style="padding:6px 2px"><h3 style="margin:0 0 6px;color:#0d1b3d">Backup</h3><p class="sum">Downloads one file with every request, chat, payment, delivery, project, design setting and price. Do this once a week and keep it in Google Drive / email.</p><button class="ob pri" id="lgBk" type="button">Download full backup (.json)</button> <button class="ob" id="lgBkC" type="button">Download requests as CSV</button></div>'; return;
+      P.innerHTML = '<div style="padding:6px 2px"><h3 style="margin:0 0 6px;color:#0d1b3d">Backup</h3><div class="sum" id="abx" style="background:#f7f9ff;border:1px solid #dbe3f5;border-radius:12px;padding:10px 12px">Automatic daily backup to Google Drive: <b id="abs">checking...</b> <button class="ob" id="abt" type="button">...</button><br><small>Saves a copy every night (keeps the last 30) in your Drive folder "STS Backups". First time: in Apps Script run <b>authorizeBackup</b> once.</small></div><p class="sum">Downloads one file with every request, chat, payment, delivery, project, design setting and price. Do this once a week and keep it in Google Drive / email.</p><button class="ob pri" id="lgBk" type="button">Download full backup (.json)</button> <button class="ob" id="lgBkC" type="button">Download requests as CSV</button></div>'; abStatus(); return;
     }
     if (lgT === "Deliveries") {
       var paid = rows.filter(function (r) { return r.Payment === "Paid"; }).length, sum = rows.reduce(function (a, r) { return a + num0(r.Amount); }, 0);
@@ -1026,16 +1120,25 @@
         h += '<div class="ord" data-id="' + esc(r.ID) + '"><div class="bd"><b class="n">' + inr0(r.Amount) + ' · ' + esc(r.Client) + '</b><div class="s">' + esc(r.Item) + ' · ' + esc(r.Method) + (r["UTR / Ref"] ? " · UTR " + esc(r["UTR / Ref"]) : "") + '</div><div class="s">' + esc(r.Date) + ' · ' + esc(r.Phone) + ' · ' + esc(r["Request ID"] || r.ID) + (r.Note ? " · " + esc(r.Note) : "") + '</div><div class="acts"><button class="ob" data-lg="edit" type="button">Edit</button><button class="ob" data-lg="del" type="button">Delete</button></div></div></div>';
       });
     } else {
-      var due = rows.filter(function (r) { return r["Next Follow-up"] && r["Next Follow-up"] <= today() && r.Stage !== "Delivered" && r.Stage !== "Lost"; }).length;
-      var bal = rows.reduce(function (a, r) { return a + Math.max(0, num0(r.Quote) - num0(r.Received)); }, 0);
-      h = '<div class="oh"><h3>Projects (school, HMS, ERP, POS, app, website)</h3><span class="sp"></span><button class="ob" id="lgCsv" type="button">Export CSV</button><button class="ob pri" id="lgAdd" type="button">+ New project</button></div>' +
-        '<div class="pipe"><div class="pp"><b>' + rows.length + '</b><span>Projects</span></div><div class="pp ' + (due ? "hot" : "") + '"><b>' + due + '</b><span>Follow-ups due</span></div><div class="pp"><b>' + inr0(bal) + '</b><span>Balance to collect</span></div></div>' +
+      var due = rows.filter(function (r) { var d = r["Due Date"] || r["Next Follow-up"]; return d && d <= today() && r.Stage !== "Delivered" && r.Stage !== "Lost" && Math.max(0, num0(r.Quote) - projGot(r)) > 0; }).length;
+      var tq = rows.reduce(function (a, r) { return a + num0(r.Quote); }, 0), tg = rows.reduce(function (a, r) { return a + projGot(r); }, 0);
+      var bal = rows.reduce(function (a, r) { return a + Math.max(0, num0(r.Quote) - projGot(r)); }, 0);
+      h = '<div class="oh"><h3>Projects (school, HMS, ERP, POS, app, website)</h3><span class="sp"></span><button class="ob" id="lgCsv" type="button">Export CSV</button><button class="ob pri" id="lgQuick" type="button">+ Quick new client (one screen)</button><button class="ob" id="lgAdd" type="button">+ Full project form</button></div>' +
+        '<div class="pipe"><div class="pp"><b>' + rows.length + '</b><span>Projects</span></div><div class="pp"><b>' + inr0(tq) + '</b><span>Total quoted</span></div><div class="pp"><b>' + inr0(tg) + '</b><span>Total received</span></div><div class="pp ' + (bal ? "hot" : "") + '"><b>' + inr0(bal) + '</b><span>Balance to collect</span></div><div class="pp ' + (due ? "hot" : "") + '"><b>' + due + '</b><span>Payments / follow-ups due</span></div></div>' +
         lgBar('<select id="lgX" style="padding:8px;border:1px solid #cfd8ea;border-radius:8px"><option value="">All stages</option>' + STAGES.map(function (m) { return '<option' + (lgF.x === m ? " selected" : "") + '>' + m + '</option>'; }).join("") + '</select>', rows.length + " projects");
       rows.forEach(function (r) {
-        var ph = digits(r.Phone), ok = /^\d{10}$/.test(ph), b = Math.max(0, num0(r.Quote) - num0(r.Received)), od = r["Next Follow-up"] && r["Next Follow-up"] <= today() && r.Stage !== "Delivered" && r.Stage !== "Lost";
-        h += '<div class="ord" data-id="' + esc(r.ID) + '"><div class="bd"><b class="n">' + esc(r.Client) + ' · ' + esc(r.Service) + '</b><div class="s">' + esc(r.Phone) + ' · ' + esc(r.ID) + ' · Created ' + esc(r.Created) + '</div><div><span class="ch ' + (r.Stage === "Delivered" ? "ch-g" : r.Stage === "Lost" ? "ch-n" : "ch-b") + '">' + esc(r.Stage) + '</span><span class="ch ch-n">Quote ' + inr0(r.Quote) + '</span><span class="ch ch-g">Received ' + inr0(r.Received) + '</span>' + (b ? '<span class="ch ch-r">Balance ' + inr0(b) + '</span>' : "") + (od ? '<span class="ch ch-a">Follow-up due ' + esc(r["Next Follow-up"]) + '</span>' : (r["Next Follow-up"] ? '<span class="ch ch-n">Follow-up ' + esc(r["Next Follow-up"]) + '</span>' : "")) + '</div>' + (r.Note ? '<div class="s">' + esc(r.Note) + '</div>' : "") + '<div class="acts">' +
+        var ph = digits(r.Phone), ok = /^\d{10}$/.test(ph), got = projGot(r), b = Math.max(0, num0(r.Quote) - got), dd = r["Due Date"], od = b > 0 && dd && dd <= today() && r.Stage !== "Delivered" && r.Stage !== "Lost", fu = r["Next Follow-up"];
+        var hv = String(r.Handover || "").split("|").filter(Boolean), pays = (LG.Payments || []).filter(function (x) { return x["Project ID"] === r.ID; });
+        var pct = num0(r.Quote) ? Math.min(100, Math.round(got * 100 / num0(r.Quote))) : 0;
+        var stmt = "Hello " + r.Client + ", payment statement for your " + r.Service + ":\nTotal: Rs " + Math.round(num0(r.Quote)) + "\nReceived: Rs " + Math.round(got) + "\nBalance: Rs " + Math.round(b) + (dd ? "\nDue date: " + dd : "") + "\nUPI: 9135041918@upi (Sarfaraz Tech Solutions)";
+        h += '<div class="ord" data-id="' + esc(r.ID) + '"><div class="bd"><b class="n">' + esc(r.Client) + ' · ' + esc(r.Service) + '</b><div class="s">' + esc(r.Phone) + (r.Email ? " · " + esc(r.Email) : "") + ' · ' + esc(r.ID) + ' · Created ' + esc(r.Created) + '</div>' +
+          '<div style="height:8px;background:#e9ecf3;border-radius:99px;margin:8px 0 2px;overflow:hidden"><div style="height:100%;width:' + pct + '%;background:#16a34a"></div></div><div class="s">' + pct + '% paid</div>' +
+          '<div><span class="ch ' + (r.Stage === "Delivered" ? "ch-g" : r.Stage === "Lost" ? "ch-n" : "ch-b") + '">' + esc(r.Stage) + '</span><span class="ch ch-n">Total ' + inr0(r.Quote) + '</span><span class="ch ch-g">Received ' + inr0(got) + '</span>' + (b ? '<span class="ch ch-r">Balance ' + inr0(b) + '</span>' : (num0(r.Quote) ? '<span class="ch ch-g">Fully paid</span>' : "")) + (od ? '<span class="ch ch-a">Payment due ' + esc(dd) + '</span>' : (dd && b ? '<span class="ch ch-n">Due ' + esc(dd) + '</span>' : "")) + (fu ? '<span class="ch ch-n">Follow-up ' + esc(fu) + '</span>' : "") + '<span class="ch ' + (hv.length === HANDOVER.length ? "ch-g" : "ch-n") + '">Handover ' + hv.length + '/' + HANDOVER.length + '</span></div>' + (r.Note ? '<div class="s">' + esc(r.Note) + '</div>' : "") +
+          '<div class="s hist hide" style="margin-top:8px;background:#f7f9ff;border-radius:10px;padding:8px 10px">' + (num0(r.Received) ? 'Earlier received: ' + inr0(r.Received) + '<br>' : "") + (pays.length ? pays.map(function (x) { return esc(x.Date) + ' · ' + inr0(x.Amount) + ' · ' + esc(x.Method) + (x["UTR / Ref"] ? " · UTR " + esc(x["UTR / Ref"]) : ""); }).join("<br>") : "No payments recorded yet.") + '<br><small>Handover done: ' + (hv.length ? esc(hv.join(", ")) : "none yet") + '</small></div>' +
+          '<div class="acts"><button class="ob pri" data-lg="pay" type="button">+ Payment</button><button class="ob" data-lg="hist" type="button">History</button>' +
           (r["Demo Link"] ? '<a class="ob" target="_blank" rel="noopener" href="' + esc(r["Demo Link"]) + '" style="text-decoration:none">Demo</a>' : "") + (r["Live Link"] ? '<a class="ob" target="_blank" rel="noopener" href="' + esc(r["Live Link"]) + '" style="text-decoration:none">Live</a>' : "") +
-          (ok ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + r.Client + ", this is Sarfaraz from Sarfaraz Tech Solutions regarding your " + r.Service + " project." + (b ? " Balance pending: Rs " + Math.round(b) + "." : "") + (r["Demo Link"] ? "\nDemo: " + r["Demo Link"] : "")) + '" style="text-decoration:none">WhatsApp</a>' : "") +
+          (ok ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(stmt) + '" style="text-decoration:none">WhatsApp statement</a>' : "") +
+          (r.Email ? '<button class="ob" data-lg="mail" type="button">Email statement</button><button class="ob" data-lg="hand" type="button">Email handover</button>' : "") +
           '<button class="ob" data-lg="edit" type="button">Edit</button><button class="ob" data-lg="del" type="button">Delete</button></div></div></div>';
       });
     }
@@ -1043,12 +1146,13 @@
     P.innerHTML = h;
   }
   function lgFields() {
-    if (lgT === "Payments") return [{ k: "Date", l: "Date", t: "date", def: today(), req: 1 }, { k: "Client", l: "Client name", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Item", l: "For (card / project)" }, { k: "Amount", l: "Amount (₹)", t: "number", req: 1 }, { k: "Method", l: "Method", t: "select", o: METHODS }, { k: "UTR / Ref", l: "UTR / reference no." }, { k: "Request ID", l: "Request ID (optional)" }, { k: "Note", l: "Note", t: "area" }];
+    if (lgT === "Payments") return [{ k: "Date", l: "Date", t: "date", def: today(), req: 1 }, { k: "Client", l: "Client name", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Item", l: "For (card / project)" }, { k: "Amount", l: "Amount (₹)", t: "number", req: 1 }, { k: "Method", l: "Method", t: "select", o: METHODS }, { k: "UTR / Ref", l: "UTR / reference no." }, { k: "Request ID", l: "Request ID (optional)" }, { k: "Note", l: "Note", t: "area" }, { k: "Project ID", l: "Project (optional)", t: "select", o: projOpts() }];
     if (lgT === "Deliveries") return [{ k: "Delivered On", l: "Delivered on", t: "date", def: today(), req: 1 }, { k: "Client", l: "Client name", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Title", l: "Couple / title" }, { k: "Design", l: "Design" }, { k: "Event Date", l: "Event date" }, { k: "Link", l: "Card link" }, { k: "Amount", l: "Amount (₹)", t: "number" }, { k: "Payment", l: "Payment", t: "select", o: ["Paid", "COD pending"] }, { k: "Request ID", l: "Request ID (optional)" }, { k: "Note", l: "Note", t: "area" }];
-    return [{ k: "Client", l: "Client / organisation", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Service", l: "Service", t: "select", o: SERVS }, { k: "Stage", l: "Stage", t: "select", o: STAGES }, { k: "Quote", l: "Quote (₹)", t: "number" }, { k: "Received", l: "Received so far (₹)", t: "number" }, { k: "Next Follow-up", l: "Next follow-up", t: "date" }, { k: "Demo Link", l: "Demo link" }, { k: "Live Link", l: "Live link" }, { k: "Note", l: "Notes", t: "area" }];
+    return [{ k: "Client", l: "Client / organisation", req: 1 }, { k: "Phone", l: "Phone" }, { k: "Service", l: "Service", t: "select", o: SERVS }, { k: "Stage", l: "Stage", t: "select", o: STAGES }, { k: "Quote", l: "Quote (₹)", t: "number" }, { k: "Received", l: "Already received before tracking (₹)", t: "number" }, { k: "Email", l: "Client email" }, { k: "Due Date", l: "Balance due date", t: "date" }, { k: "Next Follow-up", l: "Next follow-up", t: "date" }, { k: "Demo Link", l: "Demo link" }, { k: "Live Link", l: "Live link" }, { k: "Handover", l: "Handover checklist", t: "checks", o: HANDOVER }, { k: "Note", l: "Notes", t: "area" }];
   }
   function lgOpenForm(rec) {
-    lgForm((rec ? "Edit " : "Add ") + (lgT === "Deliveries" ? "delivery" : lgT === "Payments" ? "payment" : "project"), lgFields(), rec || {}, function (o) { if (rec) o.ID = rec.ID; return lgSave(lgT, o).then(function () { toast("Saved"); lgRender(); }); });
+    if (lgT === "Payments" && !LG.Projects) { call({ action: "ledgerList", sheet: "Projects" }).then(function (j) { LG.Projects = j.rows || []; lgOpenForm(rec); }); return; }
+    lgForm((rec ? "Edit " : "Add ") + (lgT === "Deliveries" ? "delivery" : lgT === "Payments" ? "payment" : "project"), lgFields(), rec ? Object.assign({}, rec, { "Project ID": rec["Project ID"] ? (projOpts().filter(function (x) { return x.indexOf(rec["Project ID"]) === 0; })[0] || "None") : "None" }) : {}, function (o) { if (rec) o.ID = rec.ID; if (lgT === "Payments") o["Project ID"] = o["Project ID"] && o["Project ID"] !== "None" ? o["Project ID"].split(" \u00b7 ")[0] : ""; return lgSave(lgT, o).then(function () { toast("Saved"); lgRender(); }); });
   }
   function lgImport() {
     var have = {}; (LG.Deliveries || []).forEach(function (r) { if (r["Request ID"]) have[r["Request ID"]] = 1; });
@@ -1075,6 +1179,8 @@
   $("lgP").addEventListener("change", function (e) { if (e.target.id === "lgX") { lgF.x = e.target.value; lgRender(); } });
   $("lgP").addEventListener("click", function (e) {
     var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "abt") { t.disabled = true; call({ action: "backupSetup", on: t.dataset.on === "1" }).then(function (j) { if (!j.ok) throw new Error(j.error || "failed"); toast(j.on ? "Daily backup ON" : "Daily backup OFF"); abStatus(); }).catch(function (er) { toast(er.message); }).then(function () { t.disabled = false; }); return; }
+    if (t.id === "lgQuick") { quickClient(); return; }
     if (t.id === "lgAdd") { lgOpenForm(null); return; }
     if (t.id === "lgImp") { lgImport(); return; }
     if (t.id === "lgBkC") { csvDl("STS-requests", ["id", "ts", "name", "phone", "email", "biz", "service", "status", "followup", "amount", "notes", "details"], allLeads); return; }
@@ -1083,9 +1189,112 @@
     var row = t.closest(".ord"), a = t.getAttribute("data-lg"); if (!row || !a) return;
     var rec = (LG[lgT] || []).filter(function (r) { return r.ID === row.getAttribute("data-id"); })[0]; if (!rec) return;
     if (a === "edit") lgOpenForm(rec);
+    if (a === "hist") { var hx = row.querySelector(".hist"); if (hx) hx.classList.toggle("hide"); }
+    if (a === "pay") {
+      var bl = Math.max(0, num0(rec.Quote) - projGot(rec));
+      lgForm("Payment received - " + rec.Client, [{ k: "Amount", l: "Amount received (₹)", t: "number", def: bl ? String(Math.round(bl)) : "", req: 1 }, { k: "Method", l: "Method", t: "select", o: METHODS }, { k: "UTR / Ref", l: "UTR / reference no." }, { k: "Date", l: "Date", t: "date", def: today(), req: 1 }, { k: "Note", l: "Note (e.g. advance / 2nd installment)" }], {}, function (o) {
+        return lgSave("Payments", { Date: o.Date, Client: rec.Client, Phone: rec.Phone, Item: rec.Service, Amount: o.Amount, Method: o.Method, "UTR / Ref": o["UTR / Ref"], Note: o.Note, "Project ID": rec.ID }).then(function () { toast("Payment saved. Balance " + inr0(Math.max(0, num0(rec.Quote) - projGot(rec)))); lgRender(); });
+      });
+    }
+    if (a === "mail" || a === "hand") {
+      lgForm(a === "mail" ? "Email payment statement" : "Email handover details", [{ k: "note", l: "Extra message (optional)", t: "area" }], {}, function (o) { return call({ action: "projEmail", id: rec.ID, kind: a === "mail" ? "statement" : "handover", note: o.note }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not send"); toast("Email sent to " + rec.Email); }); });
+    }
     if (a === "del") { if (!confirm("Delete this entry permanently?")) return; call({ action: "ledgerDelete", sheet: lgT, id: rec.ID }).then(function (j) { if (!j.ok) throw new Error("not found"); LG[lgT] = LG[lgT].filter(function (r) { return r.ID !== rec.ID; }); lgRender(); toast("Deleted"); }).catch(function (er) { toast("Not deleted: " + er.message); }); }
   });
-  var LEDGERS_H = { Payments: ["ID", "Date", "Request ID", "Client", "Phone", "Item", "Amount", "Method", "UTR / Ref", "Note"], Deliveries: ["ID", "Delivered On", "Request ID", "Client", "Phone", "Title", "Design", "Event Date", "Link", "Amount", "Payment", "Note"], Projects: ["ID", "Created", "Client", "Phone", "Service", "Stage", "Quote", "Received", "Next Follow-up", "Demo Link", "Live Link", "Note"] };
+  var LEDGERS_H = { Payments: ["ID", "Date", "Request ID", "Client", "Phone", "Item", "Amount", "Method", "UTR / Ref", "Note", "Project ID"], Deliveries: ["ID", "Delivered On", "Request ID", "Client", "Phone", "Title", "Design", "Event Date", "Link", "Amount", "Payment", "Note"], Projects: ["ID", "Created", "Client", "Phone", "Service", "Stage", "Quote", "Received", "Next Follow-up", "Demo Link", "Live Link", "Note", "Email", "Due Date", "Handover"] };
+
+
+  /* one-screen: client + project + first payment (+ optional panel) */
+  function quickClient() {
+    var svcType = { "School / Coaching panel": "School / Coaching panel", "Hospital / Clinic (HMS)": "Clinic / Hospital panel", "Company ERP & Accounts": "Billing, Stock & ERP-lite", "POS / Retail billing": "Billing, Stock & ERP-lite" };
+    lgForm("New client - everything in one screen", [{ k: "Client", l: "Client / business name", req: 1 }, { k: "Phone", l: "WhatsApp number" }, { k: "Email", l: "Client email" }, { k: "Service", l: "What are we making?", t: "select", o: SERVS }, { k: "Quote", l: "Total amount (₹)", t: "number", req: 1 }, { k: "Advance", l: "Advance received now (₹, 0 if none)", t: "number", def: "0" }, { k: "Method", l: "Advance paid by", t: "select", o: METHODS }, { k: "UTR", l: "UTR / reference (if UPI)" }, { k: "Due Date", l: "Balance due date", t: "date" }, { k: "Panel", l: "Create the client's online panel too?", t: "select", o: ["No", "Yes - set it up next"] }], {}, function (o) {
+      var adv = num0(o.Advance);
+      return lgSave("Projects", { Client: o.Client, Phone: o.Phone, Email: o.Email, Service: o.Service, Stage: adv ? "Advance received" : "Quoted", Quote: o.Quote, "Due Date": o["Due Date"] }).then(function (p) {
+        var pr = adv ? lgSave("Payments", { Date: today(), Client: o.Client, Phone: o.Phone, Item: o.Service, Amount: String(adv), Method: o.Method, "UTR / Ref": o.UTR, Note: "Advance", "Project ID": p.ID }) : Promise.resolve();
+        return pr.then(function () {
+          toast("Client saved. Balance " + inr0(Math.max(0, num0(o.Quote) - adv)));
+          if (!LG.Payments) LG.Payments = []; lgRender();
+          if (o.Panel.indexOf("Yes") === 0) { wsFromQuick = true; setTimeout(function () { wsNewForm({ business: o.Client, owner: o.Client, email: o.Email, phone: o.Phone, wtype: svcType[o.Service] || "General business panel" }); }, 400); }
+        });
+      });
+    });
+  }
+  /* ================= v61 Workspaces (client panels) + live-check after card publish ================= */
+  var WTYPES = { school: "School / Coaching panel", clinic: "Clinic / Hospital panel", erp: "Billing, Stock & ERP-lite", business: "General business panel" };
+  var WSVC = { school: "School / Coaching panel", clinic: "Hospital / Clinic (HMS)", erp: "Company ERP & Accounts", business: "Other" };
+  var WSL = null;
+  function slugify2(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 40); }
+  function dlg(title, body, btns) {
+    var d = document.getElementById("wsDlg"); if (d) d.remove(); d = document.createElement("dialog"); d.id = "wsDlg"; d.style.cssText = "border:0;border-radius:16px;padding:0;max-width:540px;width:calc(100% - 24px);box-shadow:0 20px 60px rgba(0,0,0,.35)";
+    d.innerHTML = '<div style="padding:18px"><h2 style="margin:0 0 10px;font-size:1.15rem;color:#0d1b3d">' + esc(title) + '</h2><div style="font-size:.92rem;color:#2b3550">' + body + '</div><div style="display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px">' + btns.map(function (b, i) { return '<button type="button" data-i="' + i + '" style="border:1px solid #0d1b3d;background:' + (b.pri ? "#0d1b3d" : "#fff") + ';color:' + (b.pri ? "#fff" : "#0d1b3d") + ';border-radius:99px;padding:9px 18px;font-weight:700;cursor:pointer">' + esc(b.t) + '</button>'; }).join("") + '</div></div>';
+    document.body.appendChild(d); d.showModal();
+    d.onclick = function (e) { var b = e.target.closest("button[data-i]"); if (!b) return; var f = btns[+b.dataset.i]; if (f.f) f.f(d); if (f.close !== false) { d.close(); d.remove(); } };
+  }
+  function wsLoad() {
+    $("wsP").innerHTML = '<div class="empty2">Loading...</div>';
+    return call({ action: "wsList" }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); WSL = j.list || []; wsRender(); }).catch(function (e) { $("wsP").innerHTML = '<div class="empty2">Could not load: ' + esc(e.message) + '<br><br>Deploy the latest Code.gs (New version) and refresh.</div>'; });
+  }
+  function wsRender() {
+    var h = '<div class="oh"><h3>Client workspaces</h3><span class="sp"></span><button class="ob pri" id="wsNew" type="button">+ New client workspace</button></div><p class="sum">A workspace is a private branded panel (login, saved data) for one client. Create it, send the login, done.</p>';
+    (WSL || []).forEach(function (w) {
+      var ph = digits(w.phone), ok = /^\d{10}$/.test(ph);
+      h += '<div class="ord" data-id="' + esc(w.id) + '"><div class="bd"><b class="n">' + esc(w.business) + '</b><div class="s">' + esc(WTYPES[w.type] || w.type) + ' · Owner: ' + esc(w.owner || "-") + ' · ' + esc(w.phone || "") + ' · ' + esc(w.email || "") + '</div><div class="s">Created ' + esc(w.created) + ' · Username: <b>' + esc(w.user) + '</b> · ' + esc(w.id) + '</div><div><span class="ch ' + (w.status === "Active" ? "ch-g" : "ch-r") + '">' + esc(w.status) + '</span></div><div class="acts"><a class="ob" target="_blank" rel="noopener" href="' + esc(w.link) + '" style="text-decoration:none">Open panel</a><button class="ob" data-w="reset" type="button">Reset password</button><button class="ob" data-w="status" type="button">' + (w.status === "Active" ? "Suspend" : "Activate") + '</button><button class="ob" data-w="exp" type="button">Export data</button><button class="ob" data-w="del" type="button">Delete</button></div></div></div>';
+    });
+    if (!(WSL || []).length) h += '<div class="empty2">No client workspaces yet.</div>';
+    $("wsP").innerHTML = h;
+  }
+  function showCreds(w, u, p, pw, mailed) {
+    var msg = "Hello " + (w.owner || w.business) + ", your online panel for " + w.business + " is ready.\nLink: " + u.link + "\nUsername: " + u.user + "\nPassword: " + pw + "\n\nPlease sign in and start adding your data. For any help message us here.";
+    dlg("Panel ready: " + w.business, '<p><b>Link:</b> ' + esc(u.link) + '<br><b>Username:</b> ' + esc(u.user) + '<br><b>Password:</b> <code style="font-size:1.05rem">' + esc(pw) + '</code></p><p style="color:#8a5a00">Save this password now. It cannot be shown again (you can reset it any time). The page goes live in 1–2 minutes.</p>' + (mailed ? '<p style="color:#14703a">Login email sent to ' + esc(w.email) + '.</p>' : "") + '<textarea readonly style="width:100%;height:120px;border:1px solid #cfd8ea;border-radius:10px;padding:8px">' + esc(msg) + '</textarea>',
+      [{ t: "Copy message", f: function () { try { navigator.clipboard.writeText(msg); toast("Copied"); } catch (e) {} }, close: false }].concat(/^\d{10}$/.test(digits(w.phone)) ? [{ t: "Send on WhatsApp", pri: 1, f: function () { window.open("https://wa.me/91" + digits(w.phone) + "?text=" + encodeURIComponent(msg), "_blank"); } }] : [{ t: "Close", pri: 1 }]));
+  }
+  var wsFromQuick = false;
+  function wsNewForm(pre) {
+    wsFromQuick = !!(pre && pre.business);
+    lgForm("New client workspace", [{ k: "business", l: "Business / school name", req: 1 }, { k: "wtype", l: "Type", t: "select", o: Object.keys(WTYPES).map(function (k) { return WTYPES[k]; }) }, { k: "owner", l: "Owner name" }, { k: "email", l: "Owner email" }, { k: "phone", l: "Owner WhatsApp (10 digits)" }, { k: "slug", l: "Link name (auto)" }, { k: "color", l: "Brand colour", t: "color", def: "#1f4e79" }, { k: "sendEmail", l: "Email the login to owner?", t: "select", o: ["Yes", "No"] }], pre || {}, function (o) {
+      var type = Object.keys(WTYPES).filter(function (k) { return WTYPES[k] === o.wtype; })[0] || "business", slug = slugify2(o.slug || o.business);
+      return fetch("/ws-template.html?v=" + Date.now(), { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("ws-template.html is not uploaded to the website yet"); return r.text(); }).then(function (t) {
+        if (t.indexOf("/*WS*/") < 0) throw new Error("ws-template.html looks wrong");
+        var cfg = JSON.stringify({ slug: slug, name: o.business, type: type, color: o.color || "#1f4e79", api: API }).replace(/</g, "\\u003c"), parts = t.split("/*WS*/");
+        var html = parts[0] + "/*WS*/" + cfg + "/*WS*/" + parts.slice(2).join("/*WS*/");
+        return call({ action: "wsCreate", slug: slug, wtype: type, business: o.business, owner: o.owner, email: o.email, phone: o.phone, color: o.color, html: html, sendEmail: o.sendEmail === "Yes" });
+      }).then(function (j) {
+        if (!j.ok) throw new Error(j.error || "Could not create");
+        var w = { business: o.business, owner: o.owner, phone: o.phone, email: o.email };
+        if (!wsFromQuick) lgSave("Projects", { Client: o.business, Phone: o.phone, Service: WSVC[type], Stage: "In progress", Quote: "", Received: "", "Live Link": j.link, Note: "Workspace " + j.id + " created " + today() }).catch(function () {});
+        setTimeout(function () { showCreds(w, j, null, j.password, j.mailed); wsLoad(); }, 300);
+      });
+    });
+  }
+  $("tabWs").addEventListener("click", function () { setTab("ws"); wsLoad(); });
+  $("wsP").addEventListener("click", function (e) {
+    var t = e.target.closest("button"); if (!t) return;
+    if (t.id === "wsNew") { wsNewForm(); return; }
+    var row = t.closest(".ord"), a = t.getAttribute("data-w"); if (!row || !a) return;
+    var w = (WSL || []).filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!w) return;
+    if (a === "status") { var st = w.status === "Active" ? "Suspended" : "Active"; if (st === "Suspended" && !confirm("Suspend this panel? The client will not be able to sign in.")) return; call({ action: "wsStatus", id: w.id, status: st }).then(function () { toast(st); wsLoad(); }).catch(function (er) { toast(er.message); }); }
+    if (a === "reset") { if (!confirm("Create a new password for " + w.business + "? The old one stops working.")) return; call({ action: "wsReset", id: w.id }).then(function (j) { if (!j.ok) throw new Error(j.error); showCreds(w, j, null, j.password, false); }).catch(function (er) { toast(er.message); }); }
+    if (a === "exp") { call({ action: "wsExport", id: w.id }).then(function (j) { if (!j.ok) throw new Error(j.error); var a2 = document.createElement("a"); a2.href = URL.createObjectURL(new Blob([JSON.stringify(j.data, null, 1)], { type: "application/json" })); a2.download = w.slug + "-data-" + today() + ".json"; document.body.appendChild(a2); a2.click(); a2.remove(); Object.keys(j.data).forEach(function (c) { var rows = j.data[c]; if (!rows.length) return; var cols = Object.keys(rows.reduce(function (m, r) { Object.keys(r).forEach(function (k) { m[k] = 1; }); return m; }, {})); csvDl(w.slug + "-" + c, cols, rows); }); toast("Exported"); }).catch(function (er) { toast(er.message); }); }
+    if (a === "del") { var typed = prompt("This deletes the panel record and ALL its data permanently.\nExport data first. Type the business name to confirm:"); if (typed !== w.business) { if (typed !== null) toast("Name did not match. Not deleted."); return; } call({ action: "wsDelete", id: w.id }).then(function () { toast("Deleted"); wsLoad(); }).catch(function (er) { toast(er.message); }); }
+  });
+  /* after a card is published: wait until the page is really live, then offer a one-tap send */
+  function afterPublish(L, url) {
+    var tries = 0, shown = false;
+    toast("Published. Checking when it goes live...");
+    (function poll() {
+      if (shown) return; tries++;
+      fetch(url.replace(/^https?:\/\/[^/]+/, "") + "?t=" + Date.now(), { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).catch(function () { return ""; }).then(function (t) {
+        if (t && t.indexOf("/*D*/") > -1) {
+          shown = true; var w = wedInfo(L), s = ordState(L), cod = isCod(L), warn = (!s.paid && !cod) ? '<p style="color:#b3261e"><b>Payment not marked yet.</b> Consider confirming payment first.</p>' : "";
+          dlg("Card is live ✅", '<p>' + esc(w ? w.couple : L.name) + ' · <a target="_blank" rel="noopener" href="' + esc(url) + '">' + esc(url) + '</a></p>' + warn + '<p>Send it to ' + esc(L.name) + ' (' + esc(L.phone) + ') on WhatsApp now? This also records the delivery.</p>', [{ t: "Later" }, { t: "Send on WhatsApp now", pri: 1, f: function () {
+            var ph = digits(L.phone), msg = "Hello " + L.name + ", your digital wedding card is ready 💍\n" + url + "\n\nPlease tap the link and check the names, date, venue and functions. Tell me if anything needs a change.";
+            if (/^\d{10}$/.test(ph)) window.open("https://wa.me/91" + ph + "?text=" + encodeURIComponent(msg), "_blank"); else { try { navigator.clipboard.writeText(msg); } catch (x) {} toast("No valid number. Message copied."); }
+            L.notes = (L.notes ? L.notes + "\n" : "") + "SENT " + today(); saveLead(L, "Marked as sent"); window.STSL.logDelivery(L);
+          } }]);
+        } else if (tries < 40) setTimeout(poll, 8000); else toast("Still not live after 5 min. Check GitHub Pages deploy.");
+      });
+    })();
+  }
 
   if (token) { start(); }
   setInterval(function () { if (token && !document.hidden && $("drawerBg").classList.contains("hide")) load(); }, 120000);

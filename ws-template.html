@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Business Panel</title>
+<style>
+:root{--c:#1f4e79;--bg:#f4f6fa;--tx:#1b2433;--mu:#66738a;--ln:#dde3ee}
+*{box-sizing:border-box}body{margin:0;font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;background:var(--bg);color:var(--tx)}
+button,input,select,textarea{font:inherit}.hide{display:none!important}
+.login{min-height:100vh;display:grid;place-items:center;padding:18px;background:linear-gradient(160deg,var(--c),#0d1b3d)}
+.lbox{background:#fff;border-radius:18px;padding:26px;width:100%;max-width:380px;box-shadow:0 24px 70px rgba(0,0,0,.35)}
+.lbox h1{margin:0 0 4px;font-size:1.35rem;color:var(--c)}.lbox p{margin:0 0 16px;color:var(--mu);font-size:.9rem}
+.lbox label{display:block;font-size:.78rem;font-weight:700;color:var(--mu);margin:10px 0 4px}.lbox input{width:100%;padding:12px;border:1px solid var(--ln);border-radius:10px}
+.btn{border:0;background:var(--c);color:#fff;border-radius:10px;padding:11px 18px;font-weight:700;cursor:pointer}.btn.o{background:#fff;color:var(--c);border:1px solid var(--c)}.btn.s{padding:7px 12px;font-size:.85rem}.btn.r{background:#c0392b}
+.err{color:#b3261e;font-size:.85rem;min-height:1.2em;margin-top:8px}
+.app{display:grid;grid-template-columns:230px 1fr;min-height:100vh}
+.side{background:var(--c);color:#fff;padding:16px 12px;position:sticky;top:0;height:100vh;display:flex;flex-direction:column}
+.side h2{margin:2px 8px 16px;font-size:1.05rem}.side button.nv{display:block;width:100%;text-align:left;background:none;border:0;color:#fff;opacity:.85;padding:11px 12px;border-radius:10px;cursor:pointer;font-weight:600;margin-bottom:3px}
+.side button.nv.on{background:rgba(255,255,255,.18);opacity:1}.side .ft{margin-top:auto;font-size:.72rem;opacity:.7;padding:8px}
+.main{padding:20px;min-width:0}.top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px}.top h1{margin:0;font-size:1.3rem;flex:1}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}.cd{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px}.cd b{display:block;font-size:1.5rem;color:var(--c)}.cd span{color:var(--mu);font-size:.8rem}
+.box{background:#fff;border:1px solid var(--ln);border-radius:14px;overflow:auto}table{width:100%;border-collapse:collapse;min-width:520px}th,td{padding:10px 12px;border-bottom:1px solid var(--ln);text-align:left;font-size:.9rem;white-space:nowrap}th{background:#f0f3f9;color:var(--mu);font-size:.75rem;text-transform:uppercase;letter-spacing:.04em}td.w{white-space:normal;min-width:160px}
+.sr{padding:9px 12px;border:1px solid var(--ln);border-radius:10px;min-width:200px}.empty{padding:30px;text-align:center;color:var(--mu)}
+dialog{border:0;border-radius:16px;padding:0;width:calc(100% - 24px);max-width:460px;box-shadow:0 24px 70px rgba(0,0,0,.35)}dialog form{padding:18px}dialog h3{margin:0 0 12px}dialog label{display:block;font-size:.78rem;font-weight:700;color:var(--mu);margin-bottom:9px}dialog input,dialog select,dialog textarea{width:100%;padding:10px;border:1px solid var(--ln);border-radius:9px;margin-top:3px}
+.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#111c33;color:#fff;padding:10px 18px;border-radius:99px;font-size:.88rem;z-index:50}
+.menu{display:none}
+@media(max-width:760px){.app{grid-template-columns:1fr}.side{position:static;height:auto;flex-direction:row;flex-wrap:wrap;gap:4px;padding:10px}.side h2{width:100%;margin:0 0 6px}.side button.nv{width:auto;margin:0}.side .ft{display:none}.main{padding:12px}}
+@media print{.side,.top .btn,.sr,.noprint{display:none!important}.app{display:block}body{background:#fff}}
+</style></head><body>
+<div class="login" id="lv"><form class="lbox" id="lf"><h1 id="lt">Business Panel</h1><p>Sign in to continue</p><label>Username</label><input id="lu" autocomplete="username" required><label>Password</label><input id="lp" type="password" autocomplete="current-password" required><div class="err" id="le"></div><button class="btn" style="width:100%;margin-top:6px" id="lb">Sign in</button></form></div>
+<div class="app hide" id="av"><aside class="side"><h2 id="sn"></h2><nav id="nv"></nav><div class="ft">Powered by<br>Sarfaraz Tech Solutions</div></aside><main class="main"><div class="top"><h1 id="pt"></h1><input class="sr" id="sq" type="search" placeholder="Search..."><button class="btn s o" id="bx">Export CSV</button><button class="btn s o" id="bp">Print</button><button class="btn s" id="ba">+ Add</button><button class="btn s o" id="bo">Sign out</button></div><div id="bd"></div></main></div>
+<div class="toast hide" id="ts"></div>
+<script>
+const WS=/*WS*/{"slug":"demo","name":"Demo Business","type":"business","color":"#1f4e79","api":""}/*WS*/;
+const T=(l,k,t,o,r)=>({l:l,k:k,t:t||'text',o:o,r:r});
+const MODES=['Cash','UPI','Bank','Cheque'];
+const SCH={
+school:{title:'School / Coaching Panel',sec:[
+ {id:'students',n:'Students',f:[T('Name','name','text',0,1),T('Class','class'),T('Roll no','roll'),T('Guardian','guardian'),T('Phone','phone','tel'),T('Address','address')],names:'name'},
+ {id:'fees',n:'Fees',f:[T('Student','student','text',0,1),T('Month','month'),T('Fee amount','amount','number',0,1),T('Paid','paid','number'),T('Mode','mode','select',MODES),T('Date','date','date')],ref:'students',money:['amount','paid'],receipt:1},
+ {id:'attendance',n:'Attendance',f:[T('Date','date','date',0,1),T('Class','class'),T('Student','student','text',0,1),T('Status','status','select',['Present','Absent','Leave'])],ref:'students'},
+ {id:'notices',n:'Notices',f:[T('Title','title','text',0,1),T('Notice','text','textarea'),T('Date','date','date')]}]},
+clinic:{title:'Clinic / Hospital Panel',sec:[
+ {id:'patients',n:'Patients',f:[T('Name','name','text',0,1),T('Age','age','number'),T('Gender','gender','select',['Male','Female','Other']),T('Phone','phone','tel'),T('Address','address')],names:'name'},
+ {id:'appointments',n:'Appointments',f:[T('Patient','patient','text',0,1),T('Date','date','date',0,1),T('Time','time','time'),T('Doctor','doctor'),T('Status','status','select',['Booked','Done','Cancelled'])],ref:'patients'},
+ {id:'billing',n:'Billing',f:[T('Patient','patient','text',0,1),T('Date','date','date'),T('Service / item','item'),T('Amount','amount','number',0,1),T('Paid','paid','number'),T('Mode','mode','select',MODES)],ref:'patients',money:['amount','paid'],receipt:1}]},
+erp:{title:'Billing & Stock Panel',sec:[
+ {id:'items',n:'Items & Stock',f:[T('Item','name','text',0,1),T('Code','sku'),T('Unit','unit'),T('Price','price','number'),T('Stock','stock','number')],names:'name'},
+ {id:'parties',n:'Parties',f:[T('Name','name','text',0,1),T('Type','kind','select',['Customer','Supplier']),T('Phone','phone','tel'),T('Balance','balance','number')],names:'name'},
+ {id:'invoices',n:'Invoices',f:[T('Party','party','text',0,1),T('Date','date','date',0,1),T('Details','details','textarea'),T('Amount','amount','number',0,1),T('Paid','paid','number'),T('Mode','mode','select',MODES)],ref:'parties',money:['amount','paid'],receipt:1}]},
+business:{title:'Business Panel',sec:[
+ {id:'customers',n:'Customers',f:[T('Name','name','text',0,1),T('Phone','phone','tel'),T('Address','address'),T('Note','note')],names:'name'},
+ {id:'orders',n:'Orders',f:[T('Customer','customer','text',0,1),T('Date','date','date'),T('Item / work','item'),T('Amount','amount','number',0,1),T('Status','status','select',['New','In progress','Done'])],ref:'customers',money:['amount']},
+ {id:'payments',n:'Payments',f:[T('Customer','customer','text',0,1),T('Date','date','date'),T('Amount','amount','number',0,1),T('Mode','mode','select',MODES),T('Note','note')],ref:'customers',money:['amount'],receipt:1}]}};
+const S=SCH[WS.type]||SCH.business;let tok='';try{tok=sessionStorage.getItem('wst_'+WS.slug)||''}catch(e){}
+let DB={},cur='dash',SECS=S.sec;const $=i=>document.getElementById(i);
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+document.documentElement.style.setProperty('--c',WS.color||'#1f4e79');document.title=WS.name;$('lt').textContent=WS.name;$('sn').textContent=WS.name;
+function toast(m){const t=$('ts');t.textContent=m;t.classList.remove('hide');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.add('hide'),2500)}
+function api(o){return fetch(WS.api,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(Object.assign({type:'ws',slug:WS.slug,token:tok},o))}).then(r=>r.json()).then(j=>{if(j&&j.auth===false){logout();throw new Error(j.error||'Session expired')}if(!j.ok)throw new Error(j.error||'Failed');return j})}
+function logout(){tok='';try{sessionStorage.removeItem('wst_'+WS.slug)}catch(e){}$('av').classList.add('hide');$('lv').classList.remove('hide')}
+$('lf').onsubmit=e=>{e.preventDefault();$('le').textContent='';$('lb').disabled=true;api({a:'login',user:$('lu').value.trim(),pass:$('lp').value}).then(j=>{tok=j.token;try{sessionStorage.setItem('wst_'+WS.slug,tok)}catch(x){}$('lp').value='';start()}).catch(er=>{$('le').textContent=er.message||'Could not sign in'}).then(()=>{$('lb').disabled=false})};
+$('bo').onclick=logout;
+function start(){api({a:'get'}).then(j=>{DB=j.data||{};$('lv').classList.add('hide');$('av').classList.remove('hide');nav();show('dash')}).catch(er=>{if(tok)toast(er.message)})}
+function nav(){$('nv').innerHTML='<button class="nv" data-s="dash">Dashboard</button>'+SECS.map(s=>'<button class="nv" data-s="'+s.id+'">'+s.n+'</button>').join('')}
+$('nv').onclick=e=>{const b=e.target.closest('button');if(b)show(b.dataset.s)};
+function sec(){return SECS.filter(s=>s.id===cur)[0]}
+const num=v=>parseFloat(String(v||'').replace(/[^0-9.\-]/g,''))||0,inr=n=>'₹'+Math.round(n).toLocaleString('en-IN');
+function show(id){cur=id;$('sq').value='';[].forEach.call($('nv').children,b=>b.classList.toggle('on',b.dataset.s===id));const s=sec();$('pt').textContent=s?s.n:'Dashboard';['sq','bx','bp','ba'].forEach(i=>$(i).classList.toggle('hide',!s));render()}
+function render(){const s=sec();if(!s){let h='<div class="cards">';SECS.forEach(x=>{h+='<div class="cd"><b>'+(DB[x.id]||[]).length+'</b><span>'+x.n+'</span></div>'});SECS.forEach(x=>{if(x.money){const a=(DB[x.id]||[]).reduce((t,r)=>t+num(r[x.money[0]]),0),p=x.money[1]?(DB[x.id]||[]).reduce((t,r)=>t+num(r[x.money[1]]),0):a;h+='<div class="cd"><b>'+inr(a)+'</b><span>'+x.n+' total</span></div>'+(x.money[1]?'<div class="cd"><b>'+inr(p)+'</b><span>'+x.n+' received</span></div><div class="cd"><b style="color:#b3261e">'+inr(a-p)+'</b><span>'+x.n+' pending</span></div>':'')}});$('bd').innerHTML=h+'</div><p style="color:var(--mu)">Use the menu to add and manage records. Everything is saved online automatically.</p>';return}
+const q=$('sq').value.toLowerCase(),rows=(DB[s.id]||[]).filter(r=>!q||Object.keys(r).some(k=>String(r[k]).toLowerCase().indexOf(q)>-1)).slice().reverse();
+let h='<div class="box"><table><thead><tr>'+s.f.map(f=>'<th>'+f.l+'</th>').join('')+'<th class="noprint"></th></tr></thead><tbody>'+rows.map(r=>'<tr>'+s.f.map(f=>'<td'+(f.t==='textarea'?' class="w"':'')+'>'+esc(r[f.k])+'</td>').join('')+'<td class="noprint"><button class="btn s o" data-e="'+r.id+'">Edit</button> '+(s.receipt?'<button class="btn s o" data-r="'+r.id+'">Receipt</button> ':'')+'<button class="btn s r" data-d="'+r.id+'">Delete</button></td></tr>').join('')+'</tbody></table>'+(rows.length?'':'<div class="empty">No records yet. Tap + Add.</div>')+'</div>';
+if(s.money){const A=rows.reduce((t,r)=>t+num(r[s.money[0]]),0),P=s.money[1]?rows.reduce((t,r)=>t+num(r[s.money[1]]),0):0;h='<div class="cards"><div class="cd"><b>'+inr(A)+'</b><span>Total</span></div>'+(s.money[1]?'<div class="cd"><b>'+inr(P)+'</b><span>Received</span></div><div class="cd"><b style="color:#b3261e">'+inr(A-P)+'</b><span>Pending</span></div>':'')+'</div>'+h}
+$('bd').innerHTML=h}
+$('sq').oninput=render;
+$('bd').onclick=e=>{const b=e.target.closest('button');if(!b)return;const s=sec();if(b.dataset.e)form(s,(DB[s.id]||[]).filter(r=>r.id===b.dataset.e)[0]);if(b.dataset.d&&confirm('Delete this record?'))api({a:'del',col:s.id,id:b.dataset.d}).then(()=>{DB[s.id]=DB[s.id].filter(r=>r.id!==b.dataset.d);render();toast('Deleted')}).catch(er=>toast(er.message));if(b.dataset.r)receipt(s,(DB[s.id]||[]).filter(r=>r.id===b.dataset.r)[0])};
+$('ba').onclick=()=>form(sec(),null);
+function form(s,rec){let d=document.getElementById('fd');if(d)d.remove();d=document.createElement('dialog');d.id='fd';
+ const names=s.ref?(DB[s.ref]||[]).map(r=>r.name||r.customer||''):[];
+ d.innerHTML='<form method="dialog"><h3>'+(rec?'Edit ':'Add ')+s.n+'</h3>'+s.f.map(f=>{const v=rec?rec[f.k]:'',id='f_'+f.k;let i;if(f.t==='select')i='<select id="'+id+'">'+f.o.map(o=>'<option'+(o===v?' selected':'')+'>'+o+'</option>').join('')+'</select>';else if(f.t==='textarea')i='<textarea id="'+id+'" rows="3">'+esc(v)+'</textarea>';else i='<input id="'+id+'" type="'+f.t+'" value="'+esc(v||(f.t==='date'&&!rec?new Date().toISOString().slice(0,10):''))+'"'+(f.t==='number'?' inputmode="decimal" step="any"':'')+(names.length&&/^(student|patient|party|customer)$/.test(f.k)?' list="dl"':'')+'>';return '<label>'+f.l+(f.r?' *':'')+i+'</label>'}).join('')+(names.length?'<datalist id="dl">'+names.map(n=>'<option value="'+esc(n)+'">').join('')+'</datalist>':'')+'<div style="display:flex;gap:8px;justify-content:flex-end"><button value="x" class="btn o s">Cancel</button><button type="button" class="btn s" id="sv">Save</button></div></form>';
+ document.body.appendChild(d);d.showModal();d.querySelector('#sv').onclick=()=>{const o={};let bad='';s.f.forEach(f=>{const v=d.querySelector('#f_'+f.k).value.trim();if(f.r&&!v)bad=f.l;o[f.k]=v});if(bad){toast(bad+' is required');return}if(rec)o.id=rec.id;d.querySelector('#sv').disabled=true;api({a:'put',col:s.id,rec:o}).then(j=>{o.id=j.id;const a=DB[s.id]||(DB[s.id]=[]),i=a.findIndex(r=>r.id===o.id);if(i>=0)a[i]=o;else a.push(o);d.close();d.remove();render();toast('Saved')}).catch(er=>{d.querySelector('#sv').disabled=false;toast(er.message)})}}
+$('bx').onclick=()=>{const s=sec(),c=v=>{v=String(v==null?'':v).replace(/"/g,'""');if(/^[=+\-@]/.test(v))v="'"+v;return '"'+v+'"'};const o=[s.f.map(f=>c(f.l)).join(',')].concat((DB[s.id]||[]).map(r=>s.f.map(f=>c(r[f.k])).join(',')));const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['﻿'+o.join('\n')],{type:'text/csv'}));a.download=WS.slug+'-'+s.id+'.csv';document.body.appendChild(a);a.click();a.remove()};
+$('bp').onclick=()=>window.print();
+function receipt(s,r){const w=window.open('','_blank');if(!w)return;const amt=num(r[s.money[0]]),pd=s.money[1]?num(r[s.money[1]]):amt;w.document.write('<title>Receipt</title><body style="font:15px system-ui;max-width:420px;margin:24px auto;padding:20px;border:1px solid #ccc;border-radius:12px"><h2 style="margin:0;color:'+esc(WS.color)+'">'+esc(WS.name)+'</h2><p style="color:#666;margin:2px 0 14px">Payment receipt</p><table style="width:100%;font-size:14px">'+s.f.map(f=>'<tr><td style="color:#666;padding:3px 0">'+f.l+'</td><td style="text-align:right">'+esc(r[f.k])+'</td></tr>').join('')+'</table><hr><p style="display:flex;justify-content:space-between"><b>Amount</b><b>'+inr(amt)+'</b></p><p style="display:flex;justify-content:space-between"><span>Received</span><span>'+inr(pd)+'</span></p><p style="display:flex;justify-content:space-between;color:#b3261e"><span>Pending</span><span>'+inr(amt-pd)+'</span></p><p style="color:#888;font-size:12px;margin-top:20px">Computer generated receipt.</p><script>setTimeout(function(){print()},300)<\/script>');w.document.close()}
+if(tok&&WS.api)start();
+</script></body></html>
