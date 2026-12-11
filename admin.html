@@ -248,6 +248,7 @@
   #ledgerView .ord{display:flex;gap:12px;border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px;background:#fff}#ledgerView .ord .bd{flex:1;min-width:0}#ledgerView .ord b.n{font-size:1rem;color:#0d1b3d}#ledgerView .ord .s{font-size:.82rem;color:#5b6a8a;margin-top:2px;word-break:break-word}
   #ledgerView .ch{white-space:nowrap;display:inline-block;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:800;margin:6px 6px 0 0}#ledgerView .ch-r{background:#fde2e2;color:#b3261e}#ledgerView .ch-a{background:#fff0c9;color:#8a5a00}#ledgerView .ch-g{background:#d9f5e1;color:#14703a}#ledgerView .ch-b{background:#dbe8ff;color:#1c4fb0}#ledgerView .ch-n{background:#e9ecf3;color:#52607f}
   #ledgerView .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#ledgerView .ob{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.85rem;color:#0d1b3d}#ledgerView .ob.pri{background:#0d1b3d;color:#fff;border-color:#0d1b3d}#ledgerView .ob.wa{background:#25d366;color:#fff;border-color:#25d366}#ledgerView .empty2{padding:26px;text-align:center;color:#5b6a8a}
+.dcard.lq{border:2px solid #f59e0b!important;background:#fffbeb}.lqb{display:inline!important;color:#b45309;background:#fef3c7;border-radius:99px;padding:1px 8px;font-size:.7rem}.dcard .vw{font-size:.74rem;color:#5b6a8a;margin-top:3px}.zwi{border:1px solid var(--line);border-radius:12px;padding:10px;margin:8px 0}.zwi.dup{background:#fffbeb}
 </style>
 <style id="v66">
 body{background:#f1f5fb}
@@ -849,6 +850,12 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       homeMoney = { today: t0, month: t1, due: due, nd: nd }; if (tab === "home") renderHome(true);
     }).catch(function () {});
   }
+  function topViewed() {
+    if (!VS) return '<div class="card hm-card"><div class="hm-h"><h3>Most viewed designs</h3></div><div class="hmore">Loading...</div></div>';
+    var nm = {}; (window.WC_LIST || []).forEach(function (x) { nm[x.n] = x.name; }); var ex = (DS && DS.extra) || (cacheGet("sts_designs_v1") || {}).extra || []; ex.forEach(function (e) { nm[e.n] = e.name; });
+    var a = Object.keys(VS).map(function (k) { return { n: +k, t: VS[k][0], m: VS[k][1] }; }).filter(function (x) { return x.t > 0; }).sort(function (x, y) { return y.t - x.t; }).slice(0, 6);
+    return '<div class="card hm-card"><div class="hm-h"><h3>Most viewed designs</h3></div>' + (a.length ? a.map(function (x) { return '<div class="hr"><div class="hbd"><b>#' + x.n + ' ' + esc(nm[x.n] || "") + '</b><small>&#128065; ' + x.t + ' views &middot; ' + x.m + ' this month</small></div></div>'; }).join("") : '<div class="hmore">Abhi views nahi aaye - gallery update hone ke baad dikhenge.</div>') + '</div>';
+  }
   function renderHome(noFetch) {
     var H = $("homeView"); if (!H) return;
     var os = allLeads.filter(function (l) { return wedInfo(l); }), S = function (l) { return ordState(l); };
@@ -870,10 +877,11 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
     var M = homeMoney, money = '<div class="hm-m"><div><small>Received today</small><b>' + (M ? inr(M.today) : "&hellip;") + '</b></div><div><small>This month</small><b>' + (M ? inr(M.month) : "&hellip;") + '</b></div><div><small>Project balance due</small><b>' + (M ? inr(M.due) : "&hellip;") + '</b>' + (M && M.nd ? '<em>' + M.nd + ' project' + (M.nd > 1 ? "s" : "") + '</em>' : "") + '</div></div>';
     h += '<div class="hm-two"><div class="card hm-card"><div class="hm-h"><h3>Needs your attention</h3><span class="hm-c">' + items.length + '</span></div>' + list + '</div>' +
       '<div class="hm-side"><div class="card hm-card"><div class="hm-h"><h3>Money</h3><button class="ob" type="button" data-go="ledger">Ledger</button></div>' + money + '</div>' +
-      '<div class="card hm-card"><div class="hm-h"><h3>Quick actions</h3></div><div class="hq">' +
+      topViewed() + '<div class="card hm-card"><div class="hm-h"><h3>Quick actions</h3></div><div class="hq">' +
       '<button type="button" data-go="cards"><i>&#128241;</i>Card orders</button><button type="button" data-go="ledger"><i>&#129534;</i>Ledger &amp; payments</button><button type="button" data-go="ws"><i>&#128421;</i>Client panels</button><button type="button" data-go="leads"><i>&#128203;</i>Requests</button><a href="/wedding-cards/" target="_blank" rel="noopener"><i>&#127912;</i>View gallery</a><a href="/" target="_blank" rel="noopener"><i>&#127760;</i>Open website</a></div></div></div></div>';
     H.innerHTML = h;
     if (!noFetch && !homeMoney) homeMoneyLoad();
+    if (!noFetch && !VS) loadViews();
   }
   $("homeView").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var g = b.getAttribute("data-go"); if (g === "cards") { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); showWc("orders"); } else if (g === "ledger") { setTab("ledger"); lgLoad(lgT === "Backup" ? "Deliveries" : lgT); } else if (g === "ws") { setTab("ws"); wsLoad(); } else setTab(g); });
   var _ra = renderAll; renderAll = function () { _ra(); [["cntNew"], ["cntChat"], ["cntQa"]].forEach(function (p) { var el = $(p[0]); if (el) el.classList.toggle("z", (parseInt(el.textContent, 10) || 0) === 0); }); if (!homeInit) { homeInit = true; setTab("home"); } else if (tab === "home") renderHome(true); };
@@ -965,19 +973,118 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   $("wcTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showWc(b.getAttribute("data-t")); });
   function cacheSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function loadDesigns() {
+    if (!VS) loadViews();
     if (DS) { renderDesigns(); return; }
     $("desPanel").innerHTML = '<p class="sum">Loading designs...</p>';
     call({ action: "getDesigns" }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not load"); DS = j.designs; renderDesigns(); }).catch(function (e) { $("desPanel").innerHTML = '<p class="sum">Could not load designs: ' + esc(e.message || "") + '. Please deploy the new Apps Script code (Code.gs) first.</p>'; });
   }
+  /* ===== v68: views, low quality, ZIP wizard ===== */
+  var VS = null, dsSort = "n", ZW = null;
+  function cacheGet(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+  function loadViews() { call({ action: "viewStats" }).then(function (j) { VS = (j && j.ok && j.views) || {}; if (tab === "home") renderHome(true); if (DS && !ZW && wcT === "designs" && !$("desPanel").classList.contains("hide")) renderDesigns(); }).catch(function () { VS = VS || {}; }); }
+  function vTot(n) { return VS && VS[n] ? VS[n][0] : 0; }
+  function vMon(n) { return VS && VS[n] ? VS[n][1] : 0; }
+  function dLq(n) { return (DS.lq || []).map(Number).indexOf(+n) > -1; }
+  function deriveFields(h) {
+    var g = "", b = "", m, cm = h.match(/JSON\.parse\(atob\("([A-Za-z0-9+\/=]+)"\)\)/);
+    if (cm) { try { var C = JSON.parse(atob(cm[1])); g = C.groom || ""; b = C.bride || ""; } catch (e) {} }
+    if (!g) { m = h.match(/\bgroom\s*[:=]\s*['"]([^'"]{2,40})['"]/i); if (m) g = m[1]; m = h.match(/\bbride\s*[:=]\s*['"]([^'"]{2,40})['"]/i); if (m) b = m[1]; }
+    if (!g) { var tt = (h.match(/<title>([\s\S]*?)<\/title>/i) || [])[1] || ""; m = tt.match(/^\s*([^&|]+?)\s*(?:&|\+| weds | and )\s*([^|\-–]+?)\s*(?:[|\-–]|$)/i); if (m) { g = m[1].trim(); b = m[2].trim(); } }
+    var t = [], seen = {};
+    try {
+      var doc = new DOMParser().parseFromString(h, "text/html");[].forEach.call(doc.querySelectorAll("script,style,noscript,template,.stswm,.stswm2"), function (e) { e.remove(); });
+      var w = doc.createTreeWalker(doc.body, NodeFilter.SHOW_TEXT), nd;
+      while ((nd = w.nextNode()) && t.length < 24) { var s = nd.nodeValue.replace(/\s+/g, " ").trim(); if (/^(\u270e|\u25b6|\u2709)?\s*(Edit|Animate|STS Studio|Copy.*|Click to Open)$/i.test(s) || (!g && (m = s.match(/^([A-Z][A-Za-z]{2,20})\s*(?:&|and|\+|weds)\s*([A-Z][A-Za-z]{2,20})$/)) && (g = m[1], b = m[2], 1)) || (g && b && s.indexOf(g) > -1 && s.indexOf(b) > -1) || s.length < 3 || s.length > 140 || !/[A-Za-zऀ-ॿ]/.test(s) || seen[s] || s === g || s === b || /^[\d\s:.,\/-]+$/.test(s)) continue; seen[s] = 1; t.push(s); }
+    } catch (e) {}
+    return { g: g, b: b, t: t };
+  }
+  var _premDialog0 = premDialog;
+  premDialog = function (x, lead, pre, w) {
+    if ((window.PREM_FIELDS || {})[x.n] || !x.f) { _premDialog0(x, lead, pre, w); return; }
+    toast("Loading card details...");
+    fetch("/wedding-cards/t/" + x.f + ".html", { cache: "no-store" }).then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) { window.PREM_FIELDS = window.PREM_FIELDS || {}; window.PREM_FIELDS[x.n] = deriveFields(h); }).catch(function () {}).then(function () { _premDialog0(x, lead, pre, w); });
+  };
+  function loadJSZip() {
+    if (window.JSZip) return Promise.resolve();
+    return new Promise(function (res, rej) { var s = document.createElement("script"); s.src = "https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"; s.onload = res; s.onerror = function () { rej(new Error("Could not load the ZIP reader. Check your internet and try again.")); }; document.head.appendChild(s); });
+  }
+  var ZW_MODE = "\x3c!--STSMODE-->\x3cscript>try{var _u=new URL(location.href);if(!_u.searchParams.get('mode')){_u.searchParams.set('mode','client');history.replaceState(null,'',_u.pathname+_u.search)}}catch(e){}\x3c/script>\x3c!--/STSMODE-->", ZW_WM = "\x3c!--STSWM-->\x3cstyle>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}\x3c/style>\x3cdiv class=\"stswm\">\x3c/div>\x3cdiv class=\"stswm2\">\x3c/div>\x3c!--/STSWM-->", ZW_PD_FROM = "if(p.wa)C.wa=p.wa;", ZW_PD = "if(p.date){C.dateISO=p.date;try{const _d=new Date(p.date);if(!isNaN(_d)){C.dateShort=_d.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Kolkata'});C.dateText=_d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'Asia/Kolkata'})}}catch(e){}}/*#PD#*/";
+  function patchDemo(h) {
+    if (h.indexOf("const C={") > -1 && h.indexOf("getParams()") > -1 && h.indexOf("#PD#") < 0) h = h.replace(ZW_PD_FROM, function () { return ZW_PD_FROM + ZW_PD; });
+    if (/mode:\s*'studio'|isClientMode/.test(h) && h.indexOf("<!--STSMODE-->") < 0) h = h.replace(/<head[^>]*>/i, function (m) { return m + ZW_MODE; });
+    if (h.indexOf("<!--STSWM-->") < 0) { var i = h.lastIndexOf("</body>"); h = i > -1 ? h.slice(0, i) + ZW_WM + h.slice(i) : h + ZW_WM; }
+    return h;
+  }
+  function nameFromSlug(s) { return s.replace(/^\d+[-_]*/, "").replace(/[-_]+/g, " ").replace(/\b\w/g, function (c) { return c.toUpperCase(); }).slice(0, 60); }
+  function zwParse(files) {
+    return loadJSZip().then(function () {
+      var items = [], jobs = [].map.call(files, function (f) {
+        return JSZip.loadAsync(f).then(function (z) {
+          var t = [], s = [], th = [], txt = null;
+          z.forEach(function (p, e) { if (e.dir || /__MACOSX|\.DS_Store/.test(p)) return; var m = p.match(/(?:^|\/)(t|s|thumbs)\/([^\/]+)$/); if (m) { (m[1] === "t" ? t : m[1] === "s" ? s : th).push({ name: m[2], e: e }); } else if (/\.txt$/i.test(p) && !txt) txt = e; });
+          return (txt ? txt.async("string") : Promise.resolve("")).then(function (g) {
+            var gn = (g.match(/Design Name\s*:\s*(.+)/i) || [])[1], gc = (g.match(/Category\s*:\s*([^(\n·]+)/i) || [])[1];
+            if (!t.length) throw new Error(f.name + ": no card page found (wedding-cards/t/...html)");
+            t.forEach(function (p) {
+              var slug = p.name.replace(/\.html?$/i, "").replace(/[^A-Za-z0-9_-]+/g, "-").slice(0, 70), tn = th.filter(function (x) { return x.name.indexOf(slug.slice(0, 12)) === 0; })[0] || th[0];
+              items.push({ zip: f.name, slug: slug, page: p.e, thumb: tn ? tn.e : null, thumbName: tn ? tn.name : "", imgs: s, name: (t.length === 1 && gn ? gn.trim() : nameFromSlug(slug)), cat: "Premium Story", on: true });
+            });
+          });
+        });
+      });
+      return Promise.all(jobs).then(function () { return items; });
+    });
+  }
+  function nz(s) { return String(s || "").replace(/^\d+[_-]/, "").replace(/[-_]/g, "").toLowerCase(); }
+  function zwFree() { var mx = 0; allDesigns().forEach(function (x) { mx = Math.max(mx, x.n); }); if (ZW) ZW.forEach(function (i) { mx = Math.max(mx, +i.n || 0); }); return mx + 1; }
+  function renderZw() {
+    var B = $("zwBody"); if (!B) return;
+    if (!ZW) { B.innerHTML = '<p class="sub" style="font-size:.85rem;color:#5b6a8a;margin:6px 0">Same ZIP jaise Launch Pack aate hain (andar <b>wedding-cards/t, s, thumbs</b>). Ek saath kai ZIP choose kar sakte hain.</p><input id="zwF" type="file" accept=".zip,application/zip" multiple><p class="err" id="zwE" style="color:#b3261e;font-weight:700;margin:8px 0 0"></p>'; return; }
+    var h = '<div class="zwl">' + ZW.map(function (it, i) {
+      return '<div class="zwi' + (it.dup ? " dup" : "") + '" data-i="' + i + '"><label style="font-weight:700"><input type="checkbox" data-z="on"' + (it.on ? " checked" : "") + '> ' + esc(it.zip) + '</label>' + (it.dup ? '<div class="sub" style="color:#b45309;font-size:.8rem">Ye card pehle se gallery me hai - tick karoge to naye number se dobara judega.</div>' : '') +
+        '<div class="row"><div><label>Number</label><input data-z="n" type="number" min="1" value="' + it.n + '"></div><div><label>Name</label><input data-z="name" maxlength="60" value="' + esc(it.name) + '"></div><div><label>Category</label><input data-z="cat" value="' + esc(it.cat) + '"></div>' +
+        '<div><label>Style</label><select data-z="k">' + [["hindu", "Hindu wedding"], ["nikah", "Nikah"], ["walima", "Walima / Reception"], ["sikh", "Sikh"], ["christian", "Christian"], ["haldi", "Haldi"], ["mehendi", "Mehendi"], ["sangeet", "Sangeet"], ["regional", "Regional"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === it.k ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></div></div>' +
+        '<div class="tg" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">' + ["Hindu", "Muslim", "Sikh", "Christian"].map(function (t) { return '<label style="font-weight:600"><input type="checkbox" data-z="t" value="' + t + '"' + (it.t.indexOf(t) > -1 ? " checked" : "") + '> ' + t + '</label>'; }).join("") + '</div>' +
+        '<div class="sub" style="font-size:.78rem;color:#5b6a8a;margin-top:4px">' + it.imgs.length + ' images' + (it.thumb ? "" : " &middot; <b style=\"color:#b3261e\">thumbnail missing</b>") + '</div></div>';
+    }).join("") + '</div><p class="err" id="zwE" style="color:#b3261e;font-weight:700;margin:8px 0 0"></p><div id="zwP" class="sub" style="font-size:.85rem;margin:6px 0"></div><button class="ob pri" id="zwGo" type="button">Add to gallery</button> <button class="ob" id="zwX" type="button">Cancel</button>';
+    B.innerHTML = h;
+  }
+  function zwSync(card) { var i = +card.getAttribute("data-i"), it = ZW[i]; it.on = card.querySelector('[data-z="on"]').checked; it.n = +card.querySelector('[data-z="n"]').value; it.name = card.querySelector('[data-z="name"]').value.trim(); it.cat = card.querySelector('[data-z="cat"]').value.trim() || "Premium Story"; it.k = card.querySelector('[data-z="k"]').value; it.t = [].map.call(card.querySelectorAll('[data-z="t"]:checked'), function (c) { return c.value; }); return it; }
+  function zwBatches(list) { var out = [], cur = [], sz = 0; list.forEach(function (f) { if (cur.length >= 6 || (cur.length && sz + f.b64.length > 3500000)) { out.push(cur); cur = []; sz = 0; } cur.push(f); sz += f.b64.length; }); if (cur.length) out.push(cur); return out; }
+  function zwRun() {
+    var B = $("zwBody"), er = $("zwE"), pg = $("zwP"), go = $("zwGo"); er.textContent = "";
+    var sel = [].map.call(B.querySelectorAll(".zwi"), zwSync).filter(function (i) { return i.on; });
+    if (!sel.length) { er.textContent = "Kam se kam ek card tick karo."; return; }
+    var seen = {}; for (var q = 0; q < sel.length; q++) { var it0 = sel[q]; if (!(it0.n >= 1)) { er.textContent = "Number likho."; return; } if (seen[it0.n]) { er.textContent = "Do cards ka same number hai: " + it0.n; return; } seen[it0.n] = 1; if (it0.name.length < 3) { er.textContent = "Card ka naam likho."; return; } if (!it0.t.length) { er.textContent = "Har card ke liye kam se kam ek tradition tick karo."; return; } if (!it0.thumb) { er.textContent = "Thumbnail nahi mila: " + it0.zip; return; } }
+    go.disabled = true; var added = [], chain = Promise.resolve();
+    sel.forEach(function (it, ix) {
+      chain = chain.then(function () {
+        var nn = String(it.n).padStart(2, "0"), f = nn + "_" + it.slug, ext = (it.thumbName.match(/\.(webp|jpg|jpeg|png)$/i) || [0, "webp"])[1].toLowerCase().replace("jpeg", "jpg"), th = "thumbs/" + nn + "." + ext;
+        pg.textContent = (ix + 1) + "/" + sel.length + " - " + it.name + ": reading files...";
+        return Promise.all([it.page.async("string"), it.thumb.async("base64")].concat(it.imgs.map(function (x) { return x.e.async("base64"); }))).then(function (r) {
+          var html = patchDemo(r[0]), files = [];
+          it.imgs.forEach(function (x, j) { files.push({ path: "wedding-cards/s/" + x.name, b64: r[2 + j], skipIfExists: true }); });
+          files.push({ path: "wedding-cards/thumbs/" + nn + "." + ext, b64: r[1] });
+          files.push({ path: "wedding-cards/t/" + f + ".html", b64: btoa(unescape(encodeURIComponent(html))) });
+          var bs = zwBatches(files), p = Promise.resolve(), done = 0;
+          bs.forEach(function (b) { p = p.then(function () { pg.textContent = (ix + 1) + "/" + sel.length + " - " + it.name + ": uploading " + (done + 1) + "/" + bs.length + "..."; return call({ action: "putFiles", files: b }).then(function (j) { if (!j.ok) throw new Error(j.error || "Upload failed"); done++; }); }); });
+          return p.then(function () { added.push({ n: it.n, name: it.name, cat: it.cat, k: it.k, t: it.t, f: f, th: th, pm: 1 }); });
+        });
+      });
+    });
+    chain.then(function () { pg.textContent = "Gallery me add ho raha hai..."; return call({ action: "addDesigns", items: added }); }).then(function (j) {
+      if (!j.ok) throw new Error(j.error || "Could not add"); DS = j.designs; cacheSet("sts_designs_v1", DS); ZW = null; toast(j.note || "Added. 1-2 minute me gallery me dikhega."); renderDesigns();
+    }).catch(function (e) { er.textContent = (e.message || "Failed") + (added.length ? " (files uploaded for " + added.length + " card(s); press Add again - already uploaded images are skipped)" : ""); pg.textContent = ""; go.disabled = false; });
+  }
   function allDesigns() {
     var L = (window.WC_LIST || []).map(function (x) { return { n: +x.n, name: x.name, cat: x.cat, t: x.t || [], k: x.k, pm: x.pm, f: x.f }; });
-    (DS.extra || []).forEach(function (e) { if (!L.some(function (x) { return x.n === +e.n; })) L.push({ n: +e.n, name: e.name, cat: e.cat || "New Designs", t: e.t || [], k: e.k, extra: 1 }); });
+    (DS.extra || []).forEach(function (e) { if (!L.some(function (x) { return x.n === +e.n; })) L.push({ n: +e.n, name: e.name, cat: e.cat || "New Designs", t: e.t || [], k: e.k, extra: 1, pm: e.pm, f: e.f, th: e.th }); });
     return L.sort(function (a, b) { return a.n - b.n; });
   }
   function dTrad(x) { var o = (DS.over || {})[x.n]; return o && o.t && o.t.length ? o.t : x.t; }
   function dPinIdx(n) { return (DS.pin || []).map(Number).indexOf(+n); }
   var PREM_LOADER = "(function(){var Z=window.__PREM,P=Z&&Z.cfg;if(!P)return;\nvar M=(P.m||[]).filter(function(a){return a&&a[0]&&a[0]!==a[1]});\nvar N=(P.n||[]).filter(function(a){return a&&a[0]&&a[1]&&a[0]!==a[1]});\nvar D=P.d?new Date(P.d):null;if(D&&isNaN(D))D=null;\nvar ML=[\"January\",\"February\",\"March\",\"April\",\"May\",\"June\",\"July\",\"August\",\"September\",\"October\",\"November\",\"December\"],WL=[\"Sunday\",\"Monday\",\"Tuesday\",\"Wednesday\",\"Thursday\",\"Friday\",\"Saturday\"];\nfunction ist(){var t=new Date(D.getTime()+19800000);return{y:t.getUTCFullYear(),m:t.getUTCMonth(),d:t.getUTCDate(),w:t.getUTCDay()}}\nvar MW=\"(January|February|March|April|May|June|July|August|September|October|November|December|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sept|Sep|Oct|Nov|Dec)\";\nvar WW=\"(?:(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday|Sun|Mon|Tues|Tue|Wed|Thurs|Thu|Fri|Sat)\\\\b(,?\\\\s*))?\";\nvar R1=new RegExp(WW+\"(?:(\\\\d{1,2})(?:st|nd|rd|th)?\\\\s+\"+MW+\"\\\\.?,?\\\\s+(\\\\d{4})|\"+MW+\"\\\\.?\\\\s+(\\\\d{1,2})(?:st|nd|rd|th)?,?\\\\s+(\\\\d{4}))(?:(\\\\s*[\\\\u2022\\\\u00b7|\\\\-\\\\u2013,]\\\\s*)(\\\\d{1,2}:\\\\d{2}\\\\s*[AaPp][Mm]))?\",\"gi\");\nvar R2=new RegExp(\"\\\\b(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)(\\\\s*[\\\\u2022\\\\u00b7|\\\\-\\\\u2013]\\\\s*)(\\\\d{1,2}:\\\\d{2}\\\\s*[AaPp][Mm])\",\"gi\");\nfunction cs(src,o){return src===src.toUpperCase()&&/[A-Z]/.test(src)?o.toUpperCase():o}\nfunction dateFix(s){if(!D)return s;var t=ist();\ns=s.replace(R1,function(m,wd,sep,d1,m1,y1,m2,d2,y2,ts,tm){var mon=m1||m2,short=mon.length<=4&&mon.toLowerCase()!==\"june\"&&mon.toLowerCase()!==\"july\"&&!(/^may$/i.test(mon)&&false);var mn=short?ML[t.m].slice(0,3):ML[t.m];if(/^sept$/i.test(mon))mn=\"Sept\";mn=cs(mon,mn);\nvar o=\"\";if(wd){var wf=wd.length>4||/^(Tues|Thurs)$/i.test(wd)&&false;var w=wd.length>3&&!/^(Tues|Thurs)$/i.test(wd)?WL[t.w]:WL[t.w].slice(0,3);o=cs(wd,w)+(sep||\"\")}\nvar ord=/(\\d)(st|nd|rd|th)\\b/.test(m);\nif(d1)o+=t.d+\" \"+mn+\" \"+t.y;else o+=mn+\" \"+t.d+\",\"+\" \"+t.y;\nif(ts&&tm)o+=ts+(P.tm||tm);return o});\ns=s.replace(R2,function(m,wd,sep,tm){return cs(wd,WL[t.w])+sep+(P.tm||tm)});return s}\nvar W=new WeakMap();\nfunction fix(v){var c=v.replace(/\\s+/g,\" \").trim(),o=v;if(D&&/^(Sunday|Monday|Tuesday|Wednesday|Thursday|Friday|Saturday)$/i.test(c)){return v.replace(c,cs(c,WL[ist().w]))}if(c){for(var i=0;i<M.length;i++){if(c===M[i][0]){o=v.replace(c,M[i][1]);c=M[i][1];v=o;break}}}\nfor(var j=0;j<N.length;j++){if(o.indexOf(N[j][0])>-1)o=o.split(N[j][0]).join(N[j][1])}\nreturn dateFix(o)}\nfunction run(root){var w=document.createTreeWalker(root||document.body,NodeFilter.SHOW_TEXT),n,L=[];while(n=w.nextNode())L.push(n);\nL.forEach(function(n){var p=n.parentNode;if(!p||/^(SCRIPT|STYLE|NOSCRIPT|TEXTAREA)$/.test(p.tagName))return;var v=n.nodeValue;if(W.get(n)===v)return;var o=fix(v);if(o!==v){W.set(n,o);n.nodeValue=o}})}\nfunction go(){try{run();document.title=fix(document.title)}catch(e){}}\nvar busy=0;try{new MutationObserver(function(){if(busy)return;busy=1;setTimeout(function(){busy=0;go()},60)}).observe(document.documentElement,{childList:true,subtree:true,characterData:true})}catch(e){}\ngo();window.addEventListener(\"load\",go);setTimeout(go,400);setTimeout(go,1500)})();\n";
-  function premItem(n) { return (window.WC_LIST || []).filter(function (x) { return +x.n === +n && x.pm; })[0]; }
+  function premItem(n) { var a = (window.WC_LIST || []).filter(function (x) { return +x.n === +n && x.pm; })[0]; if (a) return a; var ex = (DS && DS.extra) || (cacheGet("sts_designs_v1") || {}).extra || []; var e = ex.filter(function (y) { return +y.n === +n && y.pm; })[0]; return e ? { n: +e.n, name: e.name, cat: e.cat, t: e.t || [], k: e.k, pm: 1, f: e.f } : null; }
   function pad2(n) { return n < 10 ? "0" + n : "" + n; }
   function t12(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; var h = +m[1], ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; }
   function jsonSafe(o) { return JSON.stringify(o).replace(/</g, "\\u003c").replace(/\*\//g, "*\\/"); }
@@ -1060,8 +1167,10 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   function renderDesigns() {
     var L = allDesigns(), cats = [], mx = 0; L.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); mx = Math.max(mx, x.n); });
     var vis = L.filter(function (x) { return (!dsCat || x.cat === dsCat) && (!dsQ || (x.name + " " + x.cat + " #" + x.n).toLowerCase().indexOf(dsQ) > -1); });
-    var nh = L.filter(function (x) { return dHidden(x.n); }).length;
-    var h = '<div class="stk"><span id="dsInfo" class="sub" style="color:#5b6a8a;font-size:.85rem">Changes are saved only when you press Save.</span><span class="sp" style="flex:1"></span><button class="ob pri" id="dsSave" type="button">Save changes</button></div>' + '<div class="oh"><h3>Designs</h3><span class="sp"></span><span class="sub" style="font-size:.85rem;color:#5b6a8a">' + L.length + ' designs &middot; ' + nh + ' hidden</span></div>';
+    var nh = L.filter(function (x) { return dHidden(x.n); }).length, nl = L.filter(function (x) { return dLq(x.n); }).length;
+    if (dsSort === "lq") vis = vis.filter(function (x) { return dLq(x.n); }); else if (dsSort === "hid") vis = vis.filter(function (x) { return dHidden(x.n); }); else if (dsSort === "views") vis = vis.slice().sort(function (a, b) { return vTot(b.n) - vTot(a.n) || b.n - a.n; }); else if (dsSort === "month") vis = vis.slice().sort(function (a, b) { return vMon(b.n) - vMon(a.n) || vTot(b.n) - vTot(a.n); });
+    var h = '<div class="stk"><span id="dsInfo" class="sub" style="color:#5b6a8a;font-size:.85rem">Changes are saved only when you press Save.</span><span class="sp" style="flex:1"></span><button class="ob pri" id="dsSave" type="button">Save changes</button></div>' + '<div class="oh"><h3>Designs</h3><span class="sp"></span><span class="sub" style="font-size:.85rem;color:#5b6a8a">' + L.length + ' designs &middot; ' + nh + ' hidden' + (nl ? ' &middot; <b style="color:#b45309">' + nl + ' low quality</b>' : '') + '</span></div>';
+    h += '<details class="dform" id="zwBox"' + (ZW ? " open" : "") + '><summary style="cursor:pointer;font-weight:800;color:#0d1b3d">&#128230; Add new cards from ZIP (easy)</summary><div id="zwBody"></div></details>';
     h += '<details class="dform"' + (window._dfOpen ? " open" : "") + '><summary style="cursor:pointer;font-weight:800;color:#0d1b3d">+ Launch a new design</summary>' +
       '<p class="sub" style="font-size:.82rem;color:#5b6a8a;margin:6px 0 0">Upload the finished card HTML and a thumbnail. It goes live in the gallery in 1-2 minutes. (Needs the GitHub token in Apps Script.)</p>' +
       '<div class="row"><div><label>Design number</label><input id="nfN" type="number" min="1" value="' + (mx + 1) + '"></div><div><label>Design name</label><input id="nfName" maxlength="60" placeholder="Rose Gold Garden"></div><div><label>Category</label><input id="nfCat" list="nfCats" value="New Designs"><datalist id="nfCats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + '</datalist></div>' +
@@ -1070,19 +1179,21 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       '<div class="row"><div><label>Card file (.html)</label><input id="nfH" type="file" accept=".html,text/html"></div><div><label>Thumbnail image (JPG/PNG)</label><input id="nfI" type="file" accept="image/*"></div></div>' +
       '<label style="margin-top:8px;font-weight:600"><input type="checkbox" id="nfR" style="width:auto"> Replace if this number already exists</label>' +
       '<p class="err" id="nfE" style="color:#b3261e;font-weight:700;margin:8px 0 0"></p><button class="ob pri" id="nfGo" type="button" style="margin-top:8px">Publish design</button></details>';
-    h += '<div class="oh"><input id="dsQ" placeholder="Search designs" value="' + esc(dsQ) + '" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px;min-width:200px"><select id="dsC" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px"><option value="">All categories</option>' + cats.map(function (c) { return '<option' + (c === dsCat ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select></div>';
+    h += '<div class="oh"><input id="dsQ" placeholder="Search designs" value="' + esc(dsQ) + '" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px;min-width:200px"><select id="dsC" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px"><option value="">All categories</option>' + cats.map(function (c) { return '<option' + (c === dsCat ? " selected" : "") + '>' + esc(c) + '</option>'; }).join("") + '</select><select id="dsS" style="padding:9px 12px;border:1px solid var(--line);border-radius:99px">' + [["n", "Sort: design number"], ["views", "Most viewed (all time)"], ["month", "Most viewed (this month)"], ["lq", "Low quality only"], ["hid", "Hidden only"]].map(function (o) { return '<option value="' + o[0] + '"' + (o[0] === dsSort ? " selected" : "") + '>' + o[1] + '</option>'; }).join("") + '</select></div>';
     h += '<div class="dgrid">' + vis.map(function (x) {
-      var nn = String(x.n).padStart(2, "0"), tr = dTrad(x), off = dHidden(x.n), pn = dPinIdx(x.n);
-      return '<div class="dcard' + (off ? " off" : "") + '" data-n="' + x.n + '"><img src="/wedding-cards/thumbs/' + nn + '.webp" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'.webp\',\'.jpg\')}else this.style.visibility=\'hidden\'"><div class="b"><b>' + (pn > -1 ? '<span style="color:#b45309">&#128204;</span> ' : '') + '#' + nn + ' ' + esc(x.name) + '</b>' + esc(x.cat) + (x.extra ? ' &middot; <b style="display:inline;color:#14703a">New</b>' : '') +
+      var nn = String(x.n).padStart(2, "0"), tr = dTrad(x), off = dHidden(x.n), pn = dPinIdx(x.n), lq = dLq(x.n);
+      return '<div class="dcard' + (off ? " off" : "") + (lq ? " lq" : "") + '" data-n="' + x.n + '"><img src="/wedding-cards/' + (x.th || "thumbs/" + nn + ".webp") + '" alt="" loading="lazy" onerror="if(!this.dataset.f){this.dataset.f=1;this.src=this.src.replace(\'.webp\',\'.jpg\')}else this.style.visibility=\'hidden\'"><div class="b"><b>' + (pn > -1 ? '<span style="color:#b45309">&#128204;</span> ' : '') + '#' + nn + ' ' + esc(x.name) + '</b>' + esc(x.cat) + (x.extra ? ' &middot; <b style="display:inline;color:#14703a">New</b>' : '') + (lq ? ' <b class="lqb">&#9888; Low quality</b>' : '') + '<div class="vw">&#128065; ' + (VS ? vTot(x.n) + ' views &middot; ' + vMon(x.n) + ' this month' : '...') + '</div>' +
         '<div class="tg">' + ["Hindu", "Muslim", "Sikh", "Christian"].map(function (t) { var on = tr.indexOf(t) > -1; return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-t="' + t + '"' + (on ? " checked" : "") + '>' + t + '</label>'; }).join("") + '</div>' +
-        '<button class="ob" data-d="tog" type="button">' + (off ? "Show in gallery" : "Hide from gallery") + '</button> <button class="ob" data-d="pin" type="button" style="' + (pn > -1 ? "background:#fef3c7;border-color:#f59e0b" : "") + '">' + (pn > -1 ? "&#128204; Pinned #" + (pn + 1) + " (unpin)" : "&#128204; Show first") + '</button>' + (x.pm ? ' <button class="ob" data-d="clink" type="button">&#128279; Client link</button>' : '') + (x.extra ? ' <button class="ob" data-d="del" type="button" style="color:#b3261e">Remove</button>' : '') + '</div></div>';
+        '<button class="ob" data-d="tog" type="button"' + (lq && !off ? ' style="background:#fee2e2;border-color:#dc2626;color:#b91c1c;font-weight:700"' : '') + '>' + (off ? "Show in gallery" : lq ? "Remove from gallery" : "Hide from gallery") + '</button> <button class="ob" data-d="lq" type="button">' + (lq ? "&#10003; Quality OK (unmark)" : "&#9888; Mark low quality") + '</button> <button class="ob" data-d="pin" type="button" style="' + (pn > -1 ? "background:#fef3c7;border-color:#f59e0b" : "") + '">' + (pn > -1 ? "&#128204; Pinned #" + (pn + 1) + " (unpin)" : "&#128204; Show first") + '</button>' + (x.pm ? ' <button class="ob" data-d="clink" type="button">&#128279; Client link</button>' : '') + (x.extra ? ' <button class="ob" data-d="del" type="button" style="color:#b3261e">Remove</button>' : '') + '</div></div>';
     }).join("") + '</div>' + (vis.length ? "" : '<div class="empty2">No designs match.</div>');
-    $("desPanel").innerHTML = h;
+    $("desPanel").innerHTML = h; renderZw();
   }
   $("desPanel").addEventListener("input", function (e) { if (e.target.id === "dsQ") { dsQ = e.target.value.trim().toLowerCase(); var p = e.target.selectionStart; window._dfOpen = false; renderDesigns(); var q = $("dsQ"); q.focus(); try { q.setSelectionRange(p, p); } catch (x) {} } });
   $("desPanel").addEventListener("change", function (e) {
     var t = e.target;
     if (t.id === "dsC") { dsCat = t.value; renderDesigns(); return; }
+    if (t.id === "dsS") { dsSort = t.value; renderDesigns(); return; }
+    if (t.id === "zwF") { var er = $("zwE"); er.textContent = "Reading ZIP..."; zwParse(t.files).then(function (items) { var nx = zwFree(), have = allDesigns(); items.forEach(function (it) { it.n = nx++; it.k = "hindu"; it.t = ["Hindu", "Muslim", "Sikh", "Christian"]; it.dup = have.some(function (y) { return y.f && nz(y.f) === nz(it.slug); }) || (window.WC_LIST || []).some(function (y) { return y.f && nz(y.f) === nz(it.slug); }); if (it.dup) it.on = false; if (/nikah|walima|muslim|mughal/i.test(it.slug)) { it.k = "nikah"; it.t = ["Muslim"]; } }); ZW = items; renderZw(); }).catch(function (e) { er.textContent = e.message || "Could not read ZIP"; }); return; }
     var card = t.closest(".dcard"); if (card && t.getAttribute("data-t")) {
       var n = +card.getAttribute("data-n"), x = allDesigns().filter(function (y) { return y.n === n; })[0], cur = dTrad(x).slice(), v = t.getAttribute("data-t"), i = cur.indexOf(v);
       if (t.checked && i < 0) cur.push(v); if (!t.checked && i > -1) cur.splice(i, 1);
@@ -1093,15 +1204,18 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
     var b = e.target.closest("button"); if (!b) return;
     if (b.id === "dsSave") {
       b.disabled = true; b.textContent = "Saving...";
-      call({ action: "setDesigns", hidden: DS.hidden, over: DS.over, pin: DS.pin || [] }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Saved. The gallery updates in a few seconds."); }).catch(function (er) { toast("Not saved: " + (er.message || "try again")); }).then(function () { renderDesigns(); });
+      call({ action: "setDesigns", hidden: DS.hidden, over: DS.over, pin: DS.pin || [], lq: DS.lq || [] }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Saved. The gallery updates in a few seconds."); }).catch(function (er) { toast("Not saved: " + (er.message || "try again")); }).then(function () { renderDesigns(); });
       return;
     }
     var card = b.closest(".dcard"), d = b.getAttribute("data-d");
     if (card && d === "tog") { var n = +card.getAttribute("data-n"), H = (DS.hidden || []).map(Number), i = H.indexOf(n); if (i > -1) H.splice(i, 1); else H.push(n); DS.hidden = H; renderDesigns(); $("dsInfo").textContent = "Unsaved changes. Press Save."; return; }
+    if (card && d === "lq") { var ln = +card.getAttribute("data-n"), Q = (DS.lq || []).map(Number), li = Q.indexOf(ln); if (li > -1) Q.splice(li, 1); else Q.push(ln); DS.lq = Q; renderDesigns(); $("dsInfo").textContent = "Unsaved changes. Press Save."; return; }
     if (card && d === "pin") { var pn2 = +card.getAttribute("data-n"), P = (DS.pin || []).map(Number), pi = P.indexOf(pn2); if (pi > -1) P.splice(pi, 1); else P.unshift(pn2); DS.pin = P; renderDesigns(); $("dsInfo").textContent = "Unsaved changes. Press Save."; return; }
     if (card && d === "clink") { var cn = +card.getAttribute("data-n"); clientLink(allDesigns().filter(function (y) { return y.n === cn; })[0]); return; }
     if (card && d === "del") { if (!confirm("Remove this design from the gallery?")) return; call({ action: "removeDesign", n: +card.getAttribute("data-n") }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not remove"); DS = j.designs; cacheSet("sts_designs_v1", DS); toast("Removed"); renderDesigns(); }).catch(function (er) { toast(er.message || "Could not remove"); }); return; }
     if (b.id === "nfGo") newDesign(b);
+    if (b.id === "zwGo") zwRun();
+    if (b.id === "zwX") { ZW = null; renderZw(); }
   });
   function thumbData(file) {
     return new Promise(function (res, rej) {
