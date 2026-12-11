@@ -486,7 +486,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   function toast(m) { var t = $("toast"); t.textContent = m; t.classList.remove("hide"); clearTimeout(toast.h); toast.h = setTimeout(function () { t.classList.add("hide"); }, 2400); }
   function digits(p) { return String(p || "").replace(/\D/g, "").replace(/^91(?=\d{10}$)/, ""); }
   function isDue(l) { return l.followup && l.followup <= today() && l.status !== "Won" && l.status !== "Lost"; }
-  try { token = sessionStorage.getItem("sts_adm") || ""; } catch (e) {}
+  try { token = localStorage.getItem("sts_adm") || sessionStorage.getItem("sts_adm") || ""; } catch (e) {}
   try { fetch(API, { mode: "no-cors", cache: "no-store" }).catch(function () {}); } catch (e) {} /* wakes the server while you type the password */
 
   function call(body) {
@@ -504,7 +504,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       .then(function (r) { return r.json(); })
       .then(function (j) {
         if (!j.ok) { $("loginErr").textContent = j.error || "Could not sign in."; return; }
-        token = j.token; try { sessionStorage.setItem("sts_adm", token); } catch (e2) {}
+        token = j.token; try { localStorage.setItem("sts_adm", token); } catch (e2) { try { sessionStorage.setItem("sts_adm", token); } catch (e3) {} }
         $("pw").value = "";
         if (j.leads) { setData(j.leads, j.chats || []); } start(!!j.leads);
       })
@@ -513,7 +513,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   });
   function logout(silent) {
     if (!silent && token) { fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ type: "admin", action: "logout", token: token }) }).catch(function () {}); }
-    token = ""; try { sessionStorage.removeItem("sts_adm"); sessionStorage.removeItem("sts_cache"); } catch (e) {}
+    token = ""; try { localStorage.removeItem("sts_adm"); sessionStorage.removeItem("sts_adm"); sessionStorage.removeItem("sts_cache"); } catch (e) {}
     $("appView").classList.add("hide"); $("loginView").classList.remove("hide"); closeDrawer();
     $("loginErr").textContent = silent ? "Your session expired. Please sign in again." : "";
   }
