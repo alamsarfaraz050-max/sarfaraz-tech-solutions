@@ -249,6 +249,62 @@
   #ledgerView .ch{white-space:nowrap;display:inline-block;padding:3px 10px;border-radius:99px;font-size:.74rem;font-weight:800;margin:6px 6px 0 0}#ledgerView .ch-r{background:#fde2e2;color:#b3261e}#ledgerView .ch-a{background:#fff0c9;color:#8a5a00}#ledgerView .ch-g{background:#d9f5e1;color:#14703a}#ledgerView .ch-b{background:#dbe8ff;color:#1c4fb0}#ledgerView .ch-n{background:#e9ecf3;color:#52607f}
   #ledgerView .acts{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}#ledgerView .ob{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;cursor:pointer;font-size:.85rem;color:#0d1b3d}#ledgerView .ob.pri{background:#0d1b3d;color:#fff;border-color:#0d1b3d}#ledgerView .ob.wa{background:#25d366;color:#fff;border-color:#25d366}#ledgerView .empty2{padding:26px;text-align:center;color:#5b6a8a}
 </style>
+<style id="v66">
+body{background:#f1f5fb}
+.main{max-width:1380px}
+dialog{border:0;border-radius:18px}
+dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
+#lgDlg,#wsDlg,#rcDlg{max-height:92vh;overflow:hidden!important}
+#lgDlg form{display:flex;flex-direction:column;max-height:92vh;padding:18px}
+#lgDlg form>div:nth-of-type(1){overflow:auto;flex:1;min-height:0;padding:2px 2px 6px}
+#lgDlg form>div:nth-of-type(2){padding-top:12px;border-top:1px solid #e2e8f2;background:#fff}
+#cardsView{overflow:visible!important}
+#wcTabs{gap:4px;overflow-x:auto;scrollbar-width:none;background:#fbfcff;border-radius:14px 14px 0 0}
+#wcTabs button{white-space:nowrap}
+.stk{position:sticky!important;top:0!important;bottom:auto!important;z-index:30;background:rgba(255,255,255,.97);backdrop-filter:blur(6px);border:1px solid var(--line);border-radius:12px;margin:0 0 14px;box-shadow:0 6px 18px rgba(11,31,74,.10);padding:10px 14px}
+.dgrid{grid-template-columns:repeat(auto-fill,minmax(280px,1fr))!important;gap:14px!important}
+.dcard{align-items:flex-start;padding:12px;border-radius:16px;box-shadow:var(--shadow);border:1px solid var(--line);transition:box-shadow .15s}
+.dcard:hover{box-shadow:0 8px 24px rgba(11,31,74,.12)}
+.dcard>img{width:62px!important;height:108px!important;border-radius:10px;object-fit:cover;flex:none}
+.dcard .b{min-width:0;flex:1}
+.dcard .b b{display:block;font-size:.9rem;line-height:1.25;word-break:break-word}
+.dcard .tg{gap:4px;margin:8px 0}
+.dcard .tg label{font-size:.68rem;padding:2px 8px}
+.dcard .tg input{display:none}
+.dcard .ob{padding:6px 11px!important;font-size:.76rem!important;margin:3px 4px 0 0}
+#cardsView .ob,#ledgerView .ob,#wsView .ob{transition:background .12s}
+#cardsView .ob:hover,#ledgerView .ob:hover,#wsView .ob:hover{background:var(--soft)}
+#cardsView .ob.pri:hover,#ledgerView .ob.pri:hover{background:#16306b}
+@media(max-width:960px){
+ body{padding-bottom:0}
+ .app{display:block}
+ .side{position:fixed!important;left:0;right:0;bottom:0;top:auto!important;height:auto!important;z-index:60;flex-direction:row!important;align-items:stretch;overflow-x:auto;padding:6px 6px calc(6px + env(safe-area-inset-bottom))!important;gap:2px!important;border-top:1px solid rgba(255,255,255,.12);box-shadow:0 -8px 24px rgba(8,20,55,.28);scrollbar-width:none}
+ .side::-webkit-scrollbar{display:none}
+ .s-brand{display:none!important}
+ .nav{display:flex!important;gap:2px;grid-auto-flow:row}
+ .nav button,.s-foot button{flex-direction:column;gap:3px!important;padding:7px 8px!important;min-width:60px;width:auto!important;font-size:.64rem!important;justify-content:center;text-align:center;border-radius:12px;position:relative;white-space:nowrap}
+ .nav button svg,.s-foot button svg{display:block!important;width:20px;height:20px}
+ .nav button .lbl,.s-foot button span{display:block!important;font-size:.64rem;opacity:1!important;line-height:1.1}
+ .nav .cnt{display:inline-block!important;position:absolute;top:1px;right:8px;margin:0;font-size:.58rem;padding:0 5px}
+ .s-foot{display:flex!important;flex-direction:row;margin:0 0 0 4px!important;padding-left:6px;border-left:1px solid rgba(255,255,255,.14)}
+ .main{padding:14px 12px 100px!important}
+ .head h1{font-size:1.3rem}
+ #cardsView,#ledgerView,#wsView{border-radius:14px}
+ #ordPanel,#desPanel,#prPanel{padding:12px!important}
+ .dgrid{grid-template-columns:minmax(0,1fr)!important}.dcard{min-width:0}
+ #cardsView .oh{gap:8px}
+ #cardsView .ob,#ledgerView .ob,#wsView .ob{padding:9px 14px}
+ #ordPanel .ord .bd{min-width:0;flex-basis:calc(100% - 70px)}
+ #ordPanel .acts .ob,#ledgerView .acts .ob{flex:1 1 auto;text-align:center}
+ .stk{top:0!important;padding:8px 10px}
+ .stk #dsInfo{display:none}
+ .stk .sp{display:none}
+ .stk .ob.pri{flex:1}
+ #lgDlg,#wsDlg,#rcDlg{width:calc(100% - 16px)!important;max-width:none!important;max-height:94vh}
+ .toolbar select{min-width:0;flex:1}
+ .tscroll{border-radius:0}
+}
+</style>
 <style id="cleanReq">
 #insights{display:none!important}
 #tiles{grid-template-columns:repeat(4,1fr)!important}
@@ -697,10 +753,38 @@
     $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); $("tabCards").classList.toggle("on", t === "cards"); renderTiles(); heading();
     $("tiles").classList.toggle("hide", t === "cards" || t === "ledger" || t === "ws"); $("insights").classList.add("hide");
     if (t === "cards") showMk(mkOpen);
+    if (typeof navPush === "function") navPush();
   }
+
+  /* ---- back button: step back inside the app instead of closing it ---- */
+  var navQuiet = false, navPop = false;
+  function navSnap() { return { a: 1, tab: tab, wc: wcT, mk: !!mkOpen, dlg: !!document.querySelector("dialog[open]") }; }
+  function navPush() {
+    if (navQuiet) return; var s = navSnap(), c = history.state;
+    if (c && c.a && c.tab === s.tab && c.wc === s.wc && c.mk === s.mk && c.dlg === s.dlg) return;
+    try { history.pushState(s, ""); } catch (e) {}
+  }
+  try { history.replaceState({ a: 1, tab: "leads", wc: "orders", mk: false, dlg: false }, ""); } catch (e) {}
+  var _sm = HTMLDialogElement.prototype.showModal;
+  HTMLDialogElement.prototype.showModal = function () {
+    _sm.call(this); var self = this;
+    try { history.pushState(Object.assign(navSnap(), { dlg: true }), ""); } catch (e) {}
+    self.addEventListener("close", function () { if (navPop) return; if (history.state && history.state.dlg) { navQuiet = true; history.back(); setTimeout(function () { navQuiet = false; }, 80); } }, { once: true });
+  };
+  window.addEventListener("popstate", function (e) {
+    var s = e.state; if (!s || !s.a) return;
+    navPop = true; navQuiet = true;
+    [].forEach.call(document.querySelectorAll("dialog[open]"), function (d) { try { d.close(); } catch (x) {} });
+    try {
+      if (s.dlg) { navQuiet = false; navPop = false; return; }
+      if (s.tab !== tab) setTab(s.tab);
+      if (s.tab === "cards") { if (s.mk) { if (!mkOpen) showMk(true); } else { if (mkOpen) { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); } showWc(s.wc || "orders"); } }
+    } catch (x) {}
+    navPop = false; navQuiet = false;
+  });
   $("tabCards").addEventListener("click", function () { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); });
   var mkOpen = false;
-  function showMk(on) { mkOpen = on; $("wcTabs").classList.toggle("hide", on); if (on) { ["ordPanel","desPanel","prPanel"].forEach(function (i) { $(i).classList.add("hide"); }); } else { showWc(wcT); return; } $("ordPanel").classList.add("hide"); $("mkWrap").classList.toggle("hide", !on); if (on && !cardsLoaded) { cardsLoaded = true; $("cardsFrame").src = "/admin-cards/maker.html"; } if (!on) renderOrders(); }
+  function showMk(on) { mkOpen = on; $("wcTabs").classList.toggle("hide", on); if (on) { ["ordPanel","desPanel","prPanel"].forEach(function (i) { $(i).classList.add("hide"); }); } else { showWc(wcT); return; } $("ordPanel").classList.add("hide"); $("mkWrap").classList.toggle("hide", !on); if (on && !cardsLoaded) { cardsLoaded = true; $("cardsFrame").src = "/admin-cards/maker.html"; } if (!on) renderOrders();  if (typeof navPush === "function") navPush(); }
   function updateBar() {
     var bar = $("cardsBar"), l = window._cardLead, w = l && wedInfo(l);
     if (!mkOpen) { bar.classList.add("hide"); bar.innerHTML = ""; return; }
@@ -781,6 +865,7 @@
     wcT = t; $("ordPanel").classList.toggle("hide", t !== "orders"); $("desPanel").classList.toggle("hide", t !== "designs"); $("prPanel").classList.toggle("hide", t !== "prices");
     [].forEach.call($("wcTabs").children, function (b) { b.classList.toggle("on", b.getAttribute("data-t") === t); });
     if (t === "orders") renderOrders(); if (t === "designs") loadDesigns(); if (t === "prices") loadPrices();
+    if (typeof navPush === "function") navPush();
   }
   $("wcTabs").addEventListener("click", function (e) { var b = e.target.closest("button"); if (b) showWc(b.getAttribute("data-t")); });
   function cacheSet(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
@@ -881,7 +966,7 @@
     var L = allDesigns(), cats = [], mx = 0; L.forEach(function (x) { if (cats.indexOf(x.cat) < 0) cats.push(x.cat); mx = Math.max(mx, x.n); });
     var vis = L.filter(function (x) { return (!dsCat || x.cat === dsCat) && (!dsQ || (x.name + " " + x.cat + " #" + x.n).toLowerCase().indexOf(dsQ) > -1); });
     var nh = L.filter(function (x) { return dHidden(x.n); }).length;
-    var h = '<div class="oh"><h3>Designs</h3><span class="sp"></span><span class="sub" style="font-size:.85rem;color:#5b6a8a">' + L.length + ' designs &middot; ' + nh + ' hidden</span></div>';
+    var h = '<div class="stk"><span id="dsInfo" class="sub" style="color:#5b6a8a;font-size:.85rem">Changes are saved only when you press Save.</span><span class="sp" style="flex:1"></span><button class="ob pri" id="dsSave" type="button">Save changes</button></div>' + '<div class="oh"><h3>Designs</h3><span class="sp"></span><span class="sub" style="font-size:.85rem;color:#5b6a8a">' + L.length + ' designs &middot; ' + nh + ' hidden</span></div>';
     h += '<details class="dform"' + (window._dfOpen ? " open" : "") + '><summary style="cursor:pointer;font-weight:800;color:#0d1b3d">+ Launch a new design</summary>' +
       '<p class="sub" style="font-size:.82rem;color:#5b6a8a;margin:6px 0 0">Upload the finished card HTML and a thumbnail. It goes live in the gallery in 1-2 minutes. (Needs the GitHub token in Apps Script.)</p>' +
       '<div class="row"><div><label>Design number</label><input id="nfN" type="number" min="1" value="' + (mx + 1) + '"></div><div><label>Design name</label><input id="nfName" maxlength="60" placeholder="Rose Gold Garden"></div><div><label>Category</label><input id="nfCat" list="nfCats" value="New Designs"><datalist id="nfCats">' + cats.map(function (c) { return '<option value="' + esc(c) + '">'; }).join("") + '</datalist></div>' +
@@ -897,7 +982,6 @@
         '<div class="tg">' + ["Hindu", "Muslim", "Sikh", "Christian"].map(function (t) { var on = tr.indexOf(t) > -1; return '<label class="' + (on ? "on" : "") + '"><input type="checkbox" data-t="' + t + '"' + (on ? " checked" : "") + '>' + t + '</label>'; }).join("") + '</div>' +
         '<button class="ob" data-d="tog" type="button">' + (off ? "Show in gallery" : "Hide from gallery") + '</button> <button class="ob" data-d="pin" type="button" style="' + (pn > -1 ? "background:#fef3c7;border-color:#f59e0b" : "") + '">' + (pn > -1 ? "&#128204; Pinned #" + (pn + 1) + " (unpin)" : "&#128204; Show first") + '</button>' + (x.pm ? ' <button class="ob" data-d="clink" type="button">&#128279; Client link</button>' : '') + (x.extra ? ' <button class="ob" data-d="del" type="button" style="color:#b3261e">Remove</button>' : '') + '</div></div>';
     }).join("") + '</div>' + (vis.length ? "" : '<div class="empty2">No designs match.</div>');
-    h += '<div class="stk"><span id="dsInfo" class="sub" style="color:#5b6a8a;font-size:.85rem">Changes are saved only when you press Save.</span><span class="sp" style="flex:1"></span><button class="ob pri" id="dsSave" type="button">Save changes</button></div>';
     $("desPanel").innerHTML = h;
   }
   $("desPanel").addEventListener("input", function (e) { if (e.target.id === "dsQ") { dsQ = e.target.value.trim().toLowerCase(); var p = e.target.selectionStart; window._dfOpen = false; renderDesigns(); var q = $("dsQ"); q.focus(); try { q.setSelectionRange(p, p); } catch (x) {} } });
