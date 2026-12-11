@@ -1,0 +1,1453 @@
+<!DOCTYPE html>
+<html lang="en">
+<head><!--STSMODE--><script>try{var _u=new URL(location.href);if(!_u.searchParams.get('mode')){_u.searchParams.set('mode','client');history.replaceState(null,'',_u.pathname+_u.search)}}catch(e){}</script><!--/STSMODE-->
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Mehndi Celebration — Garden Invitation | Sarfaraz Tech Solutions #116</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --plum: #8d155c;
+      --plum-deep: #6b0f45;
+      --rose-ink: #9c2f68;
+      --olive: #3a5e2c;
+      --emerald: #1f6b47;
+      --marigold: #e39b1e;
+      --cream: #fffdf7;
+      --glass: rgba(255, 253, 247, 0.84);
+      --border-soft: rgba(141, 21, 92, 0.16);
+      --shadow-soft: 0 14px 36px rgba(45, 62, 36, 0.14);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(circle at 18% 12%, rgba(255, 214, 138, 0.35), transparent 45%),
+        radial-gradient(circle at 82% 85%, rgba(235, 134, 179, 0.25), transparent 48%),
+        linear-gradient(180deg, #dff0f5 0%, #f7f3e6 45%, #e8f1e2 100%);
+      color: #2f2a2b;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      min-height: 100vh;
+      background: var(--cream);
+      box-shadow: 0 24px 80px rgba(34, 54, 30, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* ================= HERO STAGE (9:16) ================= */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 640px;
+      overflow: hidden;
+      background: #dff0fa;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      transform: scale(1.06);
+      opacity: 0;
+      transition: transform 1.6s cubic-bezier(0.22, 1, 0.36, 1), opacity 1.1s ease;
+    }
+
+    .hero-stage.is-revealed .hero-bg {
+      transform: scale(1);
+      opacity: 1;
+    }
+
+    #petalCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Luminous soft sky halo behind hero text */
+    .hero-text-zone {
+      position: absolute;
+      top: 15.5%;
+      left: 14%;
+      width: 60%;
+      z-index: 4;
+      text-align: center;
+      padding: 8px 6px 10px;
+      border-radius: 999px;
+      background: radial-gradient(ellipse at center, rgba(252, 254, 255, 0.72) 0%, rgba(252, 254, 255, 0.36) 58%, rgba(252, 254, 255, 0) 80%);
+    }
+
+    .anim-item {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1), transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .hero-stage.is-revealed .anim-item.d1 { opacity: 1; transform: translateY(0); transition-delay: 0.45s; }
+    .hero-stage.is-revealed .anim-item.d2 { opacity: 1; transform: translateY(0); transition-delay: 0.85s; }
+    .hero-stage.is-revealed .anim-item.d3 { opacity: 1; transform: translateY(0); transition-delay: 1.25s; }
+    .hero-stage.is-revealed .anim-item.d4 { opacity: 1; transform: translateY(0); transition-delay: 1.65s; }
+
+    .hero-title {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.85rem, 10.5vw, 3.7rem);
+      font-weight: 400;
+      color: var(--plum);
+      line-height: 1.02;
+      text-shadow: 0 2px 12px rgba(255, 255, 255, 0.9);
+      margin-bottom: 4px;
+    }
+
+    .hero-quote {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.76rem, 2.7vw, 0.88rem);
+      font-weight: 600;
+      font-style: italic;
+      color: var(--rose-ink);
+      line-height: 1.26;
+      max-width: 255px;
+      margin: 0 auto 8px;
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    .date-lockup {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 13px;
+      margin: 2px auto 8px;
+      color: var(--olive);
+    }
+
+    .date-side {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1rem, 3.8vw, 1.22rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive);
+    }
+
+    .date-divider {
+      width: 1.5px;
+      height: 36px;
+      background: linear-gradient(180deg, transparent, rgba(141, 21, 92, 0.55), transparent);
+    }
+
+    .date-day-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.25rem, 8.2vw, 2.85rem);
+      font-weight: 600;
+      line-height: 0.9;
+      color: var(--olive);
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-weekday {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.88rem, 3.3vw, 1.02rem);
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--plum);
+      margin-bottom: 2px;
+    }
+
+    .hero-time {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(0.95rem, 3.5vw, 1.1rem);
+      font-weight: 600;
+      color: var(--rose-ink);
+      text-shadow: 0 1px 8px rgba(255, 255, 255, 0.95);
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 5;
+      background: rgba(255, 253, 247, 0.9);
+      color: var(--plum-deep);
+      border: 1px solid rgba(141, 21, 92, 0.28);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-decoration: none;
+      box-shadow: 0 8px 22px rgba(45, 62, 36, 0.22);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.2s ease;
+      animation: gentleBob 2.4s ease-in-out infinite;
+    }
+
+    .scroll-cue:hover {
+      background: #fff;
+      transform: translateX(-50%) translateY(-2px);
+    }
+
+    @keyframes gentleBob {
+      0%, 100% { transform: translateX(-50%) translateY(0); }
+      50% { transform: translateX(-50%) translateY(-4px); }
+    }
+
+    /* ================= CONTINUATION SECTIONS ================= */
+    .details-wrapper {
+      position: relative;
+      background-image: url("../s/116-mehndi-floral-bg.webp");
+      background-size: 100% auto;
+      background-position: top center;
+      background-repeat: repeat-y;
+      padding: 28px 18px 88px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .glass-card {
+      background: var(--glass);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border-soft);
+      border-radius: 22px;
+      padding: 22px 18px;
+      box-shadow: var(--shadow-soft);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .glass-card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 20%;
+      right: 20%;
+      height: 3px;
+      border-radius: 0 0 6px 6px;
+      background: linear-gradient(90deg, var(--marigold), var(--plum), var(--emerald));
+      opacity: 0.75;
+    }
+
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--emerald);
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .section-heading {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 400;
+      color: var(--plum);
+      text-align: center;
+      line-height: 1.1;
+      margin-bottom: 8px;
+    }
+
+    .monogram-pill {
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      margin: 0 auto 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, rgba(141, 21, 92, 0.1), rgba(227, 155, 30, 0.18));
+      border: 1.5px solid rgba(141, 21, 92, 0.28);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      letter-spacing: 0.04em;
+    }
+
+    .couple-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      text-align: center;
+      line-height: 1.15;
+      margin-bottom: 8px;
+    }
+
+    .couple-names span.amp {
+      font-family: 'Great Vibes', Georgia, serif;
+      color: var(--marigold);
+      font-size: 2.1rem;
+      margin: 0 4px;
+    }
+
+    .body-copy {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.06rem;
+      font-weight: 500;
+      color: #463840;
+      text-align: center;
+      line-height: 1.5;
+      margin-bottom: 16px;
+    }
+
+    /* Countdown Grid */
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-box {
+      background: linear-gradient(180deg, #fff, #fdf6eb);
+      border: 1px solid rgba(58, 94, 44, 0.2);
+      border-radius: 14px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--olive);
+      line-height: 1;
+    }
+
+    .cd-label {
+      font-size: 0.65rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      color: var(--rose-ink);
+      margin-top: 4px;
+    }
+
+    /* Schedule Highlights */
+    .schedule-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .schedule-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px;
+      border-radius: 14px;
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(141, 21, 92, 0.12);
+    }
+
+    .sched-badge {
+      flex-shrink: 0;
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, #fbe8f2, #fff2d6);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.25rem;
+    }
+
+    .sched-info h4 {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      margin-bottom: 2px;
+    }
+
+    .sched-info p {
+      font-size: 0.78rem;
+      color: #5b4d55;
+      line-height: 1.35;
+    }
+
+    .dress-box {
+      margin-top: 14px;
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(31, 107, 71, 0.08), rgba(227, 155, 30, 0.12));
+      border: 1px dashed rgba(31, 107, 71, 0.35);
+      text-align: center;
+    }
+
+    .dress-label {
+      font-size: 0.68rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.15em;
+      color: var(--emerald);
+      margin-bottom: 4px;
+    }
+
+    .dress-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: #362d32;
+      margin-bottom: 8px;
+    }
+
+    .swatch-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .swatch {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid #fff;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.16);
+    }
+
+    /* Venue Card */
+    .venue-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--plum-deep);
+      text-align: center;
+      margin-bottom: 4px;
+    }
+
+    .venue-addr {
+      font-size: 0.84rem;
+      color: #584a52;
+      text-align: center;
+      line-height: 1.45;
+      margin-bottom: 16px;
+    }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary, .btn-secondary {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 11px 12px;
+      border-radius: 13px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      transition: transform 0.18s ease, box-shadow 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--plum), #b91c78);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(141, 21, 92, 0.28);
+    }
+
+    .btn-secondary {
+      background: linear-gradient(135deg, var(--emerald), #2e8459);
+      color: #fff;
+      box-shadow: 0 8px 18px rgba(31, 107, 71, 0.24);
+    }
+
+    .btn-primary:hover, .btn-secondary:hover {
+      transform: translateY(-1px);
+      opacity: 0.96;
+    }
+
+    /* RSVP Form */
+    .rsvp-form {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-top: 8px;
+    }
+
+    .field-group label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--plum-deep);
+      margin-bottom: 4px;
+    }
+
+    .field-group input,
+    .field-group select,
+    .field-group textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1px solid rgba(141, 21, 92, 0.22);
+      background: rgba(255, 255, 255, 0.94);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: #2f2a2b;
+      outline: none;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .field-group input:focus,
+    .field-group select:focus,
+    .field-group textarea:focus {
+      border-color: var(--plum);
+      box-shadow: 0 0 0 3px rgba(141, 21, 92, 0.12);
+    }
+
+    .attend-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .attend-btn {
+      padding: 9px 10px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(141, 21, 92, 0.22);
+      background: #fff;
+      color: #54454d;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .attend-btn.active {
+      background: linear-gradient(135deg, #fceaf3, #fff4dc);
+      border-color: var(--plum);
+      color: var(--plum-deep);
+    }
+
+    .btn-wa {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #1b8a4b, #25a75c);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(27, 138, 75, 0.28);
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    .btn-wa:hover { transform: translateY(-1px); opacity: 0.96; }
+
+    .footer-brand {
+      text-align: center;
+      padding: 6px 8px 4px;
+      font-size: 0.74rem;
+      color: #5b4d55;
+    }
+
+    .footer-brand strong { color: var(--plum-deep); }
+
+    .footer-replay {
+      margin-top: 8px;
+      background: rgba(255, 255, 255, 0.86);
+      border: 1px solid rgba(141, 21, 92, 0.22);
+      color: var(--plum-deep);
+      border-radius: 999px;
+      padding: 6px 14px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* ================= FLOATING STS ADMIN BAR ================= */
+    .sts-admin-bar {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 8px;
+      border-radius: 999px;
+      background: rgba(34, 18, 30, 0.88);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 220, 155, 0.35);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.28);
+      color: #fff;
+      max-width: calc(100vw - 24px);
+    }
+
+    .sts-admin-bar.hidden { display: none !important; }
+
+    .sts-btn {
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 6px 11px;
+      font-size: 0.73rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.18s ease;
+    }
+
+    .sts-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .sts-btn.music-on { background: #1f8a52; color: #fff; }
+
+    .sts-pill-id {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: #ffd57e;
+      padding: 0 8px 0 4px;
+      white-space: nowrap;
+    }
+
+    /* ================= LIVE EDIT DRAWER ================= */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(22, 14, 20, 0.52);
+      z-index: 50;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+
+    .drawer-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .edit-drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      bottom: 0;
+      width: min(370px, 92vw);
+      background: #fffdf9;
+      z-index: 60;
+      transform: translateX(100%);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      display: flex;
+      flex-direction: column;
+      box-shadow: -12px 0 40px rgba(0, 0, 0, 0.22);
+    }
+
+    .edit-drawer.open { transform: translateX(0); }
+
+    .drawer-header {
+      padding: 16px 18px;
+      background: linear-gradient(135deg, var(--plum-deep), var(--plum));
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .drawer-header h3 { font-size: 0.96rem; font-weight: 700; }
+
+    .drawer-close {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+      border: none;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+
+    .drawer-body {
+      padding: 16px 18px;
+      overflow-y: auto;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+    }
+
+    .drawer-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .drawer-grid-3 {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 8px;
+    }
+
+    .drawer-footer {
+      padding: 12px 18px 16px;
+      border-top: 1px solid rgba(141, 21, 92, 0.14);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: #fff;
+    }
+
+    .btn-copy-client {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, var(--plum), #b91c78);
+      color: #fff;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-reset {
+      width: 100%;
+      padding: 9px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(141, 21, 92, 0.25);
+      background: #fff;
+      color: var(--plum-deep);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      top: 18px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-18px);
+      z-index: 80;
+      background: rgba(30, 56, 36, 0.94);
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.24);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      max-width: calc(100vw - 32px);
+      text-align: center;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <main class="card-shell">
+    <!-- HERO 9:16 GARDEN MEHNDI STAGE -->
+    <section class="hero-stage" id="heroStage" aria-label="Garden Mehndi Invitation Cover">
+      <img
+        class="hero-bg"
+        src="../s/116-garden-mehndi-hero.webp"
+        alt="Sunlit Indian Garden Mehndi Celebration with floral gazebo, magenta sofa, dholak and silk canopy"
+      />
+      <canvas id="petalCanvas" aria-hidden="true"></canvas>
+
+      <div class="hero-text-zone">
+        <h1 class="hero-title anim-item d1" id="dispTitle">Mehndi</h1>
+        <p class="hero-quote anim-item d2" id="dispQuote">
+          &ldquo;A splash of green, a touch of love, and hands adorned with beautiful henna.&rdquo;
+        </p>
+
+        <div class="date-lockup anim-item d3" aria-label="Event Date">
+          <span class="date-side" id="dispMonth">OCT</span>
+          <span class="date-divider" aria-hidden="true"></span>
+          <span class="date-day-num" id="dispDay">20</span>
+          <span class="date-divider" aria-hidden="true"></span>
+          <span class="date-side" id="dispYear">2026</span>
+        </div>
+
+        <div class="anim-item d4">
+          <div class="hero-weekday" id="dispWeekday">SUNDAY</div>
+          <div class="hero-time" id="dispTime">10:00 AM Onwards</div>
+        </div>
+      </div>
+
+      <a href="#detailsSection" class="scroll-cue" id="scrollCueBtn">
+        <span>Scroll for Details</span>
+        <span aria-hidden="true">&darr;</span>
+      </a>
+    </section>
+
+    <!-- CONTINUATION SECTIONS -->
+    <div class="details-wrapper" id="detailsSection">
+      <!-- COUPLE & LIVE COUNTDOWN -->
+      <section class="glass-card" aria-label="Couple and Countdown">
+        <div class="monogram-pill" id="dispMonogram">A &amp; R</div>
+        <div class="eyebrow">Joyous Celebration Of</div>
+        <h2 class="couple-names">
+          <span id="dispBride">Ananya</span>
+          <span class="amp">&amp;</span>
+          <span id="dispGroom">Rohan</span>
+        </h2>
+        <p class="body-copy">
+          Together with their families, warmly invite you to an afternoon of vibrant henna artistry, dholak beats, marigold blooms &amp; joyful laughter.
+        </p>
+
+        <div class="countdown-grid" aria-label="Live Countdown">
+          <div class="cd-box">
+            <div class="cd-num" id="cdDays">00</div>
+            <div class="cd-label">Days</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdHours">00</div>
+            <div class="cd-label">Hours</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdMins">00</div>
+            <div class="cd-label">Mins</div>
+          </div>
+          <div class="cd-box">
+            <div class="cd-num" id="cdSecs">00</div>
+            <div class="cd-label">Secs</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MEHNDI HIGHLIGHTS & DRESS CODE -->
+      <section class="glass-card" aria-label="Mehndi Highlights and Dress Code">
+        <div class="eyebrow">Festive Schedule</div>
+        <h2 class="section-heading">Mehndi Highlights</h2>
+
+        <div class="schedule-list">
+          <div class="schedule-item">
+            <div class="sched-badge" aria-hidden="true">&#127807;</div>
+            <div class="sched-info">
+              <h4>10:00 AM &mdash; Bridal &amp; Guest Henna Bar</h4>
+              <p>Intricate organic Rajasthani &amp; Arabic mehndi cones with floral bangles.</p>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="sched-badge" aria-hidden="true">&#129345;</div>
+            <div class="sched-info">
+              <h4>11:30 AM &mdash; Dholak, Folk Songs &amp; Dance</h4>
+              <p>Traditional live dholak beats, phoolon ki chadar moments &amp; family performances.</p>
+            </div>
+          </div>
+          <div class="schedule-item">
+            <div class="sched-badge" aria-hidden="true">&#127869;</div>
+            <div class="sched-info">
+              <h4>1:00 PM &mdash; Chaat, Thandai &amp; Garden Lunch</h4>
+              <p>Chilled kesar thandai, street-style chaat counters &amp; festive vegetarian feast.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="dress-box">
+          <div class="dress-label">Festive Dress Code</div>
+          <div class="dress-text" id="dispDress">Shades of Emerald Green, Marigold &amp; Rani Pink</div>
+          <div class="swatch-row" aria-label="Suggested Color Palette">
+            <span class="swatch" style="background:#1f6b47" title="Emerald Green"></span>
+            <span class="swatch" style="background:#5c8d3e" title="Mehendi Olive"></span>
+            <span class="swatch" style="background:#e8a11c" title="Marigold Yellow"></span>
+            <span class="swatch" style="background:#c42277" title="Rani Pink"></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- VENUE, MAPS & CALENDAR -->
+      <section class="glass-card" aria-label="Venue and Directions">
+        <div class="eyebrow">Celebration Venue</div>
+        <h2 class="section-heading">Garden Pavilion</h2>
+        <div class="venue-name" id="dispVenue">The Royal Garden Lawn</div>
+        <p class="venue-addr" id="dispAddress">Chhatarpur Farms, Mehrauli-Gurgaon Road, New Delhi</p>
+
+        <div class="btn-row">
+          <a id="mapLinkBtn" href="https://maps.google.com/?q=Chhatarpur+Farms+New+Delhi" target="_blank" rel="noopener noreferrer" class="btn-primary">
+            <span aria-hidden="true">&#128205;</span>
+            <span>Google Maps</span>
+          </a>
+          <button type="button" id="icsDownloadBtn" class="btn-secondary">
+            <span aria-hidden="true">&#128197;</span>
+            <span>Save Date (.ics)</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- WHATSAPP RSVP -->
+      <section class="glass-card" aria-label="RSVP on WhatsApp">
+        <div class="eyebrow">Kindly Respond</div>
+        <h2 class="section-heading">RSVP &amp; Wishes</h2>
+
+        <form class="rsvp-form" id="rsvpForm">
+          <div class="field-group">
+            <label for="rsvpName">Your Full Name</label>
+            <input type="text" id="rsvpName" placeholder="e.g. Priya Sharma" required />
+          </div>
+
+          <div class="field-group">
+            <label>Will you be joining us?</label>
+            <div class="attend-toggle">
+              <button type="button" class="attend-btn active" data-attend="Joyfully Attending">Joyfully Attending</button>
+              <button type="button" class="attend-btn" data-attend="Sending Warm Wishes">Sending Wishes</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="rsvpGuests">Number of Guests</label>
+            <select id="rsvpGuests">
+              <option value="1 Guest">1 Guest</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="4 Guests">4 Guests</option>
+              <option value="5+ Guests (Family)">5+ Guests (Family)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="rsvpNote">Blessings or Favorite Mehndi Song (Optional)</label>
+            <textarea id="rsvpNote" rows="2" placeholder="Write a warm wish or song request..."></textarea>
+          </div>
+
+          <button type="submit" class="btn-wa">Send RSVP on WhatsApp &#128172;</button>
+        </form>
+      </section>
+
+      <footer class="footer-brand">
+        <div>Crafted with &#10084;&#65039; by <strong>Sarfaraz Tech Solutions</strong></div>
+        <button type="button" class="footer-replay" id="footerReplayBtn">&#8635; Replay Garden Entrance</button>
+      </footer>
+    </div>
+  </main>
+
+  <!-- FLOATING STS ADMIN BAR (auto-hidden when ?mode=client) -->
+  <nav class="sts-admin-bar" id="stsAdminBar" aria-label="STS Preview Controls">
+    <button type="button" class="sts-btn" id="openEditBtn">&#9998; Edit</button>
+    <button type="button" class="sts-btn" id="replayHeroBtn">&#9654; Replay</button>
+    <button type="button" class="sts-btn" id="musicToggleBtn" aria-pressed="false">&#9834;</button>
+    <span class="sts-pill-id">STS #116</span>
+  </nav>
+
+  <!-- LIVE EDIT DRAWER -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="edit-drawer" id="editDrawer" aria-label="Customize Invitation">
+    <div class="drawer-header">
+      <h3>Customize STS #116</h3>
+      <button type="button" class="drawer-close" id="closeEditBtn" aria-label="Close Editor">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <div class="field-group">
+        <label for="inTitle">Event Heading</label>
+        <input type="text" id="inTitle" />
+      </div>
+      <div class="field-group">
+        <label for="inQuote">Poetic Quote</label>
+        <textarea id="inQuote" rows="2"></textarea>
+      </div>
+      <div class="drawer-grid-2">
+        <div class="field-group">
+          <label for="inBride">Bride Name</label>
+          <input type="text" id="inBride" />
+        </div>
+        <div class="field-group">
+          <label for="inGroom">Groom Name</label>
+          <input type="text" id="inGroom" />
+        </div>
+      </div>
+      <div class="drawer-grid-3">
+        <div class="field-group">
+          <label for="inMonth">Month</label>
+          <input type="text" id="inMonth" />
+        </div>
+        <div class="field-group">
+          <label for="inDay">Day</label>
+          <input type="text" id="inDay" />
+        </div>
+        <div class="field-group">
+          <label for="inYear">Year</label>
+          <input type="text" id="inYear" />
+        </div>
+      </div>
+      <div class="drawer-grid-2">
+        <div class="field-group">
+          <label for="inWeekday">Weekday</label>
+          <input type="text" id="inWeekday" />
+        </div>
+        <div class="field-group">
+          <label for="inTime">Time Label</label>
+          <input type="text" id="inTime" />
+        </div>
+      </div>
+      <div class="field-group">
+        <label for="inTargetIso">Countdown Target (YYYY-MM-DDTHH:MM)</label>
+        <input type="text" id="inTargetIso" />
+      </div>
+      <div class="field-group">
+        <label for="inVenue">Venue Name</label>
+        <input type="text" id="inVenue" />
+      </div>
+      <div class="field-group">
+        <label for="inAddress">Venue Address</label>
+        <input type="text" id="inAddress" />
+      </div>
+      <div class="field-group">
+        <label for="inMap">Google Maps URL</label>
+        <input type="url" id="inMap" />
+      </div>
+      <div class="field-group">
+        <label for="inDress">Dress Code</label>
+        <input type="text" id="inDress" />
+      </div>
+      <div class="field-group">
+        <label for="inWa">WhatsApp Number (with country code)</label>
+        <input type="text" id="inWa" />
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button type="button" class="btn-copy-client" id="copyClientLinkBtn">&#128279; Copy Client Link (?mode=client)</button>
+      <button type="button" class="btn-reset" id="resetDefaultsBtn">Reset to Default</button>
+    </div>
+  </aside>
+
+  <div class="toast" id="toastBox" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      const DEFAULTS = {
+        title: "Mehndi",
+        quote: "A splash of green, a touch of love, and hands adorned with beautiful henna.",
+        bride: "Ananya",
+        groom: "Rohan",
+        month: "OCT",
+        day: "20",
+        year: "2026",
+        weekday: "SUNDAY",
+        time: "10:00 AM Onwards",
+        targetIso: "2026-10-20T10:00",
+        venue: "The Royal Garden Lawn",
+        address: "Chhatarpur Farms, Mehrauli-Gurgaon Road, New Delhi",
+        map: "https://maps.google.com/?q=Chhatarpur+Farms+New+Delhi",
+        dress: "Shades of Emerald Green, Marigold & Rani Pink",
+        wa: "919135041918"
+      };
+
+      const state = Object.assign({}, DEFAULTS);
+      let attendChoice = "Joyfully Attending";
+      let countdownTimer = null;
+
+      // Parse URL parameters for admin-cards/maker.html integration
+      const params = new URLSearchParams(window.location.search);
+      const paramKeys = ["title", "quote", "bride", "groom", "month", "day", "year", "weekday", "time", "targetIso", "venue", "address", "map", "dress", "wa"];
+      paramKeys.forEach(function (k) {
+        const val = params.get(k);
+        if (val !== null && val.trim() !== "") {
+          state[k] = val.trim();
+        }
+      });
+
+      const isClientMode = (params.get("mode") || "").toLowerCase() === "client";
+      const adminBar = document.getElementById("stsAdminBar");
+      if (isClientMode && adminBar) {
+        adminBar.classList.add("hidden");
+      }
+
+      function showToast(msg) {
+        const t = document.getElementById("toastBox");
+        if (!t) return;
+        t.textContent = msg;
+        t.classList.add("show");
+        clearTimeout(showToast._timer);
+        showToast._timer = setTimeout(function () {
+          t.classList.remove("show");
+        }, 2800);
+      }
+
+      function renderState() {
+        document.getElementById("dispTitle").textContent = state.title;
+        document.getElementById("dispQuote").textContent = "\u201C" + state.quote.replace(/^["'\u201C\u201D]+|["'\u201C\u201D]+$/g, "") + "\u201D";
+        document.getElementById("dispMonth").textContent = state.month.toUpperCase();
+        document.getElementById("dispDay").textContent = state.day;
+        document.getElementById("dispYear").textContent = state.year;
+        document.getElementById("dispWeekday").textContent = state.weekday.toUpperCase();
+        document.getElementById("dispTime").textContent = state.time;
+
+        document.getElementById("dispBride").textContent = state.bride;
+        document.getElementById("dispGroom").textContent = state.groom;
+        const bInit = (state.bride || "A").trim().charAt(0).toUpperCase();
+        const gInit = (state.groom || "R").trim().charAt(0).toUpperCase();
+        document.getElementById("dispMonogram").textContent = bInit + " & " + gInit;
+
+        document.getElementById("dispDress").textContent = state.dress;
+        document.getElementById("dispVenue").textContent = state.venue;
+        document.getElementById("dispAddress").textContent = state.address;
+        document.getElementById("mapLinkBtn").href = state.map || ("https://maps.google.com/?q=" + encodeURIComponent(state.venue + " " + state.address));
+
+        document.title = state.title + " \u2014 " + state.bride + " & " + state.groom + " | STS #116";
+        syncInputs();
+        updateCountdown();
+      }
+
+      function syncInputs() {
+        document.getElementById("inTitle").value = state.title;
+        document.getElementById("inQuote").value = state.quote;
+        document.getElementById("inBride").value = state.bride;
+        document.getElementById("inGroom").value = state.groom;
+        document.getElementById("inMonth").value = state.month;
+        document.getElementById("inDay").value = state.day;
+        document.getElementById("inYear").value = state.year;
+        document.getElementById("inWeekday").value = state.weekday;
+        document.getElementById("inTime").value = state.time;
+        document.getElementById("inTargetIso").value = state.targetIso;
+        document.getElementById("inVenue").value = state.venue;
+        document.getElementById("inAddress").value = state.address;
+        document.getElementById("inMap").value = state.map;
+        document.getElementById("inDress").value = state.dress;
+        document.getElementById("inWa").value = state.wa;
+      }
+
+      // Live Countdown
+      function updateCountdown() {
+        const targetMs = Date.parse(state.targetIso);
+        const nowMs = Date.now();
+        let diff = isNaN(targetMs) ? 0 : Math.max(0, targetMs - nowMs);
+        const days = Math.floor(diff / 86400000);
+        diff -= days * 86400000;
+        const hours = Math.floor(diff / 3600000);
+        diff -= hours * 3600000;
+        const mins = Math.floor(diff / 60000);
+        diff -= mins * 60000;
+        const secs = Math.floor(diff / 1000);
+
+        document.getElementById("cdDays").textContent = String(days).padStart(2, "0");
+        document.getElementById("cdHours").textContent = String(hours).padStart(2, "0");
+        document.getElementById("cdMins").textContent = String(mins).padStart(2, "0");
+        document.getElementById("cdSecs").textContent = String(secs).padStart(2, "0");
+      }
+
+      // Hero Entrance & Replay
+      const heroStage = document.getElementById("heroStage");
+      function playHeroReveal() {
+        heroStage.classList.remove("is-revealed");
+        void heroStage.offsetWidth;
+        requestAnimationFrame(function () {
+          heroStage.classList.add("is-revealed");
+        });
+      }
+
+      document.getElementById("replayHeroBtn").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(playHeroReveal, 180);
+      });
+
+      document.getElementById("footerReplayBtn").addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: "smooth" });
+        setTimeout(playHeroReveal, 260);
+      });
+
+      // Gentle Floating Marigold & Rose Petals Canvas
+      function initPetals() {
+        const canvas = document.getElementById("petalCanvas");
+        if (!canvas) return;
+        const ctx = canvas.getContext("2d");
+        let w = 0, h = 0;
+        const colors = [
+          "rgba(245, 169, 43, 0.72)",
+          "rgba(232, 92, 146, 0.68)",
+          "rgba(255, 224, 130, 0.75)",
+          "rgba(255, 184, 206, 0.7)"
+        ];
+        const petals = [];
+
+        function resize() {
+          const rect = heroStage.getBoundingClientRect();
+          w = canvas.width = Math.max(300, Math.floor(rect.width));
+          h = canvas.height = Math.max(500, Math.floor(rect.height));
+        }
+
+        resize();
+        window.addEventListener("resize", resize);
+
+        for (let i = 0; i < 20; i++) {
+          petals.push({
+            x: Math.random() * w,
+            y: Math.random() * h,
+            r: 3 + Math.random() * 4.5,
+            vx: -0.25 + Math.random() * 0.55,
+            vy: 0.45 + Math.random() * 0.65,
+            rot: Math.random() * Math.PI * 2,
+            vrot: -0.02 + Math.random() * 0.04,
+            color: colors[i % colors.length]
+          });
+        }
+
+        function tick() {
+          ctx.clearRect(0, 0, w, h);
+          for (let i = 0; i < petals.length; i++) {
+            const p = petals[i];
+            p.x += p.vx + Math.sin(p.y * 0.015) * 0.35;
+            p.y += p.vy;
+            p.rot += p.vrot;
+            if (p.y > h + 14) { p.y = -12; p.x = Math.random() * w; }
+            if (p.x > w + 14) p.x = -12;
+            if (p.x < -14) p.x = w + 12;
+
+            ctx.save();
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.r * 1.3, p.r * 0.72, 0, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+          }
+          requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // .ics Calendar Download
+      document.getElementById("icsDownloadBtn").addEventListener("click", function () {
+        const dt = new Date(state.targetIso);
+        const validDt = isNaN(dt.getTime()) ? new Date("2026-10-20T10:00:00") : dt;
+        function fmtIcs(d) {
+          const pad = function (n) { return String(n).padStart(2, "0"); };
+          return d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + "T" + pad(d.getHours()) + pad(d.getMinutes()) + "00";
+        }
+        const endDt = new Date(validDt.getTime() + 4 * 3600000);
+        const ics = [
+          "BEGIN:VCALENDAR",
+          "VERSION:2.0",
+          "PRODID:-//Sarfaraz Tech Solutions//Garden Mehndi #116//EN",
+          "BEGIN:VEVENT",
+          "DTSTART:" + fmtIcs(validDt),
+          "DTEND:" + fmtIcs(endDt),
+          "SUMMARY:" + state.title + " - " + state.bride + " & " + state.groom,
+          "LOCATION:" + state.venue + ", " + state.address,
+          "DESCRIPTION:" + state.quote + " Dress Code: " + state.dress,
+          "END:VEVENT",
+          "END:VCALENDAR"
+        ].join("\r\n");
+
+        const blob = new Blob([ics], { type: "text/calendar;charset=utf-8" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "mehndi-" + state.bride.toLowerCase().replace(/[^a-z0-9]+/g, "-") + "-" + state.groom.toLowerCase().replace(/[^a-z0-9]+/g, "-") + ".ics";
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        showToast("Calendar invite (.ics) downloaded!");
+      });
+
+      // RSVP Attendance Toggle & WhatsApp Submit
+      document.querySelectorAll(".attend-btn").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          document.querySelectorAll(".attend-btn").forEach(function (b) { b.classList.remove("active"); });
+          btn.classList.add("active");
+          attendChoice = btn.getAttribute("data-attend") || "Joyfully Attending";
+        });
+      });
+
+      document.getElementById("rsvpForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        const guestName = document.getElementById("rsvpName").value.trim();
+        const guests = document.getElementById("rsvpGuests").value;
+        const note = document.getElementById("rsvpNote").value.trim();
+        if (!guestName) {
+          showToast("Please enter your name to RSVP.");
+          return;
+        }
+        const phone = (state.wa || "919135041918").replace(/[^0-9]/g, "");
+        const lines = [
+          "Namaste! RSVP for " + state.bride + " & " + state.groom + "'s " + state.title + ":",
+          "Name: " + guestName,
+          "Status: " + attendChoice,
+          "Guests: " + guests,
+          "Event Date: " + state.month + " " + state.day + ", " + state.year + " (" + state.time + ")"
+        ];
+        if (note) lines.push("Message: " + note);
+        const waUrl = "https://wa.me/" + phone + "?text=" + encodeURIComponent(lines.join("\n"));
+        window.open(waUrl, "_blank", "noopener,noreferrer");
+        showToast("Opening WhatsApp RSVP for " + guestName + "!");
+      });
+
+      // Gentle Synthesized Festive Santoor/Chime Music Toggle (Web Audio API)
+      let audioCtx = null;
+      let musicInterval = null;
+      let musicPlaying = false;
+      const musicBtn = document.getElementById("musicToggleBtn");
+      // Raga Bhupali / pentatonic festive notes (C5, D5, E5, G5, A5, C6)
+      const melody = [523.25, 587.33, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33, 523.25];
+      let noteIdx = 0;
+
+      function playChimeNote(freq) {
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(freq, now);
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.exponentialRampToValueAtTime(0.055, now + 0.04);
+        gain.gain.exponentialRampToValueAtTime(0.0001, now + 1.15);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 1.2);
+      }
+
+      musicBtn.addEventListener("click", function () {
+        if (!musicPlaying) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (!AC) {
+            showToast("Audio not supported in this browser.");
+            return;
+          }
+          if (!audioCtx) audioCtx = new AC();
+          if (audioCtx.state === "suspended") audioCtx.resume();
+          musicPlaying = true;
+          musicBtn.classList.add("music-on");
+          musicBtn.setAttribute("aria-pressed", "true");
+          playChimeNote(melody[noteIdx % melody.length]);
+          noteIdx++;
+          musicInterval = setInterval(function () {
+            playChimeNote(melody[noteIdx % melody.length]);
+            noteIdx++;
+          }, 680);
+          showToast("Festive Mehndi chimes playing");
+        } else {
+          musicPlaying = false;
+          clearInterval(musicInterval);
+          musicInterval = null;
+          musicBtn.classList.remove("music-on");
+          musicBtn.setAttribute("aria-pressed", "false");
+          showToast("Music paused");
+        }
+      });
+
+      // Live Edit Drawer
+      const drawer = document.getElementById("editDrawer");
+      const backdrop = document.getElementById("drawerBackdrop");
+
+      function openDrawer() {
+        drawer.classList.add("open");
+        backdrop.classList.add("open");
+      }
+
+      function closeDrawer() {
+        drawer.classList.remove("open");
+        backdrop.classList.remove("open");
+      }
+
+      document.getElementById("openEditBtn").addEventListener("click", openDrawer);
+      document.getElementById("closeEditBtn").addEventListener("click", closeDrawer);
+      backdrop.addEventListener("click", closeDrawer);
+
+      const inputMap = [
+        ["inTitle", "title"],
+        ["inQuote", "quote"],
+        ["inBride", "bride"],
+        ["inGroom", "groom"],
+        ["inMonth", "month"],
+        ["inDay", "day"],
+        ["inYear", "year"],
+        ["inWeekday", "weekday"],
+        ["inTime", "time"],
+        ["inTargetIso", "targetIso"],
+        ["inVenue", "venue"],
+        ["inAddress", "address"],
+        ["inMap", "map"],
+        ["inDress", "dress"],
+        ["inWa", "wa"]
+      ];
+
+      inputMap.forEach(function (pair) {
+        const el = document.getElementById(pair[0]);
+        if (!el) return;
+        el.addEventListener("input", function () {
+          state[pair[1]] = el.value;
+          renderState();
+        });
+      });
+
+      document.getElementById("copyClientLinkBtn").addEventListener("click", function () {
+        const q = new URLSearchParams();
+        paramKeys.forEach(function (k) {
+          if (state[k] !== DEFAULTS[k]) q.set(k, state[k]);
+        });
+        q.set("mode", "client");
+        const base = window.location.origin && window.location.origin !== "null"
+          ? (window.location.origin + window.location.pathname)
+          : "https://sarfaraztechsolutions.in/wedding-cards/t/116-garden-mehndi-celebration.html";
+        const clientUrl = base + "?" + q.toString();
+
+        function fallbackCopy(text) {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand("copy"); showToast("Client link (?mode=client) copied!"); }
+          catch (err) { showToast("Link ready: " + text); }
+          document.body.removeChild(ta);
+        }
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(clientUrl).then(function () {
+            showToast("Client link (?mode=client) copied!");
+          }).catch(function () {
+            fallbackCopy(clientUrl);
+          });
+        } else {
+          fallbackCopy(clientUrl);
+        }
+      });
+
+      document.getElementById("resetDefaultsBtn").addEventListener("click", function () {
+        Object.assign(state, DEFAULTS);
+        renderState();
+        showToast("Reset to default Mehndi details.");
+      });
+
+      // Boot
+      renderState();
+      playHeroReveal();
+      initPetals();
+      clearInterval(countdownTimer);
+      countdownTimer = setInterval(updateCountdown, 1000);
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
