@@ -1090,6 +1090,30 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   function jsonSafe(o) { return JSON.stringify(o).replace(/</g, "\\u003c").replace(/\*\//g, "*\\/"); }
   function slugOf(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 22); }
   var MUS_OPTS = { "Built-in tune (default)": { k: "default" }, "Soft Bells (calm)": { k: "preset", src: "/wedding-cards/music/soft-bells.mp3" }, "Royal Drone and Flute (traditional)": { k: "preset", src: "/wedding-cards/music/royal-drone.mp3" }, "Warm Pad (modern)": { k: "preset", src: "/wedding-cards/music/warm-pad.mp3" }, "No music": { k: "none" } };
+  function b64OfBlob(blob) { return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result).split(",")[1]); }; fr.onerror = function () { rej(new Error("Could not read the song file")); }; fr.readAsDataURL(blob); }); }
+  function prepSong(f, ts, te) {
+    var ext = ((f.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "")) || "mp3";
+    var trim = ts > 0 || te > 0;
+    if (!trim && f.size <= 4.8 * 1024 * 1024) return b64OfBlob(f).then(function (b) { return { b64: b, ext: ext }; });
+    var info = document.getElementById("lgErr"); if (info) { info.style.color = "#4b5a7a"; info.textContent = trim ? "Song ka hissa kaat raha hun..." : "Song badi hai, chhota kar raha hun (1 minute lag sakta hai)..."; }
+    return f.arrayBuffer().then(function (ab) {
+      var AC = window.AudioContext || window.webkitAudioContext, c = new AC();
+      return new Promise(function (res, rej) { c.decodeAudioData(ab, res, function () { rej(new Error("Is song ko padh nahi paye. MP3 ya M4A file try karo.")); }); }).then(function (buf) {
+        try { c.close(); } catch (e) {}
+        var st = Math.max(0, Math.min(ts || 0, buf.duration - 1)), en = te > st ? Math.min(te, buf.duration) : buf.duration, dur = en - st;
+        if (dur < 1) throw new Error("End time Start se bada rakho.");
+        var rate = Math.max(16000, Math.min(32000, Math.floor(5000000 / 2 / dur))), len = Math.min(Math.floor(dur * rate), Math.floor(5000000 / 2));
+        var oc = new OfflineAudioContext(1, Math.max(1, len), rate), src = oc.createBufferSource(); src.buffer = buf; src.connect(oc.destination); src.start(0, st, len / rate);
+        return oc.startRendering();
+      }).then(function (out) {
+        var d = out.getChannelData(0), n = d.length, fade = Math.min(n, out.sampleRate * 2), wav = new DataView(new ArrayBuffer(44 + n * 2)), i;
+        function ws(o, s) { for (var k = 0; k < s.length; k++) wav.setUint8(o + k, s.charCodeAt(k)); }
+        ws(0, "RIFF"); wav.setUint32(4, 36 + n * 2, true); ws(8, "WAVE"); ws(12, "fmt "); wav.setUint32(16, 16, true); wav.setUint16(20, 1, true); wav.setUint16(22, 1, true); wav.setUint32(24, out.sampleRate, true); wav.setUint32(28, out.sampleRate * 2, true); wav.setUint16(32, 2, true); wav.setUint16(34, 16, true); ws(36, "data"); wav.setUint32(40, n * 2, true);
+        for (i = 0; i < n; i++) { var s = d[i] * (i > n - fade ? (n - i) / fade : 1); s = Math.max(-1, Math.min(1, s)); wav.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7fff, true); }
+        return b64OfBlob(new Blob([wav], { type: "audio/wav" })).then(function (b) { return { b64: b, ext: "wav" }; });
+      });
+    });
+  }
   function premMusicFn() {
     var Z = window.__PREM_MUS; if (!Z) return;
     function dm() { return new Proxy(function () {}, { get: function (t, k) { if (k === "then") return undefined; if (k === "currentTime") return 0; if (k === "state") return "running"; if (k === Symbol.toPrimitive) return function () { return 0; }; return dm(); }, apply: function () { return dm(); }, construct: function () { return dm(); }, set: function () { return true; } }); }
@@ -1158,10 +1182,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       var slug = pre && pre.slug || (cu && cu[1]) || (slugOf(f.groom + "-" + f.bride) + "-" + Math.random().toString(36).slice(2, 5));
       var fi = document.getElementById("lgMusFile"), mf = fi && fi.files && fi.files[0], mus = MUS_OPTS[v.music] || { k: "default" }, mp = Promise.resolve(null);
       if (mf) {
-        if (mf.size > 5 * 1024 * 1024) throw new Error("Song file is too big (max 5 MB)");
-        var ext = ((mf.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "")) || "mp3";
-        mus = { k: "file", src: "/c/" + slug + "/music." + ext };
-        mp = new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res({ b64: String(fr.result).split(",")[1], ext: ext }); }; fr.onerror = function () { rej(new Error("Could not read the song file")); }; fr.readAsDataURL(mf); });
+        mp = prepSong(mf, parseFloat((document.getElementById("lgMusS") || {}).value) || 0, parseFloat((document.getElementById("lgMusE") || {}).value) || 0).then(function (s) { mus = { k: "file", src: "/c/" + slug + "/music." + s.ext }; return { b64: s.b64, ext: s.ext }; });
       } else if (v.music === "Keep current (own song)" && pre && pre.music) mus = pre.music;
       return mp.then(function (mb) { return premBuild(x, f, texts, slug, demo, mus).then(function (html) { return call({ action: "publishCard", slug: slug, html: html, music: mb }); }); }).then(function (j) {
         if (!j.ok) throw new Error(j.error || "Could not publish");
@@ -1171,7 +1192,11 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
         if (!lead) window.prompt("Client card link (copied):", j.url);
       });
     });
-    var dlg = document.getElementById("lgDlg"); if (dlg) { var ml = dlg.querySelector("#lgf_music"); if (ml && ml.parentNode) { var wr = document.createElement("div"); wr.style.cssText = "font-size:.8rem;font-weight:700;color:#4b5a7a;margin-top:8px"; wr.innerHTML = 'Or use your own song (MP3 / M4A, max 5 MB)<br><input id="lgMusFile" type="file" accept="audio/*" style="width:100%;margin-top:4px">'; ml.parentNode.appendChild(wr); } dlg.style.maxHeight = "92vh"; dlg.style.overflow = "auto"; var ok = dlg.querySelector("#lgOk"); if (ok) ok.textContent = pre ? "Update card" : "Make & publish card"; }
+    var dlg = document.getElementById("lgDlg"); if (dlg) { var ml = dlg.querySelector("#lgf_music"); if (ml && ml.parentNode) { var wr = document.createElement("div"); wr.style.cssText = "font-size:.8rem;font-weight:700;color:#4b5a7a;margin-top:8px"; wr.innerHTML = 'Or use your own song (MP3 / M4A, max 5 MB)<br><input id="lgMusFile" type="file" accept="audio/*" style="width:100%;margin-top:4px"><div id="lgMusT" style="display:none;margin-top:8px"><audio id="lgMusP" controls preload="metadata" style="width:100%"></audio><div style="display:flex;gap:8px;margin-top:6px;align-items:end"><span style="flex:1">Start (sec)<input id="lgMusS" type="number" min="0" step="0.5" placeholder="0" style="width:100%;padding:8px;border:1px solid #cfd8ea;border-radius:10px"></span><span style="flex:1">End (sec)<input id="lgMusE" type="number" min="0" step="0.5" placeholder="song end" style="width:100%;padding:8px;border:1px solid #cfd8ea;border-radius:10px"></span></div><div style="display:flex;gap:8px;margin-top:6px"><button type="button" class="ob" id="lgMusBs">Start = abhi</button><button type="button" class="ob" id="lgMusBe">End = abhi</button></div><div style="font-weight:500;color:#5b6a8a;margin-top:4px">Song chalao, jahan se shuru karna hai wahan pause karke "Start = abhi" dabao. End ke liye bhi aise hi. Khali chhodo to poora song.</div></div>';
+      var mfi = wr.querySelector("#lgMusFile"), mpv = wr.querySelector("#lgMusP"), mbox = wr.querySelector("#lgMusT");
+      mfi.addEventListener("change", function () { var f0 = mfi.files[0]; if (mpv.dataset.u) { try { URL.revokeObjectURL(mpv.dataset.u); } catch (e) {} } if (f0) { mpv.dataset.u = URL.createObjectURL(f0); mpv.src = mpv.dataset.u; mbox.style.display = ""; } else { mbox.style.display = "none"; mpv.removeAttribute("src"); } });
+      wr.querySelector("#lgMusBs").addEventListener("click", function () { wr.querySelector("#lgMusS").value = mpv.currentTime.toFixed(1); });
+      wr.querySelector("#lgMusBe").addEventListener("click", function () { wr.querySelector("#lgMusE").value = mpv.currentTime.toFixed(1); }); ml.parentNode.appendChild(wr); } dlg.style.maxHeight = "92vh"; dlg.style.overflow = "auto"; var ok = dlg.querySelector("#lgOk"); if (ok) ok.textContent = pre ? "Update card" : "Make & publish card"; }
   }
   function premMake(l, w, x) {
     var s = ordState(l), m = s.url && s.url.match(/\/c\/([a-z0-9-]+)\/?/);
@@ -1384,12 +1409,13 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       else h += '<input id="' + id + '" type="' + (f.t || "text") + '" value="' + esc(v) + '" style="width:100%;padding:10px;border:1px solid #cfd8ea;border-radius:10px;font-size:.95rem"' + (f.t === "number" ? ' inputmode="decimal"' : "") + '>';
       h += '</label>';
     });
-    h += '</div><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button value="cancel" class="ob" style="border:1px solid #cfd8ea;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="lgOk" class="ob pri" style="border:0;background:#0d1b3d;color:#fff;border-radius:99px;padding:9px 20px;font-weight:700;cursor:pointer">Save</button></div></form>';
+    h += '</div><p id="lgErr" style="color:#b3261e;font-weight:700;font-size:.85rem;margin:10px 0 0"></p><div style="display:flex;gap:8px;justify-content:flex-end;margin-top:14px"><button value="cancel" class="ob" style="border:1px solid #cfd8ea;background:#fff;border-radius:99px;padding:9px 16px;font-weight:700;cursor:pointer">Cancel</button><button type="button" id="lgOk" class="ob pri" style="border:0;background:#0d1b3d;color:#fff;border-radius:99px;padding:9px 20px;font-weight:700;cursor:pointer">Save</button></div></form>';
     d.innerHTML = h; document.body.appendChild(d); d.showModal();
     d.querySelector("#lgOk").onclick = function () {
       var o = {}, bad = ""; fields.forEach(function (f) { var el = d.querySelector("#lgf_" + f.k.replace(/\W/g, "_")), v = f.t === "checks" ? [].map.call(el.querySelectorAll("input:checked"), function (x) { return x.value; }).join("|") : el.value.trim(); if (f.req && !v) bad = f.l; o[f.k] = v; });
-      if (bad) { toast(bad + " is required"); return; }
-      d.querySelector("#lgOk").disabled = true; Promise.resolve(onSave(o)).then(function () { d.close(); d.remove(); }).catch(function (e) { d.querySelector("#lgOk").disabled = false; toast("Not saved: " + (e.message || "try again")); });
+      if (bad) { toast(bad + " is required"); d.querySelector("#lgErr").textContent = bad + " is required"; return; }
+      d.querySelector("#lgErr").textContent = "";
+      d.querySelector("#lgOk").disabled = true; Promise.resolve(onSave(o)).then(function () { d.close(); d.remove(); }).catch(function (e) { d.querySelector("#lgOk").disabled = false; d.querySelector("#lgErr").style.color = "#b3261e"; d.querySelector("#lgErr").textContent = "Not saved: " + (e.message || "try again"); toast("Not saved: " + (e.message || "try again")); });
     };
   }
   function inRange(dt, f, t) { dt = String(dt || "").slice(0, 10); if (f && dt < f) return false; if (t && dt > t) return false; return true; }
