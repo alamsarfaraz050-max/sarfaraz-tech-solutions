@@ -305,6 +305,56 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
  .tscroll{border-radius:0}
 }
 </style>
+<style id="v67">
+:root{--r:18px}
+body{background:linear-gradient(180deg,#eef3fc 0,#f4f7fd 240px,#f4f7fd 100%) fixed}
+.card{border-radius:var(--r)!important;border:1px solid #e3e9f5}
+.head h1{letter-spacing:-.02em}
+.nav .cnt.z{display:none!important}
+button,.ob,.btn{transition:background .14s,box-shadow .14s,transform .08s,border-color .14s}
+button:active{transform:scale(.98)}
+:focus-visible{outline:2px solid #2f6bff;outline-offset:2px}
+input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shadow:0 0 0 3px rgba(47,107,255,.14);outline:none}
+#tiles>*{transition:transform .15s,box-shadow .15s}
+#tiles>*:hover{transform:translateY(-2px);box-shadow:0 10px 26px rgba(11,31,74,.10)}
+.ob.wa,a.ob.wa{background:#25d366;color:#fff;border-color:#25d366;text-decoration:none;display:inline-flex;align-items:center}
+/* Home */
+#homeView{display:block}#homeView.hide{display:none}
+.hk-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.hk{display:flex;flex-direction:column;gap:2px;text-align:left;border:1px solid #e3e9f5;background:#fff;border-radius:18px;padding:16px 18px;cursor:pointer;position:relative;overflow:hidden;box-shadow:0 1px 2px rgba(11,31,74,.04);font-family:inherit}
+.hk:before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:var(--kc,#cbd5e8)}
+.hk:hover{transform:translateY(-2px);box-shadow:0 12px 28px rgba(11,31,74,.12)}
+.hk .hn{font-size:2.1rem;font-weight:800;color:#0d1b3d;line-height:1.05}
+.hk .hl{font-weight:800;color:#0d1b3d;font-size:.9rem}.hk .hs{font-size:.8rem;color:#5b6a8a}
+.k-amber{--kc:#f5a524}.k-blue{--kc:#2f6bff}.k-red{--kc:#e5484d}.k-ok{--kc:#30a46c}
+.k-ok .hn{color:#1f7a4d}
+.hm-two{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px;align-items:start}
+.hm-side{display:grid;gap:16px}
+.hm-card{padding:18px!important}
+.hm-h{display:flex;align-items:center;gap:10px;margin-bottom:12px}.hm-h h3{margin:0;font-size:1.05rem;color:#0d1b3d;flex:1}
+.hm-c{background:#eef3ff;color:#2f6bff;font-weight:800;font-size:.78rem;padding:2px 10px;border-radius:99px}
+.hr{display:flex;align-items:center;gap:10px;padding:11px 0;border-top:1px solid #eef2f9}.hr:first-of-type{border-top:0}
+.hbd{flex:1;min-width:0}.hbd b{display:block;color:#0d1b3d;font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.hbd small{display:block;color:#5b6a8a;font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hb{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.04em;padding:4px 9px;border-radius:99px;flex:none;min-width:74px;text-align:center}
+.hb-amber{background:#fff1d6;color:#9a5b00}.hb-blue{background:#e3edff;color:#1f4fd1}.hb-red{background:#fde4e4;color:#b3261e}
+.hr .ob{padding:7px 12px;font-size:.78rem;border:1px solid #d9e1f0;background:#fff;border-radius:99px;font-weight:700;cursor:pointer;color:#0d1b3d;flex:none}
+.hm-h .ob{padding:6px 14px;border:1px solid #d9e1f0;background:#fff;border-radius:99px;font-weight:700;cursor:pointer;color:#0d1b3d;font-size:.8rem}
+.hmore{padding-top:10px;color:#5b6a8a;font-size:.85rem;text-align:center}
+.hempty{text-align:center;padding:30px 10px}.hempty b{display:block;font-size:1.1rem;color:#1f7a4d}.hempty small{color:#5b6a8a}
+.hm-m{display:grid;gap:12px}.hm-m div{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px dashed #e3e9f5}.hm-m div:last-child{border:0;padding:0}
+.hm-m small{flex:1;color:#5b6a8a;font-weight:600}.hm-m b{font-size:1.25rem;color:#0d1b3d}.hm-m em{width:100%;font-style:normal;color:#8a95ad;font-size:.76rem;text-align:right}
+.hq{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.hq button,.hq a{display:flex;align-items:center;gap:8px;padding:12px;border:1px solid #e3e9f5;border-radius:14px;background:#f8faff;font-weight:700;color:#0d1b3d;font-size:.86rem;cursor:pointer;text-decoration:none;font-family:inherit}
+.hq button:hover,.hq a:hover{background:#eef3ff;border-color:#c9d8ff}.hq i{font-style:normal;font-size:1.15rem}
+@media(max-width:960px){
+ .hk-grid{grid-template-columns:repeat(2,1fr);gap:10px}.hk{padding:13px 14px}.hk .hn{font-size:1.7rem}
+ .hm-two{grid-template-columns:minmax(0,1fr)}
+ .hr{flex-wrap:wrap}.hb{min-width:0}.hr .hbd{flex-basis:60%}
+ .hr .ob{padding:6px 10px}
+ .toast{bottom:92px!important}
+ .main{padding-top:10px!important}
+}
+</style>
 <style id="cleanReq">
 #insights{display:none!important}
 #tiles{grid-template-columns:repeat(4,1fr)!important}
@@ -351,7 +401,8 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
   <aside class="side">
     <div class="s-brand"><svg class="logo" width="34" height="34" viewBox="0 0 100 100" aria-hidden="true" style="stroke:none;width:34px;height:34px"><polygon points="50,4 90,27 90,73 50,96 10,73 10,27" fill="#0b1f4a" stroke="#5b8def" stroke-width="6" stroke-linejoin="round" style="stroke:#5b8def;stroke-width:6"/><text x="50" y="62" text-anchor="middle" font-family="Inter, Arial, sans-serif" font-weight="900" font-size="31" fill="#ffffff" style="stroke:none">STS</text></svg><span>SARFARAZ TECH<small>ADMIN CONSOLE</small></span></div>
     <nav class="nav" aria-label="Sections">
-      <button type="button" id="tabLeads" class="on"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span class="lbl">Requests</span><span class="cnt" id="cntNew">0</span></button>
+      <button type="button" id="tabHome" class="on"><svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg><span class="lbl">Home</span></button>
+      <button type="button" id="tabLeads"><svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg><span class="lbl">Requests</span><span class="cnt" id="cntNew">0</span></button>
       <button type="button" id="tabChats"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg><span class="lbl">Chats</span><span class="cnt" id="cntChat">0</span></button>
       <button type="button" id="tabQa"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M9.1 9a3 3 0 015.8 1c0 2-3 3-3 3"/><path d="M12 17h.01"/></svg><span class="lbl">Q &amp; A Log</span><span class="cnt" id="cntQa">0</span></button>
       <button type="button" id="tabCards"><svg viewBox="0 0 24 24"><rect x="5" y="2" width="14" height="20" rx="3"/><path d="M12 18h.01"/></svg><span class="lbl">Wedding Cards</span></button>
@@ -368,8 +419,9 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
     <div class="head"><div><h1 id="pageTitle">Requests</h1><small id="pageSub"></small></div><button class="btn out sm" id="csvBtn" type="button"><svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/></svg>Export CSV</button></div>
     <div class="tiles" id="tiles"></div>
     <div class="insights hide" id="insights"></div>
+    <section id="homeView"></section>
 
-    <section class="card" id="leadsView">
+    <section class="card hide" id="leadsView">
       <div class="toolbar">
         <div class="sw"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg><input type="search" id="q" placeholder="Search name, phone, business or service" aria-label="Search requests" /></div>
         <select id="stSel" aria-label="Status filter"></select>
@@ -422,7 +474,7 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
   var API = "https://script.google.com/macros/s/AKfycbxpHjJ-aNevHuTMzTej3Q1zlDf2tL6hMUolsrce90AGeq_PtOysxR2CcUokRT9InVk8bA/exec";
   var STATUSES = ["New", "Contacted", "Quote Sent", "Follow-up", "Won", "Lost"];
   var CHAT_ST = ["", "New - call back", "Called", "Closed"];
-  var token = "", allLeads = [], leads = [], chats = [], filterStatus = "", tab = "leads";
+  var token = "", allLeads = [], leads = [], chats = [], filterStatus = "", tab = "home";
   var $ = function (id) { return document.getElementById(id); };
   var ICON_X = '<svg viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></svg>';
   var ICON_EMPTY = '<svg viewBox="0 0 24 24"><path d="M22 12h-6l-2 3h-4l-2-3H2"/><path d="M5.5 5.1L2 12v6a2 2 0 002 2h16a2 2 0 002-2v-6l-3.5-6.9A2 2 0 0016.8 4H7.2a2 2 0 00-1.7 1.1z"/></svg>';
@@ -497,13 +549,14 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
     renderTiles(); renderChips(); renderLeads(); renderChats(); renderQa(); heading(); if (tab === "cards" && !mkOpen) renderOrders();
   }
   function heading() {
-    if (tab === "leads") { $("pageTitle").textContent = "Requests"; $("pageSub").textContent = leads.length + " total \u00b7 " + count("New") + " new \u00b7 " + leads.filter(isDue).length + " follow-ups due"; }
+    if (tab === "home") { var hr = new Date().getHours(); $("pageTitle").textContent = (hr < 12 ? "Good morning" : hr < 17 ? "Good afternoon" : "Good evening") + ", Sarfaraz"; $("pageSub").textContent = new Date().toLocaleDateString("en-IN", { weekday: "long", day: "numeric", month: "long", year: "numeric" }); }
+    else if (tab === "leads") { $("pageTitle").textContent = "Requests"; $("pageSub").textContent = leads.length + " total \u00b7 " + count("New") + " new \u00b7 " + leads.filter(isDue).length + " follow-ups due"; }
     else if (tab === "cards") { $("pageTitle").textContent = "Wedding Cards"; $("pageSub").textContent = "Order \u2192 payment received \u2192 make card \u2192 send link"; }
     else if (tab === "ws") { $("pageTitle").textContent = "Client Panels"; $("pageSub").textContent = "Create a branded panel with login for a school, clinic or business in minutes"; }
     else if (tab === "ledger") { $("pageTitle").textContent = "Ledger"; $("pageSub").textContent = "Delivered cards \u00b7 payments \u00b7 projects \u00b7 backup"; }
     else if (tab === "qa") { $("pageTitle").textContent = "Questions & Answers"; $("pageSub").textContent = chats.length + " questions asked on the website, with the automatic reply given"; }
     else { $("pageTitle").textContent = "Website chats"; $("pageSub").textContent = sessions().length + " conversations from the chat assistant"; }
-    $("csvBtn").classList.toggle("hide", tab === "chats" || tab === "cards" || tab === "ledger" || tab === "ws");
+    $("csvBtn").classList.toggle("hide", tab === "home" || tab === "chats" || tab === "cards" || tab === "ledger" || tab === "ws");
   }
   var MON = { jan: 0, feb: 1, mar: 2, apr: 3, may: 4, jun: 5, jul: 6, aug: 7, sep: 8, oct: 9, nov: 10, dec: 11 }, PAGE = 25, shown = 25, fRecv = "", fFu = "", cFrom = "", cTo = "", sortBy = "new";
   var IC_WA = '<svg viewBox="0 0 24 24"><path d="M21 11.5a8.4 8.4 0 01-12.4 7.4L3 20.5l1.6-5.4A8.4 8.4 0 1121 11.5z"/></svg>';
@@ -749,9 +802,9 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
   /* ---- tabs, csv ---- */
   var cardsLoaded = false, frameReady = false, pendingOrder = "";
   function setTab(t) {
-    tab = t; $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards"); $("ledgerView").classList.toggle("hide", t !== "ledger"); $("wsView").classList.toggle("hide", t !== "ws"); $("tabWs").classList.toggle("on", t === "ws"); $("tabLedger").classList.toggle("on", t === "ledger");
+    tab = t; $("homeView").classList.toggle("hide", t !== "home"); $("tabHome").classList.toggle("on", t === "home"); $("leadsView").classList.toggle("hide", t !== "leads"); $("chatsView").classList.toggle("hide", t !== "chats"); $("qaView").classList.toggle("hide", t !== "qa"); $("cardsView").classList.toggle("hide", t !== "cards"); $("ledgerView").classList.toggle("hide", t !== "ledger"); $("wsView").classList.toggle("hide", t !== "ws"); $("tabWs").classList.toggle("on", t === "ws"); $("tabLedger").classList.toggle("on", t === "ledger");
     $("tabLeads").classList.toggle("on", t === "leads"); $("tabChats").classList.toggle("on", t === "chats"); $("tabQa").classList.toggle("on", t === "qa"); $("tabCards").classList.toggle("on", t === "cards"); renderTiles(); heading();
-    $("tiles").classList.toggle("hide", t === "cards" || t === "ledger" || t === "ws"); $("insights").classList.add("hide");
+    $("tiles").classList.toggle("hide", t === "home" || t === "cards" || t === "ledger" || t === "ws"); if (t === "home") renderHome(); $("insights").classList.add("hide");
     if (t === "cards") showMk(mkOpen);
     if (typeof navPush === "function") navPush();
   }
@@ -764,7 +817,7 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
     if (c && c.a && c.tab === s.tab && c.wc === s.wc && c.mk === s.mk && c.dlg === s.dlg) return;
     try { history.pushState(s, ""); } catch (e) {}
   }
-  try { history.replaceState({ a: 1, tab: "leads", wc: "orders", mk: false, dlg: false }, ""); } catch (e) {}
+  try { history.replaceState({ a: 1, tab: "home", wc: "orders", mk: false, dlg: false }, ""); } catch (e) {}
   var _sm = HTMLDialogElement.prototype.showModal;
   HTMLDialogElement.prototype.showModal = function () {
     _sm.call(this); var self = this;
@@ -782,6 +835,48 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
     } catch (x) {}
     navPop = false; navQuiet = false;
   });
+
+  /* ---- Home dashboard ---- */
+  var homeInit = false, homeMoney = null;
+  function inr(n) { return "₹" + Math.round(n || 0).toLocaleString("en-IN"); }
+  function waUrl(ph, msg) { var d = digits(ph || "").slice(-10); return d.length === 10 ? "https://wa.me/91" + d + "?text=" + encodeURIComponent(msg) : ""; }
+  function homeMoneyLoad() {
+    Promise.all([call({ action: "ledgerList", sheet: "Payments" }), call({ action: "ledgerList", sheet: "Projects" })]).then(function (r) {
+      var P = r[0].ok ? (r[0].rows || []) : null, J = r[1].ok ? (r[1].rows || []) : null; if (!P && !J) return;
+      var td = today(), mo = td.slice(0, 7), t0 = 0, t1 = 0, due = 0, nd = 0;
+      (P || []).forEach(function (p) { var d = String(p.Date || "").slice(0, 10), v = parseFloat(p.Amount) || 0; if (d === td) t0 += v; if (d.slice(0, 7) === mo) t1 += v; });
+      (J || []).forEach(function (p) { if (/complete|handed|closed|cancel/i.test(p.Stage || "")) return; var b = (parseFloat(p.Quote) || 0) - (parseFloat(p.Received) || 0); if (b > 0) { due += b; nd++; } });
+      homeMoney = { today: t0, month: t1, due: due, nd: nd }; if (tab === "home") renderHome(true);
+    }).catch(function () {});
+  }
+  function renderHome(noFetch) {
+    var H = $("homeView"); if (!H) return;
+    var os = allLeads.filter(function (l) { return wedInfo(l); }), S = function (l) { return ordState(l); };
+    var waiting = os.filter(function (l) { return !S(l).paid && !isCod(l); }), ready = os.filter(function (l) { return (S(l).paid || isCod(l)) && !S(l).url; }), tosend = os.filter(function (l) { return S(l).url && !S(l).sent; });
+    var due = allLeads.filter(isDue), fresh = allLeads.filter(function (l) { return l.status === "New" && !wedInfo(l); });
+    var waitAmt = waiting.reduce(function (s, l) { return s + ordPrice(l, wedInfo(l)); }, 0);
+    function kpi(n, lab, sub, cls, go) { return '<button type="button" class="hk ' + cls + '" data-go="' + go + '"><span class="hn">' + n + '</span><span class="hl">' + lab + '</span><span class="hs">' + sub + '</span></button>'; }
+    var h = '<div class="hk-grid">' + kpi(ready.length, "Cards to make", ready.length ? "Paid &mdash; start now" : "All caught up", ready.length ? "k-amber" : "k-ok", "cards") +
+      kpi(tosend.length, "Ready to send", tosend.length ? "Send link to client" : "Nothing pending", tosend.length ? "k-blue" : "k-ok", "cards") +
+      kpi(waiting.length, "Waiting for payment", waiting.length ? inr(waitAmt) + " to collect" : "No pending payments", waiting.length ? "k-red" : "k-ok", "cards") +
+      kpi(due.length + fresh.length, "Requests to handle", due.length + " follow-ups &middot; " + fresh.length + " new", due.length + fresh.length ? "k-amber" : "k-ok", "leads") + '</div>';
+    var items = [];
+    ready.forEach(function (l) { var w = wedInfo(l); items.push({ t: "Make card", c: "amber", n: l.name, s: "#" + w.n + " " + (w.couple || "") + (w.o.date ? " &middot; " + esc(w.o.date) : ""), go: "cards", b: "Make card" }); });
+    tosend.forEach(function (l) { items.push({ t: "Send", c: "blue", n: l.name, s: "Card is live &mdash; send the link", go: "cards", b: "Open" }); });
+    waiting.forEach(function (l) { var w = wedInfo(l), u = waUrl(l.phone, "Namaste " + l.name + ", aapka wedding card order (" + (l.id || "") + ") ready karne ke liye payment " + inr(ordPrice(l, w)) + " pending hai. UPI: 9135041918@upi. Payment ke baad screenshot bhej dijiye. - Sarfaraz Tech Solutions"); items.push({ t: "Payment", c: "red", n: l.name, s: "#" + w.n + " " + esc(w.couple || "") + " &middot; " + inr(ordPrice(l, w)) + " pending", go: "cards", b: "Open", wa: u }); });
+    due.forEach(function (l) { items.push({ t: "Follow-up", c: "amber", n: l.name, s: esc(l.service || "") + " &middot; due " + esc(l.followup), go: "leads", b: "Open", wa: waUrl(l.phone, "Namaste " + l.name + ", Sarfaraz Tech Solutions se. Aapki request ke baare me follow-up kar raha hun.") }); });
+    fresh.forEach(function (l) { items.push({ t: "New", c: "blue", n: l.name, s: esc(l.service || "") + (l.phone ? " &middot; " + esc(l.phone) : ""), go: "leads", b: "Open", wa: waUrl(l.phone, "Namaste " + l.name + ", Sarfaraz Tech Solutions se. Aapki request mili, batayiye kaise madad kar sakta hun?") }); });
+    var list = items.length ? items.slice(0, 9).map(function (x) { return '<div class="hr"><span class="hb hb-' + x.c + '">' + x.t + '</span><div class="hbd"><b>' + esc(x.n) + '</b><small>' + x.s + '</small></div>' + (x.wa ? '<a class="ob wa" href="' + x.wa + '" target="_blank" rel="noopener">WhatsApp</a>' : "") + '<button class="ob" type="button" data-go="' + x.go + '">' + x.b + '</button></div>'; }).join("") + (items.length > 9 ? '<div class="hmore">+ ' + (items.length - 9) + ' more</div>' : "") : '<div class="hempty"><b>All clear</b><small>No payments, cards or follow-ups are waiting.</small></div>';
+    var M = homeMoney, money = '<div class="hm-m"><div><small>Received today</small><b>' + (M ? inr(M.today) : "&hellip;") + '</b></div><div><small>This month</small><b>' + (M ? inr(M.month) : "&hellip;") + '</b></div><div><small>Project balance due</small><b>' + (M ? inr(M.due) : "&hellip;") + '</b>' + (M && M.nd ? '<em>' + M.nd + ' project' + (M.nd > 1 ? "s" : "") + '</em>' : "") + '</div></div>';
+    h += '<div class="hm-two"><div class="card hm-card"><div class="hm-h"><h3>Needs your attention</h3><span class="hm-c">' + items.length + '</span></div>' + list + '</div>' +
+      '<div class="hm-side"><div class="card hm-card"><div class="hm-h"><h3>Money</h3><button class="ob" type="button" data-go="ledger">Ledger</button></div>' + money + '</div>' +
+      '<div class="card hm-card"><div class="hm-h"><h3>Quick actions</h3></div><div class="hq">' +
+      '<button type="button" data-go="cards"><i>&#128241;</i>Card orders</button><button type="button" data-go="ledger"><i>&#129534;</i>Ledger &amp; payments</button><button type="button" data-go="ws"><i>&#128421;</i>Client panels</button><button type="button" data-go="leads"><i>&#128203;</i>Requests</button><a href="/wedding-cards/" target="_blank" rel="noopener"><i>&#127912;</i>View gallery</a><a href="/" target="_blank" rel="noopener"><i>&#127760;</i>Open website</a></div></div></div></div>';
+    H.innerHTML = h;
+    if (!noFetch && !homeMoney) homeMoneyLoad();
+  }
+  $("homeView").addEventListener("click", function (e) { var b = e.target.closest("[data-go]"); if (!b) return; var g = b.getAttribute("data-go"); if (g === "cards") { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); showWc("orders"); } else if (g === "ledger") { setTab("ledger"); lgLoad(lgT === "Backup" ? "Deliveries" : lgT); } else if (g === "ws") { setTab("ws"); wsLoad(); } else setTab(g); });
+  var _ra = renderAll; renderAll = function () { _ra(); [["cntNew"], ["cntChat"], ["cntQa"]].forEach(function (p) { var el = $(p[0]); if (el) el.classList.toggle("z", (parseInt(el.textContent, 10) || 0) === 0); }); if (!homeInit) { homeInit = true; setTab("home"); } else if (tab === "home") renderHome(true); };
   $("tabCards").addEventListener("click", function () { window._cardLead = null; mkOpen = false; updateBar(); setTab("cards"); });
   var mkOpen = false;
   function showMk(on) { mkOpen = on; $("wcTabs").classList.toggle("hide", on); if (on) { ["ordPanel","desPanel","prPanel"].forEach(function (i) { $(i).classList.add("hide"); }); } else { showWc(wcT); return; } $("ordPanel").classList.add("hide"); $("mkWrap").classList.toggle("hide", !on); if (on && !cardsLoaded) { cardsLoaded = true; $("cardsFrame").src = "/admin-cards/maker.html"; } if (!on) renderOrders();  if (typeof navPush === "function") navPush(); }
@@ -1057,7 +1152,7 @@ dialog::backdrop{background:rgba(8,20,55,.55);backdrop-filter:blur(2px)}
     }
   });
   var fT_ = $("fToggle"); if (fT_) fT_.addEventListener("click", function () { var b = document.querySelector("#leadsView .fbar"); b.classList.toggle("open"); fT_.textContent = b.classList.contains("open") ? "Hide filters" : "Filters"; });
-  $("tabLeads").addEventListener("click", function () { setTab("leads"); }); $("tabChats").addEventListener("click", function () { setTab("chats"); }); $("tabQa").addEventListener("click", function () { setTab("qa"); });
+  $("tabHome").addEventListener("click", function () { setTab("home"); }); $("tabLeads").addEventListener("click", function () { setTab("leads"); }); $("tabChats").addEventListener("click", function () { setTab("chats"); }); $("tabQa").addEventListener("click", function () { setTab("qa"); });
   $("csvBtn").addEventListener("click", function () {
     if (tab === "qa") {
       var qc = ["ts", "sid", "topic", "q", "a", "phone"], qo = [qc.join(",")];
