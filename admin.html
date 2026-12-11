@@ -1089,12 +1089,23 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   function t12(t) { var m = /^(\d{1,2}):(\d{2})/.exec(t || ""); if (!m) return ""; var h = +m[1], ap = h >= 12 ? "PM" : "AM"; h = h % 12 || 12; return h + ":" + m[2] + " " + ap; }
   function jsonSafe(o) { return JSON.stringify(o).replace(/</g, "\\u003c").replace(/\*\//g, "*\\/"); }
   function slugOf(s) { return String(s || "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 22); }
-  function premBuild(x, f, texts, slug, demo) {
+  var MUS_OPTS = { "Built-in tune (default)": { k: "default" }, "Soft Bells (calm)": { k: "preset", src: "/wedding-cards/music/soft-bells.mp3" }, "Royal Drone and Flute (traditional)": { k: "preset", src: "/wedding-cards/music/royal-drone.mp3" }, "Warm Pad (modern)": { k: "preset", src: "/wedding-cards/music/warm-pad.mp3" }, "No music": { k: "none" } };
+  function premMusicFn() {
+    var Z = window.__PREM_MUS; if (!Z) return;
+    function dm() { return new Proxy(function () {}, { get: function (t, k) { if (k === "then") return undefined; if (k === "currentTime") return 0; if (k === "state") return "running"; if (k === Symbol.toPrimitive) return function () { return 0; }; return dm(); }, apply: function () { return dm(); }, construct: function () { return dm(); }, set: function () { return true; } }); }
+    var F = function () { return dm(); }; try { window.AudioContext = F; window.webkitAudioContext = F; } catch (e) {}
+    if (!Z.src) return;
+    var a = new Audio(Z.src); a.loop = true; a.preload = "auto"; a.volume = 0.75; var st = false;
+    function go() { if (st) return; st = true; a.play().catch(function () { st = false; }); }
+    document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("#musicBtn,#soundBtn,#btnAudio,#guestAudioBtn"); if (st && b) { if (a.paused) a.play().catch(function () {}); else a.pause(); } else go(); }, true);
+    document.addEventListener("keydown", go, true);
+  }
+  function premBuild(x, f, texts, slug, demo, mus) {
     var o = { groom: f.groom, bride: f.bride, venue: f.venue, city: f.city || "", wa: "91" + f.wa, date: f.date + "T" + (f.time || "19:00") + ":00+05:30" };
     var m = []; (demo.t || []).forEach(function (d, i) { var v = texts[i]; if (v != null && v !== "" && v !== d) m.push([d, v]); });
     var n = []; if (demo.g) n.push([demo.g, f.groom]); if (demo.b) n.push([demo.b, f.bride]);
     var cfg = { m: m, n: n, d: o.date, tm: t12(f.time) };
-    var marker = { prem: 1, n: x.n, slug: slug, form: f, texts: texts };
+    var marker = { prem: 1, n: x.n, slug: slug, form: f, texts: texts, music: mus && mus.k !== "default" ? { k: mus.k, src: mus.src || "" } : null };
     return fetch("/wedding-cards/t/" + x.f + ".html", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Design file not found on the website"); return r.text(); }).then(function (h) {
       h = h.replace(/<!--STSWM-->[\s\S]*?<!--\/STSWM-->/g, "").replace(/<!--STSMODE-->[\s\S]*?<!--\/STSMODE-->/g, "");
       h = h.replace(/\.\.\/(s|thumbs)\//g, "/wedding-cards/$1/");
@@ -1116,7 +1127,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
         if (/params\.get\('iso'\)/.test(h)) { qs.time = t12(f.time); qs.date = ML2[q2.getUTCMonth()] + " " + q2.getUTCDate() + ", " + q2.getUTCFullYear(); }
         pre2 = "try{history.replaceState(null,'',location.pathname+'?'+new URLSearchParams(" + jsonSafe(qs) + ").toString())}catch(e){};";
       }
-      var head = "<script>" + pre2 + "window.__STS_OVERRIDE__=" + jsonSafe(o) + ";window.__PREM={cfg:" + jsonSafe(cfg) + ",d:/*D*/" + jsonSafe(marker) + "/*D*/};<\/script>";
+      var head = "<script>" + pre2 + "window.__STS_OVERRIDE__=" + jsonSafe(o) + ";window.__PREM={cfg:" + jsonSafe(cfg) + ",d:/*D*/" + jsonSafe(marker) + "/*D*/};" + (mus && mus.k !== "default" ? "window.__PREM_MUS=" + jsonSafe({ src: mus.k === "none" ? "" : mus.src }) + ";(" + premMusicFn.toString() + ")();" : "") + "<\/script>";
       var ix = h.search(/<head[^>]*>/i); if (ix < 0) throw new Error("Unexpected design file");
       h = h.replace(/<head[^>]*>/i, function (t) { return t + head; });
       var bi = h.lastIndexOf("</body>"); var ld = "<script>" + PREM_LOADER + "<\/script>";
@@ -1135,6 +1146,9 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       { k: "date", l: "Wedding date", t: "date", req: 1, def: pf.date || od }, { k: "time", l: "Time (main event)", t: "time", def: tm },
       { k: "venue", l: "Venue name", req: 1, def: pf.venue || o.venue || "" }, { k: "city", l: "City / area", req: 1, def: pf.city || "" },
       { k: "wa", l: "RSVP WhatsApp number (10 digits) - replies come here", req: 1, def: pf.wa || rs }];
+    var pm0 = pre && pre.music, mo = Object.keys(MUS_OPTS), mdef = "Built-in tune (default)";
+    if (pm0 && pm0.k === "none") mdef = "No music"; else if (pm0 && pm0.k === "preset") { mo.forEach(function (n) { if (MUS_OPTS[n].src === pm0.src) mdef = n; }); } else if (pm0 && pm0.k === "file") { mo.unshift("Keep current (own song)"); mdef = "Keep current (own song)"; }
+    F.push({ k: "music", l: "Background music (plays when guest opens the card)", t: "select", o: mo, def: mdef });
     (demo.t || []).forEach(function (d, i) { F.push({ k: "t" + i, l: "Card text: " + d.slice(0, 40) + (d.length > 40 ? "..." : ""), t: d.length > 60 ? "area" : "text", def: pt[i] != null && pt[i] !== "" ? pt[i] : d }); });
     lgForm((pre ? "Edit card" : "Make card") + " - #" + x.n + " " + x.name, F, {}, function (v) {
       var wa = (v.wa || "").replace(/\D/g, "").slice(-10); if (wa.length !== 10) throw new Error("Enter a valid 10-digit RSVP number");
@@ -1142,9 +1156,14 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       var texts = (demo.t || []).map(function (d, i) { var s = v["t" + i]; return s == null || s === "" ? d : s; });
       var cu = pre && pre.url ? pre.url.match(/\/c\/([a-z0-9-]+)\/?/) : null;
       var slug = pre && pre.slug || (cu && cu[1]) || (slugOf(f.groom + "-" + f.bride) + "-" + Math.random().toString(36).slice(2, 5));
-      return premBuild(x, f, texts, slug, demo).then(function (html) {
-        return call({ action: "publishCard", slug: slug, html: html, music: null });
-      }).then(function (j) {
+      var fi = document.getElementById("lgMusFile"), mf = fi && fi.files && fi.files[0], mus = MUS_OPTS[v.music] || { k: "default" }, mp = Promise.resolve(null);
+      if (mf) {
+        if (mf.size > 5 * 1024 * 1024) throw new Error("Song file is too big (max 5 MB)");
+        var ext = ((mf.name.split(".").pop() || "mp3").toLowerCase().replace(/[^a-z0-9]/g, "")) || "mp3";
+        mus = { k: "file", src: "/c/" + slug + "/music." + ext };
+        mp = new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res({ b64: String(fr.result).split(",")[1], ext: ext }); }; fr.onerror = function () { rej(new Error("Could not read the song file")); }; fr.readAsDataURL(mf); });
+      } else if (v.music === "Keep current (own song)" && pre && pre.music) mus = pre.music;
+      return mp.then(function (mb) { return premBuild(x, f, texts, slug, demo, mus).then(function (html) { return call({ action: "publishCard", slug: slug, html: html, music: mb }); }); }).then(function (j) {
         if (!j.ok) throw new Error(j.error || "Could not publish");
         if (lead) { if ((lead.notes || "").indexOf(j.url) < 0) { lead.notes = (lead.notes ? lead.notes + "\n" : "") + "Card: " + j.url; saveLead(lead, "Card is live: " + j.url); } afterPublish(lead, j.url); }
         try { navigator.clipboard.writeText(j.url).catch(function () {}); } catch (e) {}
@@ -1152,7 +1171,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
         if (!lead) window.prompt("Client card link (copied):", j.url);
       });
     });
-    var dlg = document.getElementById("lgDlg"); if (dlg) { dlg.style.maxHeight = "92vh"; dlg.style.overflow = "auto"; var ok = dlg.querySelector("#lgOk"); if (ok) ok.textContent = pre ? "Update card" : "Make & publish card"; }
+    var dlg = document.getElementById("lgDlg"); if (dlg) { var ml = dlg.querySelector("#lgf_music"); if (ml && ml.parentNode) { var wr = document.createElement("div"); wr.style.cssText = "font-size:.8rem;font-weight:700;color:#4b5a7a;margin-top:8px"; wr.innerHTML = 'Or use your own song (MP3 / M4A, max 5 MB)<br><input id="lgMusFile" type="file" accept="audio/*" style="width:100%;margin-top:4px">'; ml.parentNode.appendChild(wr); } dlg.style.maxHeight = "92vh"; dlg.style.overflow = "auto"; var ok = dlg.querySelector("#lgOk"); if (ok) ok.textContent = pre ? "Update card" : "Make & publish card"; }
   }
   function premMake(l, w, x) {
     var s = ordState(l), m = s.url && s.url.match(/\/c\/([a-z0-9-]+)\/?/);
