@@ -809,6 +809,7 @@
     var cfg = { m: m, n: n, d: o.date, tm: t12(f.time) };
     var marker = { prem: 1, n: x.n, slug: slug, form: f, texts: texts };
     return fetch("/wedding-cards/t/" + x.f + ".html", { cache: "no-store" }).then(function (r) { if (!r.ok) throw new Error("Design file not found on the website"); return r.text(); }).then(function (h) {
+      h = h.replace(/<!--STSWM-->[\s\S]*?<!--\/STSWM-->/g, "").replace(/<!--STSMODE-->[\s\S]*?<!--\/STSMODE-->/g, "");
       h = h.replace(/\.\.\/(s|thumbs)\//g, "/wedding-cards/$1/");
       var cm = h.match(/JSON\.parse\(atob\("([A-Za-z0-9+\/=]+)"\)\)/);
       if (cm) {
