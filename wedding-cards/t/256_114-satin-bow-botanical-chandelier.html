@@ -1,0 +1,1161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<title>Ana &amp; Luka — Satin Bow Botanical Chandelier Wedding Invitation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ivory: #f9f1e8;
+    --cream-env: #ebe0d4;
+    --olive: #5b6c46;
+    --olive-deep: #435232;
+    --olive-soft: #758460;
+    --taupe: #6f6256;
+    --taupe-muted: #988b7e;
+    --line: rgba(91, 108, 70, 0.2);
+    --card-w: min(100vw, 430px);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  html, body {
+    width: 100%;
+    min-height: 100%;
+    background: radial-gradient(circle at 50% 15%, #37412c 0%, #1d2417 58%, #10150d 100%);
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    color: var(--taupe);
+    overflow-x: hidden;
+  }
+  body.env-locked {
+    overflow: hidden;
+    height: 100dvh;
+  }
+
+  .stage-wrap {
+    position: relative;
+    width: var(--card-w);
+    min-height: 100dvh;
+    margin: 0 auto;
+    background: var(--ivory);
+    box-shadow: 0 28px 90px rgba(0, 0, 0, 0.58), 0 0 0 1px rgba(249, 241, 232, 0.22);
+    overflow: hidden;
+  }
+
+  /* Floating STS Admin Bar (auto-hidden in ?mode=client) */
+  .sts-bar {
+    position: fixed;
+    top: 10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: calc(var(--card-w) - 20px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    z-index: 90;
+    pointer-events: none;
+  }
+  .sts-bar.hidden { display: none !important; }
+  .sts-bar-group { display: flex; gap: 6px; pointer-events: auto; }
+  .sts-pill {
+    appearance: none;
+    border: 1px solid rgba(91, 108, 70, 0.28);
+    background: rgba(252, 248, 242, 0.9);
+    backdrop-filter: blur(8px);
+    color: var(--olive-deep);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 6px 11px;
+    border-radius: 999px;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(28, 36, 22, 0.16);
+    transition: transform 0.18s ease, background 0.18s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .sts-pill:hover { transform: translateY(-1px); background: #fff; }
+  .sts-pill.brand {
+    background: rgba(91, 108, 70, 0.92);
+    color: #fbf7f0;
+    border-color: rgba(249, 241, 232, 0.35);
+  }
+
+  /* Bottom-Right Floating Olive Audio Button */
+  .audio-fab {
+    position: fixed;
+    bottom: 22px;
+    right: calc(50% - var(--card-w)/2 + 18px);
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 1px solid rgba(249, 241, 232, 0.35);
+    background: rgba(91, 108, 70, 0.9);
+    backdrop-filter: blur(6px);
+    color: #fbf7f0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 88;
+    box-shadow: 0 6px 18px rgba(28, 36, 22, 0.28);
+    transition: transform 0.2s ease, opacity 0.25s ease;
+  }
+  .audio-fab:hover { transform: scale(1.06); }
+  .audio-fab.muted { opacity: 0.72; }
+
+  /* ================= STAGE 1: HANDMADE CREAM ENVELOPE + BLUSH SATIN BOW ================= */
+  .env-stage {
+    position: fixed;
+    top: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: var(--card-w);
+    height: 100dvh;
+    z-index: 70;
+    background-color: var(--cream-env);
+    background-image: url("../s/114-cream-paper.webp");
+    background-size: 280px 280px;
+    overflow: hidden;
+    perspective: 1400px;
+    transition: opacity 0.75s ease 0.55s, visibility 0.75s ease 0.55s;
+  }
+  .env-stage.opened {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+  .env-stage::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(255, 252, 246, 0.22) 0%, rgba(196, 178, 158, 0.22) 100%);
+    pointer-events: none;
+    z-index: 1;
+  }
+  .env-creases {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .env-flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    z-index: 3;
+    transform-origin: top center;
+    transition: transform 0.95s cubic-bezier(0.55, 0.04, 0.25, 1);
+    will-change: transform;
+    filter: drop-shadow(0 8px 14px rgba(102, 86, 70, 0.18));
+  }
+  .env-flap-inner {
+    width: 100%;
+    height: 100%;
+    background-color: #efe5da;
+    background-image: linear-gradient(180deg, rgba(255, 252, 246, 0.28) 0%, rgba(210, 194, 176, 0.14) 100%), url("../s/114-cream-paper.webp");
+    background-size: auto, 280px 280px;
+    clip-path: polygon(0 0, 100% 0, 100% 60%, 50% 100%, 0 60%);
+  }
+  .env-stage.opening .env-flap {
+    transform: rotateX(174deg);
+  }
+
+  /* Photorealistic Blush Satin Bow Button */
+  .bow-btn {
+    position: absolute;
+    left: 50%;
+    top: 49%;
+    transform: translate(-50%, -50%);
+    width: 156px;
+    height: auto;
+    border: none;
+    background: transparent;
+    padding: 0;
+    cursor: pointer;
+    z-index: 10;
+    transition: transform 0.35s ease, opacity 0.38s ease;
+    animation: bowFloat 2.9s ease-in-out infinite;
+  }
+  .bow-btn img {
+    width: 100%;
+    height: auto;
+    display: block;
+    filter: drop-shadow(0 10px 18px rgba(86, 68, 56, 0.26));
+    pointer-events: none;
+  }
+  .bow-btn:hover { transform: translate(-50%, -50%) scale(1.05); }
+  .bow-btn:active { transform: translate(-50%, -50%) scale(0.95); }
+  .env-stage.opening .bow-btn {
+    animation: none;
+    transform: translate(-50%, -50%) scale(1.16);
+    opacity: 0;
+    pointer-events: none;
+  }
+  @keyframes bowFloat {
+    0%, 100% { transform: translate(-50%, -50%) scale(1); }
+    50% { transform: translate(-50%, -50%) scale(1.035); }
+  }
+
+  .env-hint {
+    position: absolute;
+    bottom: 11%;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 8;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    color: rgba(111, 98, 86, 0.78);
+    text-transform: uppercase;
+    white-space: nowrap;
+    transition: opacity 0.3s ease;
+  }
+  .env-stage.opening .env-hint { opacity: 0; }
+
+  /* ================= STAGE 2: BOTANICAL CHANDELIER STORY ================= */
+  .hero-scene {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 9 / 16;
+    min-height: 690px;
+    background-color: var(--ivory);
+    background-image: url("../s/114-hero-chandelier.webp");
+    background-size: cover;
+    background-position: top center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 46% 18% 22%;
+    text-align: center;
+  }
+
+  .rev {
+    opacity: 0;
+    transform: translateY(14px);
+    transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  body.story-revealed .rev { opacity: 1; transform: translateY(0); }
+  .d1 { transition-delay: 0.14s; }
+  .d2 { transition-delay: 0.3s; }
+  .d3 { transition-delay: 0.46s; }
+  .d4 { transition-delay: 0.62s; }
+
+  .kicker {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    font-weight: 500;
+    letter-spacing: 0.24em;
+    text-transform: uppercase;
+    color: var(--taupe-muted);
+    line-height: 1.8;
+  }
+  .hero-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 52px;
+    line-height: 1.02;
+    color: var(--olive);
+  }
+  .hero-amp {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 26px;
+    color: var(--taupe-muted);
+    margin: 2px 0;
+  }
+  .hero-meta {
+    margin-top: 22px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 500;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--taupe);
+    line-height: 1.95;
+  }
+
+  /* Spray Divider */
+  .floral-spray {
+    width: 84%;
+    max-width: 310px;
+    height: auto;
+    display: block;
+    margin: 6px auto 14px;
+    pointer-events: none;
+  }
+
+  /* Standard Content Sections */
+  .sec {
+    padding: 28px 26px 22px;
+    text-align: center;
+  }
+  .sec-title {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 38px;
+    line-height: 1.1;
+    color: var(--olive);
+    margin-bottom: 6px;
+  }
+
+  /* Countdown */
+  .cd-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-top: 22px;
+  }
+  .cd-val {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 300;
+    font-size: 38px;
+    line-height: 1;
+    color: var(--olive-deep);
+  }
+  .cd-lbl {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 8px;
+    letter-spacing: 0.2em;
+    color: var(--taupe-muted);
+    text-transform: uppercase;
+    margin-top: 7px;
+  }
+
+  /* ================= SIGNATURE OLIVE-SAGE ARCHED VENUE CARD ================= */
+  .venue-arch-wrap {
+    padding: 16px 20px 26px;
+  }
+  .venue-arch {
+    position: relative;
+    background: linear-gradient(180deg, #5f7149 0%, #52633e 100%);
+    border-radius: 210px 210px 16px 16px;
+    padding: 58px 24px 36px;
+    text-align: center;
+    color: #fbf7f0;
+    box-shadow: 0 18px 42px rgba(55, 68, 41, 0.28);
+  }
+  .venue-arch::before {
+    content: '';
+    position: absolute;
+    inset: 10px;
+    border-radius: 200px 200px 10px 10px;
+    border: 1px solid rgba(249, 241, 232, 0.34);
+    pointer-events: none;
+  }
+  .venue-arch .sec-title {
+    color: #fbf7f0;
+    font-size: 40px;
+  }
+  .venue-arch .kicker {
+    color: rgba(249, 241, 232, 0.78);
+    margin-bottom: 18px;
+  }
+  .venue-sub-name {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 28px;
+    color: #fffdf9;
+    margin-bottom: 4px;
+  }
+  .venue-addr {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    color: rgba(249, 241, 232, 0.82);
+    line-height: 1.65;
+    margin-bottom: 18px;
+  }
+  .map-box {
+    position: relative;
+    border-radius: 6px;
+    overflow: hidden;
+    height: 150px;
+    background: #eef2f3;
+    border: 1px solid rgba(249, 241, 232, 0.45);
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .map-svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  .map-pin {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 5px;
+  }
+  .map-pin-dot {
+    width: 26px;
+    height: 26px;
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    background: var(--olive);
+    border: 2px solid #fff;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.25);
+  }
+  .map-pin-lbl {
+    background: rgba(255, 253, 249, 0.95);
+    color: var(--olive-deep);
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    padding: 3px 9px;
+    border-radius: 999px;
+  }
+
+  .arch-btn-stack {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    position: relative;
+    z-index: 2;
+  }
+  .arch-btn {
+    appearance: none;
+    width: 100%;
+    padding: 13px 16px;
+    border-radius: 3px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: transform 0.18s ease, background 0.2s ease;
+  }
+  .arch-btn.cream {
+    background: #f9f1e8;
+    color: var(--olive-deep);
+    border: 1px solid #f9f1e8;
+  }
+  .arch-btn.ghost {
+    background: transparent;
+    color: #fbf7f0;
+    border: 1px solid rgba(249, 241, 232, 0.58);
+  }
+  .arch-btn:hover { transform: translateY(-1px); }
+
+  /* ================= WEDDING DAY TIMELINE ================= */
+  .timeline {
+    position: relative;
+    margin: 26px auto 10px;
+    max-width: 320px;
+    text-align: left;
+  }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 66px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--line);
+  }
+  .tl-item {
+    position: relative;
+    display: grid;
+    grid-template-columns: 54px 24px 1fr;
+    align-items: start;
+    gap: 4px;
+    margin-bottom: 26px;
+  }
+  .tl-item:last-child { margin-bottom: 0; }
+  .tl-time {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 20px;
+    color: var(--olive);
+    text-align: right;
+    padding-right: 4px;
+  }
+  .tl-dot-col {
+    display: flex;
+    justify-content: center;
+    padding-top: 8px;
+  }
+  .tl-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--olive);
+  }
+  .tl-title {
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    color: var(--olive-deep);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+    padding-top: 4px;
+  }
+  .tl-desc {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-style: italic;
+    font-size: 16.5px;
+    line-height: 1.48;
+    color: var(--taupe);
+  }
+
+  /* ================= OUR LOVE STORY ================= */
+  .story-tl {
+    position: relative;
+    margin: 24px auto 8px;
+    max-width: 320px;
+    text-align: left;
+  }
+  .story-tl::before {
+    content: '';
+    position: absolute;
+    left: 66px;
+    top: 10px;
+    bottom: 10px;
+    width: 1px;
+    background: var(--line);
+  }
+  .st-year {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-size: 22px;
+    color: var(--olive);
+    text-align: right;
+    padding-right: 4px;
+  }
+
+  /* ================= RSVP FORM ================= */
+  .rsvp-box {
+    margin: 10px 20px 30px;
+    padding: 30px 22px;
+    background: rgba(255, 253, 249, 0.72);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    text-align: center;
+  }
+  .rsvp-form {
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+    margin-top: 18px;
+  }
+  .f-lbl {
+    display: block;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9.5px;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--olive-deep);
+    margin-bottom: 5px;
+  }
+  .f-in, .f-ta {
+    width: 100%;
+    padding: 10.5px 12px;
+    border: 1px solid rgba(91, 108, 70, 0.3);
+    border-radius: 4px;
+    background: #fffdf9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: var(--taupe);
+    outline: none;
+  }
+  .f-in:focus, .f-ta:focus { border-color: var(--olive); }
+  .f-ta { min-height: 68px; resize: vertical; }
+  .radio-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+  }
+  .radio-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding: 9px 10px;
+    border: 1px solid rgba(91, 108, 70, 0.3);
+    border-radius: 4px;
+    background: #fffdf9;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    color: var(--olive-deep);
+    cursor: pointer;
+  }
+  .radio-pill input { accent-color: var(--olive); }
+  .olive-submit {
+    width: 100%;
+    padding: 13px;
+    border: none;
+    border-radius: 4px;
+    background: var(--olive);
+    color: #fbf7f0;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .rsvp-status {
+    text-align: center;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 11px;
+    color: var(--olive-deep);
+    min-height: 16px;
+  }
+
+  .sts-footer {
+    text-align: center;
+    padding: 10px 16px 34px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 9px;
+    letter-spacing: 0.22em;
+    text-transform: uppercase;
+    color: var(--taupe-muted);
+  }
+
+  /* ================= STS LIVE EDIT DRAWER ================= */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(16, 21, 13, 0.56);
+    backdrop-filter: blur(4px);
+    z-index: 110;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s ease, visibility 0.25s ease;
+  }
+  .drawer-backdrop.open { opacity: 1; visibility: visible; }
+  .edit-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: min(92vw, 355px);
+    height: 100dvh;
+    background: #fbf7f1;
+    z-index: 120;
+    transform: translateX(100%);
+    transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+    display: flex;
+    flex-direction: column;
+    font-family: 'Montserrat', sans-serif;
+    box-shadow: -12px 0 36px rgba(0, 0, 0, 0.35);
+  }
+  .edit-drawer.open { transform: translateX(0); }
+  .drawer-head {
+    padding: 15px 18px;
+    background: var(--olive-deep);
+    color: #fbf7f0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .drawer-head h3 { font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .drawer-close {
+    background: none;
+    border: 1px solid rgba(251, 247, 240, 0.35);
+    color: #fbf7f0;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 15px;
+  }
+  .drawer-body {
+    padding: 16px 18px;
+    overflow-y: auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .ed-f label {
+    display: block;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--olive-deep);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    margin-bottom: 4px;
+  }
+  .ed-f input {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid rgba(91, 108, 70, 0.3);
+    border-radius: 5px;
+    font-family: 'Montserrat', sans-serif;
+    font-size: 12px;
+    color: var(--taupe);
+    background: #fff;
+  }
+  .drawer-foot {
+    padding: 14px 18px;
+    border-top: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+</style>
+</head>
+<body class="env-locked">
+
+<!-- Floating STS Admin Bar -->
+<div class="sts-bar" id="stsBar">
+  <div class="sts-bar-group">
+    <button class="sts-pill" id="btnEdit" type="button">✎ Edit</button>
+    <button class="sts-pill" id="btnReplay" type="button">▶ Replay</button>
+  </div>
+  <div class="sts-bar-group">
+    <button class="sts-pill brand" id="btnStudio" type="button">STS #114</button>
+  </div>
+</div>
+
+<!-- Bottom-Right Olive Audio Button -->
+<button class="audio-fab muted" id="audioFab" type="button" aria-label="Toggle wedding music">
+  <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path><path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path></svg>
+</button>
+
+<div class="stage-wrap">
+
+  <!-- STAGE 1: HANDMADE CREAM ENVELOPE + BLUSH SATIN BOW -->
+  <div class="env-stage" id="envStage" role="dialog" aria-label="Satin Bow Wedding Envelope">
+    <svg class="env-creases" viewBox="0 0 430 900" preserveAspectRatio="none" aria-hidden="true">
+      <line x1="0" y1="270" x2="215" y2="450" stroke="rgba(128,112,96,0.18)" stroke-width="1.5"/>
+      <line x1="430" y1="270" x2="215" y2="450" stroke="rgba(128,112,96,0.18)" stroke-width="1.5"/>
+      <line x1="0" y1="670" x2="215" y2="450" stroke="rgba(128,112,96,0.14)" stroke-width="1.3"/>
+      <line x1="430" y1="670" x2="215" y2="450" stroke="rgba(128,112,96,0.14)" stroke-width="1.3"/>
+    </svg>
+    <div class="env-flap">
+      <div class="env-flap-inner"></div>
+    </div>
+    <button class="bow-btn" id="bowBtn" type="button" aria-label="Tap the satin bow to open wedding invitation">
+      <img src="../s/114-satin-bow.webp" alt="Pastel blush satin ribbon bow" />
+    </button>
+    <div class="env-hint">Tap the bow to open</div>
+  </div>
+
+  <!-- STAGE 2: BOTANICAL CHANDELIER & OLIVE-SAGE GARDEN STORY -->
+  <main>
+
+    <!-- 1. HERO: CRYSTAL CHANDELIER + SHEER IVORY CURTAINS -->
+    <section class="hero-scene">
+      <div class="kicker rev d1">WE JOYFULLY INVITE YOU<br />TO OUR WEDDING</div>
+      <div style="margin-top:14px;">
+        <h1 class="hero-name rev d2" id="vBride">Ana</h1>
+        <div class="hero-amp rev d2">&amp;</div>
+        <h2 class="hero-name rev d3" id="vGroom">Luka</h2>
+      </div>
+      <div class="hero-meta rev d4">
+        <div id="vHeroDate">JUNE 14, 2027</div>
+        <div id="vHeroVenue">VILLA SAN GIACOMO</div>
+        <div id="vHeroCity">POSITANO</div>
+      </div>
+    </section>
+
+    <!-- 2. COUNTDOWN -->
+    <section class="sec">
+      <img class="floral-spray" src="../s/114-floral-spray.webp" alt="Botanical white roses and eucalyptus garland" />
+      <h2 class="sec-title">Countdown</h2>
+      <div class="kicker">TO THE MOST SPECIAL DAY OF OUR LIVES</div>
+      <div class="cd-row" aria-live="polite">
+        <div><div class="cd-val" id="cdD">000</div><div class="cd-lbl">Days</div></div>
+        <div><div class="cd-val" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+        <div><div class="cd-val" id="cdM">00</div><div class="cd-lbl">Minutes</div></div>
+        <div><div class="cd-val" id="cdS">00</div><div class="cd-lbl">Seconds</div></div>
+      </div>
+    </section>
+
+    <!-- 3. SIGNATURE OLIVE-SAGE ARCHED VENUE CARD -->
+    <section class="venue-arch-wrap">
+      <div class="venue-arch">
+        <h2 class="sec-title">The Venue</h2>
+        <div class="kicker">WHERE WE'LL CELEBRATE OUR LOVE</div>
+        <div class="venue-sub-name" id="vVenueName">Villa San Giacomo</div>
+        <p class="venue-addr" id="vVenueAddr">Via Santa Croce 46, 84017 SA, Italy</p>
+
+        <div class="map-box">
+          <svg class="map-svg" viewBox="0 0 360 160" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <rect width="360" height="160" fill="#eef2f3"/>
+            <path d="M0 108 Q120 128 230 116 T360 138 L360 160 L0 160 Z" fill="#b7d8eb"/>
+            <path d="M0 40 Q110 30 210 60 T360 50" stroke="#ffffff" stroke-width="8" fill="none"/>
+            <path d="M88 0 Q116 64 156 116" stroke="#f7d89c" stroke-width="6" fill="none"/>
+            <rect x="20" y="16" width="54" height="34" rx="6" fill="#dce7d4"/>
+            <rect x="268" y="16" width="68" height="38" rx="6" fill="#dce7d4"/>
+          </svg>
+          <div class="map-pin">
+            <div class="map-pin-dot"></div>
+            <div class="map-pin-lbl" id="vMapLbl">Villa San Giacomo</div>
+          </div>
+        </div>
+
+        <div class="arch-btn-stack">
+          <button class="arch-btn cream" id="btnCalendar" type="button">Add to Calendar</button>
+          <a class="arch-btn ghost" id="btnDirections" href="https://maps.google.com/?q=Villa+San+Giacomo+Positano+Italy" target="_blank" rel="noopener">Get Directions</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. WEDDING DAY SCHEDULE -->
+    <section class="sec">
+      <img class="floral-spray" src="../s/114-floral-spray.webp" alt="Botanical floral divider" />
+      <h2 class="sec-title">Wedding Day</h2>
+      <div class="kicker" id="vSchedDate">JUNE 14, 2027</div>
+
+      <div class="timeline">
+        <div class="tl-item">
+          <div class="tl-time" id="vTime1">14:30</div>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <div>
+            <div class="tl-title">Ceremony</div>
+            <p class="tl-desc">Vows, rings, and the moment we say yes.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">17:00</div>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <div>
+            <div class="tl-title">Dinner</div>
+            <p class="tl-desc">A seated dinner with toasts from the people we love.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="tl-time">19:00</div>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <div>
+            <div class="tl-title">Party</div>
+            <p class="tl-desc">First dance, then the floor is all yours.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. OUR LOVE STORY -->
+    <section class="sec">
+      <img class="floral-spray" src="../s/114-floral-spray.webp" alt="White garden rose spray" />
+      <h2 class="sec-title">Our Love Story</h2>
+      <div class="kicker">HOW IT ALL BEGAN</div>
+
+      <div class="story-tl">
+        <div class="tl-item">
+          <div class="st-year">2023</div>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <div>
+            <div class="tl-title">The Day We Met</div>
+            <p class="tl-desc">A rainy afternoon, one last seat in a tiny café, and a conversation that lasted three hours.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="st-year">2024</div>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <div>
+            <div class="tl-title">Saying &ldquo;I Love You&rdquo;</div>
+            <p class="tl-desc">Just after New Year's, surrounded by fireworks. Not planned, just right.</p>
+          </div>
+        </div>
+        <div class="tl-item">
+          <div class="st-year">2025</div>
+          <div class="tl-dot-col"><span class="tl-dot"></span></div>
+          <div>
+            <div class="tl-title">The Proposal</div>
+            <p class="tl-desc">An evening walk, our favorite bench, shaky hands — and an instant yes.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. RSVP FORM -->
+    <section class="rsvp-box">
+      <h2 class="sec-title">RSVP</h2>
+      <div class="kicker">KINDLY CONFIRM YOUR PRESENCE</div>
+      <form class="rsvp-form" id="rsvpForm">
+        <div>
+          <label class="f-lbl" for="rName">Full Name *</label>
+          <input class="f-in" id="rName" type="text" placeholder="Your full name" required />
+        </div>
+        <div>
+          <span class="f-lbl">Attendance *</span>
+          <div class="radio-row">
+            <label class="radio-pill"><input type="radio" name="attend" value="Joyfully Accepts" checked /> Joyfully Accepts</label>
+            <label class="radio-pill"><input type="radio" name="attend" value="Regretfully Declines" /> Regretfully Declines</label>
+          </div>
+        </div>
+        <div>
+          <label class="f-lbl" for="rGuests">Number of Guests</label>
+          <input class="f-in" id="rGuests" type="number" min="1" max="10" value="2" />
+        </div>
+        <div>
+          <label class="f-lbl" for="rNotes">Wishes &amp; Dietary Notes</label>
+          <textarea class="f-ta" id="rNotes" placeholder="Leave a warm wish for the couple..."></textarea>
+        </div>
+        <button class="olive-submit" type="submit">Send RSVP on WhatsApp</button>
+        <div class="rsvp-status" id="rsvpStatus" role="status"></div>
+      </form>
+    </section>
+
+    <footer class="sts-footer">Sarfaraz Tech Solutions · Design #114</footer>
+  </main>
+</div>
+
+<!-- STS LIVE EDIT DRAWER -->
+<div class="drawer-backdrop" id="drawerBackdrop"></div>
+<aside class="edit-drawer" id="editDrawer" aria-label="Customize Invitation">
+  <div class="drawer-head">
+    <h3>STS Live Customizer</h3>
+    <button class="drawer-close" id="btnCloseDrawer" type="button">×</button>
+  </div>
+  <div class="drawer-body">
+    <div class="ed-f"><label>Bride Name</label><input id="edBride" type="text" /></div>
+    <div class="ed-f"><label>Groom Name</label><input id="edGroom" type="text" /></div>
+    <div class="ed-f"><label>Wedding Date (Display)</label><input id="edDate" type="text" /></div>
+    <div class="ed-f"><label>Countdown ISO Date</label><input id="edIso" type="text" /></div>
+    <div class="ed-f"><label>Venue Name</label><input id="edVenue" type="text" /></div>
+    <div class="ed-f"><label>City (Hero)</label><input id="edCity" type="text" /></div>
+    <div class="ed-f"><label>Full Venue Address</label><input id="edAddr" type="text" /></div>
+    <div class="ed-f"><label>WhatsApp RSVP Number</label><input id="edRsvp" type="text" /></div>
+  </div>
+  <div class="drawer-foot">
+    <button class="olive-submit" id="btnApplyEdits" type="button">Apply Live Preview</button>
+    <button class="arch-btn cream" id="btnCopyClientUrl" type="button" style="border-color:var(--olive);">Copy Client Link (?mode=client)</button>
+  </div>
+</aside>
+
+<script>
+(function () {
+  const params = new URLSearchParams(window.location.search);
+  if (params.get('mode') === 'client') {
+    document.getElementById('stsBar').classList.add('hidden');
+  }
+
+  const state = {
+    bride: params.get('bride') || 'Ana',
+    groom: params.get('groom') || 'Luka',
+    date: params.get('date') || 'JUNE 14, 2027',
+    iso: params.get('iso') || '2027-06-14T14:30:00Z',
+    venue: params.get('venue') || 'Villa San Giacomo',
+    city: params.get('city') || 'POSITANO',
+    addr: params.get('addr') || 'Via Santa Croce 46, 84017 SA, Italy',
+    maps: params.get('maps') || '',
+    rsvp: params.get('rsvp') || '919135041918'
+  };
+
+  function render() {
+    document.title = `${state.bride} & ${state.groom} — Botanical Wedding Invitation`;
+    document.getElementById('vBride').textContent = state.bride;
+    document.getElementById('vGroom').textContent = state.groom;
+    document.getElementById('vHeroDate').textContent = state.date.toUpperCase();
+    document.getElementById('vSchedDate').textContent = state.date.toUpperCase();
+    document.getElementById('vHeroVenue').textContent = state.venue.toUpperCase();
+    document.getElementById('vHeroCity').textContent = state.city.toUpperCase();
+    document.getElementById('vVenueName').textContent = state.venue;
+    document.getElementById('vVenueAddr').textContent = state.addr;
+    document.getElementById('vMapLbl').textContent = state.venue;
+    const mapsUrl = state.maps
+      ? (state.maps.startsWith('http') ? state.maps : `https://maps.google.com/?q=${encodeURIComponent(state.maps)}`)
+      : `https://maps.google.com/?q=${encodeURIComponent(state.venue + ', ' + state.addr)}`;
+    document.getElementById('btnDirections').href = mapsUrl;
+  }
+  render();
+
+  /* ================= GENTLE AMBIENT STRINGS / HARP SYNTH ================= */
+  let audioCtx = null;
+  let playing = false;
+  let loopTimer = null;
+
+  function playTone(freq, delay, dur) {
+    if (!audioCtx) return;
+    const t0 = audioCtx.currentTime + delay;
+    const osc = audioCtx.createOscillator();
+    const g = audioCtx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(freq, t0);
+    g.gain.setValueAtTime(0.0001, t0);
+    g.gain.exponentialRampToValueAtTime(0.045, t0 + 0.08);
+    g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+    osc.connect(g);
+    g.connect(audioCtx.destination);
+    osc.start(t0);
+    osc.stop(t0 + dur + 0.05);
+  }
+
+  function toggleAudio() {
+    if (!audioCtx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (AC) audioCtx = new AC();
+    }
+    if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    playing = !playing;
+    document.getElementById('audioFab').classList.toggle('muted', !playing);
+    clearInterval(loopTimer);
+    if (playing) {
+      const notes = [293.66, 369.99, 440.0, 587.33, 440.0, 369.99];
+      let i = 0;
+      playTone(293.66, 0, 1.8);
+      playTone(440.0, 0.16, 1.8);
+      loopTimer = setInterval(() => {
+        if (!playing) return;
+        playTone(notes[i % notes.length], 0, 2.0);
+        i++;
+      }, 2100);
+    }
+  }
+  document.getElementById('audioFab').addEventListener('click', toggleAudio);
+
+  /* ================= ENVELOPE OPEN & REPLAY ================= */
+  const envStage = document.getElementById('envStage');
+  function openEnvelope() {
+    envStage.classList.add('opening');
+    if (playing) {
+      playTone(369.99, 0, 1.6);
+      playTone(587.33, 0.14, 1.6);
+    }
+    setTimeout(() => {
+      document.body.classList.remove('env-locked');
+      document.body.classList.add('story-revealed');
+    }, 480);
+    setTimeout(() => {
+      envStage.classList.add('opened');
+    }, 1200);
+  }
+
+  function replayEnvelope() {
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    document.body.classList.add('env-locked');
+    document.body.classList.remove('story-revealed');
+    envStage.classList.remove('opened', 'opening');
+  }
+
+  document.getElementById('bowBtn').addEventListener('click', openEnvelope);
+  document.getElementById('btnReplay').addEventListener('click', replayEnvelope);
+
+  /* ================= LIVE COUNTDOWN ================= */
+  function tick() {
+    const diff = Math.max(0, new Date(state.iso).getTime() - Date.now());
+    document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+    document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+    document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+    document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+  }
+  tick();
+  setInterval(tick, 1000);
+
+  /* ================= ADD TO CALENDAR (.ICS) ================= */
+  document.getElementById('btnCalendar').addEventListener('click', () => {
+    const dt = new Date(state.iso);
+    const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+    const end = new Date(dt.getTime() + 5 * 3600 * 1000);
+    const ics = [
+      'BEGIN:VCALENDAR',
+      'VERSION:2.0',
+      'PRODID:-//Sarfaraz Tech Solutions//Wedding Card 114//EN',
+      'BEGIN:VEVENT',
+      `DTSTART:${fmt(dt)}`,
+      `DTEND:${fmt(end)}`,
+      `SUMMARY:${state.bride} & ${state.groom} Wedding`,
+      `LOCATION:${state.venue}, ${state.addr}`,
+      `DESCRIPTION:We joyfully invite you to celebrate the wedding of ${state.bride} & ${state.groom}.`,
+      'END:VEVENT',
+      'END:VCALENDAR'
+    ].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob([ics], { type: 'text/calendar;charset=utf-8' }));
+    a.download = `${state.bride}-${state.groom}-Wedding.ics`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+  });
+
+  /* ================= WHATSAPP RSVP ================= */
+  document.getElementById('rsvpForm').addEventListener('submit', e => {
+    e.preventDefault();
+    const name = document.getElementById('rName').value.trim();
+    const attend = document.querySelector('input[name="attend"]:checked').value;
+    const guests = document.getElementById('rGuests').value || '1';
+    const notes = document.getElementById('rNotes').value.trim();
+    if (!name) return;
+    const text = `Wedding RSVP — ${state.bride} & ${state.groom}\nName: ${name}\nResponse: ${attend}\nGuests: ${guests}${notes ? '\nNotes: ' + notes : ''}`;
+    const url = `https://wa.me/${state.rsvp.replace(/\D/g, '')}?text=${encodeURIComponent(text)}`;
+    document.getElementById('rsvpStatus').textContent = `Thank you, ${name}! Opening WhatsApp RSVP...`;
+    window.open(url, '_blank', 'noopener');
+  });
+
+  /* ================= STS LIVE EDIT DRAWER ================= */
+  const drawer = document.getElementById('editDrawer');
+  const backdrop = document.getElementById('drawerBackdrop');
+
+  function openDrawer() {
+    document.getElementById('edBride').value = state.bride;
+    document.getElementById('edGroom').value = state.groom;
+    document.getElementById('edDate').value = state.date;
+    document.getElementById('edIso').value = state.iso;
+    document.getElementById('edVenue').value = state.venue;
+    document.getElementById('edCity').value = state.city;
+    document.getElementById('edAddr').value = state.addr;
+    document.getElementById('edRsvp').value = state.rsvp;
+    drawer.classList.add('open');
+    backdrop.classList.add('open');
+  }
+  function closeDrawer() {
+    drawer.classList.remove('open');
+    backdrop.classList.remove('open');
+  }
+
+  document.getElementById('btnEdit').addEventListener('click', openDrawer);
+  document.getElementById('btnStudio').addEventListener('click', openDrawer);
+  document.getElementById('btnCloseDrawer').addEventListener('click', closeDrawer);
+  backdrop.addEventListener('click', closeDrawer);
+
+  document.getElementById('btnApplyEdits').addEventListener('click', () => {
+    state.bride = document.getElementById('edBride').value.trim() || state.bride;
+    state.groom = document.getElementById('edGroom').value.trim() || state.groom;
+    state.date = document.getElementById('edDate').value.trim() || state.date;
+    state.iso = document.getElementById('edIso').value.trim() || state.iso;
+    state.venue = document.getElementById('edVenue').value.trim() || state.venue;
+    state.city = document.getElementById('edCity').value.trim() || state.city;
+    state.addr = document.getElementById('edAddr').value.trim() || state.addr;
+    state.rsvp = document.getElementById('edRsvp').value.trim() || state.rsvp;
+    render();
+    tick();
+    closeDrawer();
+  });
+
+  document.getElementById('btnCopyClientUrl').addEventListener('click', () => {
+    const q = new URLSearchParams({
+      mode: 'client',
+      bride: state.bride,
+      groom: state.groom,
+      date: state.date,
+      iso: state.iso,
+      venue: state.venue,
+      city: state.city,
+      addr: state.addr,
+      rsvp: state.rsvp
+    });
+    const full = `${window.location.origin}${window.location.pathname}?${q.toString()}`;
+    if (navigator.clipboard) navigator.clipboard.writeText(full).catch(() => {});
+    const btn = document.getElementById('btnCopyClientUrl');
+    btn.textContent = '✓ Client Link Copied!';
+    setTimeout(() => { btn.textContent = 'Copy Client Link (?mode=client)'; }, 2200);
+  });
+})();
+</script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
