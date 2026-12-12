@@ -25,7 +25,7 @@ header p{color:#c5d0e6;max-width:640px;line-height:1.6;font-size:16px}
 .trust span{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:99px;padding:7px 13px;font-size:13px;font-weight:600;color:#e6ecf8}
 .trust span:before{content:"";width:6px;height:6px;border-radius:50%;background:var(--gold)}
 main{max-width:1200px;margin:0 auto;padding:0 20px 90px}
-.bar{position:sticky;top:0;z-index:20;margin:-32px -20px 22px;padding:0 20px 12px;background:linear-gradient(var(--bg) 0,var(--bg) 62%,rgba(246,244,239,0))}
+.bar{position:sticky;top:0;z-index:20;margin:-32px -20px 22px;padding:0 20px 12px;background:transparent}.bar.stuck{background:var(--bg);box-shadow:0 0 0 100vmax var(--bg),0 6px 14px rgba(20,33,61,.08);clip-path:inset(0 -100vmax -14px -100vmax);padding-top:10px}
 .bar .row{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding-top:0}
 .tab{display:grid;grid-template-columns:auto 1fr auto;column-gap:12px;align-items:center;text-align:left;padding:11px 16px;background:#fff;border:1.5px solid var(--line);border-radius:14px;cursor:pointer;font-family:Inter;color:var(--navy);box-shadow:0 4px 14px rgba(20,33,61,.08);transition:.2s;min-width:0}
 .tab .mi{font-style:normal;font-size:19px;line-height:1;width:36px;height:36px;border-radius:10px;background:#eef1f7;display:grid;place-items:center}
@@ -80,7 +80,7 @@ main{padding:0 14px 90px}.bar{margin:-30px -14px 18px;padding:0 14px 10px}
 .steps{grid-template-columns:1fr}.cta{padding:24px 20px;border-radius:20px}.cta .bts{width:100%}.cta .btn{flex:1 1 100%;text-align:center;font-size:15px;padding:14px 18px}
 .trust span{font-size:12px;padding:6px 11px}
 }
-</style><link rel="icon" type="image/png" href="/logo-sts.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}:root{--primary:#14213D;--primary-soft:#e8ecf5}</style><link rel="icon" type="image/png" href="/logo-sts.png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"></head><body>
 <header><div class="in">
 <a class="brand" href="/"><img src="/logo-sts.png" width="48" height="48" alt="Sarfaraz Tech Solutions logo" style="border-radius:50%;flex:none;display:block"><div>Sarfaraz Tech Solutions<small>@sarfaraztechsolutions &middot; New Delhi</small></div></a>
 <h1>See how your business could <em>look online</em></h1>
@@ -119,5 +119,7 @@ function setTab(t){cur=t;document.querySelectorAll('.tab').forEach(x=>x.classLis
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{setTab(b.dataset.t);render();history.replaceState(null,'','#'+cur)});
 $('#q').addEventListener('input',render);$('#qc').onclick=()=>{$('#q').value='';render();$('#q').focus()};
 if(location.hash==='#erp')setTab('erp');
+const bar=document.querySelector('.bar'),sen=document.createElement('div');sen.style.cssText='position:absolute;height:1px;width:1px';bar.parentNode.insertBefore(sen,bar);
+if('IntersectionObserver' in window)new IntersectionObserver(e=>bar.classList.toggle('stuck',!e[0].isIntersecting)).observe(sen);
 render();
 </script><a class="waf" href="https://wa.me/919135041918?text=Hello%2C%20I%20saw%20your%20samples%20and%20want%20to%20know%20more." target="_blank" rel="noopener" aria-label="Chat on WhatsApp">WhatsApp</a><script src="/req.js"></script><script src="/chat.js" defer></script></body></html>
