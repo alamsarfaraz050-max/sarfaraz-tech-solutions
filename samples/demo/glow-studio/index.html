@@ -1,0 +1,1044 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glow Studio — Beauty &amp; Care for Every You | Luxury Salon &amp; Bridal Studio</title>
+  <meta name="description" content="Glow Studio offers HD airbrush bridal makeup, Moroccan keratin hair spa, rose-gold hydra-facials, nail extensions, and pre-bridal packages. Demo website by Sarfaraz Tech Solutions." />
+  <meta property="og:title" content="Glow Studio — Beauty &amp; Care for Every You" />
+  <meta property="og:description" content="Book bridal makeup artists, balayage hair stylists, hydra-facials, and gel nail art with instant WhatsApp appointment slots." />
+  <meta property="og:image" content="img/hero-1.jpg" />
+  <meta name="theme-color" content="#5E1B42" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            plum: { DEFAULT: '#5E1B42', dark: '#3E102B', soft: '#F8ECF2' },
+            rosegold: { DEFAULT: '#C9867B', light: '#F7E7E4', bright: '#E4B1A8' },
+            blush: { DEFAULT: '#FDF9F8', warm: '#F5ECE9' },
+            aubergine: { DEFAULT: '#25131E', muted: '#694F5E' }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #FDF9F8; color: #25131E; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.85s ease; pointer-events: none; }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .card-lift { transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -14px rgba(94,27,66,.18); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chev { transform: rotate(180deg); }
+  </style>
+
+  <style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+  @media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+</style>
+</head>
+<body class="antialiased selection:bg-plum selection:text-white">
+
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Salon &amp; Beauty website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Salon & Beauty" data-note="Website demo: Glow Studio" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- STICKY HEADER -->
+<header class="sticky z-40 bg-blush/95 backdrop-blur-md border-b border-plum/[0.12]">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button id="menuOpenBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-plum/20 text-plum hover:bg-blush-warm flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-plum text-rosegold-bright border border-rosegold/40 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold flex-none">G</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-plum-dark truncate">Glow Studio</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-rosegold font-bold">Luxury Salon &amp; Bridal Atelier</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-aubergine/85">
+      <a href="#categories" class="hover:text-plum transition">Rituals</a>
+      <a href="#services" class="hover:text-plum transition">Service Menu</a>
+      <a href="#slot-picker" class="hover:text-plum transition">Book a Slot</a>
+      <a href="#how-it-works" class="hover:text-plum transition">How It Works</a>
+      <a href="#reviews" class="hover:text-plum transition">Client Love</a>
+      <a href="#contact" class="hover:text-plum transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3 flex-none">
+      <div class="hidden md:flex items-center relative">
+        <svg class="w-4 h-4 text-aubergine-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search bridal, facial, nails..." aria-label="Search salon services" class="w-48 xl:w-56 pl-9 pr-3 py-2 text-sm rounded-full bg-blush-warm border border-plum/15 focus:outline-none focus:border-plum focus:bg-white transition" />
+      </div>
+      <button id="cartOpenBtn" type="button" aria-label="Open appointment bag" class="relative inline-flex items-center justify-center gap-2 min-h-[44px] px-3 sm:px-5 rounded-full bg-plum hover:bg-plum-dark text-white text-sm font-semibold shadow-sm transition">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7Z"/><path stroke-linecap="round" d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="hidden sm:inline">My Booking</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-rosegold-bright text-plum-dark text-xs font-bold">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER MENU -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-aubergine/60 backdrop-blur-xs"></div>
+  <aside class="relative w-72 max-w-[85vw] h-full bg-blush shadow-2xl flex flex-col p-6">
+    <div class="flex items-center justify-between pb-5 border-b border-plum/15">
+      <div>
+        <span class="font-serif text-2xl font-bold text-plum-dark">Glow Studio</span>
+        <p class="text-xs text-rosegold font-bold uppercase tracking-wider">Salon &amp; Bridal</p>
+      </div>
+      <button id="menuCloseBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl border border-plum/20 flex items-center justify-center text-plum">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1 py-5 text-base font-medium text-aubergine">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">Beauty Rituals</a>
+      <a href="#services" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">Service Menu</a>
+      <a href="#slot-picker" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">Appointment Slot Picker</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">How Booking Works</a>
+      <a href="#about" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">Our Artists</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">FAQs</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-blush-warm">Contact Studio</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-plum/15">
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Salon & Beauty" data-title="Get a Website Like This" class="w-full min-h-[44px] rounded-full bg-plum text-white text-sm font-semibold">Get a Website Like This</button>
+    </div>
+  </aside>
+</div>
+
+<!-- HERO SLIDER -->
+<section id="top" class="relative w-full h-[510px] sm:h-[560px] lg:h-[600px] overflow-hidden bg-plum-dark">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Indian bride receiving HD airbrush bridal makeup at Glow Studio" class="w-full h-full object-cover object-right sm:object-center" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#2D0A1E]/[0.92] via-[#2D0A1E]/[0.72] to-[#2D0A1E]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosegold/25 border border-rosegold-bright/45 text-rosegold-bright text-xs font-semibold tracking-widest uppercase mb-4">Bridal Atelier &bull; Certified Artists</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">Beauty &amp; Care for <span class="italic text-rosegold-bright">Every You</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-blush/90 leading-relaxed max-w-lg">Luminous HD bridal artistry, botanical hair spa rituals, and rose-gold hydra-facials crafted with international clean beauty formulations.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#services" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-rosegold hover:brightness-105 text-white text-sm sm:text-base font-bold shadow-lg transition">Explore Services</a>
+          <a href="#slot-picker" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Book Appointment Slot</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Indian woman with glossy balayage waves in a rose-gold luxury hair studio" class="w-full h-full object-cover object-right sm:object-center" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#2D0A1E]/[0.92] via-[#2D0A1E]/[0.72] to-[#2D0A1E]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosegold/25 border border-rosegold-bright/45 text-rosegold-bright text-xs font-semibold tracking-widest uppercase mb-4">Hair Studio &bull; Keratin &amp; Balayage</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">Silky Shine &amp; <span class="italic text-rosegold-bright">Dimensional Color</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-blush/90 leading-relaxed max-w-lg">Formaldehyde-free Moroccan keratin, custom caramel balayage, and restorative scalp therapies tailored for Indian hair.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#services" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-rosegold hover:brightness-105 text-white text-sm sm:text-base font-bold shadow-lg transition">View Hair Menu</a>
+          <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Salon & Beauty" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Get a Website Like This</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Serene woman receiving luxury hydra-facial glow ritual at Glow Studio" class="w-full h-full object-cover object-right sm:object-center" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#2D0A1E]/[0.92] via-[#2D0A1E]/[0.72] to-[#2D0A1E]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rosegold/25 border border-rosegold-bright/45 text-rosegold-bright text-xs font-semibold tracking-widest uppercase mb-4">Skin &amp; Nail Lounge &bull; Pre-Bridal</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">Glass-Skin Facials &amp; <span class="italic text-rosegold-bright">Nail Artistry</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-blush/90 leading-relaxed max-w-lg">Dermatologist-curated hydra-facials, rose-gold chrome gel extensions, and serene pre-bridal pampering suites.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#slot-picker" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-rosegold hover:brightness-105 text-white text-sm sm:text-base font-bold shadow-lg transition">Reserve Your Slot</a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Bridal Trial Enquiry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+    <button type="button" class="hero-dot w-8 h-2 rounded-full bg-rosegold-bright transition-all" data-slide="0" aria-label="Slide 1"></button>
+    <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all" data-slide="1" aria-label="Slide 2"></button>
+    <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all" data-slide="2" aria-label="Slide 3"></button>
+  </div>
+</section>
+
+<!-- TRUST / USP ROW -->
+<section class="bg-blush-warm border-b border-plum/[0.12]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-plum/10 text-plum flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3l2.5 5.5L20 11l-5.5 2.5L12 19l-2.5-5.5L4 11l5.5-2.5L12 3Z"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-aubergine">Authentic Luxury Brands</p>
+        <p class="text-xs text-aubergine-muted">MAC, Bobbi Brown &amp; Olaplex</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-plum/10 text-plum flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-aubergine">Hospital-Grade Hygiene</p>
+        <p class="text-xs text-aubergine-muted">Sanitized tools every client</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-plum/10 text-plum flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-aubergine">Zero Wait Time</p>
+        <p class="text-xs text-aubergine-muted">Guaranteed confirmed slots</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-plum/10 text-plum flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 0 1 6.364 0L12 7.636l1.318-1.318a4.5 4.5 0 1 1 6.364 6.364L12 20.364l-7.682-7.682a4.5 4.5 0 0 1 0-6.364Z"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-aubergine">Private Bridal Lounge</p>
+        <p class="text-xs text-aubergine-muted">Dedicated dressing &amp; draping</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Signature Rituals</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1">Explore Our Beauty Studios</h2>
+    </div>
+    <p class="text-sm text-aubergine-muted max-w-md">Tap a studio to filter services and view transparent pricing.</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+    <button type="button" data-cat-jump="Bridal" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-plum/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-blush-warm">
+        <img src="img/cat-1.jpg" width="840" height="1050" alt="HD Airbrush Bridal Makeup" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-aubergine group-hover:text-plum transition">Bridal Makeup</h3>
+        <p class="text-xs text-aubergine-muted">Airbrush &amp; sangeet glam</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Hair" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-plum/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-blush-warm">
+        <img src="img/cat-2.jpg" width="840" height="1050" alt="Balayage Hair Color and Keratin Studio" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-aubergine group-hover:text-plum transition">Hair Studio</h3>
+        <p class="text-xs text-aubergine-muted">Keratin &amp; balayage</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Skin" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-plum/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-blush-warm">
+        <img src="img/cat-3.jpg" width="840" height="1050" alt="Luxury Hydra-Facial Skin Studio" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-aubergine group-hover:text-plum transition">Skin &amp; Facials</h3>
+        <p class="text-xs text-aubergine-muted">Hydra-glow therapies</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Nails" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-plum/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-blush-warm">
+        <img src="img/cat-4.jpg" width="840" height="1050" alt="Gel Nail Extensions and Rose Gold Chrome Nail Art" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-aubergine group-hover:text-plum transition">Nail Bar</h3>
+        <p class="text-xs text-aubergine-muted">Gel extensions &amp; chrome</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Spa" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-plum/[0.12] col-span-2 sm:col-span-1">
+      <div class="aspect-[4/5] overflow-hidden bg-blush-warm">
+        <img src="img/cat-5.jpg" width="840" height="1050" alt="Organic Rose Body Polish and Pre-Bridal Spa" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-aubergine group-hover:text-plum transition">Spa &amp; Pre-Bridal</h3>
+        <p class="text-xs text-aubergine-muted">Body polish &amp; packages</p>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- FEATURED SERVICES -->
+<section id="services" class="bg-blush-warm/70 border-y border-plum/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Transparent Rate Card</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1">Most-Booked Beauty Services</h2>
+      </div>
+      <div class="relative w-full lg:w-72">
+        <svg class="w-4 h-4 text-aubergine-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="catalogSearch" type="search" placeholder="Search makeup, keratin, nails..." aria-label="Filter services" class="w-full min-h-[44px] pl-10 pr-4 text-sm rounded-full bg-white border border-plum/15 focus:outline-none focus:border-plum" />
+      </div>
+    </div>
+
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+      <button type="button" data-filter="All" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-plum text-white transition">All Services</button>
+      <button type="button" data-filter="Bridal" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-aubergine border border-plum/15 hover:border-plum transition">Bridal</button>
+      <button type="button" data-filter="Hair" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-aubergine border border-plum/15 hover:border-plum transition">Hair</button>
+      <button type="button" data-filter="Skin" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-aubergine border border-plum/15 hover:border-plum transition">Skin</button>
+      <button type="button" data-filter="Nails" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-aubergine border border-plum/15 hover:border-plum transition">Nails</button>
+      <button type="button" data-filter="Spa" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-aubergine border border-plum/15 hover:border-plum transition">Spa &amp; Packages</button>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+    <p id="emptyState" class="hidden text-center py-12 text-aubergine-muted">No services matched your search. Tap "All Services" to view our complete menu.</p>
+  </div>
+</section>
+
+<!-- BUSINESS-SPECIFIC BLOCK: APPOINTMENT SLOT PICKER & BRIDAL PACKAGE ESTIMATOR -->
+<section id="slot-picker" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="rounded-3xl bg-plum-dark text-white overflow-hidden shadow-xl grid lg:grid-cols-12">
+    <div class="lg:col-span-5 p-7 sm:p-10 bg-gradient-to-br from-plum to-plum-dark flex flex-col justify-between">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-rosegold/25 text-rosegold-bright text-xs font-bold uppercase tracking-widest">Instant Chair Booking</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-4 leading-tight">Pick Your Slot &amp; Custom Package</h2>
+        <p class="mt-3 text-sm text-blush/80 leading-relaxed">Select your date, preferred time slot, artist level, and beauty package to lock your appointment on WhatsApp.</p>
+        <ul class="mt-6 space-y-2.5 text-sm text-blush/90">
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-rosegold/30 text-rosegold-bright flex items-center justify-center text-xs font-bold">&#10003;</span> Complimentary skin consultation included</li>
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-rosegold/30 text-rosegold-bright flex items-center justify-center text-xs font-bold">&#10003;</span> Free reschedule up to 6 hours before slot</li>
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-rosegold/30 text-rosegold-bright flex items-center justify-center text-xs font-bold">&#10003;</span> On-venue bridal team available on request</li>
+        </ul>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/15">
+        <p class="text-xs uppercase tracking-widest text-rosegold-bright font-semibold">Estimated Appointment Total</p>
+        <p id="slotTotalDisplay" class="font-serif text-4xl font-bold text-white mt-1">&#8377;8,900</p>
+        <p id="slotSummaryNote" class="text-xs text-blush/75 mt-1">12:30 PM &bull; Senior Artist &bull; Party Glam + Blowout</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-7 sm:p-10 bg-white text-aubergine space-y-5">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="apDate" class="block text-xs font-bold uppercase tracking-wider text-aubergine-muted mb-1.5">Preferred Date</label>
+          <input id="apDate" type="date" value="2026-12-18" class="w-full min-h-[44px] px-3.5 rounded-xl border border-plum/20 bg-blush text-sm font-medium focus:outline-none focus:border-plum" />
+        </div>
+        <div>
+          <label for="apArtist" class="block text-xs font-bold uppercase tracking-wider text-aubergine-muted mb-1.5">Artist Tier</label>
+          <select id="apArtist" class="w-full min-h-[44px] px-3.5 rounded-xl border border-plum/20 bg-blush text-sm font-medium focus:outline-none focus:border-plum">
+            <option value="1">Senior Studio Artist (Standard)</option>
+            <option value="1.25">Creative Director (+25%)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <p class="text-xs font-bold uppercase tracking-wider text-aubergine-muted mb-2">Choose Time Slot</p>
+        <div id="slotPills" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+          <button type="button" data-slot="10:30 AM" class="slot-pill min-h-[44px] rounded-xl text-xs font-semibold border border-plum/20 bg-blush text-aubergine transition">10:30 AM</button>
+          <button type="button" data-slot="12:30 PM" class="slot-pill active min-h-[44px] rounded-xl text-xs font-semibold border border-plum bg-plum text-white transition">12:30 PM</button>
+          <button type="button" data-slot="3:00 PM" class="slot-pill min-h-[44px] rounded-xl text-xs font-semibold border border-plum/20 bg-blush text-aubergine transition">3:00 PM</button>
+          <button type="button" data-slot="5:30 PM" class="slot-pill min-h-[44px] rounded-xl text-xs font-semibold border border-plum/20 bg-blush text-aubergine transition">5:30 PM</button>
+        </div>
+      </div>
+
+      <div>
+        <label for="apPackage" class="block text-xs font-bold uppercase tracking-wider text-aubergine-muted mb-1.5">Curated Package</label>
+        <select id="apPackage" class="w-full min-h-[44px] px-3.5 rounded-xl border border-plum/20 bg-blush text-sm font-medium focus:outline-none focus:border-plum">
+          <option value="8900" selected>Party Glam + Signature Blowout + Nails (&#8377;8,900)</option>
+          <option value="18900">Complete 3-Session Pre-Bridal Glow (&#8377;18,900)</option>
+          <option value="24500">HD Airbrush Bridal Makeup + Draping (&#8377;24,500)</option>
+          <option value="7200">Hydra-Facial + Moroccan Hair Spa Ritual (&#8377;7,200)</option>
+        </select>
+      </div>
+
+      <label class="flex items-center gap-3 p-3.5 rounded-xl bg-blush-warm border border-plum/10 cursor-pointer">
+        <input id="apLashes" type="checkbox" class="w-5 h-5 accent-plum rounded" />
+        <span class="text-sm font-medium text-aubergine">Add Mink Lashes &amp; Saree / Dupatta Draping <span class="text-plum font-semibold">(+&#8377;1,200)</span></span>
+      </label>
+
+      <div class="flex flex-wrap gap-3 pt-1">
+        <button id="addSlotToBagBtn" type="button" class="flex-1 min-w-[180px] min-h-[48px] px-6 rounded-full bg-plum hover:bg-plum-dark text-white text-sm font-semibold shadow-sm transition">Add Slot to My Booking</button>
+        <a id="slotWhatsappBtn" href="#" target="_blank" rel="noopener" class="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-rosegold hover:brightness-105 text-white text-sm font-bold transition">Confirm on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+  <div class="rounded-3xl bg-gradient-to-r from-plum to-[#8B3560] text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-widest">First Visit Glow Privilege</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Flat 10% Off Your Salon Booking</h2>
+      <p class="mt-2 text-sm sm:text-base text-blush/90">Enter code <strong class="px-2 py-0.5 rounded bg-white/20 font-mono">GLOW10</strong> inside your booking bag for instant savings on any service or bridal ritual.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 flex-none">
+      <a href="#services" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white text-plum-dark text-sm font-bold hover:bg-blush transition">View Menu</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Salon & Beauty" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-rosegold-bright text-plum-dark text-sm font-bold hover:brightness-105 transition">Get a Website Like This</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="bg-blush-warm border-y border-plum/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Effortless Pampering</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1">How Your Visit Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-plum/[0.12]">
+        <span class="w-10 h-10 rounded-full bg-plum text-rosegold-bright font-serif text-xl font-bold flex items-center justify-center">1</span>
+        <h3 class="font-serif text-2xl font-bold text-aubergine mt-4">Select Services &amp; Slot</h3>
+        <p class="text-sm text-aubergine-muted mt-2 leading-relaxed">Browse makeup, hair spa, hydra-facials, or nail art and pick a date and time that fits your schedule.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-plum/[0.12]">
+        <span class="w-10 h-10 rounded-full bg-plum text-rosegold-bright font-serif text-xl font-bold flex items-center justify-center">2</span>
+        <h3 class="font-serif text-2xl font-bold text-aubergine mt-4">Instant WhatsApp Confirmation</h3>
+        <p class="text-sm text-aubergine-muted mt-2 leading-relaxed">Send your service bag on WhatsApp in one tap to receive immediate artist confirmation and prep tips.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-plum/[0.12]">
+        <span class="w-10 h-10 rounded-full bg-plum text-rosegold-bright font-serif text-xl font-bold flex items-center justify-center">3</span>
+        <h3 class="font-serif text-2xl font-bold text-aubergine mt-4">Walk In &amp; Glow</h3>
+        <p class="text-sm text-aubergine-muted mt-2 leading-relaxed">Sip complimentary rose tea while our artists customize every shade and serum to your skin tone and hair texture.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Our Atelier</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1 leading-tight">Where Modern Skin Science Meets Bridal Artistry</h2>
+      <p class="mt-4 text-sm sm:text-base text-aubergine-muted leading-relaxed">Glow Studio was founded to replace rushed salon chairs with a calm, sunlit sanctuary. Our certified makeup artists, colorists, and aestheticians focus on breathable finishes, healthy hair bonds, and radiant skin that looks effortless in person and on camera.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-6 border-t border-plum/[0.12]">
+        <div>
+          <p class="font-serif text-3xl font-bold text-plum">1,200+</p>
+          <p class="text-xs text-aubergine-muted mt-0.5">Brides Styled</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-bold text-plum">18</p>
+          <p class="text-xs text-aubergine-muted mt-0.5">Certified Artists</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-bold text-plum">100%</p>
+          <p class="text-xs text-aubergine-muted mt-0.5">Genuine Products</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+      <img src="img/prod-01.jpg" width="900" height="1200" alt="HD airbrush bridal makeup portrait" loading="lazy" class="rounded-2xl w-full aspect-[3/4] object-cover shadow-md" />
+      <img src="img/prod-08.jpg" width="900" height="1200" alt="Pre-bridal pampering ritual at Glow Studio" loading="lazy" class="rounded-2xl w-full aspect-[3/4] object-cover shadow-md mt-6" />
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS (3) -->
+<section id="reviews" class="bg-blush-warm/70 border-y border-plum/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Client Stories</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1">Adored by Brides &amp; Regulars</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl p-6 border border-plum/[0.12]">
+        <div class="text-rosegold text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">"My bridal airbrush makeup stayed fresh for 14 hours through pheras and dancing. It looked like my own skin — just glowing and camera-ready."</p>
+        <div class="mt-5 pt-4 border-t border-plum/10">
+          <p class="text-sm font-bold text-aubergine">Rhea Kulkarni</p>
+          <p class="text-xs text-aubergine-muted">Bridal Client &bull; Sample Review</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-plum/[0.12]">
+        <div class="text-rosegold text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">"Best caramel balayage and keratin spa in town. Zero harsh fumes, warm hospitality, and my hair still feels silk-smooth two months later."</p>
+        <div class="mt-5 pt-4 border-t border-plum/10">
+          <p class="text-sm font-bold text-aubergine">Neha Malhotra</p>
+          <p class="text-xs text-aubergine-muted">Hair Studio &bull; Sample Review</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-plum/[0.12]">
+        <div class="text-rosegold text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">"Booked the rose-gold chrome gel nails and hydra-facial before my sister's engagement. Spotless hygiene and zero waiting time."</p>
+        <div class="mt-5 pt-4 border-t border-plum/10">
+          <p class="text-sm font-bold text-aubergine">Simran Kaur</p>
+          <p class="text-xs text-aubergine-muted">Skin &amp; Nail Lounge &bull; Sample Review</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-9">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Studio Guide</p>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-plum/[0.12] p-5" open>
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-aubergine">
+        <span>How early should I book bridal makeup or pre-bridal packages?</span>
+        <svg class="faq-chev w-5 h-5 text-plum transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">We recommend reserving wedding dates 2 to 4 months in advance during peak wedding season. Pre-bridal skin and hair sessions ideally begin 3 to 4 weeks prior.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-plum/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-aubergine">
+        <span>Do your artists travel to wedding venues for bridal dressing?</span>
+        <svg class="faq-chev w-5 h-5 text-plum transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">Yes, our bridal team offers both in-studio private lounge bookings and on-venue hotel or home bridal services across the city.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-plum/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-aubergine">
+        <span>Is the Moroccan Keratin treatment safe for colored hair?</span>
+        <svg class="faq-chev w-5 h-5 text-plum transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">Yes! We use formaldehyde-free, botanical keratin blends that seal cuticles, reduce frizz, and protect balayage or highlighted tones.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-plum/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-aubergine">
+        <span>Are the hydra-facials suitable for sensitive Indian skin?</span>
+        <svg class="faq-chev w-5 h-5 text-plum transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">Every facial starts with a quick skin-barrier check so our aesthetician selects soothing hyaluronic, niacinamide, or rose-botanical serums tailored to your skin.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-plum/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-aubergine">
+        <span>How do I test booking on this demo website?</span>
+        <svg class="faq-chev w-5 h-5 text-plum transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">Add any services to "My Booking", apply promo code GLOW10, enter a sample name and number, and click "Place Order" to preview your WhatsApp appointment request.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="bg-blush-warm border-t border-plum/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-rosegold">Visit the Studio</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-aubergine mt-1">Book Your Next Glow Session</h2>
+      <p class="mt-3 text-sm text-aubergine-muted leading-relaxed">Message our studio desk for bridal trials, group party makeup bookings, or custom skin &amp; hair consultations.</p>
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="p-4 rounded-2xl bg-white border border-plum/[0.12]">
+          <p class="font-bold text-aubergine">Sample Studio Address</p>
+          <p class="text-aubergine-muted mt-0.5">2nd Floor, Rose Arcade, Galleria Lane, Sample City, India (Demo Address)</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-plum/[0.12]">
+          <p class="font-bold text-aubergine">Studio Hours</p>
+          <p class="text-aubergine-muted mt-0.5">Tuesday &ndash; Sunday: 10:00 AM &ndash; 8:30 PM &bull; Early Bridal Slots Available</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-plum/[0.12] shadow-sm space-y-4">
+      <h3 class="font-serif text-2xl font-bold text-aubergine">Send a WhatsApp Booking Enquiry</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="cName" class="block text-xs font-semibold text-aubergine-muted mb-1.5">Your Name</label>
+          <input id="cName" type="text" required placeholder="e.g. Aisha Khan" class="w-full min-h-[44px] px-4 rounded-xl border border-plum/20 text-sm focus:outline-none focus:border-plum" />
+        </div>
+        <div>
+          <label for="cPhone" class="block text-xs font-semibold text-aubergine-muted mb-1.5">Mobile / WhatsApp</label>
+          <input id="cPhone" type="tel" required placeholder="10-digit mobile number" class="w-full min-h-[44px] px-4 rounded-xl border border-plum/20 text-sm focus:outline-none focus:border-plum" />
+        </div>
+      </div>
+      <div>
+        <label for="cType" class="block text-xs font-semibold text-aubergine-muted mb-1.5">Service Interest</label>
+        <select id="cType" class="w-full min-h-[44px] px-4 rounded-xl border border-plum/20 text-sm bg-white focus:outline-none focus:border-plum">
+          <option>Bridal Makeup &amp; Trial</option>
+          <option>Hair Spa, Keratin or Balayage</option>
+          <option>Hydra-Facial &amp; Skin Ritual</option>
+          <option>Nail Extensions / Party Glam</option>
+        </select>
+      </div>
+      <div>
+        <label for="cMsg" class="block text-xs font-semibold text-aubergine-muted mb-1.5">Preferred Date &amp; Notes</label>
+        <textarea id="cMsg" rows="3" required placeholder="Share your preferred date, occasion, or questions..." class="w-full p-4 rounded-xl border border-plum/20 text-sm focus:outline-none focus:border-plum"></textarea>
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-full bg-plum hover:bg-plum-dark text-white text-sm font-semibold shadow-sm transition">Prepare WhatsApp Message</button>
+      <div id="contactResult" class="hidden p-4 rounded-2xl bg-blush-warm border border-plum/25 text-sm">
+        <p class="font-semibold text-aubergine mb-2">Your studio enquiry is ready:</p>
+        <p id="contactPreview" class="text-xs text-aubergine-muted whitespace-pre-line mb-3"></p>
+        <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1F9D55] text-white text-sm font-semibold">Open in WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-plum-dark text-blush/85 pt-12 pb-20 sm:pb-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+    <div>
+      <span class="font-serif text-2xl font-bold text-white">Glow Studio</span>
+      <p class="text-xs text-rosegold-bright uppercase tracking-widest mt-0.5">Beauty &amp; Care for Every You</p>
+      <p class="mt-3 text-sm text-blush/70 leading-relaxed">Sample luxury salon &amp; bridal studio portal featuring transparent service menus, slot pickers, and WhatsApp bookings.</p>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-rosegold-bright mb-3">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#categories" class="hover:text-white">Beauty Rituals</a></li>
+        <li><a href="#services" class="hover:text-white">Service Menu</a></li>
+        <li><a href="#slot-picker" class="hover:text-white">Book a Slot</a></li>
+        <li><a href="#faq" class="hover:text-white">Studio FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-rosegold-bright mb-3">Signature Menu</h4>
+      <ul class="space-y-2 text-sm text-blush/75">
+        <li>HD Airbrush Bridal Makeup</li>
+        <li>Moroccan Keratin &amp; Balayage</li>
+        <li>Rose-Gold Hydra-Facial</li>
+        <li>Gel Extensions &amp; Nail Art</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-rosegold-bright mb-3">Run a Salon or Spa?</h4>
+      <p class="text-sm text-blush/75 mb-4">Launch your own branded booking website with service rate cards and instant WhatsApp slots.</p>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Salon & Beauty" data-title="Get a Website Like This" class="min-h-[44px] px-5 rounded-full bg-rosegold-bright text-plum-dark text-sm font-bold hover:brightness-105 transition">Get a Website Like This</button>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-blush/65">
+    <p>&copy; 2026 Glow Studio (Sample Salon Brand). Prices &amp; slots are illustrative.</p>
+    <p class="font-medium text-blush/85">Demo website by Sarfaraz Tech Solutions</p>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-aubergine/65 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close service details" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-aubergine shadow flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="aspect-[4/5] sm:aspect-auto bg-blush-warm">
+      <img id="qvImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-plum-soft text-plum text-[11px] font-bold uppercase tracking-wider"></span>
+        <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl font-bold text-aubergine mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-plum mt-1"></p>
+        <p id="qvDesc" class="text-sm text-aubergine-muted mt-3 leading-relaxed"></p>
+        <div class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-aubergine-muted mb-2">Choose Tier / Option</p>
+          <div id="qvVariants" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-aubergine-muted">Guests / Qty</span>
+          <div class="inline-flex items-center rounded-full border border-plum/20">
+            <button id="qvQtyMinus" type="button" class="w-11 h-11 flex items-center justify-center font-bold text-lg">&minus;</button>
+            <span id="qvQtyVal" class="w-8 text-center text-sm font-bold">1</span>
+            <button id="qvQtyPlus" type="button" class="w-11 h-11 flex items-center justify-center font-bold text-lg">+</button>
+          </div>
+        </div>
+      </div>
+      <button id="qvAddBtn" type="button" class="mt-6 w-full min-h-[48px] rounded-full bg-plum hover:bg-plum-dark text-white text-sm font-semibold shadow transition">Add to My Booking</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING BAG DRAWER -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-aubergine/60 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-blush shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-plum/[0.12] flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-aubergine">Your Salon Booking</h3>
+        <p class="text-xs text-aubergine-muted">Zero wait time &bull; Use code <strong>GLOW10</strong></p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Close booking bag" class="w-11 h-11 rounded-xl border border-plum/20 flex items-center justify-center text-plum">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-white border-t border-plum/[0.12] space-y-3">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (GLOW10)" class="flex-1 min-h-[44px] px-3.5 rounded-xl border border-plum/20 text-sm uppercase focus:outline-none focus:border-plum" />
+        <button id="applyPromoBtn" type="button" class="min-h-[44px] px-4 rounded-xl bg-plum text-white text-xs font-bold">Apply</button>
+      </div>
+      <p id="promoMsg" class="text-xs hidden"></p>
+
+      <div class="space-y-1 text-sm pt-1">
+        <div class="flex justify-between text-aubergine-muted"><span>Services Subtotal</span><span id="cartSubtotal">&#8377;0</span></div>
+        <div id="discountRow" class="hidden flex justify-between text-emerald-700 font-medium"><span>Welcome Discount</span><span id="cartDiscount">-&#8377;0</span></div>
+        <div class="flex justify-between text-base font-bold text-aubergine pt-1 border-t border-plum/10"><span>Total Estimate</span><span id="cartTotal">&#8377;0</span></div>
+      </div>
+
+      <form id="checkoutForm" class="space-y-2.5 pt-2">
+        <input id="orderName" type="text" required placeholder="Your full name" class="w-full min-h-[44px] px-3.5 rounded-xl border border-plum/20 text-sm focus:outline-none focus:border-plum" />
+        <input id="orderPhone" type="tel" required placeholder="Phone number (10 digits)" class="w-full min-h-[44px] px-3.5 rounded-xl border border-plum/20 text-sm focus:outline-none focus:border-plum" />
+        <button type="submit" class="w-full min-h-[48px] rounded-full bg-plum hover:bg-plum-dark text-white text-sm font-bold shadow transition">Place Order</button>
+      </form>
+
+      <div id="orderConfirmation" class="hidden p-4 rounded-2xl bg-blush-warm border border-plum/25 space-y-2.5">
+        <p class="text-sm font-bold text-aubergine">Sample Appointment Ready!</p>
+        <pre id="orderSummaryText" class="text-xs text-aubergine-muted whitespace-pre-wrap font-sans bg-white p-3 rounded-xl border border-plum/[0.12]"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#1F9D55] hover:bg-[#188044] text-white text-sm font-bold transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const WA_NUM = '919135041918';
+  const formatINR = (n) => '\u20B9' + Math.round(n).toLocaleString('en-IN');
+
+  const SERVICES = [
+    { id: 'gl1', name: 'HD Airbrush Bridal Makeup', cat: 'Bridal', price: 24500, dur: '3.5 hrs', badge: 'Signature Bridal', img: 'img/prod-01.jpg', desc: 'Sweat-proof, ultra-luminous airbrush finish with luxury skin prep, hairstyling, fresh gajra, and dupatta draping.', variants: [{ label: 'Senior Bridal Artist', mult: 1 }, { label: 'Creative Director', mult: 1.32 }] },
+    { id: 'gl2', name: 'Moroccan Keratin & Hair Spa', cat: 'Hair', price: 5400, dur: '2 hrs', badge: 'Frizz-Free Shine', img: 'img/prod-02.jpg', desc: 'Formaldehyde-free argan keratin infusion for mirror-like smoothness, intense hydration, and lasting manageability.', variants: [{ label: 'Medium Length', mult: 1 }, { label: 'Long / Thick Hair', mult: 1.28 }] },
+    { id: 'gl3', name: 'Luxury Rose-Gold Hydra-Facial', cat: 'Skin', price: 3800, dur: '75 mins', badge: 'Glass-Skin Glow', img: 'img/prod-03.jpg', desc: 'Deep gentle exfoliation, botanical serum infusion, rose-quartz lymphatic drainage, and hydrating sheet mask.', variants: [{ label: 'Classic Hydra-Glow', mult: 1 }, { label: 'With LED Collagen Therapy', mult: 1.3 }] },
+    { id: 'gl4', name: 'Gel Extensions & Chrome Nail Art', cat: 'Nails', price: 2400, dur: '90 mins', badge: 'Trending', img: 'img/prod-04.jpg', desc: 'Lightweight almond or coffin soft-gel extensions finished in blush pink and rose-gold French chrome tips.', variants: [{ label: 'Soft Gel + French Tips', mult: 1 }, { label: 'Bridal 3D & Chrome Art', mult: 1.35 }] },
+    { id: 'gl5', name: 'Party & Sangeet Glam Styling', cat: 'Bridal', price: 6500, dur: '90 mins', badge: 'Event Ready', img: 'img/prod-05.jpg', desc: 'Dewy evening glam makeup paired with Hollywood waves or sleek low bun, mink lashes, and saree pinning.', variants: [{ label: 'Studio Session', mult: 1 }, { label: 'With Draping & Jewels', mult: 1.18 }] },
+    { id: 'gl6', name: 'Botanical Balayage & Hair Color', cat: 'Hair', price: 7800, dur: '3 hrs', badge: 'Color Atelier', img: 'img/prod-06.jpg', desc: 'Hand-painted caramel, mocha, or hazelnut balayage with bond-building Olaplex protection and signature blowout.', variants: [{ label: 'Partial Highlights', mult: 0.82 }, { label: 'Full Balayage + Gloss', mult: 1 }] },
+    { id: 'gl7', name: 'Organic Rose & Sandalwood Polish', cat: 'Spa', price: 3200, dur: '60 mins', badge: 'Wellness Ritual', img: 'img/prod-07.jpg', desc: 'Full-body exfoliation with crushed rose petals, Mysore sandalwood paste, and warm sweet-almond aromatherapy oil.', variants: [{ label: 'Body Polish (60m)', mult: 1 }, { label: 'Polish + Aromatherapy (90m)', mult: 1.4 }] },
+    { id: 'gl8', name: 'Pre-Bridal Complete Glow Package', cat: 'Spa', price: 18900, dur: '3 Sessions', badge: 'Best Value', img: 'img/prod-08.jpg', desc: '3-visit bridal countdown featuring two hydra-facials, full body polish, keratin hair spa, manicure, and pedicure.', variants: [{ label: 'Classic 3-Visit Plan', mult: 1 }, { label: 'Royal 5-Visit Plan', mult: 1.45 }] }
+  ];
+
+  let activeCat = 'All';
+  let searchQuery = '';
+  let cart = [];
+  let promoApplied = false;
+  let qvItem = null;
+  let qvVariantIdx = 0;
+  let qvQty = 1;
+  let selectedSlot = '12:30 PM';
+
+  // Hero Slider
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let curSlide = 0;
+  function showSlide(i) {
+    curSlide = (i + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === curSlide));
+    dots.forEach((d, idx) => {
+      d.classList.toggle('w-8', idx === curSlide);
+      d.classList.toggle('bg-rosegold-bright', idx === curSlide);
+      d.classList.toggle('w-2.5', idx !== curSlide);
+      d.classList.toggle('bg-white/45', idx !== curSlide);
+    });
+  }
+  dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+  setInterval(() => showSlide(curSlide + 1), 6200);
+
+  // Mobile Menu
+  const mobileMenu = document.getElementById('mobileMenu');
+  const toggleMenu = (open) => mobileMenu.classList.toggle('hidden', !open);
+  document.getElementById('menuOpenBtn').addEventListener('click', () => toggleMenu(true));
+  document.getElementById('menuCloseBtn').addEventListener('click', () => toggleMenu(false));
+  document.getElementById('mobileMenuBackdrop').addEventListener('click', () => toggleMenu(false));
+  document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Render Grid
+  const grid = document.getElementById('productGrid');
+  const emptyState = document.getElementById('emptyState');
+  function renderGrid() {
+    const q = searchQuery.trim().toLowerCase();
+    const list = SERVICES.filter((p) => {
+      const catOk = activeCat === 'All' || p.cat === activeCat;
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+    emptyState.classList.toggle('hidden', list.length > 0);
+    grid.innerHTML = list.map((p) => `
+      <article class="card-lift bg-white rounded-2xl overflow-hidden border border-plum/[0.12] flex flex-col">
+        <div class="relative aspect-[3/4] bg-blush-warm overflow-hidden group cursor-pointer" data-qv="${p.id}">
+          <img src="${p.img}" width="900" height="1200" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-plum-dark/90 text-rosegold-bright text-[11px] font-bold">${p.badge}</span>
+        </div>
+        <div class="p-3 sm:p-4 flex-1 flex flex-col">
+          <div class="flex items-center justify-between text-[11px]">
+            <span class="font-bold uppercase tracking-wider text-rosegold">${p.cat}</span>
+            <span class="text-aubergine-muted">${p.dur}</span>
+          </div>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-aubergine leading-snug mt-0.5">${p.name}</h3>
+          <p class="text-xs text-aubergine-muted mt-1 line-clamp-2 hidden sm:block">${p.desc}</p>
+          <div class="mt-auto pt-3">
+            <div class="flex items-baseline justify-between gap-1 mb-2.5">
+              <span class="text-base sm:text-lg font-bold text-plum-dark">${formatINR(p.price)}</span>
+              <span class="text-[11px] text-aubergine-muted">${p.variants[0].label}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <button type="button" data-qv="${p.id}" class="min-h-[44px] rounded-xl border border-plum/20 text-plum text-xs font-semibold hover:bg-blush-warm transition">Details</button>
+              <button type="button" data-quick-add="${p.id}" class="min-h-[44px] rounded-xl bg-plum hover:bg-plum-dark text-white text-xs font-semibold transition">Book</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function setCategory(cat) {
+    activeCat = cat;
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      const on = btn.dataset.filter === cat;
+      btn.classList.toggle('bg-plum', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('bg-white', !on);
+      btn.classList.toggle('text-aubergine', !on);
+    });
+    renderGrid();
+  }
+  document.querySelectorAll('.filter-tab').forEach((btn) => btn.addEventListener('click', () => setCategory(btn.dataset.filter)));
+  document.querySelectorAll('[data-cat-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setCategory(btn.dataset.catJump);
+      document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const headerSearch = document.getElementById('headerSearch');
+  const catalogSearch = document.getElementById('catalogSearch');
+  function handleSearch(val) {
+    searchQuery = val;
+    if (headerSearch.value !== val) headerSearch.value = val;
+    if (catalogSearch.value !== val) catalogSearch.value = val;
+    renderGrid();
+  }
+  headerSearch.addEventListener('input', (e) => {
+    handleSearch(e.target.value);
+    if (e.target.value.length === 1) document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  });
+  catalogSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+
+  // Quick View
+  const qvModal = document.getElementById('qvModal');
+  function openQv(id) {
+    qvItem = SERVICES.find((p) => p.id === id);
+    if (!qvItem) return;
+    qvVariantIdx = 0;
+    qvQty = 1;
+    document.getElementById('qvImg').src = qvItem.img;
+    document.getElementById('qvImg').alt = qvItem.name;
+    document.getElementById('qvBadge').textContent = `${qvItem.badge} \u2022 ${qvItem.dur}`;
+    document.getElementById('qvTitle').textContent = qvItem.name;
+    document.getElementById('qvDesc').textContent = qvItem.desc;
+    renderQv();
+    qvModal.classList.remove('hidden');
+    qvModal.classList.add('flex');
+  }
+  function renderQv() {
+    const v = qvItem.variants[qvVariantIdx];
+    document.getElementById('qvPrice').textContent = formatINR(qvItem.price * v.mult);
+    document.getElementById('qvQtyVal').textContent = qvQty;
+    document.getElementById('qvVariants').innerHTML = qvItem.variants.map((vr, i) => `
+      <button type="button" data-vidx="${i}" class="min-h-[40px] px-3.5 rounded-xl text-xs font-semibold border transition ${i === qvVariantIdx ? 'bg-plum text-white border-plum' : 'bg-blush text-aubergine border-plum/20'}">${vr.label}</button>
+    `).join('');
+  }
+  const closeQv = () => { qvModal.classList.add('hidden'); qvModal.classList.remove('flex'); };
+  document.getElementById('qvClose').addEventListener('click', closeQv);
+  document.getElementById('qvBackdrop').addEventListener('click', closeQv);
+  document.getElementById('qvVariants').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vidx]');
+    if (!b) return;
+    qvVariantIdx = Number(b.dataset.vidx);
+    renderQv();
+  });
+  document.getElementById('qvQtyMinus').addEventListener('click', () => { if (qvQty > 1) { qvQty--; renderQv(); } });
+  document.getElementById('qvQtyPlus').addEventListener('click', () => { qvQty++; renderQv(); });
+  document.getElementById('qvAddBtn').addEventListener('click', () => {
+    const v = qvItem.variants[qvVariantIdx];
+    addToCart({ key: `${qvItem.id}-${v.label}`, name: qvItem.name, variant: v.label, price: Math.round(qvItem.price * v.mult), img: qvItem.img, qty: qvQty });
+    closeQv();
+    toggleCart(true);
+  });
+
+  grid.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-quick-add]');
+    if (addBtn) {
+      const p = SERVICES.find((x) => x.id === addBtn.dataset.quickAdd);
+      if (p) {
+        addToCart({ key: `${p.id}-${p.variants[0].label}`, name: p.name, variant: p.variants[0].label, price: p.price, img: p.img, qty: 1 });
+        toggleCart(true);
+      }
+      return;
+    }
+    const qvBtn = e.target.closest('[data-qv]');
+    if (qvBtn) openQv(qvBtn.dataset.qv);
+  });
+
+  // Booking Bag Drawer
+  const cartDrawer = document.getElementById('cartDrawer');
+  const toggleCart = (open) => cartDrawer.classList.toggle('hidden', !open);
+  document.getElementById('cartOpenBtn').addEventListener('click', () => toggleCart(true));
+  document.getElementById('cartCloseBtn').addEventListener('click', () => toggleCart(false));
+  document.getElementById('cartBackdrop').addEventListener('click', () => toggleCart(false));
+
+  function addToCart(item) {
+    const ex = cart.find((c) => c.key === item.key);
+    if (ex) ex.qty += item.qty;
+    else cart.push({ ...item });
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    renderCart();
+  }
+
+  function renderCart() {
+    document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    const el = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      el.innerHTML = `<div class="text-center py-12 text-aubergine-muted text-sm">Your booking bag is empty. Pick a beauty ritual or appointment slot!</div>`;
+    } else {
+      el.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-white border border-plum/[0.12]">
+          <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover flex-none" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-sm text-aubergine truncate">${item.name}</h4>
+            <p class="text-xs text-aubergine-muted">${item.variant}</p>
+            <p class="text-sm font-bold text-plum mt-1">${formatINR(item.price * item.qty)}</p>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center rounded-full border border-plum/20">
+                <button type="button" data-cart-dec="${idx}" class="w-8 h-8 flex items-center justify-center font-bold">&minus;</button>
+                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" data-cart-inc="${idx}" class="w-8 h-8 flex items-center justify-center font-bold">+</button>
+              </div>
+              <button type="button" data-cart-del="${idx}" class="text-xs text-aubergine-muted hover:text-red-600 font-medium">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+    const total = Math.max(0, subtotal - discount);
+    document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+    document.getElementById('discountRow').classList.toggle('hidden', !promoApplied || discount === 0);
+    document.getElementById('cartDiscount').textContent = '-' + formatINR(discount);
+    document.getElementById('cartTotal').textContent = formatINR(total);
+  }
+
+  document.getElementById('cartItems').addEventListener('click', (e) => {
+    const dec = e.target.closest('[data-cart-dec]');
+    const inc = e.target.closest('[data-cart-inc]');
+    const del = e.target.closest('[data-cart-del]');
+    if (dec) { const i = Number(dec.dataset.cartDec); if (cart[i].qty > 1) cart[i].qty--; else cart.splice(i, 1); renderCart(); }
+    if (inc) { cart[Number(inc.dataset.cartInc)].qty++; renderCart(); }
+    if (del) { cart.splice(Number(del.dataset.cartDel), 1); renderCart(); }
+  });
+
+  document.getElementById('applyPromoBtn').addEventListener('click', () => {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    const msg = document.getElementById('promoMsg');
+    msg.classList.remove('hidden');
+    if (code === 'GLOW10') {
+      promoApplied = true;
+      msg.textContent = 'GLOW10 applied — 10% off your studio visit!';
+      msg.className = 'text-xs text-emerald-700 font-semibold';
+    } else {
+      promoApplied = false;
+      msg.textContent = 'Try code GLOW10 for 10% off.';
+      msg.className = 'text-xs text-red-600';
+    }
+    renderCart();
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+    const total = subtotal - discount;
+    const refId = 'GL-' + Math.floor(100000 + Math.random() * 900000);
+    const lines = cart.map((i) => `- ${i.name} (${i.variant}) x${i.qty} = ${formatINR(i.price * i.qty)}`).join('\n');
+    const text = `Hello Glow Studio! Appointment Request ${refId}\nClient: ${name}\nPhone: ${phone}\n\nServices:\n${lines}\n${discount ? `Promo (GLOW10): -${formatINR(discount)}\n` : ''}Total: ${formatINR(total)}`;
+    document.getElementById('orderSummaryText').textContent = text;
+    document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(text)}`;
+    document.getElementById('orderConfirmation').classList.remove('hidden');
+  });
+
+  // Slot Picker & Package Estimator
+  document.getElementById('slotPills').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-slot]');
+    if (!b) return;
+    selectedSlot = b.dataset.slot;
+    document.querySelectorAll('.slot-pill').forEach((p) => {
+      const on = p.dataset.slot === selectedSlot;
+      p.classList.toggle('bg-plum', on);
+      p.classList.toggle('text-white', on);
+      p.classList.toggle('border-plum', on);
+      p.classList.toggle('bg-blush', !on);
+      p.classList.toggle('text-aubergine', !on);
+    });
+    updateSlot();
+  });
+
+  function updateSlot() {
+    const date = document.getElementById('apDate').value || 'Upcoming';
+    const artistSel = document.getElementById('apArtist');
+    const mult = Number(artistSel.value);
+    const pkgSel = document.getElementById('apPackage');
+    const base = Number(pkgSel.value);
+    const lashes = document.getElementById('apLashes').checked ? 1200 : 0;
+    const total = Math.round(base * mult + lashes);
+    const pkgName = pkgSel.options[pkgSel.selectedIndex].text.split('(')[0].trim();
+    const artistName = artistSel.options[artistSel.selectedIndex].text.split('(')[0].trim();
+    document.getElementById('slotTotalDisplay').textContent = formatINR(total);
+    document.getElementById('slotSummaryNote').textContent = `${date} at ${selectedSlot} \u2022 ${artistName} \u2022 ${pkgName}`;
+    const msg = `Hello Glow Studio! Appointment Slot Request:\nDate: ${date}\nTime Slot: ${selectedSlot}\nArtist: ${artistName}\nPackage: ${pkgName}\nMink Lashes & Draping: ${lashes ? 'Yes' : 'No'}\nEstimated Total: ${formatINR(total)}`;
+    document.getElementById('slotWhatsappBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+    return { pkgName, variant: `${date}, ${selectedSlot} (${artistName})`, total };
+  }
+  ['apDate', 'apArtist', 'apPackage', 'apLashes'].forEach((id) => document.getElementById(id).addEventListener('input', updateSlot));
+  document.getElementById('addSlotToBagBtn').addEventListener('click', () => {
+    const r = updateSlot();
+    addToCart({ key: `slot-${r.pkgName}-${r.variant}-${r.total}`, name: r.pkgName, variant: r.variant, price: r.total, img: 'img/prod-08.jpg', qty: 1 });
+    toggleCart(true);
+  });
+
+  // Contact Form -> WhatsApp
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = `Hello Glow Studio!\nName: ${document.getElementById('cName').value.trim()}\nPhone: ${document.getElementById('cPhone').value.trim()}\nInterest: ${document.getElementById('cType').value}\nNotes: ${document.getElementById('cMsg').value.trim()}`;
+    document.getElementById('contactPreview').textContent = msg;
+    document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('contactResult').classList.remove('hidden');
+  });
+
+  renderGrid();
+  renderCart();
+  updateSlot();
+})();
+</script>
+
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

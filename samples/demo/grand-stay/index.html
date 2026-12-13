@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Grand Stay — Comfort Stays for Every Trip | Luxury Hotel &amp; Banquets</title>
+  <meta name="description" content="Grand Stay offers heritage suites, deluxe courtyard rooms, royal wedding banquets, rooftop fine dining, and Ayurvedic spa experiences. Demo website by Sarfaraz Tech Solutions." />
+  <meta property="og:title" content="Grand Stay — Comfort Stays for Every Trip" />
+  <meta property="og:description" content="Book boutique luxury rooms, presidential suites, corporate boardrooms, and grand wedding banquets with instant WhatsApp reservation." />
+  <meta property="og:image" content="img/hero-1.jpg" />
+  <meta name="theme-color" content="#0E4D52" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            tealuxe: { DEFAULT: '#0E4D52', dark: '#083438', soft: '#E6F1F1' },
+            champagne: { DEFAULT: '#C89B3C', light: '#F6EBD2' },
+            alabaster: { DEFAULT: '#FAF8F4', warm: '#F1ECE3' },
+            slateink: { DEFAULT: '#152224', muted: '#526366' }
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #FAF8F4; color: #152224; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.85s ease; pointer-events: none; }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .card-lift { transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 20px 38px -15px rgba(14,77,82,.18); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chev { transform: rotate(180deg); }
+  </style>
+
+  <style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+  @media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+</style>
+</head>
+<body class="antialiased selection:bg-tealuxe selection:text-white">
+
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Hotel website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Hotel" data-note="Website demo: Grand Stay" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- STICKY HEADER -->
+<header class="sticky z-40 bg-alabaster/95 backdrop-blur-md border-b border-tealuxe/[0.12]">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button id="menuOpenBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-tealuxe/20 text-tealuxe hover:bg-alabaster-warm flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-tealuxe text-champagne border border-champagne/40 flex items-center justify-center font-serif text-xl sm:text-2xl font-bold flex-none">G</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-tealuxe-dark truncate">Grand Stay</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-champagne font-bold">Hotel &amp; Royal Banquets</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slateink/85">
+      <a href="#categories" class="hover:text-tealuxe transition">Experiences</a>
+      <a href="#stays" class="hover:text-tealuxe transition">Rooms &amp; Venues</a>
+      <a href="#booking-desk" class="hover:text-tealuxe transition">Book &amp; Banquet</a>
+      <a href="#how-it-works" class="hover:text-tealuxe transition">How It Works</a>
+      <a href="#reviews" class="hover:text-tealuxe transition">Guest Reviews</a>
+      <a href="#contact" class="hover:text-tealuxe transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3 flex-none">
+      <div class="hidden md:flex items-center relative">
+        <svg class="w-4 h-4 text-slateink-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search suites, banquet..." aria-label="Search rooms and venues" class="w-48 xl:w-56 pl-9 pr-3 py-2 text-sm rounded-full bg-alabaster-warm border border-tealuxe/15 focus:outline-none focus:border-tealuxe focus:bg-white transition" />
+      </div>
+      <button id="cartOpenBtn" type="button" aria-label="Open booking bag" class="relative inline-flex items-center justify-center gap-2 min-h-[44px] px-3 sm:px-5 rounded-full bg-tealuxe hover:bg-tealuxe-dark text-white text-sm font-semibold shadow-sm transition">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path stroke-linecap="round" d="M8 3v4M16 3v4M3 10h18"/></svg>
+        <span class="hidden sm:inline">My Stay</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-champagne text-slateink text-xs font-bold">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER MENU -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-slateink/60 backdrop-blur-xs"></div>
+  <aside class="relative w-72 max-w-[85vw] h-full bg-alabaster shadow-2xl flex flex-col p-6">
+    <div class="flex items-center justify-between pb-5 border-b border-tealuxe/15">
+      <div>
+        <span class="font-serif text-2xl font-bold text-tealuxe-dark">Grand Stay</span>
+        <p class="text-xs text-champagne font-bold uppercase tracking-wider">Hotel &amp; Banquets</p>
+      </div>
+      <button id="menuCloseBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl border border-tealuxe/20 flex items-center justify-center text-tealuxe">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1 py-5 text-base font-medium text-slateink">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">Experiences</a>
+      <a href="#stays" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">Rooms &amp; Venues</a>
+      <a href="#booking-desk" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">Stay &amp; Banquet Calculator</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">How Booking Works</a>
+      <a href="#about" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">Our Hospitality</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">FAQs</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-alabaster-warm">Contact Concierge</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-tealuxe/15">
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Hotel" data-title="Get a Website Like This" class="w-full min-h-[44px] rounded-full bg-tealuxe text-white text-sm font-semibold">Get a Website Like This</button>
+    </div>
+  </aside>
+</div>
+
+<!-- HERO SLIDER -->
+<section id="top" class="relative w-full h-[510px] sm:h-[560px] lg:h-[600px] overflow-hidden bg-tealuxe-dark">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Grand Stay presidential courtyard suite with deep teal and gold luxury interiors" class="w-full h-full object-cover object-right sm:object-center" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#072629]/[0.92] via-[#072629]/[0.72] to-[#072629]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne/20 border border-champagne/45 text-champagne text-xs font-semibold tracking-widest uppercase mb-4">Boutique Luxury &bull; Direct Booking Perks</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">Comfort Stays for <span class="italic text-champagne">Every Trip</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-alabaster/90 leading-relaxed max-w-lg">Unwind in sunlit heritage suites, enjoy rooftop poolside dining, and host grand celebrations with warm Indian hospitality.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#stays" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-champagne hover:brightness-105 text-slateink text-sm sm:text-base font-bold shadow-lg transition">Explore Rooms</a>
+          <a href="#booking-desk" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Check Tariff &amp; Banquet</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Grand Stay royal wedding banquet hall with crystal chandeliers and floral stage" class="w-full h-full object-cover object-right sm:object-center" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#072629]/[0.92] via-[#072629]/[0.72] to-[#072629]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne/20 border border-champagne/45 text-champagne text-xs font-semibold tracking-widest uppercase mb-4">Weddings &amp; Conferences &bull; Up to 600 Guests</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">Royal Banquets &amp; <span class="italic text-champagne">Lawn Weddings</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-alabaster/90 leading-relaxed max-w-lg">Pillarless crystal ballrooms, bespoke catering menus, and dedicated bridal rooms crafted for unforgettable celebrations.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#booking-desk" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-champagne hover:brightness-105 text-slateink text-sm sm:text-base font-bold shadow-lg transition">Estimate Banquet Cost</a>
+          <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Hotel" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Get a Website Like This</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Grand Stay rooftop infinity pool and candlelit twilight dining lounge" class="w-full h-full object-cover object-right sm:object-center" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#072629]/[0.92] via-[#072629]/[0.72] to-[#072629]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-champagne/20 border border-champagne/45 text-champagne text-xs font-semibold tracking-widest uppercase mb-4">Rooftop Pool &bull; Ayurvedic Wellness</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight">Fine Dining &amp; <span class="italic text-champagne">Serene Retreats</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-alabaster/90 leading-relaxed max-w-lg">Reserve a poolside cabana dinner, rejuvenate at our herbal spa suite, or book executive boardrooms for seamless business trips.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#stays" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-champagne hover:brightness-105 text-slateink text-sm sm:text-base font-bold shadow-lg transition">Browse Experiences</a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Concierge Desk</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+    <button type="button" class="hero-dot w-8 h-2 rounded-full bg-champagne transition-all" data-slide="0" aria-label="Slide 1"></button>
+    <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all" data-slide="1" aria-label="Slide 2"></button>
+    <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all" data-slide="2" aria-label="Slide 3"></button>
+  </div>
+</section>
+
+<!-- TRUST / USP ROW -->
+<section class="bg-alabaster-warm border-b border-tealuxe/[0.12]">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-tealuxe/10 text-tealuxe flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 0 0 3-3V8a3 3 0 0 0-3-3H6a3 3 0 0 0-3 3v8a3 3 0 0 0 3 3Z"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slateink">Best Direct Tariff</p>
+        <p class="text-xs text-slateink-muted">Zero OTA commission</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-tealuxe/10 text-tealuxe flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slateink">24&times;7 Check-In Desk</p>
+        <p class="text-xs text-slateink-muted">Flexible early arrival</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-tealuxe/10 text-tealuxe flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slateink">Complimentary Breakfast</p>
+        <p class="text-xs text-slateink-muted">Fresh Indian &amp; continental</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-tealuxe/10 text-tealuxe flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8.111 16.404a5.5 5.5 0 0 1 7.778 0M12 20h.01m-7.08-7.071a10 10 0 0 1 14.142 0"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-slateink">High-Speed Wi-Fi &amp; Valet</p>
+        <p class="text-xs text-slateink-muted">Business &amp; family ready</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Curated Spaces</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1">Rooms, Banquets &amp; Dining</h2>
+    </div>
+    <p class="text-sm text-slateink-muted max-w-md">Select any category to view tariffs and reserve directly.</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+    <button type="button" data-cat-jump="Rooms" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-tealuxe/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-alabaster-warm">
+        <img src="img/cat-1.jpg" width="840" height="1050" alt="Luxury hotel rooms at Grand Stay" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-slateink group-hover:text-tealuxe transition">Luxury Rooms</h3>
+        <p class="text-xs text-slateink-muted">Courtyard &amp; king stays</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Suites" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-tealuxe/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-alabaster-warm">
+        <img src="img/cat-2.jpg" width="840" height="1050" alt="Heritage and presidential suites" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-slateink group-hover:text-tealuxe transition">Heritage Suites</h3>
+        <p class="text-xs text-slateink-muted">Private plunge pools</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Banquets" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-tealuxe/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-alabaster-warm">
+        <img src="img/cat-3.jpg" width="840" height="1050" alt="Royal wedding banquet halls and boardrooms" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-slateink group-hover:text-tealuxe transition">Banquets &amp; Events</h3>
+        <p class="text-xs text-slateink-muted">Weddings &amp; boardrooms</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Dining" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-tealuxe/[0.12]">
+      <div class="aspect-[4/5] overflow-hidden bg-alabaster-warm">
+        <img src="img/cat-4.jpg" width="840" height="1050" alt="Poolside cabana fine dining" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-slateink group-hover:text-tealuxe transition">Fine Dining</h3>
+        <p class="text-xs text-slateink-muted">Cabanas &amp; candlelight</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Wellness" class="card-lift group text-left rounded-2xl overflow-hidden bg-white border border-tealuxe/[0.12] col-span-2 sm:col-span-1">
+      <div class="aspect-[4/5] overflow-hidden bg-alabaster-warm">
+        <img src="img/cat-5.jpg" width="840" height="1050" alt="Ayurvedic spa and wellness suite" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-slateink group-hover:text-tealuxe transition">Spa &amp; Wellness</h3>
+        <p class="text-xs text-slateink-muted">Ayurvedic therapies</p>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- FEATURED ROOMS & VENUES -->
+<section id="stays" class="bg-alabaster-warm/70 border-y border-tealuxe/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Direct Tariffs</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1">Rooms, Suites &amp; Signature Venues</h2>
+      </div>
+      <div class="relative w-full lg:w-72">
+        <svg class="w-4 h-4 text-slateink-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="catalogSearch" type="search" placeholder="Search room, suite, hall..." aria-label="Filter stays" class="w-full min-h-[44px] pl-10 pr-4 text-sm rounded-full bg-white border border-tealuxe/15 focus:outline-none focus:border-tealuxe" />
+      </div>
+    </div>
+
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+      <button type="button" data-filter="All" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-tealuxe text-white transition">All Spaces</button>
+      <button type="button" data-filter="Rooms" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-slateink border border-tealuxe/15 hover:border-tealuxe transition">Rooms</button>
+      <button type="button" data-filter="Suites" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-slateink border border-tealuxe/15 hover:border-tealuxe transition">Suites</button>
+      <button type="button" data-filter="Banquets" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-slateink border border-tealuxe/15 hover:border-tealuxe transition">Banquets</button>
+      <button type="button" data-filter="Dining" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-slateink border border-tealuxe/15 hover:border-tealuxe transition">Dining</button>
+      <button type="button" data-filter="Wellness" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-slateink border border-tealuxe/15 hover:border-tealuxe transition">Wellness</button>
+    </div>
+
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+    <p id="emptyState" class="hidden text-center py-12 text-slateink-muted">No rooms or venues matched your search. Tap "All Spaces" to reset.</p>
+  </div>
+</section>
+
+<!-- BUSINESS-SPECIFIC BLOCK: INTERACTIVE STAY & BANQUET BOOKING CALCULATOR -->
+<section id="booking-desk" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="rounded-3xl bg-tealuxe-dark text-white overflow-hidden shadow-xl grid lg:grid-cols-12">
+    <div class="lg:col-span-5 p-7 sm:p-10 bg-gradient-to-br from-tealuxe to-tealuxe-dark flex flex-col justify-between">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-champagne/20 text-champagne text-xs font-bold uppercase tracking-widest">Instant Tariff &amp; Venue Desk</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-4 leading-tight">Plan Your Stay or Royal Banquet</h2>
+        <p class="mt-3 text-sm text-alabaster/80 leading-relaxed">Switch between room stays and wedding banquets to calculate instant sample tariffs and hold your dates on WhatsApp.</p>
+        <div class="mt-6 flex gap-2">
+          <button id="tabRoomBtn" type="button" class="flex-1 min-h-[44px] rounded-full bg-champagne text-slateink text-xs sm:text-sm font-bold transition">Room Stay</button>
+          <button id="tabBanquetBtn" type="button" class="flex-1 min-h-[44px] rounded-full bg-white/[0.12] text-white border border-white/25 text-xs sm:text-sm font-semibold transition">Wedding Banquet</button>
+        </div>
+      </div>
+
+      <div class="mt-8 pt-6 border-t border-white/15">
+        <p id="calcSummaryLabel" class="text-xs uppercase tracking-widest text-champagne font-semibold">Estimated Stay Total (Incl. Taxes)</p>
+        <p id="calcTotalDisplay" class="font-serif text-4xl font-bold text-white mt-1">&#8377;14,560</p>
+        <p id="calcDetailNote" class="text-xs text-alabaster/75 mt-1">2 nights &bull; Deluxe Courtyard King &bull; Breakfast Included</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-7 sm:p-10 bg-white text-slateink">
+      <!-- Room Panel -->
+      <div id="roomCalcPanel" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bkCheckin" class="block text-xs font-bold uppercase tracking-wider text-slateink-muted mb-1.5">Check-In Date</label>
+            <input id="bkCheckin" type="date" value="2026-12-20" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 bg-alabaster text-sm font-medium focus:outline-none focus:border-tealuxe" />
+          </div>
+          <div>
+            <label for="bkNights" class="block text-xs font-bold uppercase tracking-wider text-slateink-muted mb-1.5">Nights</label>
+            <select id="bkNights" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 bg-alabaster text-sm font-medium focus:outline-none focus:border-tealuxe">
+              <option value="1">1 Night</option>
+              <option value="2" selected>2 Nights</option>
+              <option value="3">3 Nights (Save 5%)</option>
+              <option value="5">5 Nights (Save 10%)</option>
+            </select>
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bkRoomType" class="block text-xs font-bold uppercase tracking-wider text-slateink-muted mb-1.5">Room Category</label>
+            <select id="bkRoomType" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 bg-alabaster text-sm font-medium focus:outline-none focus:border-tealuxe">
+              <option value="6500">Deluxe Courtyard King (&#8377;6,500/night)</option>
+              <option value="11800">Executive Teal Suite (&#8377;11,800/night)</option>
+              <option value="14500">Family Interconnecting Suite (&#8377;14,500/night)</option>
+              <option value="26500">Presidential Pool Suite (&#8377;26,500/night)</option>
+            </select>
+          </div>
+          <div>
+            <label for="bkMeal" class="block text-xs font-bold uppercase tracking-wider text-slateink-muted mb-1.5">Meal Plan</label>
+            <select id="bkMeal" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 bg-alabaster text-sm font-medium focus:outline-none focus:border-tealuxe">
+              <option value="0">Complimentary Breakfast (&#8377;0)</option>
+              <option value="1800">Half Board — Breakfast + Dinner (+&#8377;1,800/night)</option>
+              <option value="3200">All-Inclusive Luxury Meals (+&#8377;3,200/night)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <!-- Banquet Panel -->
+      <div id="banquetCalcPanel" class="hidden space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="bqEvent" class="block text-xs font-bold uppercase tracking-wider text-slateink-muted mb-1.5">Event Type</label>
+            <select id="bqEvent" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 bg-alabaster text-sm font-medium focus:outline-none focus:border-tealuxe">
+              <option value="Wedding Reception">Wedding Reception</option>
+              <option value="Sangeet & Ring Ceremony">Sangeet &amp; Ring Ceremony</option>
+              <option value="Corporate Gala / Conference">Corporate Gala / Conference</option>
+              <option value="Anniversary Celebration">Anniversary Celebration</option>
+            </select>
+          </div>
+          <div>
+            <label for="bqPlate" class="block text-xs font-bold uppercase tracking-wider text-slateink-muted mb-1.5">Catering Menu</label>
+            <select id="bqPlate" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 bg-alabaster text-sm font-medium focus:outline-none focus:border-tealuxe">
+              <option value="1450">Classic Veg Feast (&#8377;1,450/plate)</option>
+              <option value="2150" selected>Royal Shahi Buffet (&#8377;2,150/plate)</option>
+              <option value="2850">Grand Live-Counters Gala (&#8377;2,850/plate)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <div class="flex justify-between mb-1.5">
+            <label for="bqGuests" class="text-xs font-bold uppercase tracking-wider text-slateink-muted">Guest Count</label>
+            <span id="bqGuestLabel" class="text-sm font-bold text-tealuxe">150 Guests</span>
+          </div>
+          <input id="bqGuests" type="range" min="50" max="600" step="25" value="150" class="w-full accent-tealuxe cursor-pointer" />
+          <div class="flex justify-between text-[11px] text-slateink-muted mt-1"><span>50</span><span>200</span><span>400</span><span>600 Guests</span></div>
+        </div>
+        <label class="flex items-center gap-3 p-3.5 rounded-xl bg-alabaster-warm border border-tealuxe/10 cursor-pointer">
+          <input id="bqDecor" type="checkbox" checked class="w-5 h-5 accent-tealuxe rounded" />
+          <span class="text-sm font-medium text-slateink">Include Floral Stage &amp; Chandelier Lighting <span class="text-tealuxe font-semibold">(+&#8377;45,000)</span></span>
+        </label>
+      </div>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button id="addCalcToBagBtn" type="button" class="flex-1 min-w-[180px] min-h-[48px] px-6 rounded-full bg-tealuxe hover:bg-tealuxe-dark text-white text-sm font-semibold shadow-sm transition">Add to My Stay Bag</button>
+        <a id="calcWhatsappBtn" href="#" target="_blank" rel="noopener" class="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-champagne hover:brightness-105 text-slateink text-sm font-bold transition">WhatsApp Instant Hold</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+  <div class="rounded-3xl bg-gradient-to-r from-tealuxe to-[#062C30] text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-champagne/25 text-champagne text-xs font-bold uppercase tracking-widest">Direct Booking Privilege</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Save 15% on Direct Weekend Stays</h2>
+      <p class="mt-2 text-sm sm:text-base text-alabaster/90">Use code <strong class="px-2 py-0.5 rounded bg-white/15 font-mono">STAY15</strong> in your booking bag for instant savings plus complimentary late check-out.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 flex-none">
+      <a href="#stays" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white text-tealuxe-dark text-sm font-bold hover:bg-alabaster transition">Browse Suites</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Hotel" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-champagne text-slateink text-sm font-bold hover:brightness-105 transition">Get a Website Like This</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="bg-alabaster-warm border-y border-tealuxe/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Seamless Reservations</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1">How Direct Booking Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-tealuxe/[0.12]">
+        <span class="w-10 h-10 rounded-full bg-tealuxe text-champagne font-serif text-xl font-bold flex items-center justify-center">1</span>
+        <h3 class="font-serif text-2xl font-bold text-slateink mt-4">Choose Room or Banquet</h3>
+        <p class="text-sm text-slateink-muted mt-2 leading-relaxed">Compare rooms, heritage pool suites, dining cabanas, and banquet packages with transparent INR tariffs.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-tealuxe/[0.12]">
+        <span class="w-10 h-10 rounded-full bg-tealuxe text-champagne font-serif text-xl font-bold flex items-center justify-center">2</span>
+        <h3 class="font-serif text-2xl font-bold text-slateink mt-4">Send Instant WhatsApp Request</h3>
+        <p class="text-sm text-slateink-muted mt-2 leading-relaxed">Add your preferred rooms or event estimate to "My Stay" and send your complete itinerary straight to our front desk.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-tealuxe/[0.12]">
+        <span class="w-10 h-10 rounded-full bg-tealuxe text-champagne font-serif text-xl font-bold flex items-center justify-center">3</span>
+        <h3 class="font-serif text-2xl font-bold text-slateink mt-4">Express Arrival &amp; Welcome</h3>
+        <p class="text-sm text-slateink-muted mt-2 leading-relaxed">Enjoy priority check-in, welcome refreshments, and dedicated concierge support throughout your stay.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Our Hospitality</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1 leading-tight">Architectural Calm Meets Warm Indian Grace</h2>
+      <p class="mt-4 text-sm sm:text-base text-slateink-muted leading-relaxed">Designed around tranquil courtyards, carved teak woodwork, and sunlit terraces, Grand Stay welcomes business leaders, weekend families, and destination weddings with effortless elegance.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-6 border-t border-tealuxe/[0.12]">
+        <div>
+          <p class="font-serif text-3xl font-bold text-tealuxe">68</p>
+          <p class="text-xs text-slateink-muted mt-0.5">Rooms &amp; Suites</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-bold text-tealuxe">600+</p>
+          <p class="text-xs text-slateink-muted mt-0.5">Banquet Capacity</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-bold text-tealuxe">4.9&#9733;</p>
+          <p class="text-xs text-slateink-muted mt-0.5">Guest Rating</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+      <img src="img/prod-08.jpg" width="900" height="1200" alt="Heritage presidential plunge pool suite" loading="lazy" class="rounded-2xl w-full aspect-[3/4] object-cover shadow-md" />
+      <img src="img/prod-06.jpg" width="900" height="1200" alt="Poolside candlelit cabana dining" loading="lazy" class="rounded-2xl w-full aspect-[3/4] object-cover shadow-md mt-6" />
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS (3) -->
+<section id="reviews" class="bg-alabaster-warm/70 border-y border-tealuxe/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Guest Stories</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1">Memorable Stays &amp; Celebrations</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl p-6 border border-tealuxe/[0.12]">
+        <div class="text-champagne text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-slateink-muted leading-relaxed">"Hosted my sister's sangeet and 25 family rooms here. The ballroom lighting, catering warmth, and interconnecting family suites made everything seamless."</p>
+        <div class="mt-5 pt-4 border-t border-tealuxe/10">
+          <p class="text-sm font-bold text-slateink">Siddharth Malhotra</p>
+          <p class="text-xs text-slateink-muted">Wedding Host &bull; Sample Review</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-tealuxe/[0.12]">
+        <div class="text-champagne text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-slateink-muted leading-relaxed">"Quiet Executive Teal Suite, super-fast Wi-Fi, and the boardroom setup was immaculate for our quarterly leadership offsite."</p>
+        <div class="mt-5 pt-4 border-t border-tealuxe/10">
+          <p class="text-sm font-bold text-slateink">Kavita Deshmukh</p>
+          <p class="text-xs text-slateink-muted">Corporate Traveller &bull; Sample Review</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-tealuxe/[0.12]">
+        <div class="text-champagne text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-slateink-muted leading-relaxed">"The poolside cabana dinner and Ayurvedic spa session felt like a resort getaway right in the heart of the city."</p>
+        <div class="mt-5 pt-4 border-t border-tealuxe/10">
+          <p class="text-sm font-bold text-slateink">Rohan &amp; Nidhi Kapoor</p>
+          <p class="text-xs text-slateink-muted">Anniversary Stay &bull; Sample Review</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-9">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Guest Information</p>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-tealuxe/[0.12] p-5" open>
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slateink">
+        <span>What are standard check-in and check-out timings?</span>
+        <svg class="faq-chev w-5 h-5 text-tealuxe transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-slateink-muted leading-relaxed">Standard check-in is 2:00 PM and check-out is 11:00 AM. Direct bookings enjoy complimentary early check-in or late check-out up to 2 hours, subject to availability.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-tealuxe/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slateink">
+        <span>Does the Royal Banquet Hall include catering and decor?</span>
+        <svg class="faq-chev w-5 h-5 text-tealuxe transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-slateink-muted leading-relaxed">Yes, our in-house culinary team offers customizable veg and royal shahi menus along with optional floral stage decor and lighting packages.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-tealuxe/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slateink">
+        <span>Is airport pickup and valet parking available?</span>
+        <svg class="faq-chev w-5 h-5 text-tealuxe transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-slateink-muted leading-relaxed">Complimentary valet parking is provided for all hotel and banquet guests. Chauffeur airport transfers can be added via WhatsApp concierge.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-tealuxe/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slateink">
+        <span>Are group discounts available for wedding room blocks?</span>
+        <svg class="faq-chev w-5 h-5 text-tealuxe transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-slateink-muted leading-relaxed">Yes, bookings of 10 or more rooms qualify for special wedding block tariffs and a complimentary bridal suite upgrade.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-tealuxe/[0.12] p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-slateink">
+        <span>How does the sample booking drawer work on this demo?</span>
+        <svg class="faq-chev w-5 h-5 text-tealuxe transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-slateink-muted leading-relaxed">Add any room, suite, or banquet package to "My Stay", apply promo code STAY15, enter sample guest details, and click "Place Order" to generate a WhatsApp reservation.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="bg-alabaster-warm border-t border-tealuxe/[0.12] py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-champagne">Reservations &amp; Events</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slateink mt-1">Speak With Our Concierge</h2>
+      <p class="mt-3 text-sm text-slateink-muted leading-relaxed">Reach out for corporate tie-ups, wedding site visits, or customized family stay packages.</p>
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="p-4 rounded-2xl bg-white border border-tealuxe/[0.12]">
+          <p class="font-bold text-slateink">Sample Property Address</p>
+          <p class="text-slateink-muted mt-0.5">Plot 42, Palace Boulevard, Heritage District, Sample City, India (Demo Address)</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-tealuxe/[0.12]">
+          <p class="font-bold text-slateink">Reception &amp; Banquet Desk</p>
+          <p class="text-slateink-muted mt-0.5">Open 24 Hours &bull; Venue Tours: 10:00 AM &ndash; 8:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-tealuxe/[0.12] shadow-sm space-y-4">
+      <h3 class="font-serif text-2xl font-bold text-slateink">Direct WhatsApp Reservation Enquiry</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="cName" class="block text-xs font-semibold text-slateink-muted mb-1.5">Guest Name</label>
+          <input id="cName" type="text" required placeholder="e.g. Vikram Mehta" class="w-full min-h-[44px] px-4 rounded-xl border border-tealuxe/20 text-sm focus:outline-none focus:border-tealuxe" />
+        </div>
+        <div>
+          <label for="cPhone" class="block text-xs font-semibold text-slateink-muted mb-1.5">Mobile / WhatsApp</label>
+          <input id="cPhone" type="tel" required placeholder="10-digit mobile number" class="w-full min-h-[44px] px-4 rounded-xl border border-tealuxe/20 text-sm focus:outline-none focus:border-tealuxe" />
+        </div>
+      </div>
+      <div>
+        <label for="cType" class="block text-xs font-semibold text-slateink-muted mb-1.5">Enquiry For</label>
+        <select id="cType" class="w-full min-h-[44px] px-4 rounded-xl border border-tealuxe/20 text-sm bg-white focus:outline-none focus:border-tealuxe">
+          <option>Room / Suite Booking</option>
+          <option>Wedding Banquet &amp; Room Block</option>
+          <option>Corporate Conference / Boardroom</option>
+          <option>Poolside Dining / Spa Reservation</option>
+        </select>
+      </div>
+      <div>
+        <label for="cMsg" class="block text-xs font-semibold text-slateink-muted mb-1.5">Dates &amp; Requirements</label>
+        <textarea id="cMsg" rows="3" required placeholder="Share check-in dates, number of guests, or special requests..." class="w-full p-4 rounded-xl border border-tealuxe/20 text-sm focus:outline-none focus:border-tealuxe"></textarea>
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-full bg-tealuxe hover:bg-tealuxe-dark text-white text-sm font-semibold shadow-sm transition">Prepare WhatsApp Enquiry</button>
+      <div id="contactResult" class="hidden p-4 rounded-2xl bg-alabaster-warm border border-tealuxe/25 text-sm">
+        <p class="font-semibold text-slateink mb-2">Your concierge message is ready:</p>
+        <p id="contactPreview" class="text-xs text-slateink-muted whitespace-pre-line mb-3"></p>
+        <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1F9D55] text-white text-sm font-semibold">Open in WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-tealuxe-dark text-alabaster/85 pt-12 pb-20 sm:pb-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+    <div>
+      <span class="font-serif text-2xl font-bold text-white">Grand Stay</span>
+      <p class="text-xs text-champagne uppercase tracking-widest mt-0.5">Comfort Stays for Every Trip</p>
+      <p class="mt-3 text-sm text-alabaster/70 leading-relaxed">Sample boutique hotel &amp; banquet showcase featuring direct room tariffs, wedding estimators, and instant WhatsApp holds.</p>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-champagne mb-3">Explore</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#categories" class="hover:text-white">Experiences</a></li>
+        <li><a href="#stays" class="hover:text-white">Rooms &amp; Suites</a></li>
+        <li><a href="#booking-desk" class="hover:text-white">Banquet Estimator</a></li>
+        <li><a href="#faq" class="hover:text-white">Guest FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-champagne mb-3">Highlights</h4>
+      <ul class="space-y-2 text-sm text-alabaster/75">
+        <li>Presidential Pool Suite</li>
+        <li>Royal Wedding Ballroom</li>
+        <li>Poolside Fine Dining</li>
+        <li>Ayurvedic Wellness Spa</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-champagne mb-3">Own a Hotel or Resort?</h4>
+      <p class="text-sm text-alabaster/75 mb-4">Get direct bookings without OTA commissions with a tailored hospitality portal.</p>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Hotel" data-title="Get a Website Like This" class="min-h-[44px] px-5 rounded-full bg-champagne text-slateink text-sm font-bold hover:brightness-105 transition">Get a Website Like This</button>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-alabaster/65">
+    <p>&copy; 2026 Grand Stay (Sample Hotel Brand). Tariffs are illustrative.</p>
+    <p class="font-medium text-alabaster/85">Demo website by Sarfaraz Tech Solutions</p>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-slateink/65 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close room details" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slateink shadow flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="aspect-[4/5] sm:aspect-auto bg-alabaster-warm">
+      <img id="qvImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-tealuxe-soft text-tealuxe text-[11px] font-bold uppercase tracking-wider"></span>
+        <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl font-bold text-slateink mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-tealuxe mt-1"></p>
+        <p id="qvDesc" class="text-sm text-slateink-muted mt-3 leading-relaxed"></p>
+        <div class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-slateink-muted mb-2">Select Package / Plan</p>
+          <div id="qvVariants" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-slateink-muted">Nights / Units</span>
+          <div class="inline-flex items-center rounded-full border border-tealuxe/20">
+            <button id="qvQtyMinus" type="button" class="w-11 h-11 flex items-center justify-center font-bold text-lg">&minus;</button>
+            <span id="qvQtyVal" class="w-8 text-center text-sm font-bold">1</span>
+            <button id="qvQtyPlus" type="button" class="w-11 h-11 flex items-center justify-center font-bold text-lg">+</button>
+          </div>
+        </div>
+      </div>
+      <button id="qvAddBtn" type="button" class="mt-6 w-full min-h-[48px] rounded-full bg-tealuxe hover:bg-tealuxe-dark text-white text-sm font-semibold shadow transition">Add to My Stay</button>
+    </div>
+  </div>
+</div>
+
+<!-- BOOKING BAG DRAWER -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-slateink/60 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-alabaster shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-tealuxe/[0.12] flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-slateink">Your Stay &amp; Booking Bag</h3>
+        <p class="text-xs text-slateink-muted">Direct rates &bull; Use code <strong>STAY15</strong></p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Close booking bag" class="w-11 h-11 rounded-xl border border-tealuxe/20 flex items-center justify-center text-tealuxe">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-white border-t border-tealuxe/[0.12] space-y-3">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (STAY15)" class="flex-1 min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 text-sm uppercase focus:outline-none focus:border-tealuxe" />
+        <button id="applyPromoBtn" type="button" class="min-h-[44px] px-4 rounded-xl bg-tealuxe text-white text-xs font-bold">Apply</button>
+      </div>
+      <p id="promoMsg" class="text-xs hidden"></p>
+
+      <div class="space-y-1 text-sm pt-1">
+        <div class="flex justify-between text-slateink-muted"><span>Estimated Tariff</span><span id="cartSubtotal">&#8377;0</span></div>
+        <div id="discountRow" class="hidden flex justify-between text-emerald-700 font-medium"><span>Direct Discount</span><span id="cartDiscount">-&#8377;0</span></div>
+        <div class="flex justify-between text-base font-bold text-slateink pt-1 border-t border-tealuxe/10"><span>Total Estimate</span><span id="cartTotal">&#8377;0</span></div>
+      </div>
+
+      <form id="checkoutForm" class="space-y-2.5 pt-2">
+        <input id="orderName" type="text" required placeholder="Guest full name" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 text-sm focus:outline-none focus:border-tealuxe" />
+        <input id="orderPhone" type="tel" required placeholder="Phone number (10 digits)" class="w-full min-h-[44px] px-3.5 rounded-xl border border-tealuxe/20 text-sm focus:outline-none focus:border-tealuxe" />
+        <button type="submit" class="w-full min-h-[48px] rounded-full bg-tealuxe hover:bg-tealuxe-dark text-white text-sm font-bold shadow transition">Place Order</button>
+      </form>
+
+      <div id="orderConfirmation" class="hidden p-4 rounded-2xl bg-alabaster-warm border border-tealuxe/25 space-y-2.5">
+        <p class="text-sm font-bold text-slateink">Sample Reservation Ready!</p>
+        <pre id="orderSummaryText" class="text-xs text-slateink-muted whitespace-pre-wrap font-sans bg-white p-3 rounded-xl border border-tealuxe/[0.12]"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#1F9D55] hover:bg-[#188044] text-white text-sm font-bold transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const WA_NUM = '919135041918';
+  const formatINR = (n) => '\u20B9' + Math.round(n).toLocaleString('en-IN');
+
+  const SPACES = [
+    { id: 'gs1', name: 'Deluxe Courtyard King Room', cat: 'Rooms', price: 6500, unit: '/ night', badge: 'Most Popular', img: 'img/prod-01.jpg', desc: '420 sq.ft sunlit king room with plush cotton linens, brass accents, courtyard balcony, and buffet breakfast.', variants: [{ label: 'Room + Breakfast', mult: 1 }, { label: 'Half Board (+Dinner)', mult: 1.28 }] },
+    { id: 'gs2', name: 'Executive Teal Suite', cat: 'Suites', price: 11800, unit: '/ night', badge: 'Business Pick', img: 'img/prod-02.jpg', desc: '680 sq.ft corner suite featuring a separate velvet living lounge, espresso bar, and complimentary airport drop.', variants: [{ label: 'Suite + Breakfast', mult: 1 }, { label: 'Suite + Lounge Meals', mult: 1.25 }] },
+    { id: 'gs3', name: 'Royal Wedding Banquet Hall', cat: 'Banquets', price: 185000, unit: '/ event', badge: 'Up to 600 Guests', img: 'img/prod-03.jpg', desc: 'Pillarless grand ballroom with crystal chandeliers, bridal prep suite, valet parking, and customizable catering.', variants: [{ label: 'Hall + Basic Decor', mult: 1 }, { label: 'Hall + Grand Floral Stage', mult: 1.28 }] },
+    { id: 'gs4', name: 'Ayurvedic Spa & Wellness Suite', cat: 'Wellness', price: 4200, unit: '/ session', badge: '90 Min Ritual', img: 'img/prod-04.jpg', desc: 'Signature Abhyanga warm herbal oil massage, steam therapy, and organic hibiscus tea in a private suite.', variants: [{ label: 'Single Guest (90m)', mult: 1 }, { label: 'Couple Ritual (90m)', mult: 1.85 }] },
+    { id: 'gs5', name: 'Family Interconnecting Suite', cat: 'Rooms', price: 14500, unit: '/ night', badge: 'Family Favourite', img: 'img/prod-05.jpg', desc: 'Two spacious interconnecting queen bedrooms ideal for families of 4 to 6 with kids welcome amenities.', variants: [{ label: '4 Guests + Breakfast', mult: 1 }, { label: 'With Extra Beds (6 Guests)', mult: 1.22 }] },
+    { id: 'gs6', name: 'Poolside Cabana Fine Dining', cat: 'Dining', price: 5800, unit: '/ couple', badge: 'Twilight Table', img: 'img/prod-06.jpg', desc: 'Private draped poolside pavilion with a 5-course chef tasting menu, candlelit floral setup, and mocktails.', variants: [{ label: 'Couple 5-Course Dinner', mult: 1 }, { label: 'Family Table (4 Guests)', mult: 1.8 }] },
+    { id: 'gs7', name: 'Executive Boardroom Lounge', cat: 'Banquets', price: 28000, unit: '/ day', badge: 'Corporate Ready', img: 'img/prod-07.jpg', desc: '18-seat walnut boardroom with 4K AV screen, high-speed fiber Wi-Fi, gourmet coffee breaks, and working lunch.', variants: [{ label: 'Half Day (4 hrs)', mult: 0.65 }, { label: 'Full Day + Lunch', mult: 1 }] },
+    { id: 'gs8', name: 'Heritage Presidential Pool Suite', cat: 'Suites', price: 26500, unit: '/ night', badge: 'Flagship Suite', img: 'img/prod-08.jpg', desc: '1,250 sq.ft carved-teak heritage suite with private heated plunge pool, garden terrace, and butler service.', variants: [{ label: 'Suite + Butler Service', mult: 1 }, { label: 'All-Inclusive Royal Stay', mult: 1.24 }] }
+  ];
+
+  let activeCat = 'All';
+  let searchQuery = '';
+  let cart = [];
+  let promoApplied = false;
+  let qvItem = null;
+  let qvVariantIdx = 0;
+  let qvQty = 1;
+  let calcMode = 'room';
+
+  // Hero Slider
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let curSlide = 0;
+  function showSlide(i) {
+    curSlide = (i + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === curSlide));
+    dots.forEach((d, idx) => {
+      d.classList.toggle('w-8', idx === curSlide);
+      d.classList.toggle('bg-champagne', idx === curSlide);
+      d.classList.toggle('w-2.5', idx !== curSlide);
+      d.classList.toggle('bg-white/45', idx !== curSlide);
+    });
+  }
+  dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+  setInterval(() => showSlide(curSlide + 1), 6200);
+
+  // Mobile Menu
+  const mobileMenu = document.getElementById('mobileMenu');
+  const toggleMenu = (open) => mobileMenu.classList.toggle('hidden', !open);
+  document.getElementById('menuOpenBtn').addEventListener('click', () => toggleMenu(true));
+  document.getElementById('menuCloseBtn').addEventListener('click', () => toggleMenu(false));
+  document.getElementById('mobileMenuBackdrop').addEventListener('click', () => toggleMenu(false));
+  document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Render Grid
+  const grid = document.getElementById('productGrid');
+  const emptyState = document.getElementById('emptyState');
+  function renderGrid() {
+    const q = searchQuery.trim().toLowerCase();
+    const list = SPACES.filter((p) => {
+      const catOk = activeCat === 'All' || p.cat === activeCat;
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+    emptyState.classList.toggle('hidden', list.length > 0);
+    grid.innerHTML = list.map((p) => `
+      <article class="card-lift bg-white rounded-2xl overflow-hidden border border-tealuxe/[0.12] flex flex-col">
+        <div class="relative aspect-[3/4] bg-alabaster-warm overflow-hidden group cursor-pointer" data-qv="${p.id}">
+          <img src="${p.img}" width="900" height="1200" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-tealuxe-dark/90 text-champagne text-[11px] font-bold">${p.badge}</span>
+        </div>
+        <div class="p-3 sm:p-4 flex-1 flex flex-col">
+          <p class="text-[11px] font-bold uppercase tracking-wider text-champagne">${p.cat}</p>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-slateink leading-snug mt-0.5">${p.name}</h3>
+          <p class="text-xs text-slateink-muted mt-1 line-clamp-2 hidden sm:block">${p.desc}</p>
+          <div class="mt-auto pt-3">
+            <div class="flex items-baseline justify-between gap-1 mb-2.5">
+              <span class="text-base sm:text-lg font-bold text-tealuxe-dark">${formatINR(p.price)}</span>
+              <span class="text-[11px] text-slateink-muted">${p.unit}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <button type="button" data-qv="${p.id}" class="min-h-[44px] rounded-xl border border-tealuxe/20 text-tealuxe text-xs font-semibold hover:bg-alabaster-warm transition">Details</button>
+              <button type="button" data-quick-add="${p.id}" class="min-h-[44px] rounded-xl bg-tealuxe hover:bg-tealuxe-dark text-white text-xs font-semibold transition">Book</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  function setCategory(cat) {
+    activeCat = cat;
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      const on = btn.dataset.filter === cat;
+      btn.classList.toggle('bg-tealuxe', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('bg-white', !on);
+      btn.classList.toggle('text-slateink', !on);
+    });
+    renderGrid();
+  }
+  document.querySelectorAll('.filter-tab').forEach((btn) => btn.addEventListener('click', () => setCategory(btn.dataset.filter)));
+  document.querySelectorAll('[data-cat-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setCategory(btn.dataset.catJump);
+      document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  const headerSearch = document.getElementById('headerSearch');
+  const catalogSearch = document.getElementById('catalogSearch');
+  function handleSearch(val) {
+    searchQuery = val;
+    if (headerSearch.value !== val) headerSearch.value = val;
+    if (catalogSearch.value !== val) catalogSearch.value = val;
+    renderGrid();
+  }
+  headerSearch.addEventListener('input', (e) => {
+    handleSearch(e.target.value);
+    if (e.target.value.length === 1) document.getElementById('stays').scrollIntoView({ behavior: 'smooth' });
+  });
+  catalogSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+
+  // Quick View
+  const qvModal = document.getElementById('qvModal');
+  function openQv(id) {
+    qvItem = SPACES.find((p) => p.id === id);
+    if (!qvItem) return;
+    qvVariantIdx = 0;
+    qvQty = 1;
+    document.getElementById('qvImg').src = qvItem.img;
+    document.getElementById('qvImg').alt = qvItem.name;
+    document.getElementById('qvBadge').textContent = qvItem.badge;
+    document.getElementById('qvTitle').textContent = qvItem.name;
+    document.getElementById('qvDesc').textContent = qvItem.desc;
+    renderQv();
+    qvModal.classList.remove('hidden');
+    qvModal.classList.add('flex');
+  }
+  function renderQv() {
+    const v = qvItem.variants[qvVariantIdx];
+    document.getElementById('qvPrice').textContent = `${formatINR(qvItem.price * v.mult)} ${qvItem.unit}`;
+    document.getElementById('qvQtyVal').textContent = qvQty;
+    document.getElementById('qvVariants').innerHTML = qvItem.variants.map((vr, i) => `
+      <button type="button" data-vidx="${i}" class="min-h-[40px] px-3.5 rounded-xl text-xs font-semibold border transition ${i === qvVariantIdx ? 'bg-tealuxe text-white border-tealuxe' : 'bg-alabaster text-slateink border-tealuxe/20'}">${vr.label}</button>
+    `).join('');
+  }
+  const closeQv = () => { qvModal.classList.add('hidden'); qvModal.classList.remove('flex'); };
+  document.getElementById('qvClose').addEventListener('click', closeQv);
+  document.getElementById('qvBackdrop').addEventListener('click', closeQv);
+  document.getElementById('qvVariants').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vidx]');
+    if (!b) return;
+    qvVariantIdx = Number(b.dataset.vidx);
+    renderQv();
+  });
+  document.getElementById('qvQtyMinus').addEventListener('click', () => { if (qvQty > 1) { qvQty--; renderQv(); } });
+  document.getElementById('qvQtyPlus').addEventListener('click', () => { qvQty++; renderQv(); });
+  document.getElementById('qvAddBtn').addEventListener('click', () => {
+    const v = qvItem.variants[qvVariantIdx];
+    addToCart({ key: `${qvItem.id}-${v.label}`, name: qvItem.name, variant: v.label, price: Math.round(qvItem.price * v.mult), img: qvItem.img, qty: qvQty });
+    closeQv();
+    toggleCart(true);
+  });
+
+  grid.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-quick-add]');
+    if (addBtn) {
+      const p = SPACES.find((x) => x.id === addBtn.dataset.quickAdd);
+      if (p) {
+        addToCart({ key: `${p.id}-${p.variants[0].label}`, name: p.name, variant: p.variants[0].label, price: p.price, img: p.img, qty: 1 });
+        toggleCart(true);
+      }
+      return;
+    }
+    const qvBtn = e.target.closest('[data-qv]');
+    if (qvBtn) openQv(qvBtn.dataset.qv);
+  });
+
+  // Booking Bag Drawer
+  const cartDrawer = document.getElementById('cartDrawer');
+  const toggleCart = (open) => cartDrawer.classList.toggle('hidden', !open);
+  document.getElementById('cartOpenBtn').addEventListener('click', () => toggleCart(true));
+  document.getElementById('cartCloseBtn').addEventListener('click', () => toggleCart(false));
+  document.getElementById('cartBackdrop').addEventListener('click', () => toggleCart(false));
+
+  function addToCart(item) {
+    const ex = cart.find((c) => c.key === item.key);
+    if (ex) ex.qty += item.qty;
+    else cart.push({ ...item });
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    renderCart();
+  }
+
+  function renderCart() {
+    document.getElementById('cartCount').textContent = cart.reduce((s, i) => s + i.qty, 0);
+    const el = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      el.innerHTML = `<div class="text-center py-12 text-slateink-muted text-sm">Your stay bag is empty. Select a room, suite, or banquet package!</div>`;
+    } else {
+      el.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-white border border-tealuxe/[0.12]">
+          <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover flex-none" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-sm text-slateink truncate">${item.name}</h4>
+            <p class="text-xs text-slateink-muted">${item.variant}</p>
+            <p class="text-sm font-bold text-tealuxe mt-1">${formatINR(item.price * item.qty)}</p>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center rounded-full border border-tealuxe/20">
+                <button type="button" data-cart-dec="${idx}" class="w-8 h-8 flex items-center justify-center font-bold">&minus;</button>
+                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" data-cart-inc="${idx}" class="w-8 h-8 flex items-center justify-center font-bold">+</button>
+              </div>
+              <button type="button" data-cart-del="${idx}" class="text-xs text-slateink-muted hover:text-red-600 font-medium">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * 0.15) : 0;
+    const total = Math.max(0, subtotal - discount);
+    document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+    document.getElementById('discountRow').classList.toggle('hidden', !promoApplied || discount === 0);
+    document.getElementById('cartDiscount').textContent = '-' + formatINR(discount);
+    document.getElementById('cartTotal').textContent = formatINR(total);
+  }
+
+  document.getElementById('cartItems').addEventListener('click', (e) => {
+    const dec = e.target.closest('[data-cart-dec]');
+    const inc = e.target.closest('[data-cart-inc]');
+    const del = e.target.closest('[data-cart-del]');
+    if (dec) { const i = Number(dec.dataset.cartDec); if (cart[i].qty > 1) cart[i].qty--; else cart.splice(i, 1); renderCart(); }
+    if (inc) { cart[Number(inc.dataset.cartInc)].qty++; renderCart(); }
+    if (del) { cart.splice(Number(del.dataset.cartDel), 1); renderCart(); }
+  });
+
+  document.getElementById('applyPromoBtn').addEventListener('click', () => {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    const msg = document.getElementById('promoMsg');
+    msg.classList.remove('hidden');
+    if (code === 'STAY15') {
+      promoApplied = true;
+      msg.textContent = 'STAY15 applied — 15% direct booking discount unlocked!';
+      msg.className = 'text-xs text-emerald-700 font-semibold';
+    } else {
+      promoApplied = false;
+      msg.textContent = 'Try code STAY15 for 15% off.';
+      msg.className = 'text-xs text-red-600';
+    }
+    renderCart();
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * 0.15) : 0;
+    const total = subtotal - discount;
+    const refId = 'GS-' + Math.floor(100000 + Math.random() * 900000);
+    const lines = cart.map((i) => `- ${i.name} (${i.variant}) x${i.qty} = ${formatINR(i.price * i.qty)}`).join('\n');
+    const text = `Hello Grand Stay! Reservation Request ${refId}\nGuest: ${name}\nPhone: ${phone}\n\nSelected:\n${lines}\n${discount ? `Promo (STAY15): -${formatINR(discount)}\n` : ''}Estimated Total: ${formatINR(total)}`;
+    document.getElementById('orderSummaryText').textContent = text;
+    document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(text)}`;
+    document.getElementById('orderConfirmation').classList.remove('hidden');
+  });
+
+  // Stay & Banquet Calculator
+  const tabRoomBtn = document.getElementById('tabRoomBtn');
+  const tabBanquetBtn = document.getElementById('tabBanquetBtn');
+  const roomPanel = document.getElementById('roomCalcPanel');
+  const banquetPanel = document.getElementById('banquetCalcPanel');
+
+  function setCalcMode(mode) {
+    calcMode = mode;
+    const isRoom = mode === 'room';
+    roomPanel.classList.toggle('hidden', !isRoom);
+    banquetPanel.classList.toggle('hidden', isRoom);
+    tabRoomBtn.className = isRoom ? 'flex-1 min-h-[44px] rounded-full bg-champagne text-slateink text-xs sm:text-sm font-bold transition' : 'flex-1 min-h-[44px] rounded-full bg-white/[0.12] text-white border border-white/25 text-xs sm:text-sm font-semibold transition';
+    tabBanquetBtn.className = !isRoom ? 'flex-1 min-h-[44px] rounded-full bg-champagne text-slateink text-xs sm:text-sm font-bold transition' : 'flex-1 min-h-[44px] rounded-full bg-white/[0.12] text-white border border-white/25 text-xs sm:text-sm font-semibold transition';
+    updateCalculator();
+  }
+  tabRoomBtn.addEventListener('click', () => setCalcMode('room'));
+  tabBanquetBtn.addEventListener('click', () => setCalcMode('banquet'));
+
+  function updateCalculator() {
+    if (calcMode === 'room') {
+      const checkin = document.getElementById('bkCheckin').value || 'Upcoming';
+      const nights = Number(document.getElementById('bkNights').value);
+      const roomSel = document.getElementById('bkRoomType');
+      const roomRate = Number(roomSel.value);
+      const mealRate = Number(document.getElementById('bkMeal').value);
+      const mult = nights >= 5 ? 0.9 : nights >= 3 ? 0.95 : 1;
+      const base = Math.round((roomRate + mealRate) * nights * mult);
+      const totalWithTax = Math.round(base * 1.12);
+      const roomName = roomSel.options[roomSel.selectedIndex].text.split('(')[0].trim();
+      document.getElementById('calcSummaryLabel').textContent = 'Estimated Stay Total (Incl. 12% GST)';
+      document.getElementById('calcTotalDisplay').textContent = formatINR(totalWithTax);
+      document.getElementById('calcDetailNote').textContent = `${nights} night(s) from ${checkin} \u2022 ${roomName}`;
+      const msg = `Hello Grand Stay! Stay Hold Request:\nCheck-in: ${checkin}\nNights: ${nights}\nRoom: ${roomName}\nMeal Add-on: ${formatINR(mealRate)}/night\nEstimated Total (incl. GST): ${formatINR(totalWithTax)}`;
+      document.getElementById('calcWhatsappBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+      return { title: `${roomName} (${nights}N)`, variant: `Check-in ${checkin}`, total: totalWithTax, img: 'img/prod-01.jpg' };
+    } else {
+      const ev = document.getElementById('bqEvent').value;
+      const plateSel = document.getElementById('bqPlate');
+      const plate = Number(plateSel.value);
+      const guests = Number(document.getElementById('bqGuests').value);
+      const decor = document.getElementById('bqDecor').checked ? 45000 : 0;
+      const total = guests * plate + decor;
+      document.getElementById('bqGuestLabel').textContent = `${guests} Guests`;
+      document.getElementById('calcSummaryLabel').textContent = 'Estimated Banquet Package';
+      document.getElementById('calcTotalDisplay').textContent = formatINR(total);
+      document.getElementById('calcDetailNote').textContent = `${ev} \u2022 ${guests} guests \u00D7 ${formatINR(plate)}${decor ? ' + Floral Decor' : ''}`;
+      const msg = `Hello Grand Stay! Banquet Enquiry:\nEvent: ${ev}\nGuests: ${guests}\nMenu: ${plateSel.options[plateSel.selectedIndex].text}\nFloral Stage Decor: ${decor ? 'Yes' : 'No'}\nEstimated Total: ${formatINR(total)}`;
+      document.getElementById('calcWhatsappBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+      return { title: `${ev} (${guests} Guests)`, variant: plateSel.options[plateSel.selectedIndex].text.split('(')[0].trim(), total, img: 'img/prod-03.jpg' };
+    }
+  }
+  ['bkCheckin', 'bkNights', 'bkRoomType', 'bkMeal', 'bqEvent', 'bqPlate', 'bqGuests', 'bqDecor'].forEach((id) => {
+    document.getElementById(id).addEventListener('input', updateCalculator);
+  });
+  document.getElementById('addCalcToBagBtn').addEventListener('click', () => {
+    const r = updateCalculator();
+    addToCart({ key: `calc-${calcMode}-${r.title}-${r.total}`, name: r.title, variant: r.variant, price: r.total, img: r.img, qty: 1 });
+    toggleCart(true);
+  });
+
+  // Contact Form -> WhatsApp
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = `Hello Grand Stay!\nGuest: ${document.getElementById('cName').value.trim()}\nPhone: ${document.getElementById('cPhone').value.trim()}\nEnquiry: ${document.getElementById('cType').value}\nDetails: ${document.getElementById('cMsg').value.trim()}`;
+    document.getElementById('contactPreview').textContent = msg;
+    document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('contactResult').classList.remove('hidden');
+  });
+
+  renderGrid();
+  renderCart();
+  updateCalculator();
+})();
+</script>
+
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

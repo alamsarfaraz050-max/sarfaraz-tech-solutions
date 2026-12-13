@@ -1,0 +1,1047 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mithai Ghar — Pure Mithai for Every Celebration | Sweets &amp; Mithai</title>
+  <meta name="description" content="Mithai Ghar crafts pure desi ghee Indian sweets, silver-leaf kaju katli, Bengali rasmalai, and bespoke wedding and festive gift hampers. Demo website by Sarfaraz Tech Solutions." />
+  <meta property="og:title" content="Mithai Ghar — Pure Mithai for Every Celebration" />
+  <meta property="og:description" content="Handcrafted pure desi ghee Indian mithai, live warm jalebi counter, and royal wedding &amp; corporate gift boxes." />
+  <meta property="og:image" content="img/hero-1.jpg" />
+  <meta name="theme-color" content="#D95D15" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            saffron: { DEFAULT: '#D95D15', dark: '#B34709', light: '#FDEEE2' },
+            marigold: { DEFAULT: '#E5A93B', soft: '#FFF4DC' },
+            cream: { DEFAULT: '#FFFBF4', warm: '#F7EFE2', deep: '#EFE2CE' },
+            espresso: { DEFAULT: '#2A1A10', muted: '#695243' }
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body { background-color: #FFFBF4; color: #2A1A10; font-family: 'Inter', system-ui, sans-serif; overflow-x: hidden; }
+    .hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+    .hero-slide.active { opacity: 1; pointer-events: auto; }
+    .card-lift { transition: transform 0.28s cubic-bezier(.22,1,.36,1), box-shadow 0.28s ease; }
+    .card-lift:hover { transform: translateY(-4px); box-shadow: 0 18px 36px -14px rgba(42,26,16,.16); }
+    .cat-ring { transition: transform 0.3s ease, border-color 0.3s ease; }
+    .cat-ring:hover { transform: translateY(-3px); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    details summary::-webkit-details-marker { display: none; }
+    details[open] .faq-chev { transform: rotate(180deg); }
+  </style>
+
+  <style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+  @media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+</style>
+</head>
+<body class="antialiased selection:bg-saffron selection:text-white">
+
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Sweets &amp; Mithai website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Sweets & Mithai" data-note="Website demo: Mithai Ghar" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- STICKY HEADER -->
+<header class="sticky z-40 bg-cream/95 backdrop-blur-md border-b border-espresso/10">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 sm:h-20 flex items-center justify-between gap-2 sm:gap-4">
+    <!-- Left: Mobile Menu + Brand -->
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button id="menuOpenBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-espresso/15 text-espresso hover:bg-cream-warm flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-saffron text-white flex items-center justify-center font-serif text-xl sm:text-2xl font-bold shadow-sm flex-none">M</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-xl sm:text-2xl font-bold tracking-tight text-espresso truncate">Mithai Ghar</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-saffron font-semibold">Pure Desi Ghee Halwai</span>
+        </div>
+      </a>
+    </div>
+
+    <!-- Center Nav -->
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-espresso/85">
+      <a href="#categories" class="hover:text-saffron transition">Collections</a>
+      <a href="#menu" class="hover:text-saffron transition">Mithai Menu</a>
+      <a href="#festive-bulk" class="hover:text-saffron transition">Festive Hampers</a>
+      <a href="#how-it-works" class="hover:text-saffron transition">How It Works</a>
+      <a href="#reviews" class="hover:text-saffron transition">Reviews</a>
+      <a href="#contact" class="hover:text-saffron transition">Contact</a>
+    </nav>
+
+    <!-- Right: Search + Cart -->
+    <div class="flex items-center gap-2 sm:gap-3 flex-none">
+      <div class="hidden md:flex items-center relative">
+        <svg class="w-4 h-4 text-espresso-muted absolute left-3.5 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search kaju katli, ladoo..." aria-label="Search sweets" class="w-48 xl:w-56 pl-9 pr-3 py-2 text-sm rounded-full bg-cream-warm border border-espresso/15 focus:outline-none focus:border-saffron focus:bg-white transition" />
+      </div>
+      <button id="cartOpenBtn" type="button" aria-label="Open cart" class="relative inline-flex items-center justify-center gap-2 min-h-[44px] px-3 sm:px-5 rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm font-semibold shadow-sm transition">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 7h12l-1 13H7L6 7Z"/><path stroke-linecap="round" d="M9 7V5a3 3 0 0 1 6 0v2"/></svg>
+        <span class="hidden sm:inline">My Box</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-marigold text-espresso text-xs font-bold">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- MOBILE DRAWER MENU -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-espresso/55 backdrop-blur-xs"></div>
+  <aside class="relative w-72 max-w-[85vw] h-full bg-cream shadow-2xl flex flex-col p-6">
+    <div class="flex items-center justify-between pb-5 border-b border-espresso/10">
+      <div>
+        <span class="font-serif text-2xl font-bold text-espresso">Mithai Ghar</span>
+        <p class="text-xs text-saffron font-semibold tracking-wider uppercase">Pure Mithai</p>
+      </div>
+      <button id="menuCloseBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl border border-espresso/15 flex items-center justify-center text-espresso">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+    <nav class="flex flex-col gap-1 py-5 text-base font-medium text-espresso">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">Collections</a>
+      <a href="#menu" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">Mithai Menu</a>
+      <a href="#festive-bulk" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">Festive &amp; Wedding Hampers</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">How It Works</a>
+      <a href="#about" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">Our Heritage</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">FAQs</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-cream-warm">Contact &amp; Bulk Order</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-espresso/10">
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Sweets & Mithai" data-title="Get a Website Like This" class="w-full min-h-[44px] rounded-full bg-espresso text-white text-sm font-semibold">Get a Website Like This</button>
+    </div>
+  </aside>
+</div>
+
+<!-- HERO SLIDER -->
+<section id="top" class="relative w-full h-[500px] sm:h-[560px] lg:h-[600px] overflow-hidden bg-espresso">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Royal brass thali of pure desi ghee Indian mithai with kaju katli and motichoor ladoo" class="w-full h-full object-cover object-right sm:object-center" loading="eager" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#231208]/[0.92] via-[#231208]/[0.72] to-[#231208]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marigold/20 border border-marigold/45 text-marigold text-xs font-semibold tracking-widest uppercase mb-4">100% Pure Desi Ghee &bull; Daily Fresh</span>
+        <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">Pure Mithai for <span class="italic text-marigold">Every Celebration</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-cream/90 leading-relaxed max-w-lg">Handcrafted every dawn with A2 desi ghee, Kashmiri saffron, and hand-picked Goan cashews. Taste authentic Indian mithai made without shortcuts.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#menu" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm sm:text-base font-semibold shadow-lg transition">Explore Mithai</a>
+          <a href="#festive-bulk" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Plan Festive Hampers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Luxury Indian wedding and Diwali dry fruit mithai gift hampers" class="w-full h-full object-cover object-right sm:object-center" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#231208]/[0.92] via-[#231208]/[0.72] to-[#231208]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marigold/20 border border-marigold/45 text-marigold text-xs font-semibold tracking-widest uppercase mb-4">Wedding Bhaji &amp; Corporate Gifting</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">Royal Gift Boxes, <span class="italic text-marigold">Custom Branded</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-cream/90 leading-relaxed max-w-lg">Bespoke velvet and brass-accented dry fruit hampers for weddings, Diwali corporate gifting, and family milestones with custom ribbons and cards.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#festive-bulk" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm sm:text-base font-semibold shadow-lg transition">Estimate Bulk Order</a>
+          <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Sweets & Mithai" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">Get a Website Like This</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Warm kesar gulab jamun, crispy desi ghee jalebi and saffron rasmalai" class="w-full h-full object-cover object-right sm:object-center" loading="lazy" />
+    <div class="absolute inset-0 bg-gradient-to-r from-[#231208]/[0.92] via-[#231208]/[0.72] to-[#231208]/20"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-marigold/20 border border-marigold/45 text-marigold text-xs font-semibold tracking-widest uppercase mb-4">Live Halwai Counter &bull; Bengali Specials</span>
+        <h2 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.06] tracking-tight">Warm Jalebi &amp; <span class="italic text-marigold">Chilled Rasmalai</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-cream/90 leading-relaxed max-w-lg">Crisp saffron jalebi, melt-in-mouth khoya gulab jamun, and delicate Kolkata chhena sweets prepared fresh through the day.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#menu" class="inline-flex items-center justify-center min-h-[48px] px-7 rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm sm:text-base font-semibold shadow-lg transition">Order Fresh Now</a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-xs border border-white/35 text-white text-sm sm:text-base font-semibold transition">WhatsApp Enquiry</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider Controls -->
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+    <button type="button" class="hero-dot w-8 h-2 rounded-full bg-marigold transition-all" data-slide="0" aria-label="Slide 1"></button>
+    <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all" data-slide="1" aria-label="Slide 2"></button>
+    <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/45 hover:bg-white/80 transition-all" data-slide="2" aria-label="Slide 3"></button>
+  </div>
+</section>
+
+<!-- TRUST / USP ROW -->
+<section class="bg-cream-warm border-b border-espresso/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-saffron/[0.12] text-saffron flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3c4 4 6 7 6 10a6 6 0 1 1-12 0c0-3 2-6 6-10Z"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-espresso">100% Pure Desi Ghee</p>
+        <p class="text-xs text-espresso-muted">Zero vanaspati or palm oil</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-saffron/[0.12] text-saffron flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path stroke-linecap="round" d="M12 7v5l3 2"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-espresso">Same-Day Fresh Batch</p>
+        <p class="text-xs text-espresso-muted">Prepared every morning</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-saffron/[0.12] text-saffron flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7H4l2 13h12l2-13ZM9 7V5a3 3 0 0 1 6 0v2"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-espresso">Custom Gift Packaging</p>
+        <p class="text-xs text-espresso-muted">Weddings &amp; corporate hampers</p>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="w-11 h-11 rounded-2xl bg-saffron/[0.12] text-saffron flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+      </span>
+      <div>
+        <p class="text-sm font-bold text-espresso">Hygienic Kitchen</p>
+        <p class="text-xs text-espresso-muted">Vacuum-sealed freshness</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CATEGORIES (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">Curated Counters</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Explore Our Mithai Collections</h2>
+    </div>
+    <p class="text-sm text-espresso-muted max-w-md">Tap any collection to filter our fresh daily menu below.</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 sm:gap-5">
+    <button type="button" data-cat-jump="Kaju & Barfi" class="cat-ring group text-left rounded-2xl overflow-hidden bg-white border border-espresso/10 shadow-xs">
+      <div class="aspect-[4/5] overflow-hidden bg-cream-warm">
+        <img src="img/cat-1.jpg" width="840" height="1050" alt="Kaju Katli and Dry Fruit Barfi" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-espresso group-hover:text-saffron transition">Kaju &amp; Barfi</h3>
+        <p class="text-xs text-espresso-muted">Silver-leaf classics</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Desi Ghee" class="cat-ring group text-left rounded-2xl overflow-hidden bg-white border border-espresso/10 shadow-xs">
+      <div class="aspect-[4/5] overflow-hidden bg-cream-warm">
+        <img src="img/cat-2.jpg" width="840" height="1050" alt="Motichoor Ladoo and Desi Ghee Sweets" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-espresso group-hover:text-saffron transition">Ladoo &amp; Ghee</h3>
+        <p class="text-xs text-espresso-muted">Festive favourites</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Bengali & Milk" class="cat-ring group text-left rounded-2xl overflow-hidden bg-white border border-espresso/10 shadow-xs">
+      <div class="aspect-[4/5] overflow-hidden bg-cream-warm">
+        <img src="img/cat-3.jpg" width="840" height="1050" alt="Bengali Rasmalai and Rose Sandesh" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-espresso group-hover:text-saffron transition">Bengali &amp; Milk</h3>
+        <p class="text-xs text-espresso-muted">Chhena delicacies</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Gift Hampers" class="cat-ring group text-left rounded-2xl overflow-hidden bg-white border border-espresso/10 shadow-xs">
+      <div class="aspect-[4/5] overflow-hidden bg-cream-warm">
+        <img src="img/cat-4.jpg" width="840" height="1050" alt="Wedding and Diwali Mithai Gift Hampers" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-espresso group-hover:text-saffron transition">Gift Hampers</h3>
+        <p class="text-xs text-espresso-muted">Wedding &amp; Diwali</p>
+      </div>
+    </button>
+
+    <button type="button" data-cat-jump="Warm Specials" class="cat-ring group text-left rounded-2xl overflow-hidden bg-white border border-espresso/10 shadow-xs col-span-2 sm:col-span-1">
+      <div class="aspect-[4/5] overflow-hidden bg-cream-warm">
+        <img src="img/cat-5.jpg" width="840" height="1050" alt="Live Warm Kesar Jalebi and Gulab Jamun" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+      </div>
+      <div class="p-3.5">
+        <h3 class="font-serif text-lg font-bold text-espresso group-hover:text-saffron transition">Warm Specials</h3>
+        <p class="text-xs text-espresso-muted">Jalebi &amp; Jamun</p>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- FEATURED PRODUCTS WITH FILTER TABS & SEARCH -->
+<section id="menu" class="bg-cream-warm/70 border-y border-espresso/10 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-7">
+      <div>
+        <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">Signature Selection</p>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Freshly Handcrafted Mithai</h2>
+      </div>
+      <!-- Mobile-friendly search -->
+      <div class="relative w-full lg:w-72">
+        <svg class="w-4 h-4 text-espresso-muted absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path stroke-linecap="round" d="m20 20-3.5-3.5"/></svg>
+        <input id="catalogSearch" type="search" placeholder="Search mithai or gift box..." aria-label="Filter mithai" class="w-full min-h-[44px] pl-10 pr-4 text-sm rounded-full bg-white border border-espresso/15 focus:outline-none focus:border-saffron" />
+      </div>
+    </div>
+
+    <!-- Filter Tabs -->
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+      <button type="button" data-filter="All" class="filter-tab active min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-saffron text-white transition">All Mithai</button>
+      <button type="button" data-filter="Kaju & Barfi" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-espresso border border-espresso/15 hover:border-saffron transition">Kaju &amp; Barfi</button>
+      <button type="button" data-filter="Desi Ghee" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-espresso border border-espresso/15 hover:border-saffron transition">Desi Ghee</button>
+      <button type="button" data-filter="Bengali & Milk" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-espresso border border-espresso/15 hover:border-saffron transition">Bengali &amp; Milk</button>
+      <button type="button" data-filter="Warm Specials" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-espresso border border-espresso/15 hover:border-saffron transition">Warm Specials</button>
+      <button type="button" data-filter="Gift Hampers" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white text-espresso border border-espresso/15 hover:border-saffron transition">Gift Hampers</button>
+    </div>
+
+    <!-- Product Grid (2 columns on mobile!) -->
+    <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+    <p id="emptyState" class="hidden text-center py-12 text-espresso-muted">No sweets matched your search. Try another keyword or tap "All Mithai".</p>
+  </div>
+</section>
+
+<!-- BUSINESS-SPECIFIC BLOCK: FESTIVE BULK & CUSTOM GIFT HAMPER ESTIMATOR -->
+<section id="festive-bulk" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="rounded-3xl bg-espresso text-white overflow-hidden shadow-xl grid lg:grid-cols-12">
+    <div class="lg:col-span-5 p-7 sm:p-10 bg-gradient-to-br from-[#3D1E0C] to-espresso flex flex-col justify-between">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-marigold/20 text-marigold text-xs font-bold uppercase tracking-widest">Wedding &amp; Corporate Desk</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-4 leading-tight">Festive Bulk &amp; Custom Hamper Estimator</h2>
+        <p class="mt-3 text-sm text-cream/80 leading-relaxed">Planning Diwali corporate gifts or wedding bhaji boxes? Configure your box tier, quantity, and custom logo ribbon to get an instant sample estimate.</p>
+        <ul class="mt-6 space-y-2.5 text-sm text-cream/90">
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-marigold/20 text-marigold flex items-center justify-center text-xs font-bold">&#10003;</span> 10% bulk saving on 50+ boxes, 15% on 150+</li>
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-marigold/20 text-marigold flex items-center justify-center text-xs font-bold">&#10003;</span> Custom satin ribbon &amp; foil-printed greeting card</li>
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-marigold/20 text-marigold flex items-center justify-center text-xs font-bold">&#10003;</span> Vacuum-packed for 15-day pan-India freshness</li>
+        </ul>
+      </div>
+      <div class="mt-8 pt-6 border-t border-white/15">
+        <p class="text-xs uppercase tracking-widest text-marigold font-semibold">Sample Bulk Quote</p>
+        <p id="bulkTotalDisplay" class="font-serif text-4xl font-bold text-white mt-1">&#8377;25,800</p>
+        <p id="bulkSavingNote" class="text-xs text-cream/75 mt-1">20 boxes &times; &#8377;1,290 (Add 30 more boxes to unlock 10% off)</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-7 sm:p-10 bg-white text-espresso">
+      <div class="grid sm:grid-cols-2 gap-5">
+        <div>
+          <label for="bulkOccasion" class="block text-xs font-bold uppercase tracking-wider text-espresso-muted mb-2">Occasion</label>
+          <select id="bulkOccasion" class="w-full min-h-[44px] px-3.5 rounded-xl border border-espresso/20 bg-cream text-sm font-medium focus:outline-none focus:border-saffron">
+            <option value="Diwali Corporate Gifting">Diwali Corporate Gifting</option>
+            <option value="Wedding Bhaji Boxes">Wedding Bhaji Boxes</option>
+            <option value="Festive Family Distribution">Festive Family Distribution</option>
+            <option value="Griha Pravesh / Celebration">Griha Pravesh / Celebration</option>
+          </select>
+        </div>
+        <div>
+          <label for="bulkTier" class="block text-xs font-bold uppercase tracking-wider text-espresso-muted mb-2">Box Assortment Tier</label>
+          <select id="bulkTier" class="w-full min-h-[44px] px-3.5 rounded-xl border border-espresso/20 bg-cream text-sm font-medium focus:outline-none focus:border-saffron">
+            <option value="650">Classic Assorted 500g (&#8377;650/box)</option>
+            <option value="1290" selected>Shahi Kaju &amp; Barfi 1kg (&#8377;1,290/box)</option>
+            <option value="2650">Royal Dry-Fruit Hamper (&#8377;2,650/box)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-5">
+        <div class="flex items-center justify-between mb-2">
+          <label for="bulkQty" class="text-xs font-bold uppercase tracking-wider text-espresso-muted">Number of Boxes</label>
+          <span id="bulkQtyLabel" class="text-sm font-bold text-saffron">20 Boxes</span>
+        </div>
+        <input id="bulkQty" type="range" min="10" max="300" step="5" value="20" class="w-full accent-saffron cursor-pointer" />
+        <div class="flex justify-between text-[11px] text-espresso-muted mt-1"><span>10 boxes</span><span>50 boxes (10% off)</span><span>150+ boxes (15% off)</span><span>300 boxes</span></div>
+      </div>
+
+      <label class="mt-5 flex items-center gap-3 p-3.5 rounded-xl bg-cream-warm border border-espresso/10 cursor-pointer">
+        <input id="bulkCustomCard" type="checkbox" class="w-5 h-5 accent-saffron rounded" />
+        <span class="text-sm font-medium text-espresso">Add Custom Foil Logo Card &amp; Satin Ribbon <span class="text-saffron font-semibold">(+&#8377;45/box)</span></span>
+      </label>
+
+      <div class="mt-6 flex flex-wrap gap-3">
+        <button id="addBulkToCartBtn" type="button" class="flex-1 min-w-[180px] min-h-[48px] px-6 rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm font-semibold shadow-sm transition">Add Estimate to My Box</button>
+        <a id="bulkWhatsappBtn" href="#" target="_blank" rel="noopener" class="flex-1 min-w-[180px] inline-flex items-center justify-center gap-2 min-h-[48px] px-6 rounded-full bg-espresso hover:bg-espresso/90 text-white text-sm font-semibold transition">WhatsApp Bulk Quote</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- OFFER BANNER -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14">
+  <div class="rounded-3xl bg-gradient-to-r from-saffron to-[#A93D06] text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-white/15 text-xs font-bold uppercase tracking-widest">Festive Welcome Offer</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Flat 10% Off Your First Celebration Box</h2>
+      <p class="mt-2 text-sm sm:text-base text-white/90">Apply code <strong class="px-2 py-0.5 rounded bg-white/20 font-mono">FESTIVE10</strong> inside your cart drawer to test instant promo savings.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 flex-none">
+      <a href="#menu" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white text-saffron-dark text-sm font-bold hover:bg-cream transition">Shop Sweets</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Sweets & Mithai" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-marigold text-espresso text-sm font-bold hover:brightness-105 transition">Get a Website Like This</button>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how-it-works" class="bg-cream-warm border-y border-espresso/10 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">From Kadhai to Your Door</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">How Ordering Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10">
+        <span class="w-10 h-10 rounded-full bg-saffron text-white font-serif text-xl font-bold flex items-center justify-center">1</span>
+        <h3 class="font-serif text-2xl font-bold text-espresso mt-4">Pick Your Sweets &amp; Weights</h3>
+        <p class="text-sm text-espresso-muted mt-2 leading-relaxed">Browse pure desi ghee mithai, Bengali chhena sweets, or royal gift hampers and choose 500g, 1kg, or custom boxes.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10">
+        <span class="w-10 h-10 rounded-full bg-saffron text-white font-serif text-xl font-bold flex items-center justify-center">2</span>
+        <h3 class="font-serif text-2xl font-bold text-espresso mt-4">Confirm Instant WhatsApp Order</h3>
+        <p class="text-sm text-espresso-muted mt-2 leading-relaxed">Review your box total, apply promo codes, and send your formatted order directly on WhatsApp in one tap.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-espresso/10">
+        <span class="w-10 h-10 rounded-full bg-saffron text-white font-serif text-xl font-bold flex items-center justify-center">3</span>
+        <h3 class="font-serif text-2xl font-bold text-espresso mt-4">Fresh Batch Dispatch</h3>
+        <p class="text-sm text-espresso-muted mt-2 leading-relaxed">Every order is packed from our morning batch in tamper-evident, aroma-locked boxes for same-day local delivery or store pickup.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT US -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">Our Craft</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1 leading-tight">Three Generations of Pure Halwai Tradition</h2>
+      <p class="mt-4 text-sm sm:text-base text-espresso-muted leading-relaxed">Mithai Ghar brings together heirloom recipes and spotless modern kitchens. We slow-roast gram flour in pure cow ghee, grind whole cashews in small batches, and infuse real Kashmiri kesar strands so every bite tastes like a festival at home.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-6 border-t border-espresso/10">
+        <div>
+          <p class="font-serif text-3xl font-bold text-saffron">40+</p>
+          <p class="text-xs text-espresso-muted mt-0.5">Signature Mithai</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-bold text-saffron">100%</p>
+          <p class="text-xs text-espresso-muted mt-0.5">Pure Desi Ghee</p>
+        </div>
+        <div>
+          <p class="font-serif text-3xl font-bold text-saffron">15 Days</p>
+          <p class="text-xs text-espresso-muted mt-0.5">Sealed Freshness</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6 grid grid-cols-2 gap-4">
+      <img src="img/prod-01.jpg" width="900" height="1200" alt="Handcrafted silver-leaf kaju katli" loading="lazy" class="rounded-2xl w-full aspect-[3/4] object-cover shadow-md" />
+      <img src="img/prod-07.jpg" width="900" height="1200" alt="Shahi dry fruit festive hamper" loading="lazy" class="rounded-2xl w-full aspect-[3/4] object-cover shadow-md mt-6" />
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS (3) -->
+<section id="reviews" class="bg-cream-warm/70 border-y border-espresso/10 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-xl mx-auto mb-10">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">Happy Celebrations</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Loved by Families &amp; Hosts</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-xs">
+        <div class="text-marigold text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-espresso-muted leading-relaxed">"We ordered 120 wedding bhaji boxes with custom monogram ribbons. Guests kept asking where the kaju katli and pista barfi were from — unbelievably fresh and not overly sweet."</p>
+        <div class="mt-5 pt-4 border-t border-espresso/10">
+          <p class="text-sm font-bold text-espresso">Ananya Verma</p>
+          <p class="text-xs text-espresso-muted">Wedding Bulk Order &bull; Sample Review</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-xs">
+        <div class="text-marigold text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-espresso-muted leading-relaxed">"Their kesar pista rasmalai and warm desi ghee jalebi are our Sunday family ritual. Packaging stays completely spill-free even on home delivery."</p>
+        <div class="mt-5 pt-4 border-t border-espresso/10">
+          <p class="text-sm font-bold text-espresso">Rajeshwar Gupta</p>
+          <p class="text-xs text-espresso-muted">Regular Patron &bull; Sample Review</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-espresso/10 shadow-xs">
+        <div class="text-marigold text-base tracking-wider">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="mt-3 text-sm text-espresso-muted leading-relaxed">"Ordered Diwali corporate hampers for our entire office team. Ordering on WhatsApp was effortless and every box arrived neatly sealed on time."</p>
+        <div class="mt-5 pt-4 border-t border-espresso/10">
+          <p class="text-sm font-bold text-espresso">Meera Iyer</p>
+          <p class="text-xs text-espresso-muted">Corporate Gifting &bull; Sample Review</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-9">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">Common Questions</p>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-espresso/10 p-5" open>
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-espresso">
+        <span>Are all sweets made in 100% pure desi ghee?</span>
+        <svg class="faq-chev w-5 h-5 text-saffron transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-espresso-muted leading-relaxed">Yes. All ghee-based sweets including motichoor ladoo, jalebi, and khoya barfi are prepared strictly in pure cow desi ghee with zero hydrogenated oils.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-espresso/10 p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-espresso">
+        <span>What is the shelf life of Kaju Katli and Dry Fruit hampers?</span>
+        <svg class="faq-chev w-5 h-5 text-saffron transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-espresso-muted leading-relaxed">Dry-fruit mithai and gift hampers stay fresh for 12 to 15 days at room temperature in our vacuum-sealed trays. Milk and Bengali sweets are best enjoyed within 3 days refrigerated.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-espresso/10 p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-espresso">
+        <span>Do you offer custom logo printing for wedding and corporate boxes?</span>
+        <svg class="faq-chev w-5 h-5 text-saffron transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-espresso-muted leading-relaxed">Yes! For orders of 20 boxes or more, we include custom foil-printed greeting cards, family monograms, or company branding on satin ribbons.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-espresso/10 p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-espresso">
+        <span>Are low-sugar or sugar-free mithai options available?</span>
+        <svg class="faq-chev w-5 h-5 text-saffron transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-espresso-muted leading-relaxed">We craft naturally sweetened fig-date rolls and low-sugar roasted kaju barfi on pre-order. Mention your preference in your WhatsApp order note.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-espresso/10 p-5">
+      <summary class="flex items-center justify-between gap-4 cursor-pointer list-none font-semibold text-espresso">
+        <span>How do I place a sample order on this demo website?</span>
+        <svg class="faq-chev w-5 h-5 text-saffron transition-transform flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="mt-3 text-sm text-espresso-muted leading-relaxed">Add any sweets to "My Box", open the cart drawer, enter a sample name and phone number, and click "Place Order" to preview the formatted WhatsApp message.</p>
+    </details>
+  </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="bg-cream-warm border-t border-espresso/10 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-saffron">Visit or Message Us</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-espresso mt-1">Plan Your Next Sweet Order</h2>
+      <p class="mt-3 text-sm text-espresso-muted leading-relaxed">Send a quick WhatsApp message for same-day mithai boxes, tasting appointments for wedding bhaji, or corporate Diwali enquiries.</p>
+      <div class="mt-6 space-y-4 text-sm">
+        <div class="p-4 rounded-2xl bg-white border border-espresso/10">
+          <p class="font-bold text-espresso">Sample Flagship Counter</p>
+          <p class="text-espresso-muted mt-0.5">Shop 14, Heritage Market Chowk, Sample City, India (Demo Address)</p>
+        </div>
+        <div class="p-4 rounded-2xl bg-white border border-espresso/10">
+          <p class="font-bold text-espresso">Fresh Counter Hours</p>
+          <p class="text-espresso-muted mt-0.5">Daily 8:30 AM &ndash; 10:00 PM &bull; Warm Jalebi from 4:00 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="contactForm" class="lg:col-span-7 bg-white rounded-3xl p-6 sm:p-8 border border-espresso/10 shadow-sm space-y-4">
+      <h3 class="font-serif text-2xl font-bold text-espresso">Send a WhatsApp Enquiry</h3>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="cName" class="block text-xs font-semibold text-espresso-muted mb-1.5">Your Name</label>
+          <input id="cName" type="text" required placeholder="e.g. Priya Sharma" class="w-full min-h-[44px] px-4 rounded-xl border border-espresso/20 text-sm focus:outline-none focus:border-saffron" />
+        </div>
+        <div>
+          <label for="cPhone" class="block text-xs font-semibold text-espresso-muted mb-1.5">Phone / WhatsApp</label>
+          <input id="cPhone" type="tel" required placeholder="10-digit mobile number" class="w-full min-h-[44px] px-4 rounded-xl border border-espresso/20 text-sm focus:outline-none focus:border-saffron" />
+        </div>
+      </div>
+      <div>
+        <label for="cType" class="block text-xs font-semibold text-espresso-muted mb-1.5">Enquiry Type</label>
+        <select id="cType" class="w-full min-h-[44px] px-4 rounded-xl border border-espresso/20 text-sm bg-white focus:outline-none focus:border-saffron">
+          <option>Fresh Mithai Home Order</option>
+          <option>Wedding Bhaji Bulk Boxes</option>
+          <option>Diwali Corporate Hampers</option>
+          <option>Custom Tasting Request</option>
+        </select>
+      </div>
+      <div>
+        <label for="cMsg" class="block text-xs font-semibold text-espresso-muted mb-1.5">Message / Preferred Sweets</label>
+        <textarea id="cMsg" rows="3" required placeholder="Tell us box quantity, sweets, or preferred date..." class="w-full p-4 rounded-xl border border-espresso/20 text-sm focus:outline-none focus:border-saffron"></textarea>
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm font-semibold shadow-sm transition">Prepare WhatsApp Message</button>
+      <div id="contactResult" class="hidden p-4 rounded-2xl bg-cream-warm border border-saffron/30 text-sm">
+        <p class="font-semibold text-espresso mb-2">Your WhatsApp enquiry is ready:</p>
+        <p id="contactPreview" class="text-xs text-espresso-muted whitespace-pre-line mb-3"></p>
+        <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-[#1F9D55] text-white text-sm font-semibold">Open in WhatsApp</a>
+      </div>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="bg-espresso text-cream/85 pt-12 pb-20 sm:pb-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-white/10">
+    <div>
+      <span class="font-serif text-2xl font-bold text-white">Mithai Ghar</span>
+      <p class="text-xs text-marigold uppercase tracking-widest mt-0.5">Pure Mithai for Every Celebration</p>
+      <p class="mt-3 text-sm text-cream/70 leading-relaxed">Sample sweets &amp; festive gifting storefront built to showcase fast WhatsApp ordering and bulk box estimators.</p>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-marigold mb-3">Quick Links</h4>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#categories" class="hover:text-white">Collections</a></li>
+        <li><a href="#menu" class="hover:text-white">Mithai Menu</a></li>
+        <li><a href="#festive-bulk" class="hover:text-white">Bulk Hampers</a></li>
+        <li><a href="#faq" class="hover:text-white">FAQs</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-marigold mb-3">Specialties</h4>
+      <ul class="space-y-2 text-sm text-cream/75">
+        <li>Silver-Leaf Kaju Katli</li>
+        <li>Pure Ghee Motichoor Ladoo</li>
+        <li>Kesar Pista Rasmalai</li>
+        <li>Wedding &amp; Corporate Boxes</li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="text-xs font-bold uppercase tracking-widest text-marigold mb-3">Want a Site Like This?</h4>
+      <p class="text-sm text-cream/75 mb-4">Launch your own sweets shop website with live catalog, cart, and WhatsApp orders.</p>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Sweets & Mithai" data-title="Get a Website Like This" class="min-h-[44px] px-5 rounded-full bg-marigold text-espresso text-sm font-bold hover:brightness-105 transition">Get a Website Like This</button>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-cream/65">
+    <p>&copy; 2026 Mithai Ghar (Sample Brand). All prices &amp; details are illustrative.</p>
+    <p class="font-medium text-cream/85">Demo website by Sarfaraz Tech Solutions</p>
+  </div>
+</footer>
+
+<!-- QUICK VIEW MODAL -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-espresso/60 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-espresso shadow flex items-center justify-center">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+    </button>
+    <div class="aspect-[4/5] sm:aspect-auto bg-cream-warm">
+      <img id="qvImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover" />
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-saffron-light text-saffron-dark text-[11px] font-bold uppercase tracking-wider"></span>
+        <h3 id="qvTitle" class="font-serif text-2xl sm:text-3xl font-bold text-espresso mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-saffron mt-1"></p>
+        <p id="qvDesc" class="text-sm text-espresso-muted mt-3 leading-relaxed"></p>
+        <div class="mt-4">
+          <p class="text-xs font-bold uppercase tracking-wider text-espresso-muted mb-2">Choose Pack Size</p>
+          <div id="qvVariants" class="flex flex-wrap gap-2"></div>
+        </div>
+        <div class="mt-4 flex items-center gap-3">
+          <span class="text-xs font-bold uppercase tracking-wider text-espresso-muted">Qty</span>
+          <div class="inline-flex items-center rounded-full border border-espresso/20">
+            <button id="qvQtyMinus" type="button" class="w-11 h-11 flex items-center justify-center font-bold text-lg">&minus;</button>
+            <span id="qvQtyVal" class="w-8 text-center text-sm font-bold">1</span>
+            <button id="qvQtyPlus" type="button" class="w-11 h-11 flex items-center justify-center font-bold text-lg">+</button>
+          </div>
+        </div>
+      </div>
+      <button id="qvAddBtn" type="button" class="mt-6 w-full min-h-[48px] rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm font-semibold shadow transition">Add to My Box</button>
+    </div>
+  </div>
+</div>
+
+<!-- CART DRAWER -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-espresso/55 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-cream shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-espresso/10 flex items-center justify-between bg-white">
+      <div>
+        <h3 class="font-serif text-2xl font-bold text-espresso">Your Mithai Box</h3>
+        <p class="text-xs text-espresso-muted">Freshly packed &bull; Use code <strong>FESTIVE10</strong></p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Close cart" class="w-11 h-11 rounded-xl border border-espresso/15 flex items-center justify-center text-espresso">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" d="M6 6l12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-white border-t border-espresso/10 space-y-3">
+      <div class="flex gap-2">
+        <input id="promoInput" type="text" placeholder="Promo code (FESTIVE10)" class="flex-1 min-h-[44px] px-3.5 rounded-xl border border-espresso/20 text-sm uppercase focus:outline-none focus:border-saffron" />
+        <button id="applyPromoBtn" type="button" class="min-h-[44px] px-4 rounded-xl bg-espresso text-white text-xs font-bold">Apply</button>
+      </div>
+      <p id="promoMsg" class="text-xs hidden"></p>
+
+      <div class="space-y-1 text-sm pt-1">
+        <div class="flex justify-between text-espresso-muted"><span>Subtotal</span><span id="cartSubtotal">&#8377;0</span></div>
+        <div id="discountRow" class="hidden flex justify-between text-emerald-700 font-medium"><span>Promo Discount</span><span id="cartDiscount">-&#8377;0</span></div>
+        <div class="flex justify-between text-base font-bold text-espresso pt-1 border-t border-espresso/10"><span>Total</span><span id="cartTotal">&#8377;0</span></div>
+      </div>
+
+      <form id="checkoutForm" class="space-y-2.5 pt-2">
+        <input id="orderName" type="text" required placeholder="Your full name" class="w-full min-h-[44px] px-3.5 rounded-xl border border-espresso/20 text-sm focus:outline-none focus:border-saffron" />
+        <input id="orderPhone" type="tel" required placeholder="Phone number (10 digits)" class="w-full min-h-[44px] px-3.5 rounded-xl border border-espresso/20 text-sm focus:outline-none focus:border-saffron" />
+        <button type="submit" class="w-full min-h-[48px] rounded-full bg-saffron hover:bg-saffron-dark text-white text-sm font-bold shadow transition">Place Order</button>
+      </form>
+
+      <div id="orderConfirmation" class="hidden p-4 rounded-2xl bg-cream-warm border border-saffron/30 space-y-2.5">
+        <p class="text-sm font-bold text-espresso">Sample Order Confirmed!</p>
+        <pre id="orderSummaryText" class="text-xs text-espresso-muted whitespace-pre-wrap font-sans bg-white p-3 rounded-xl border border-espresso/10"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center gap-2 min-h-[46px] rounded-full bg-[#1F9D55] hover:bg-[#188044] text-white text-sm font-bold transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+(() => {
+  const WA_NUM = '919135041918';
+  const formatINR = (n) => '\u20B9' + Math.round(n).toLocaleString('en-IN');
+
+  const PRODUCTS = [
+    { id: 'mg1', name: 'Silver-Leaf Kaju Katli', cat: 'Kaju & Barfi', price: 1180, badge: 'Bestseller', img: 'img/prod-01.jpg', desc: 'Smooth diamond-cut Goan cashew fudge finished with edible pure silver varq and subtle cardamom.', variants: [{ label: '500g Box', mult: 1 }, { label: '1kg Royal Box', mult: 1.92 }, { label: '2kg Celebration Tin', mult: 3.7 }] },
+    { id: 'mg2', name: 'Shahi Motichoor Ladoo', cat: 'Desi Ghee', price: 780, badge: 'Pure Ghee', img: 'img/prod-02.jpg', desc: 'Fine golden boondi pearls slow-fried in A2 cow ghee, studded with melon seeds, saffron, and pistachios.', variants: [{ label: '500g Box', mult: 1 }, { label: '1kg Box', mult: 1.92 }, { label: '2kg Pooja Pack', mult: 3.75 }] },
+    { id: 'mg3', name: 'Warm Kesar Gulab Jamun', cat: 'Warm Specials', price: 640, badge: 'Fresh Batch', img: 'img/prod-03.jpg', desc: 'Soft khoya dumplings steeped in warm rose-cardamom and Kashmiri saffron syrup.', variants: [{ label: '500g (8 pcs)', mult: 1 }, { label: '1kg (16 pcs)', mult: 1.9 }, { label: 'Party Tin (24 pcs)', mult: 2.75 }] },
+    { id: 'mg4', name: 'Kesar Pista Rasmalai', cat: 'Bengali & Milk', price: 720, badge: 'Chef Special', img: 'img/prod-04.jpg', desc: 'Cloud-soft chhena patties soaked in chilled saffron-infused thickened milk with slivered Iranian pistachios.', variants: [{ label: '6 Pieces', mult: 1 }, { label: '12 Pieces', mult: 1.9 }, { label: 'Family Tub (20 pcs)', mult: 3.0 }] },
+    { id: 'mg5', name: 'Royal Pista & Badam Barfi', cat: 'Kaju & Barfi', price: 1350, badge: 'Premium', img: 'img/prod-05.jpg', desc: 'Rich green pistachio and roasted Mamra almond fudge layered for festive gifting and weddings.', variants: [{ label: '500g Box', mult: 1 }, { label: '1kg Box', mult: 1.92 }, { label: 'Gift Platter', mult: 2.8 }] },
+    { id: 'mg6', name: 'Desi Ghee Kesar Jalebi', cat: 'Warm Specials', price: 560, badge: 'Live Counter', img: 'img/prod-06.jpg', desc: 'Crisp, juicy fermented spirals fried in pure desi ghee and dipped in warm saffron-infused syrup.', variants: [{ label: '500g Pack', mult: 1 }, { label: '1kg Family Pack', mult: 1.9 }] },
+    { id: 'mg7', name: 'Shahi Dry Fruit Gift Hamper', cat: 'Gift Hampers', price: 2850, badge: 'Festive Luxury', img: 'img/prod-07.jpg', desc: 'Keepsake festive box filled with assorted kaju rolls, baklava bites, roasted almonds, and saffron barfi.', variants: [{ label: 'Classic (800g)', mult: 1 }, { label: 'Grand (1.4kg)', mult: 1.55 }, { label: 'Royal Trunk (2kg)', mult: 2.2 }] },
+    { id: 'mg8', name: 'Kolkata Rose Sandesh & Cham Cham', cat: 'Bengali & Milk', price: 690, badge: 'Light Sweet', img: 'img/prod-08.jpg', desc: 'Delicate hand-kneaded cottage cheese sweets scented with Kannauj rosewater and topped with pistachio.', variants: [{ label: '500g Box', mult: 1 }, { label: '1kg Box', mult: 1.9 }] }
+  ];
+
+  let activeCat = 'All';
+  let searchQuery = '';
+  let cart = [];
+  let promoApplied = false;
+  let qvProduct = null;
+  let qvVariantIdx = 0;
+  let qvQty = 1;
+
+  // Hero slider
+  const slides = document.querySelectorAll('.hero-slide');
+  const dots = document.querySelectorAll('.hero-dot');
+  let curSlide = 0;
+  function showSlide(i) {
+    curSlide = (i + slides.length) % slides.length;
+    slides.forEach((s, idx) => s.classList.toggle('active', idx === curSlide));
+    dots.forEach((d, idx) => {
+      d.classList.toggle('w-8', idx === curSlide);
+      d.classList.toggle('bg-marigold', idx === curSlide);
+      d.classList.toggle('w-2.5', idx !== curSlide);
+      d.classList.toggle('bg-white/45', idx !== curSlide);
+    });
+  }
+  dots.forEach((d) => d.addEventListener('click', () => showSlide(Number(d.dataset.slide))));
+  setInterval(() => showSlide(curSlide + 1), 6000);
+
+  // Mobile Menu
+  const mobileMenu = document.getElementById('mobileMenu');
+  const toggleMenu = (open) => mobileMenu.classList.toggle('hidden', !open);
+  document.getElementById('menuOpenBtn').addEventListener('click', () => toggleMenu(true));
+  document.getElementById('menuCloseBtn').addEventListener('click', () => toggleMenu(false));
+  document.getElementById('mobileMenuBackdrop').addEventListener('click', () => toggleMenu(false));
+  document.querySelectorAll('.mobile-nav-link').forEach((a) => a.addEventListener('click', () => toggleMenu(false)));
+
+  // Render Products
+  const grid = document.getElementById('productGrid');
+  const emptyState = document.getElementById('emptyState');
+
+  function renderProducts() {
+    const q = searchQuery.trim().toLowerCase();
+    const list = PRODUCTS.filter((p) => {
+      const catOk = activeCat === 'All' || p.cat === activeCat;
+      const qOk = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q);
+      return catOk && qOk;
+    });
+    emptyState.classList.toggle('hidden', list.length > 0);
+    grid.innerHTML = list.map((p) => `
+      <article class="card-lift bg-white rounded-2xl overflow-hidden border border-espresso/10 flex flex-col">
+        <div class="relative aspect-[3/4] bg-cream-warm overflow-hidden group cursor-pointer" data-qv="${p.id}">
+          <img src="${p.img}" width="900" height="1200" alt="${p.name}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-500" />
+          <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-cream/95 text-saffron-dark text-[11px] font-bold shadow-xs">${p.badge}</span>
+        </div>
+        <div class="p-3 sm:p-4 flex-1 flex flex-col">
+          <p class="text-[11px] font-semibold uppercase tracking-wider text-saffron">${p.cat}</p>
+          <h3 class="font-serif text-lg sm:text-xl font-bold text-espresso leading-snug mt-0.5">${p.name}</h3>
+          <p class="text-xs text-espresso-muted mt-1 line-clamp-2 hidden sm:block">${p.desc}</p>
+          <div class="mt-auto pt-3">
+            <div class="flex items-baseline justify-between gap-1 mb-2.5">
+              <span class="text-base sm:text-lg font-bold text-espresso">${formatINR(p.price)}</span>
+              <span class="text-[11px] text-espresso-muted">${p.variants[0].label}</span>
+            </div>
+            <div class="grid grid-cols-2 gap-1.5 sm:gap-2">
+              <button type="button" data-qv="${p.id}" class="min-h-[44px] rounded-xl border border-espresso/20 text-espresso text-xs font-semibold hover:bg-cream-warm transition">Quick View</button>
+              <button type="button" data-quick-add="${p.id}" class="min-h-[44px] rounded-xl bg-saffron hover:bg-saffron-dark text-white text-xs font-semibold transition">Add</button>
+            </div>
+          </div>
+        </div>
+      </article>
+    `).join('');
+  }
+
+  // Filter tabs & category jumps
+  function setCategory(cat) {
+    activeCat = cat;
+    document.querySelectorAll('.filter-tab').forEach((btn) => {
+      const on = btn.dataset.filter === cat;
+      btn.classList.toggle('bg-saffron', on);
+      btn.classList.toggle('text-white', on);
+      btn.classList.toggle('bg-white', !on);
+      btn.classList.toggle('text-espresso', !on);
+    });
+    renderProducts();
+  }
+  document.querySelectorAll('.filter-tab').forEach((btn) => btn.addEventListener('click', () => setCategory(btn.dataset.filter)));
+  document.querySelectorAll('[data-cat-jump]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      setCategory(btn.dataset.catJump);
+      document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Search sync
+  const headerSearch = document.getElementById('headerSearch');
+  const catalogSearch = document.getElementById('catalogSearch');
+  function handleSearch(val) {
+    searchQuery = val;
+    if (headerSearch.value !== val) headerSearch.value = val;
+    if (catalogSearch.value !== val) catalogSearch.value = val;
+    renderProducts();
+  }
+  headerSearch.addEventListener('input', (e) => {
+    handleSearch(e.target.value);
+    if (e.target.value.length === 1) document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+  });
+  catalogSearch.addEventListener('input', (e) => handleSearch(e.target.value));
+
+  // Quick View Modal
+  const qvModal = document.getElementById('qvModal');
+  function openQuickView(id) {
+    qvProduct = PRODUCTS.find((p) => p.id === id);
+    if (!qvProduct) return;
+    qvVariantIdx = 0;
+    qvQty = 1;
+    document.getElementById('qvImg').src = qvProduct.img;
+    document.getElementById('qvImg').alt = qvProduct.name;
+    document.getElementById('qvBadge').textContent = qvProduct.badge;
+    document.getElementById('qvTitle').textContent = qvProduct.name;
+    document.getElementById('qvDesc').textContent = qvProduct.desc;
+    renderQvState();
+    qvModal.classList.remove('hidden');
+    qvModal.classList.add('flex');
+  }
+  function renderQvState() {
+    const v = qvProduct.variants[qvVariantIdx];
+    const unitPrice = Math.round(qvProduct.price * v.mult);
+    document.getElementById('qvPrice').textContent = formatINR(unitPrice);
+    document.getElementById('qvQtyVal').textContent = qvQty;
+    document.getElementById('qvVariants').innerHTML = qvProduct.variants.map((vr, i) => `
+      <button type="button" data-vidx="${i}" class="min-h-[40px] px-3.5 rounded-xl text-xs font-semibold border transition ${i === qvVariantIdx ? 'bg-saffron text-white border-saffron' : 'bg-cream text-espresso border-espresso/20'}">${vr.label}</button>
+    `).join('');
+  }
+  function closeQuickView() { qvModal.classList.add('hidden'); qvModal.classList.remove('flex'); }
+  document.getElementById('qvClose').addEventListener('click', closeQuickView);
+  document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+  document.getElementById('qvVariants').addEventListener('click', (e) => {
+    const b = e.target.closest('[data-vidx]');
+    if (!b) return;
+    qvVariantIdx = Number(b.dataset.vidx);
+    renderQvState();
+  });
+  document.getElementById('qvQtyMinus').addEventListener('click', () => { if (qvQty > 1) { qvQty--; renderQvState(); } });
+  document.getElementById('qvQtyPlus').addEventListener('click', () => { qvQty++; renderQvState(); });
+  document.getElementById('qvAddBtn').addEventListener('click', () => {
+    const v = qvProduct.variants[qvVariantIdx];
+    addToCart({ key: `${qvProduct.id}-${v.label}`, name: qvProduct.name, variant: v.label, price: Math.round(qvProduct.price * v.mult), img: qvProduct.img, qty: qvQty });
+    closeQuickView();
+    toggleCart(true);
+  });
+
+  grid.addEventListener('click', (e) => {
+    const addBtn = e.target.closest('[data-quick-add]');
+    if (addBtn) {
+      const p = PRODUCTS.find((x) => x.id === addBtn.dataset.quickAdd);
+      if (p) {
+        addToCart({ key: `${p.id}-${p.variants[0].label}`, name: p.name, variant: p.variants[0].label, price: p.price, img: p.img, qty: 1 });
+        toggleCart(true);
+      }
+      return;
+    }
+    const qvBtn = e.target.closest('[data-qv]');
+    if (qvBtn) openQuickView(qvBtn.dataset.qv);
+  });
+
+  // Cart Logic
+  const cartDrawer = document.getElementById('cartDrawer');
+  const toggleCart = (open) => cartDrawer.classList.toggle('hidden', !open);
+  document.getElementById('cartOpenBtn').addEventListener('click', () => toggleCart(true));
+  document.getElementById('cartCloseBtn').addEventListener('click', () => toggleCart(false));
+  document.getElementById('cartBackdrop').addEventListener('click', () => toggleCart(false));
+
+  function addToCart(item) {
+    const existing = cart.find((c) => c.key === item.key);
+    if (existing) existing.qty += item.qty;
+    else cart.push({ ...item });
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    renderCart();
+  }
+
+  function renderCart() {
+    const count = cart.reduce((s, i) => s + i.qty, 0);
+    document.getElementById('cartCount').textContent = count;
+    const listEl = document.getElementById('cartItems');
+    if (cart.length === 0) {
+      listEl.innerHTML = `<div class="text-center py-12 text-espresso-muted text-sm">Your mithai box is empty. Add sweets from our fresh menu!</div>`;
+    } else {
+      listEl.innerHTML = cart.map((item, idx) => `
+        <div class="flex gap-3 p-3 rounded-2xl bg-white border border-espresso/10">
+          <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-16 h-20 rounded-xl object-cover flex-none" />
+          <div class="flex-1 min-w-0">
+            <h4 class="font-semibold text-sm text-espresso truncate">${item.name}</h4>
+            <p class="text-xs text-espresso-muted">${item.variant}</p>
+            <p class="text-sm font-bold text-saffron mt-1">${formatINR(item.price * item.qty)}</p>
+            <div class="mt-2 flex items-center justify-between">
+              <div class="inline-flex items-center rounded-full border border-espresso/15">
+                <button type="button" data-cart-dec="${idx}" class="w-8 h-8 flex items-center justify-center font-bold">&minus;</button>
+                <span class="w-6 text-center text-xs font-bold">${item.qty}</span>
+                <button type="button" data-cart-inc="${idx}" class="w-8 h-8 flex items-center justify-center font-bold">+</button>
+              </div>
+              <button type="button" data-cart-del="${idx}" class="text-xs text-espresso-muted hover:text-red-600 font-medium">Remove</button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+    const total = Math.max(0, subtotal - discount);
+    document.getElementById('cartSubtotal').textContent = formatINR(subtotal);
+    document.getElementById('discountRow').classList.toggle('hidden', !promoApplied || discount === 0);
+    document.getElementById('cartDiscount').textContent = '-' + formatINR(discount);
+    document.getElementById('cartTotal').textContent = formatINR(total);
+  }
+
+  document.getElementById('cartItems').addEventListener('click', (e) => {
+    const dec = e.target.closest('[data-cart-dec]');
+    const inc = e.target.closest('[data-cart-inc]');
+    const del = e.target.closest('[data-cart-del]');
+    if (dec) { const i = Number(dec.dataset.cartDec); if (cart[i].qty > 1) cart[i].qty--; else cart.splice(i, 1); renderCart(); }
+    if (inc) { cart[Number(inc.dataset.cartInc)].qty++; renderCart(); }
+    if (del) { cart.splice(Number(del.dataset.cartDel), 1); renderCart(); }
+  });
+
+  document.getElementById('applyPromoBtn').addEventListener('click', () => {
+    const code = document.getElementById('promoInput').value.trim().toUpperCase();
+    const msg = document.getElementById('promoMsg');
+    msg.classList.remove('hidden');
+    if (code === 'FESTIVE10') {
+      promoApplied = true;
+      msg.textContent = 'FESTIVE10 applied — 10% off your box!';
+      msg.className = 'text-xs text-emerald-700 font-semibold';
+    } else {
+      promoApplied = false;
+      msg.textContent = 'Try code FESTIVE10 for 10% off.';
+      msg.className = 'text-xs text-red-600';
+    }
+    renderCart();
+  });
+
+  document.getElementById('checkoutForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (cart.length === 0) return;
+    const name = document.getElementById('orderName').value.trim();
+    const phone = document.getElementById('orderPhone').value.trim();
+    const subtotal = cart.reduce((s, i) => s + i.price * i.qty, 0);
+    const discount = promoApplied ? Math.round(subtotal * 0.1) : 0;
+    const total = subtotal - discount;
+    const orderId = 'MG-' + Math.floor(100000 + Math.random() * 900000);
+    const lines = cart.map((i) => `- ${i.name} (${i.variant}) x${i.qty} = ${formatINR(i.price * i.qty)}`).join('\n');
+    const text = `Hello Mithai Ghar! Sample Order ${orderId}\nName: ${name}\nPhone: ${phone}\n\nItems:\n${lines}\n${discount ? `Promo (FESTIVE10): -${formatINR(discount)}\n` : ''}Total: ${formatINR(total)}`;
+    document.getElementById('orderSummaryText').textContent = text;
+    document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(text)}`;
+    document.getElementById('orderConfirmation').classList.remove('hidden');
+  });
+
+  // Festive Bulk Estimator
+  const bulkOccasion = document.getElementById('bulkOccasion');
+  const bulkTier = document.getElementById('bulkTier');
+  const bulkQty = document.getElementById('bulkQty');
+  const bulkCustomCard = document.getElementById('bulkCustomCard');
+  function updateBulk() {
+    const qty = Number(bulkQty.value);
+    const baseRate = Number(bulkTier.value);
+    const cardFee = bulkCustomCard.checked ? 45 : 0;
+    const unit = baseRate + cardFee;
+    const discPct = qty >= 150 ? 15 : qty >= 50 ? 10 : 0;
+    const rawTotal = qty * unit;
+    const netTotal = Math.round(rawTotal * (1 - discPct / 100));
+    document.getElementById('bulkQtyLabel').textContent = `${qty} Boxes`;
+    document.getElementById('bulkTotalDisplay').textContent = formatINR(netTotal);
+    document.getElementById('bulkSavingNote').textContent = discPct > 0
+      ? `${qty} boxes \u00D7 ${formatINR(unit)} with ${discPct}% bulk discount applied`
+      : `${qty} boxes \u00D7 ${formatINR(unit)} (Add ${50 - qty} more boxes to unlock 10% off)`;
+    const tierText = bulkTier.options[bulkTier.selectedIndex].text;
+    const msg = `Hello Mithai Ghar! Bulk Hamper Enquiry:\nOccasion: ${bulkOccasion.value}\nTier: ${tierText}\nQuantity: ${qty} boxes\nCustom Foil Card & Ribbon: ${bulkCustomCard.checked ? 'Yes' : 'No'}\nEstimated Total: ${formatINR(netTotal)}`;
+    document.getElementById('bulkWhatsappBtn').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+    return { qty, netTotal, tierText };
+  }
+  [bulkOccasion, bulkTier, bulkQty, bulkCustomCard].forEach((el) => el.addEventListener('input', updateBulk));
+  document.getElementById('addBulkToCartBtn').addEventListener('click', () => {
+    const est = updateBulk();
+    addToCart({
+      key: `bulk-${bulkOccasion.value}-${est.qty}-${bulkTier.value}-${bulkCustomCard.checked}`,
+      name: `${bulkOccasion.value} (${est.qty} Boxes)`,
+      variant: est.tierText.split('(')[0].trim() + (bulkCustomCard.checked ? ' + Custom Ribbon' : ''),
+      price: est.netTotal,
+      img: 'img/prod-07.jpg',
+      qty: 1
+    });
+    toggleCart(true);
+  });
+
+  // Contact Form -> WhatsApp
+  document.getElementById('contactForm').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const msg = `Hello Mithai Ghar!\nName: ${document.getElementById('cName').value.trim()}\nPhone: ${document.getElementById('cPhone').value.trim()}\nEnquiry: ${document.getElementById('cType').value}\nMessage: ${document.getElementById('cMsg').value.trim()}`;
+    document.getElementById('contactPreview').textContent = msg;
+    document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUM}?text=${encodeURIComponent(msg)}`;
+    document.getElementById('contactResult').classList.remove('hidden');
+  });
+
+  renderProducts();
+  renderCart();
+  updateBulk();
+})();
+</script>
+
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
