@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Anand Karaj — Meher &amp; Arjan Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #153129;
+      --emerald-mid: #20463b;
+      --rose-ink: #6a2138;
+      --rose-accent: #9b3052;
+      --blush: #f7e6eb;
+      --ivory: #fdf9f7;
+      --gold: #c29950;
+      --gold-light: #e5cb8d;
+      --ink: #24191d;
+      --muted: #665158;
+      --border-gold: rgba(194, 153, 80, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #e8d8de; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #f7eaee 0%, #e5d2d9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--ivory);
+      box-shadow: 0 24px 72px rgba(21, 49, 41, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING 3D BLUSH PALACE DOORS CURTAIN */
+    .doors-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(21, 49, 41, 0.52);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.65s ease 0.45s, visibility 0.65s ease 0.45s;
+    }
+
+    .doors-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .doors-stage {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    .door-leaf {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-image: url('../s/123-palace-doors.webp');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+
+    .door-leaf.left {
+      left: 0;
+      background-position: left center;
+      transform-origin: left center;
+      border-right: 1px solid rgba(229, 203, 141, 0.55);
+    }
+
+    .door-leaf.right {
+      right: 0;
+      background-position: right center;
+      transform-origin: right center;
+      border-left: 1px solid rgba(229, 203, 141, 0.55);
+    }
+
+    .doors-curtain.opened .door-leaf.left { transform: rotateY(-106deg); }
+    .doors-curtain.opened .door-leaf.right { transform: rotateY(106deg); }
+
+    .doors-cta-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      text-align: center;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .doors-curtain.opened .doors-cta-wrap { opacity: 0; }
+
+    .doors-tap-btn {
+      pointer-events: auto;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+      background: rgba(21, 49, 41, 0.92);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.32);
+      animation: doorPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes doorPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .skip-btn {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 6;
+      background: rgba(253, 249, 247, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* FLOATING PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -22px;
+      width: 11px;
+      height: 15px;
+      background: radial-gradient(circle at 35% 35%, #ffdbe6 0%, #e58ea7 72%, #bc5272 100%);
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0.65;
+      animation: petalDrift linear infinite;
+    }
+
+    @keyframes petalDrift {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.58; }
+      100% { transform: translateY(104vh) translateX(38px) rotate(300deg); opacity: 0; }
+    }
+
+    /* FLOATING BOTTOM-CORNER PILLS (Sound + Guide like video) */
+    .corner-pills {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 28px);
+      max-width: 432px;
+      z-index: 50;
+      display: flex;
+      justify-content: space-between;
+      pointer-events: none;
+    }
+
+    .corner-pill {
+      pointer-events: auto;
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(253, 249, 247, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--ink);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      box-shadow: 0 8px 22px rgba(21, 49, 41, 0.18);
+      text-decoration: none;
+    }
+
+    .corner-pill.playing {
+      background: var(--emerald-deep);
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+    }
+
+    /* SECTION 1: HERO GURDWARA ANAND KARAJ */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('../s/123-anand-karaj-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 46px 22px 24px;
+      text-align: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0 0 56% 0;
+      background: linear-gradient(180deg, rgba(253, 249, 247, 0.9) 0%, rgba(253, 249, 247, 0.56) 65%, rgba(253, 249, 247, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+    }
+
+    .ik-onkar {
+      font-size: 1.55rem;
+      color: var(--rose-ink);
+      font-weight: 700;
+      line-height: 1;
+    }
+
+    .hero-eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.75rem;
+      font-weight: 600;
+      color: var(--rose-ink);
+      line-height: 1.04;
+      margin-top: 8px;
+    }
+
+    .hero-names em {
+      display: block;
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2.85rem;
+      color: var(--ink);
+    }
+
+    .hero-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-date {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: rgba(253, 249, 247, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    /* COMMON BANDS */
+    .band {
+      padding: 42px 20px;
+      position: relative;
+      border-top: 1px solid rgba(194, 153, 80, 0.2);
+    }
+
+    .band-emerald {
+      background: linear-gradient(180deg, #1b3c32 0%, #112720 100%);
+      color: #f6efe9;
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+
+    .band-emerald .eyebrow { color: var(--gold-light); }
+
+    .band-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .band-title em { font-style: italic; color: var(--rose-ink); }
+    .band-emerald .band-title { color: #fff; }
+    .band-emerald .band-title em { color: var(--gold-light); }
+
+    /* SECTION 2: FAMILY INVITATION CARD */
+    .invite-frame {
+      background: #fff;
+      border: 1px solid var(--border-gold);
+      padding: 10px;
+      border-radius: 8px;
+      box-shadow: 0 12px 30px rgba(21, 49, 41, 0.08);
+    }
+
+    .invite-inner {
+      border: 1px solid rgba(106, 33, 56, 0.18);
+      padding: 24px 16px;
+      text-align: center;
+    }
+
+    .invite-couple {
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: center;
+      gap: 8px;
+      margin: 16px 0;
+    }
+
+    .invite-person strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-style: italic;
+      color: var(--rose-ink);
+    }
+
+    .invite-person span {
+      display: block;
+      font-size: 0.72rem;
+      color: var(--muted);
+      line-height: 1.4;
+      margin-top: 4px;
+    }
+
+    /* SECTION 3: HANGING SAVE OUR DAY PLAQUE + COUNTDOWN */
+    .hanging-card {
+      background: #fdf9f7;
+      color: var(--ink);
+      border-radius: 14px;
+      border: 1.5px solid var(--border-gold);
+      padding: 24px 18px 20px;
+      text-align: center;
+      max-width: 340px;
+      margin: 0 auto 24px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.28);
+      position: relative;
+    }
+
+    .brass-rings {
+      display: flex;
+      justify-content: center;
+      gap: 86px;
+      margin-top: -34px;
+      margin-bottom: 14px;
+    }
+
+    .ring {
+      width: 14px;
+      height: 22px;
+      border: 3px solid var(--gold-light);
+      border-radius: 999px;
+      background: #18362d;
+    }
+
+    .big-day {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 4rem;
+      font-weight: 700;
+      line-height: 0.95;
+      color: var(--rose-ink);
+      margin: 6px 0;
+    }
+
+    .countdown-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 340px;
+      margin: 14px auto 0;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(229, 203, 141, 0.35);
+      border-radius: 12px;
+      padding: 10px 4px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.7rem;
+      font-weight: 700;
+      color: var(--gold-light);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.78);
+      margin-top: 4px;
+    }
+
+    /* SECTION 4: HANGING SCROLL CELEBRATIONS */
+    .scrolls-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .scroll-banner {
+      background: #fff;
+      border: 1px solid var(--border-gold);
+      border-top: 6px solid var(--gold);
+      border-bottom: 6px solid var(--gold);
+      border-radius: 6px;
+      padding: 20px 16px;
+      text-align: center;
+      box-shadow: 0 10px 26px rgba(21, 49, 41, 0.08);
+      position: relative;
+    }
+
+    .scroll-ev-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-style: italic;
+      font-weight: 700;
+      color: var(--rose-ink);
+    }
+
+    .scroll-ev-when {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--ink);
+      margin-top: 4px;
+    }
+
+    .scroll-ev-venue {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--emerald-deep);
+      margin-top: 6px;
+    }
+
+    .scroll-ev-note {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin: 6px 0 12px;
+      line-height: 1.45;
+    }
+
+    .btn-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--ivory);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .btn-pill:hover { background: var(--blush); }
+
+    /* SECTION 5: LITTLE MOMENTS CAROUSEL */
+    .carousel-frame {
+      border-radius: 160px 160px 14px 14px;
+      overflow: hidden;
+      border: 2px solid var(--gold-light);
+      max-width: 320px;
+      margin: 0 auto;
+      background: #10241e;
+    }
+
+    .carousel-img {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+      display: block;
+    }
+
+    .carousel-caption {
+      padding: 14px;
+      text-align: center;
+    }
+
+    .carousel-controls {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-top: 12px;
+    }
+
+    /* SECTION 6: DRESS CODE & PATIALA GUIDE */
+    .guide-card {
+      background: #fff;
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 20px 16px;
+      text-align: center;
+      margin-bottom: 16px;
+      box-shadow: 0 8px 22px rgba(21, 49, 41, 0.06);
+    }
+
+    .tabs-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin: 12px 0;
+    }
+
+    .tab-btn {
+      padding: 8px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--ivory);
+      color: var(--muted);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald-deep);
+      color: #fff;
+      border-color: var(--emerald-deep);
+    }
+
+    .swatch-grid {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0 6px;
+    }
+
+    .swatch-chip {
+      text-align: center;
+      font-size: 0.68rem;
+      color: var(--muted);
+    }
+
+    .swatch-chip span {
+      display: block;
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid rgba(0, 0, 0, 0.12);
+      margin: 0 auto 4px;
+    }
+
+    /* SECTION 7: RSVP */
+    .rsvp-card {
+      background: #fff;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 22px 18px;
+      box-shadow: 0 12px 30px rgba(21, 49, 41, 0.08);
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(21, 49, 41, 0.22);
+      background: var(--ivory);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .checks-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+
+    .chk-box {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: var(--ivory);
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #153129 0%, #245446 100%);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(21, 49, 41, 0.26);
+    }
+
+    /* CLOSING FOOTER */
+    .closing-hero {
+      position: relative;
+      padding: 46px 22px 78px;
+      text-align: center;
+      color: #fff;
+      background-image: linear-gradient(180deg, rgba(17, 39, 32, 0.92) 0%, rgba(17, 39, 32, 0.72) 55%, rgba(17, 39, 32, 0.94) 100%), url('../s/123-haveli-courtyard.webp');
+      background-size: cover;
+      background-position: center;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 68px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--emerald-deep);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="../s/123-anand-karaj-music.mp3"></audio>
+
+  <!-- OPENING PALACE DOORS -->
+  <div class="doors-curtain" id="doorsCurtain">
+    <div class="doors-stage">
+      <div class="door-leaf left"></div>
+      <div class="door-leaf right"></div>
+      <div class="doors-cta-wrap">
+        <button type="button" class="doors-tap-btn" id="openDoorsBtn">&#10022; Open Palace Doors &amp; Play Music</button>
+      </div>
+      <button type="button" class="skip-btn" id="skipDoorsBtn">Skip opening</button>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="corner-pills">
+    <button type="button" class="corner-pill" id="soundBtn">&#9835; Sound</button>
+    <a href="#guide" class="corner-pill">&#9776; Guide</a>
+  </div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: HERO -->
+    <section class="hero-section" id="top">
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="ik-onkar">&#2676;</div>
+        <div class="hero-eyebrow">With Our Families' Blessings</div>
+        <h1 class="hero-names">
+          <span id="heroBride">Meher</span> &amp;
+          <em id="heroGroom">Arjan</em>
+        </h1>
+        <div class="hero-sub">Forever starts here.</div>
+        <div class="hero-date" id="heroDateCity">20 February 2027 &middot; Patiala</div>
+      </div>
+      <a href="#invitation" class="scroll-hint">Scroll to the invitation &darr;</a>
+    </section>
+
+    <!-- SECTION 2: FAMILY INVITATION -->
+    <section class="band" id="invitation">
+      <div class="eyebrow">An Invitation From Our Families</div>
+      <h2 class="band-title">With love,<br/><em>we invite you.</em></h2>
+      <div class="invite-frame">
+        <div class="invite-inner">
+          <div class="ik-onkar" style="font-size:1.35rem;">&#2676;</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-size:1.05rem;color:var(--muted);margin-top:8px;">
+            Together with our families, we invite you to celebrate the wedding of
+          </p>
+          <div class="invite-couple">
+            <div class="invite-person">
+              <strong id="brideFull">Meher Kaur</strong>
+              <span>Daughter of<br/>Harleen &amp; Gurpreet Singh</span>
+            </div>
+            <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-style:italic;color:var(--gold);">&amp;</div>
+            <div class="invite-person">
+              <strong id="groomFull">Arjan Singh</strong>
+              <span>Son of<br/>Navjot &amp; Harjit Singh</span>
+            </div>
+          </div>
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.08rem;font-weight:700;color:var(--ink);" id="inviteDateLine">Saturday, 20 February 2027</div>
+          <div style="font-size:0.8rem;color:var(--muted);margin-bottom:14px;" id="inviteCityLine">Patiala, Punjab</div>
+          <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:var(--muted);line-height:1.5;">
+            Come with your blessings, stay for the laughter, and help us make memories we will carry forever.
+          </p>
+          <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:1.75rem;color:var(--rose-ink);margin-top:12px;">With love, our families</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: SAVE OUR DAY + LIVE COUNTDOWN -->
+    <section class="band band-emerald" id="saveOurDay">
+      <div class="eyebrow">Save Our Day</div>
+      <h2 class="band-title">A date to<br/><em>hold on to.</em></h2>
+
+      <div class="hanging-card">
+        <div class="brass-rings"><span class="ring"></span><span class="ring"></span></div>
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.2em;color:var(--gold);" id="monogramTxt">M &amp; A</div>
+        <div style="font-size:0.72rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--muted);margin-top:6px;" id="calMonthYr">February 2027</div>
+        <div class="big-day" id="calBigDay">20</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.25rem;color:var(--ink);" id="calWeekday">Saturday</div>
+        <hr style="border:none;border-top:1px solid var(--border-gold);margin:12px auto;width:60%;" />
+        <div style="font-size:0.74rem;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;color:var(--rose-ink);">Anand Karaj</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.3rem;font-weight:700;color:var(--ink);margin:2px 0;">10:00 AM</div>
+        <div style="font-size:0.76rem;color:var(--muted);" id="calCitySub">Patiala, Punjab</div>
+      </div>
+
+      <div style="text-align:center;font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);">Until Our Forever</div>
+      <div class="countdown-row">
+        <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Minutes</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Seconds</div></div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: FOUR CELEBRATIONS -->
+    <section class="band" id="celebrations">
+      <div class="eyebrow">Rang, Raunak &amp; Our Favourite People</div>
+      <h2 class="band-title">A little rang.<br/><em>A lot of khushiyan.</em></h2>
+      <div class="scrolls-stack" id="scrollsStack"></div>
+    </section>
+
+    <!-- SECTION 5: LITTLE MOMENTS CAROUSEL -->
+    <section class="band band-emerald" id="moments">
+      <div class="eyebrow">Little Moments. Our Whole World.</div>
+      <h2 class="band-title">Some things<br/><em>feel like forever.</em></h2>
+
+      <div class="carousel-frame">
+        <img class="carousel-img" id="momentImg" src="../s/123-haveli-courtyard.webp" alt="Couple moments" />
+        <div class="carousel-caption">
+          <div style="font-size:0.68rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-light);" id="momentTag">Under The Lights</div>
+          <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:#fff;margin-top:4px;" id="momentCaption">Where our forever begins.</div>
+        </div>
+      </div>
+      <div class="carousel-controls">
+        <button type="button" class="btn-pill" id="prevSlide">&larr; Previous</button>
+        <span style="font-size:0.78rem;color:var(--gold-light);font-weight:600;" id="slideCounter">1 / 3</span>
+        <button type="button" class="btn-pill" id="nextSlide">Next &rarr;</button>
+      </div>
+    </section>
+
+    <!-- SECTION 6: GUIDE & DRESS CODE -->
+    <section class="band" id="guide">
+      <div class="eyebrow">A Little Guide For Our Guests</div>
+      <h2 class="band-title">A few little details.<br/><em>With a lot of love.</em></h2>
+
+      <div class="guide-card">
+        <div class="eyebrow">A Little Colour</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);">Dress code</div>
+        <div class="tabs-2" id="dressTabs">
+          <button type="button" class="tab-btn active" data-dress="day">Day</button>
+          <button type="button" class="tab-btn" data-dress="evening">Evening</button>
+        </div>
+        <p id="dressDesc" style="font-size:0.8rem;color:var(--muted);line-height:1.45;"></p>
+        <div class="swatch-grid" id="swatchGrid"></div>
+      </div>
+
+      <div class="guide-card">
+        <div class="eyebrow">Meet Us In Patiala</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.55rem;font-weight:700;color:var(--ink);" id="placeTitle">Gurdwara Sahib &amp; Haveli Courtyard</div>
+        <div class="tabs-2" id="venueTabs">
+          <button type="button" class="tab-btn active" data-venue="morning">Morning (Anand Karaj)</button>
+          <button type="button" class="tab-btn" data-venue="evening">Evening (Reception)</button>
+        </div>
+        <p id="venueDetail" style="font-size:0.82rem;color:var(--muted);line-height:1.5;margin-bottom:12px;"></p>
+        <a class="btn-pill" id="venueMapLink" href="https://www.google.com/maps/search/?api=1&query=Gurdwara+Sahib+Patiala+Punjab" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
+    </section>
+
+    <!-- SECTION 7: RSVP -->
+    <section class="band" id="rsvp">
+      <div class="eyebrow">Your Place Is With Us</div>
+      <h2 class="band-title">One little reply.<br/><em>A whole lot of happiness.</em></h2>
+
+      <div class="rsvp-card">
+        <div style="text-align:center;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--rose-ink);margin-bottom:14px;">A note from me</div>
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">With love from</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="Your full name" required />
+          </div>
+          <div class="field">
+            <label>Will you be joining us?</label>
+            <div style="display:flex;gap:14px;font-size:0.84rem;">
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;cursor:pointer;"><input type="radio" name="attend" value="Joyfully, yes" checked /> Joyfully, yes</label>
+              <label style="display:flex;align-items:center;gap:6px;font-weight:500;cursor:pointer;"><input type="radio" name="attend" value="Sending love" /> Sending love</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestSeat">A place at the table for</label>
+            <select class="ctrl" id="guestSeat">
+              <option value="Just me (1)">Just me (1)</option>
+              <option value="2 Guests" selected>2 Guests</option>
+              <option value="3 Guests">3 Guests</option>
+              <option value="Family (4+)">Family (4+)</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>I'll join you for...</label>
+            <div class="checks-2">
+              <label class="chk-box"><input type="checkbox" name="ev" value="Mehndi" checked /> Mehndi</label>
+              <label class="chk-box"><input type="checkbox" name="ev" value="Jaggo" checked /> Jaggo</label>
+              <label class="chk-box"><input type="checkbox" name="ev" value="Anand Karaj" checked /> Anand Karaj</label>
+              <label class="chk-box"><input type="checkbox" name="ev" value="Reception" checked /> Reception</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">A little wish (optional)</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Blessings for Meher &amp; Arjan..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <!-- CLOSING FOOTER -->
+    <footer class="closing-hero">
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.35rem;color:var(--gold-light);">It's the people who make a day unforgettable.</div>
+      <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;opacity:0.82;margin-top:6px;">And You Are Our People</div>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.9rem;margin:18px 0 4px;" id="footerNames">Meher &amp; Arjan</div>
+      <div style="font-size:0.74rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--gold-light);" id="footerDateCity">20 February 2027 &middot; Patiala, Punjab</div>
+      <p style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;margin-top:14px;opacity:0.9;">Our story is sweeter with you in it. And so, our forever begins.</p>
+      <div style="font-size:0.7rem;opacity:0.7;margin-top:18px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const cfg = {
+        bride: params.get('bride') || 'Meher Kaur',
+        groom: params.get('groom') || 'Arjan Singh',
+        dateText: params.get('date') || '20 February 2027',
+        targetIso: params.get('targetIso') || '2027-02-20T10:00',
+        venue: params.get('venue') || 'Gurdwara Sahib & Haveli Courtyard',
+        city: params.get('city') || 'Patiala, Punjab',
+        wa: (params.get('wa') || '919135041918').replace(/[^0-9]/g, '')
+      };
+
+      const brideFirst = cfg.bride.split(' ')[0];
+      const groomFirst = cfg.groom.split(' ')[0];
+      const targetDate = new Date(cfg.targetIso);
+      const validTarget = isNaN(targetDate.getTime()) ? new Date('2027-02-20T10:00:00') : targetDate;
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+      document.getElementById('heroBride').textContent = brideFirst;
+      document.getElementById('heroGroom').textContent = groomFirst;
+      document.getElementById('heroDateCity').textContent = cfg.dateText + ' \u00B7 ' + cfg.city.split(',')[0];
+      document.getElementById('brideFull').textContent = cfg.bride;
+      document.getElementById('groomFull').textContent = cfg.groom;
+      document.getElementById('inviteDateLine').textContent = weekdays[validTarget.getDay()] + ', ' + cfg.dateText;
+      document.getElementById('inviteCityLine').textContent = cfg.city;
+      document.getElementById('monogramTxt').textContent = brideFirst[0] + ' & ' + groomFirst[0];
+      document.getElementById('calMonthYr').textContent = months[validTarget.getMonth()] + ' ' + validTarget.getFullYear();
+      document.getElementById('calBigDay').textContent = String(validTarget.getDate());
+      document.getElementById('calWeekday').textContent = weekdays[validTarget.getDay()];
+      document.getElementById('calCitySub').textContent = cfg.city;
+      document.getElementById('placeTitle').textContent = cfg.venue;
+      document.getElementById('footerNames').textContent = brideFirst + ' & ' + groomFirst;
+      document.getElementById('footerDateCity').textContent = cfg.dateText + ' \u00B7 ' + cfg.city;
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const soundBtn = document.getElementById('soundBtn');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          soundBtn.classList.add('playing');
+          soundBtn.innerHTML = '&#9835; Playing';
+        }).catch(() => {
+          showToast('Tap Sound to play wedding music');
+        });
+      }
+
+      soundBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          soundBtn.classList.remove('playing');
+          soundBtn.innerHTML = '&#9835; Sound';
+          showToast('Music paused');
+        }
+      });
+
+      // Palace Doors Open
+      const doorsCurtain = document.getElementById('doorsCurtain');
+      document.getElementById('openDoorsBtn').addEventListener('click', () => {
+        doorsCurtain.classList.add('opened');
+        startMusic();
+      });
+      document.getElementById('skipDoorsBtn').addEventListener('click', () => {
+        doorsCurtain.classList.add('opened');
+      });
+
+      // Floating petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.animationDuration = (7 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Live Countdown
+      function tick() {
+        const diff = Math.max(0, validTarget.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // 4 Celebrations + .ics
+      function offsetEvt(daysDelta, hr, mn) {
+        const d = new Date(validTarget.getTime());
+        d.setDate(d.getDate() + daysDelta);
+        d.setHours(hr, mn, 0, 0);
+        return d;
+      }
+
+      const eventsData = [
+        {
+          name: 'Mehndi',
+          when: offsetEvt(-1, 15, 0).getDate() + ' ' + months[offsetEvt(-1, 15, 0).getMonth()] + ' \u00B7 3:00 PM',
+          venue: 'The Family Courtyard, ' + cfg.city,
+          note: 'Saffron, sage and a little sparkle — henna, stories & dholki.',
+          start: offsetEvt(-1, 15, 0)
+        },
+        {
+          name: 'Jaggo',
+          when: offsetEvt(-1, 19, 30).getDate() + ' ' + months[offsetEvt(-1, 19, 30).getMonth()] + ' \u00B7 7:30 PM',
+          venue: 'The Haveli Terrace, ' + cfg.city,
+          note: 'Bright dupattas. Warm lights. One more song.',
+          start: offsetEvt(-1, 19, 30)
+        },
+        {
+          name: 'Anand Karaj',
+          when: validTarget.getDate() + ' ' + months[validTarget.getMonth()] + ' \u00B7 10:00 AM',
+          venue: 'Gurdwara Sahib, ' + cfg.city,
+          note: 'Join us at 9:40 AM. Please cover your head and leave your shoes at the entrance.',
+          start: validTarget
+        },
+        {
+          name: 'Reception',
+          when: validTarget.getDate() + ' ' + months[validTarget.getMonth()] + ' \u00B7 7:30 PM',
+          venue: 'Haveli Courtyard, ' + cfg.city,
+          note: 'Dinner, dancing and all our favourite people.',
+          start: offsetEvt(0, 19, 30)
+        }
+      ];
+
+      function downloadIcs(ev) {
+        const end = new Date(ev.start.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Anand Karaj//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + brideFirst + ' & ' + groomFirst + ' - ' + ev.name,
+          'DTSTART:' + fmt(ev.start),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + ev.venue,
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = ev.name.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Saved to calendar!');
+      }
+
+      const scrollsStack = document.getElementById('scrollsStack');
+      eventsData.forEach((ev, idx) => {
+        const el = document.createElement('div');
+        el.className = 'scroll-banner';
+        el.innerHTML =
+          '<div class="scroll-ev-name">' + ev.name + '</div>' +
+          '<div class="scroll-ev-when">' + ev.when + '</div>' +
+          '<div class="scroll-ev-venue">' + ev.venue + '</div>' +
+          '<p class="scroll-ev-note">' + ev.note + '</p>' +
+          '<button type="button" class="btn-pill" data-ics="' + idx + '">&#128197; Save this occasion</button>';
+        scrollsStack.appendChild(el);
+      });
+
+      scrollsStack.addEventListener('click', (e) => {
+        const b = e.target.closest('[data-ics]');
+        if (!b) return;
+        const ev = eventsData[Number(b.getAttribute('data-ics'))];
+        if (ev) downloadIcs(ev);
+      });
+
+      // Little Moments Carousel
+      const slides = [
+        { img: '../s/123-haveli-courtyard.webp', tag: 'In The Courtyard', cap: 'Where our forever begins.' },
+        { img: '../s/123-anand-karaj-hero.webp', tag: 'Sacred Morning', cap: 'Four Laavan, one timeless promise.' },
+        { img: '../s/123-palace-doors.webp', tag: 'Under The Lights', cap: 'Our favourite place is together.' }
+      ];
+      let slideIdx = 0;
+      function renderSlide() {
+        const s = slides[slideIdx];
+        document.getElementById('momentImg').src = s.img;
+        document.getElementById('momentTag').textContent = s.tag;
+        document.getElementById('momentCaption').textContent = s.cap;
+        document.getElementById('slideCounter').textContent = (slideIdx + 1) + ' / ' + slides.length;
+      }
+      document.getElementById('prevSlide').addEventListener('click', () => {
+        slideIdx = (slideIdx - 1 + slides.length) % slides.length;
+        renderSlide();
+      });
+      document.getElementById('nextSlide').addEventListener('click', () => {
+        slideIdx = (slideIdx + 1) % slides.length;
+        renderSlide();
+      });
+
+      // Dress Code Tabs
+      const dressData = {
+        day: {
+          desc: 'Festive pastels by day — breathable silhouettes for Mehndi & Anand Karaj.',
+          swatches: [['Ivory', '#f6f1ea'], ['Blush', '#e6b8c4'], ['Champagne', '#d8be85']]
+        },
+        evening: {
+          desc: 'Jewel tones & warm shimmer for Jaggo and our evening Reception.',
+          swatches: [['Emerald', '#1b4d3e'], ['Wine', '#6a2138'], ['Gold', '#c29950']]
+        }
+      };
+      function renderDress(k) {
+        const d = dressData[k] || dressData.day;
+        document.getElementById('dressDesc').textContent = d.desc;
+        document.getElementById('swatchGrid').innerHTML = d.swatches.map(
+          ([name, hex]) => '<div class="swatch-chip"><span style="background:' + hex + ';"></span>' + name + '</div>'
+        ).join('');
+      }
+      renderDress('day');
+      document.getElementById('dressTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('.tab-btn');
+        if (!b) return;
+        document.querySelectorAll('#dressTabs .tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderDress(b.getAttribute('data-dress'));
+      });
+
+      // Venue Morning / Evening Tabs
+      const venueData = {
+        morning: {
+          text: 'Gurdwara Sahib, ' + cfg.city + ' \u2014 Please arrive by 9:40 AM. Anand Karaj begins at 10:00 AM. Kindly cover your head and remove your shoes at the entrance.',
+          q: 'Gurdwara Sahib ' + cfg.city
+        },
+        evening: {
+          text: 'Haveli Courtyard, ' + cfg.city + ' \u2014 Reception begins at 7:30 PM. Dinner, dancing and all our favourite people under the fairy lights.',
+          q: 'Haveli Courtyard ' + cfg.city
+        }
+      };
+      function renderVenue(k) {
+        const v = venueData[k] || venueData.morning;
+        document.getElementById('venueDetail').textContent = v.text;
+        document.getElementById('venueMapLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(v.q);
+      }
+      renderVenue('morning');
+      document.getElementById('venueTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('.tab-btn');
+        if (!b) return;
+        document.querySelectorAll('#venueTabs .tab-btn').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderVenue(b.getAttribute('data-venue'));
+      });
+
+      // RSVP Submit
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const attendEl = document.querySelector('input[name="attend"]:checked');
+        const attend = attendEl ? attendEl.value : 'Joyfully, yes';
+        const seats = document.getElementById('guestSeat').value;
+        const evs = Array.from(document.querySelectorAll('input[name="ev"]:checked')).map(x => x.value).join(', ');
+        const wish = document.getElementById('guestWish').value.trim();
+
+        const msg =
+          'Sat Sri Akal! Anand Karaj RSVP for ' + brideFirst + ' & ' + groomFirst + ' (' + cfg.dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Response: ' + attend + '\n' +
+          'Table for: ' + seats + '\n' +
+          'Events: ' + (evs || 'All') +
+          (wish ? '\nWish: ' + wish : '');
+
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
