@@ -1,0 +1,929 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Shubh Haldi — Marigold Sunshine Ceremony Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --haldi-deep: #b86200;
+      --haldi-gold: #e59a0c;
+      --marigold: #f6b918;
+      --cream: #fffbf0;
+      --ivory: #fffdf7;
+      --leaf: #2b6637;
+      --kumkum: #b92b27;
+      --ink: #362109;
+      --muted: #76542d;
+      --border-gold: rgba(212, 148, 22, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #fae7be; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #fff3d1 0%, #f5dfa8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      box-shadow: 0 24px 72px rgba(135, 76, 5, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING MARIGOLD CURTAIN */
+    .haldi-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(54, 33, 9, 0.48);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .haldi-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .cover-stage {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      background-image: url('../s/125-haldi-marigold-cover.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 36px;
+      text-align: center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .haldi-curtain.opened .cover-stage { transform: scale(1.06); }
+
+    .cover-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(255, 251, 240, 0.86) 0%, rgba(255, 251, 240, 0.36) 56%, rgba(255, 251, 240, 0.05) 100%);
+      pointer-events: none;
+    }
+
+    .cover-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 300px;
+    }
+
+    .cover-shlok {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--kumkum);
+      letter-spacing: 0.14em;
+    }
+
+    .cover-title {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 3.15rem;
+      color: var(--haldi-deep);
+      line-height: 1.05;
+      margin-top: 6px;
+    }
+
+    .cover-couple {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 6px;
+    }
+
+    .cover-date {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-top: 8px;
+    }
+
+    .open-btn {
+      margin-top: 24px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid #ffe49c;
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(180, 83, 9, 0.36);
+      animation: marigoldPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes marigoldPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    .skip-btn {
+      position: absolute;
+      bottom: 22px;
+      right: 20px;
+      z-index: 4;
+      background: rgba(255, 253, 247, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* FLOATING MARIGOLD PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 12px;
+      height: 14px;
+      border-radius: 70% 25% 70% 25%;
+      opacity: 0.78;
+      animation: fallMarigold linear infinite;
+    }
+
+    @keyframes fallMarigold {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      14% { opacity: 0.85; }
+      85% { opacity: 0.72; }
+      100% { transform: translateY(104vh) translateX(44px) rotate(330deg); opacity: 0; }
+    }
+
+    /* FLOATING MUSIC + SHARE */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 216px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 253, 247, 0.94);
+      backdrop-filter: blur(8px);
+      color: var(--haldi-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(135, 76, 5, 0.18);
+    }
+
+    .ctrl-pill.playing {
+      background: var(--haldi-deep);
+      color: #fff;
+      border-color: #ffe49c;
+      animation: pulseRing 1.9s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 119, 6, 0.45); }
+      50% { box-shadow: 0 0 0 10px rgba(217, 119, 6, 0); }
+    }
+
+    /* SECTION 1: HERO HALDI PAVILION */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('../s/125-haldi-couple-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 48px 22px 24px;
+      text-align: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0 0 58% 0;
+      background: linear-gradient(180deg, rgba(255, 251, 240, 0.9) 0%, rgba(255, 251, 240, 0.56) 66%, rgba(255, 251, 240, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content { position: relative; z-index: 2; }
+
+    .hero-shlok {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--kumkum);
+      letter-spacing: 0.14em;
+    }
+
+    .hero-title {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 3.15rem;
+      color: var(--haldi-deep);
+      line-height: 1.02;
+      margin-top: 4px;
+    }
+
+    .hero-couple {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 2px;
+    }
+
+    .hero-meta {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-top: 6px;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: rgba(255, 253, 247, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--haldi-deep);
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(135, 76, 5, 0.18);
+      white-space: nowrap;
+    }
+
+    /* BANDS */
+    .band {
+      padding: 38px 20px;
+      position: relative;
+      border-top: 1px solid rgba(212, 148, 22, 0.22);
+    }
+
+    .band-warm {
+      background: linear-gradient(180deg, #fff5d6 0%, #fffbf0 100%);
+    }
+
+    .eyebrow {
+      text-align: center;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--leaf);
+      margin-bottom: 6px;
+    }
+
+    .band-title {
+      text-align: center;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--haldi-deep);
+      margin-bottom: 18px;
+    }
+
+    .glass-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px 18px;
+      box-shadow: 0 12px 28px rgba(135, 76, 5, 0.08);
+    }
+
+    /* COUNTDOWN */
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cd-box {
+      background: linear-gradient(180deg, #fff 0%, #fef0c2 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 6px;
+      text-align: center;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--haldi-deep);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.64rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* RITUAL TIMELINE CARDS */
+    .ritual-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .ritual-card {
+      background: var(--ivory);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 12px;
+      text-align: center;
+      box-shadow: 0 8px 20px rgba(135, 76, 5, 0.06);
+    }
+
+    .ritual-time {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--kumkum);
+    }
+
+    .ritual-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--haldi-deep);
+      margin: 4px 0;
+    }
+
+    .ritual-desc {
+      font-size: 0.76rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* DRESS CODE */
+    .tabs-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .tab-pill {
+      padding: 9px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: #fff;
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-pill.active {
+      background: var(--haldi-deep);
+      color: #fff;
+      border-color: var(--haldi-deep);
+    }
+
+    .swatches {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0;
+    }
+
+    .swatch-dot {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.14);
+    }
+
+    /* VENUE CARD */
+    .venue-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      overflow: hidden;
+      text-align: center;
+      box-shadow: 0 12px 28px rgba(135, 76, 5, 0.1);
+    }
+
+    .venue-img { width: 100%; height: auto; display: block; }
+    .venue-body { padding: 18px 16px 20px; }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .pill-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: #fff;
+      color: var(--haldi-deep);
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .pill-btn:hover { background: #fff3d1; }
+
+    /* RSVP */
+    .field { margin-bottom: 13px; text-align: left; }
+    .field label {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--haldi-deep);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid rgba(184, 98, 0, 0.28);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.86rem;
+      color: var(--ink);
+    }
+
+    .counter-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 14px;
+      background: #fff5d6;
+      border: 1px solid var(--border-gold);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .cnt-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: none;
+      background: var(--haldi-deep);
+      color: #fff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 18px;
+      border-radius: 14px;
+      border: none;
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fff;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(180, 83, 9, 0.28);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 30px;
+      background: linear-gradient(180deg, #fffbf0 0%, #fae7be 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="../s/125-haldi-lagao-music.mp3"></audio>
+
+  <!-- OPENING MARIGOLD CURTAIN -->
+  <div class="haldi-curtain" id="haldiCurtain">
+    <div class="cover-stage">
+      <div class="cover-scrim"></div>
+      <div class="cover-inner">
+        <div class="cover-shlok">|| शुभ हल्दी ||</div>
+        <div class="cover-title">Haldi Ceremony</div>
+        <div class="cover-couple" id="coverCouple">Ananya &amp; Aarav</div>
+        <div class="cover-date" id="coverDateCity">26 January 2027 &middot; Jaipur</div>
+        <button type="button" class="open-btn" id="openHaldiBtn">&#10022; Open Haldi Invite &amp; Play Music</button>
+      </div>
+      <button type="button" class="skip-btn" id="skipBtn">Skip &rarr;</button>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="top-float">
+    <button type="button" class="ctrl-pill" id="musicBtn" title="Play / Pause Haldi Song" aria-label="Toggle Music">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="ctrl-pill" id="shareBtn" title="Copy Invite Link" aria-label="Share Link">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- HERO -->
+    <section class="hero-section" id="top">
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="hero-shlok">|| श्री गणेशाय नमः ||</div>
+        <h1 class="hero-title">Haldi Ceremony</h1>
+        <div class="hero-couple" id="heroCouple">Ananya &amp; Aarav</div>
+        <div class="hero-meta" id="heroMeta">26 January 2027 &middot; 10:30 AM &middot; Jaipur</div>
+      </div>
+      <a href="#countdown" class="scroll-cue">Haldi Details &darr;</a>
+    </section>
+
+    <!-- COUNTDOWN & BLESSING -->
+    <section class="band band-warm" id="countdown">
+      <div class="eyebrow">A Morning of Sunshine &amp; Blessings</div>
+      <h2 class="band-title">Haldi Lagao Re!</h2>
+      <div class="glass-card" style="text-align:center;">
+        <p style="font-size:0.86rem;color:var(--muted);line-height:1.6;">
+          Come shower <strong id="blessingCouple" style="color:var(--haldi-deep);">Ananya &amp; Aarav</strong> with turmeric, marigold petals, folk songs, and warm blessings on <strong id="fullDateLabel" style="color:var(--ink);">26 January 2027</strong>.
+        </p>
+        <div class="cd-grid">
+          <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALDI RITUALS -->
+    <section class="band" id="rituals">
+      <div class="eyebrow">Celebration Highlights</div>
+      <h2 class="band-title">Haldi Ki Rasam</h2>
+      <div class="ritual-grid">
+        <div class="ritual-card">
+          <div class="ritual-time">10:30 AM</div>
+          <div class="ritual-name">Ubtan &amp; Haldi</div>
+          <div class="ritual-desc">Sacred turmeric &amp; rosewater blessings by elders and family.</div>
+        </div>
+        <div class="ritual-card">
+          <div class="ritual-time">11:30 AM</div>
+          <div class="ritual-name">Phoolon Ki Holi</div>
+          <div class="ritual-desc">Marigold &amp; rose petal showers with joyful music.</div>
+        </div>
+        <div class="ritual-card">
+          <div class="ritual-time">12:15 PM</div>
+          <div class="ritual-name">Dhol &amp; Folk Geet</div>
+          <div class="ritual-desc">Traditional wedding songs, dhol beats &amp; family dance.</div>
+        </div>
+        <div class="ritual-card">
+          <div class="ritual-time">1:00 PM</div>
+          <div class="ritual-name">Festive Lunch</div>
+          <div class="ritual-desc">Authentic Rajasthani thali, thandai &amp; festive sweets.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- DRESS CODE -->
+    <section class="band band-warm" id="dress">
+      <div class="eyebrow">Shades of Sunshine</div>
+      <h2 class="band-title">Dress Code</h2>
+      <div class="glass-card" style="text-align:center;">
+        <div class="tabs-2" id="dressTabs">
+          <button type="button" class="tab-pill active" data-tab="ladies">For Ladies</button>
+          <button type="button" class="tab-pill" data-tab="gents">For Gentlemen</button>
+        </div>
+        <div id="dressTitle" style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--haldi-deep);"></div>
+        <div class="swatches" id="swatchRow"></div>
+        <p id="dressNote" style="font-size:0.82rem;color:var(--muted);line-height:1.5;"></p>
+      </div>
+    </section>
+
+    <!-- VENUE -->
+    <section class="band" id="venue">
+      <div class="eyebrow">Join Us At</div>
+      <h2 class="band-title">Haldi Venue</h2>
+      <div class="venue-card">
+        <img class="venue-img" src="../s/125-haldi-courtyard-venue.webp" alt="Haldi Courtyard Venue" />
+        <div class="venue-body">
+          <div style="font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:700;color:var(--haldi-deep);" id="venueName">Suraj Bagh Courtyard</div>
+          <div style="font-size:0.82rem;color:var(--muted);margin-top:4px;" id="venueCity">Jaipur, Rajasthan &middot; Morning 10:30 AM onwards</div>
+          <div class="btn-row">
+            <a class="pill-btn" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=Suraj+Bagh+Courtyard+Jaipur" target="_blank" rel="noopener">Open Google Maps</a>
+            <button type="button" class="pill-btn" id="icsBtn">Add to Calendar (.ics)</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="band band-warm" id="rsvp">
+      <div class="eyebrow">Confirm Your Presence</div>
+      <h2 class="band-title">Haldi RSVP</h2>
+      <div class="glass-card">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Full Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Priya &amp; Family" required />
+          </div>
+          <div class="field">
+            <label>Number of Guests</label>
+            <div class="counter-row">
+              <button type="button" class="cnt-btn" id="minusGuest">&minus;</button>
+              <strong id="guestCountDisplay" style="min-width:22px;text-align:center;">2</strong>
+              <button type="button" class="cnt-btn" id="plusGuest">+</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">Blessings / Message</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Wishing you a bright &amp; joyous Haldi!"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.1rem;color:var(--haldi-deep);" id="footerCouple">Ananya &amp; Aarav</div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="footerVenue">Suraj Bagh Courtyard, Jaipur, Rajasthan</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.75;margin-top:10px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const cfg = {
+        bride: params.get('bride') || 'Ananya Verma',
+        groom: params.get('groom') || 'Aarav Sharma',
+        dateText: params.get('date') || '26 January 2027',
+        targetIso: params.get('targetIso') || '2027-01-26T10:30',
+        venue: params.get('venue') || 'Suraj Bagh Courtyard',
+        city: params.get('city') || 'Jaipur, Rajasthan',
+        wa: (params.get('wa') || '919135041918').replace(/[^0-9]/g, '')
+      };
+
+      const brideFirst = cfg.bride.split(' ')[0];
+      const groomFirst = cfg.groom.split(' ')[0];
+      const coupleShort = brideFirst + ' & ' + groomFirst;
+      const targetDate = new Date(cfg.targetIso);
+      const validTarget = isNaN(targetDate.getTime()) ? new Date('2027-01-26T10:30:00') : targetDate;
+
+      document.getElementById('coverCouple').textContent = coupleShort;
+      document.getElementById('coverDateCity').textContent = cfg.dateText + ' \u00B7 ' + cfg.city.split(',')[0];
+      document.getElementById('heroCouple').textContent = coupleShort;
+      document.getElementById('heroMeta').textContent = cfg.dateText + ' \u00B7 10:30 AM \u00B7 ' + cfg.city.split(',')[0];
+      document.getElementById('blessingCouple').textContent = coupleShort;
+      document.getElementById('fullDateLabel').textContent = cfg.dateText;
+      document.getElementById('venueName').textContent = cfg.venue;
+      document.getElementById('venueCity').textContent = cfg.city + ' \u00B7 Morning 10:30 AM onwards';
+      document.getElementById('mapsLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.venue + ', ' + cfg.city);
+      document.getElementById('footerCouple').textContent = coupleShort;
+      document.getElementById('footerVenue').textContent = cfg.venue + ', ' + cfg.city;
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play Haldi song');
+        });
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+          showToast('Haldi song playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Curtain open
+      const curtain = document.getElementById('haldiCurtain');
+      document.getElementById('openHaldiBtn').addEventListener('click', () => {
+        curtain.classList.add('opened');
+        startMusic();
+      });
+      document.getElementById('skipBtn').addEventListener('click', () => {
+        curtain.classList.add('opened');
+      });
+
+      // Floating marigold petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      const petalColors = ['#f6b918', '#f59e0b', '#fb923c', '#fde047'];
+      for (let i = 0; i < 14; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.background = petalColors[i % petalColors.length];
+        p.style.animationDuration = (6.5 + Math.random() * 5.5) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Countdown
+      function tick() {
+        const diff = Math.max(0, validTarget.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Dress code
+      const dressData = {
+        ladies: {
+          title: 'Sunshine Yellow, Marigold & Floral Jewellery',
+          swatches: ['#facc15', '#f59e0b', '#fef3c7', '#2b6637'],
+          note: 'Breezy yellow or ivory lehengas, shararas, and sarees paired with floral earrings or gota patti accents.'
+        },
+        gents: {
+          title: 'Mustard Kurtas, Ivory & Nehru Jackets',
+          swatches: ['#eab308', '#d97706', '#fffbeb', '#15803d'],
+          note: 'Classic cotton or linen kurtas in yellow, mustard, or cream with festive floral or embroidered bundi jackets.'
+        }
+      };
+
+      function renderDress(k) {
+        const d = dressData[k] || dressData.ladies;
+        document.getElementById('dressTitle').textContent = d.title;
+        document.getElementById('swatchRow').innerHTML = d.swatches.map(c => '<span class="swatch-dot" style="background:' + c + ';"></span>').join('');
+        document.getElementById('dressNote').textContent = d.note;
+      }
+      renderDress('ladies');
+      document.getElementById('dressTabs').addEventListener('click', (e) => {
+        const b = e.target.closest('.tab-pill');
+        if (!b) return;
+        document.querySelectorAll('#dressTabs .tab-pill').forEach(x => x.classList.remove('active'));
+        b.classList.add('active');
+        renderDress(b.getAttribute('data-tab'));
+      });
+
+      // .ics download
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(validTarget.getTime() + 3.5 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Haldi//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + coupleShort + ' - Haldi Ceremony',
+          'DTSTART:' + fmt(validTarget),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + cfg.venue + ', ' + cfg.city,
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'haldi-ceremony.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Haldi calendar invite saved!');
+      });
+
+      // Guest counter + RSVP
+      let gCount = 2;
+      const gDisp = document.getElementById('guestCountDisplay');
+      document.getElementById('minusGuest').addEventListener('click', () => {
+        if (gCount > 1) { gCount--; gDisp.textContent = String(gCount); }
+      });
+      document.getElementById('plusGuest').addEventListener('click', () => {
+        if (gCount < 12) { gCount++; gDisp.textContent = String(gCount); }
+      });
+
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const wish = document.getElementById('guestWish').value.trim();
+        const msg =
+          'Namaste! Haldi Ceremony RSVP for ' + coupleShort + ' (' + cfg.dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Guests: ' + gCount +
+          (wish ? '\nBlessings: ' + wish : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Haldi link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Haldi link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
