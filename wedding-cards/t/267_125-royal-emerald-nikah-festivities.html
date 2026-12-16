@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Nikah Invitation — Mohammad Parvez &amp; Naseem</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-deep: #0b3d2c;
+      --emerald-rich: #13573f;
+      --sage-soft: #d5e5dc;
+      --gold: #c99d4a;
+      --gold-bright: #ebd08c;
+      --ivory: #fdfbf6;
+      --ink: #1e2d26;
+      --muted: #586c63;
+      --border-gold: rgba(201, 157, 74, 0.45);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #cfe0d6; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #e2eee7 0%, #c6d9ce 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--ivory);
+      box-shadow: 0 24px 72px rgba(11, 61, 44, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING EMERALD SAGE ENVELOPE CURTAIN */
+    .env-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(11, 61, 44, 0.65);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .env-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .env-card {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      background:
+        radial-gradient(circle at 50% 35%, rgba(255, 255, 255, 0.88) 0%, rgba(213, 229, 220, 0.94) 55%, rgba(169, 201, 183, 0.98) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 26px;
+      text-align: center;
+      cursor: pointer;
+      overflow: hidden;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .env-curtain.opened .env-card { transform: scale(1.06); }
+
+    .env-flap-svg {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 46%;
+      pointer-events: none;
+    }
+
+    .env-border {
+      position: absolute;
+      inset: 14px;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 14px;
+      pointer-events: none;
+    }
+
+    .env-crest {
+      position: relative;
+      z-index: 3;
+      width: 112px;
+      height: 76px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fffdf8 0%, #f5ebd4 100%);
+      border: 2px solid var(--gold);
+      box-shadow: 0 10px 26px rgba(11, 61, 44, 0.18);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 18px;
+    }
+
+    .env-arabic {
+      position: relative;
+      z-index: 3;
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.55rem;
+      color: var(--emerald-deep);
+      margin-bottom: 8px;
+    }
+
+    .env-sub {
+      position: relative;
+      z-index: 3;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      color: var(--muted);
+      max-width: 290px;
+      line-height: 1.5;
+      margin-bottom: 24px;
+    }
+
+    .open-btn {
+      position: relative;
+      z-index: 3;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-bright);
+      background: linear-gradient(135deg, #0b3d2c 0%, #156248 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 12px 28px rgba(11, 61, 44, 0.3);
+      animation: gentlePulse 2s ease-in-out infinite;
+    }
+
+    @keyframes gentlePulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* FLOATING MINIMAL CONTROLS */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 216px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(253, 251, 246, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--emerald-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(11, 61, 44, 0.16);
+    }
+
+    .icon-btn.playing {
+      background: var(--emerald-deep);
+      color: var(--gold-bright);
+      border-color: var(--gold-bright);
+      animation: musicGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes musicGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(19, 87, 63, 0.45); }
+      50% { box-shadow: 0 0 0 9px rgba(19, 87, 63, 0); }
+    }
+
+    /* SECTION 1: HERO MOSQUE ARCH & COUPLE */
+    .hero-mosque {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('../s/125-nikah-mosque-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 132px 46px 24px;
+      text-align: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 14% 12% 48% 12%;
+      background: radial-gradient(circle at 50% 42%, rgba(253, 251, 246, 0.85) 0%, rgba(253, 251, 246, 0.45) 60%, rgba(253, 251, 246, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-text {
+      position: relative;
+      z-index: 2;
+      max-width: 280px;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.4rem;
+      color: #2c6d58;
+      line-height: 1.3;
+    }
+
+    .hero-lead {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .hero-couple {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.35rem;
+      color: var(--emerald-deep);
+      line-height: 1.08;
+      margin-top: 6px;
+      text-shadow: 0 2px 10px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-amp {
+      display: block;
+      font-size: 1.55rem;
+      color: var(--gold);
+      margin: 2px 0;
+    }
+
+    /* SECTION 2: THREE DAYS OF FESTIVITIES + COUNTDOWN */
+    .emerald-banner {
+      background: radial-gradient(circle at top, #17664a 0%, #0a3627 72%, #07281d 100%);
+      color: #fff;
+      padding: 40px 22px;
+      text-align: center;
+      border-top: 2px solid var(--gold);
+      border-bottom: 2px solid var(--gold);
+    }
+
+    .banner-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+    }
+
+    .banner-title {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.65rem;
+      color: #fff;
+      margin: 4px 0 10px;
+    }
+
+    .banner-blessing {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      color: rgba(255, 252, 245, 0.88);
+      max-width: 330px;
+      margin: 0 auto 20px;
+      line-height: 1.55;
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 340px;
+      margin: 0 auto;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(235, 208, 140, 0.38);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-bright);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.82;
+      margin-top: 4px;
+    }
+
+    /* FULL-ART EVENT PAGES (HALDI, BARAT & NIKAH, RECEPTION) */
+    .event-art-page {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 740px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .page-haldi {
+      background-image: url('../s/125-haldi-marigold.webp');
+      padding: 160px 36px 190px;
+      justify-content: center;
+      color: #4b3511;
+    }
+
+    .page-barat {
+      background-image: url('../s/125-barat-nikah-twilight.webp');
+      padding: 94px 34px 260px;
+      justify-content: flex-start;
+      color: #fff;
+    }
+
+    .page-reception {
+      background-image: url('../s/125-reception-emerald-stage.webp');
+      padding: 126px 34px 260px;
+      justify-content: flex-start;
+      color: #fff;
+    }
+
+    .art-glass {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      max-width: 344px;
+      padding: 20px 18px;
+      border-radius: 20px;
+    }
+
+    .page-haldi .art-glass {
+      background: rgba(255, 252, 242, 0.86);
+      border: 1.5px solid rgba(201, 157, 74, 0.45);
+      box-shadow: 0 12px 30px rgba(133, 94, 21, 0.12);
+    }
+
+    .page-barat .art-glass {
+      background: rgba(16, 30, 74, 0.62);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(235, 208, 140, 0.45);
+    }
+
+    .page-reception .art-glass {
+      background: rgba(8, 52, 37, 0.62);
+      backdrop-filter: blur(5px);
+      border: 1px solid rgba(235, 208, 140, 0.48);
+    }
+
+    .day-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .page-barat .day-eyebrow,
+    .page-reception .day-eyebrow { color: var(--gold-bright); }
+
+    .art-event-title {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.75rem;
+      line-height: 1.05;
+      margin: 4px 0 8px;
+    }
+
+    .page-haldi .art-event-title { color: #8c5a0b; }
+    .page-barat .art-event-title,
+    .page-reception .art-event-title { color: #fff; }
+
+    .art-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+    }
+
+    .art-time {
+      font-size: 0.84rem;
+      font-weight: 600;
+      margin-top: 3px;
+      opacity: 0.92;
+    }
+
+    .art-venue-lbl {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      margin-top: 12px;
+      color: var(--gold);
+    }
+
+    .page-barat .art-venue-lbl,
+    .page-reception .art-venue-lbl { color: var(--gold-bright); }
+
+    .art-venue {
+      font-size: 0.82rem;
+      line-height: 1.5;
+      margin-top: 4px;
+      opacity: 0.92;
+    }
+
+    .art-actions {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    .art-btn {
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 255, 255, 0.94);
+      color: var(--emerald-deep);
+    }
+
+    /* RSVP & STORY SECTION */
+    .rsvp-band {
+      background: linear-gradient(180deg, #0b3d2c 0%, #07291d 100%);
+      color: #fff;
+      padding: 42px 20px 36px;
+      text-align: center;
+      border-top: 2px solid var(--gold);
+    }
+
+    .rsvp-box {
+      max-width: 368px;
+      margin: 20px auto 0;
+      background: rgba(255, 252, 245, 0.96);
+      color: var(--ink);
+      border: 1.5px solid var(--gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(11, 61, 44, 0.25);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .checks-3 {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 6px;
+    }
+
+    .chk {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      padding: 7px 6px;
+      border-radius: 8px;
+      border: 1px solid var(--border-gold);
+      background: #f8f5ec;
+      font-size: 0.72rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-bright);
+      background: linear-gradient(135deg, #0b3d2c 0%, #156248 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--emerald-deep);
+      color: #fff;
+      border: 1px solid var(--gold-bright);
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="../s/125-nikah-sufi-music.mp3"></audio>
+
+  <!-- OPENING EMERALD ENVELOPE -->
+  <div class="env-curtain" id="envCurtain">
+    <div class="env-card" id="envCard">
+      <svg class="env-flap-svg" viewBox="0 0 460 320" preserveAspectRatio="none" aria-hidden="true">
+        <polygon points="0,0 460,0 230,260" fill="rgba(255,253,246,0.9)" stroke="#c99d4a" stroke-width="2" />
+      </svg>
+      <div class="env-border"></div>
+      <div class="env-crest" id="envCrest">P &amp; N</div>
+      <div class="env-arabic">&#1608;&#1614;&#1582;&#1614;&#1604;&#1614;&#1602;&#1618;&#1606;&#1614;&#1575;&#1603;&#1615;&#1605;&#1618; &#1571;&#1614;&#1586;&#1618;&#1608;&#1614;&#1575;&#1580;&#1611;&#1575;</div>
+      <p class="env-sub">With the blessings of Allah and the love of our families, we cordially invite you to our Nikah celebrations.</p>
+      <button type="button" class="open-btn" id="openEnvBtn">&#10022; Open Invitation &amp; Play Music</button>
+    </div>
+  </div>
+
+  <div class="top-float">
+    <button type="button" class="icon-btn" id="musicBtn" title="Toggle Music" aria-label="Toggle Music">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="icon-btn" id="shareBtn" title="Copy Link" aria-label="Copy Link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: HERO MOSQUE ARCH & COUPLE -->
+    <section class="hero-mosque" id="top">
+      <div class="hero-scrim"></div>
+      <div class="hero-text">
+        <div class="bismillah">&#1576;&#1616;&#1587;&#1618;&#1605;&#1616; &#1575;&#1604;&#1604;&#1617;&#1607;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1618;&#1605;&#1648;&#1606;&#1616; &#1575;&#1604;&#1585;&#1617;&#1614;&#1581;&#1616;&#1610;&#1618;&#1605;&#1616;</div>
+        <div class="hero-lead">The Wedding Ceremony Of</div>
+        <h1 class="hero-couple">
+          <span id="heroGroom">Mohammad Parvez</span>
+          <span class="hero-amp">&amp;</span>
+          <span id="heroBride">Naseem</span>
+        </h1>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THREE DAYS OF WEDDING FESTIVITIES + COUNTDOWN -->
+    <section class="emerald-banner" id="festivities">
+      <div class="banner-eyebrow">Three Days Of</div>
+      <h2 class="banner-title">Wedding Festivities</h2>
+      <p class="banner-blessing">
+        &ldquo;And We created you in pairs.&rdquo; &mdash; Surah An-Naba 78:8.<br/>
+        Join us in Dua and joy as we begin our new chapter together.
+      </p>
+      <div class="cd-grid">
+        <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+    </section>
+
+    <!-- DAY ONE: HALDI -->
+    <section class="event-art-page page-haldi" id="haldi">
+      <div class="art-glass">
+        <div class="day-eyebrow">Day One</div>
+        <h2 class="art-event-title">Haldi</h2>
+        <div class="art-date" id="haldiDate">Wednesday, 16 December 2026</div>
+        <div class="art-time">At 5:00 PM</div>
+        <div class="art-venue-lbl">Venue</div>
+        <div class="art-venue" id="haldiVenue">Behind MH Farm, Opposite Sheetal Farm,<br/>Dholka Ahmedabad Highway, Naranpura</div>
+        <div class="art-actions">
+          <a class="art-btn" id="haldiMap" href="https://www.google.com/maps/search/?api=1&query=MH+Farm+Dholka+Ahmedabad+Highway+Naranpura" target="_blank" rel="noopener">Open Maps</a>
+          <button type="button" class="art-btn" data-ics="haldi">Add to Calendar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY TWO: BARAT & NIKAH -->
+    <section class="event-art-page page-barat" id="nikah">
+      <div class="art-glass">
+        <div class="day-eyebrow">Day Two</div>
+        <h2 class="art-event-title">Barat &amp; Nikah</h2>
+        <div class="art-date" id="nikahDate">Thursday, 17 December 2026</div>
+        <div class="art-time">After Asar Namaz</div>
+        <div class="art-venue-lbl">Venue</div>
+        <div class="art-venue" id="nikahVenue">Gopal Party Plot, Vahelal, Gujarat</div>
+        <div class="art-actions">
+          <a class="art-btn" id="nikahMap" href="https://www.google.com/maps/search/?api=1&query=Gopal+Party+Plot+Vahelal+Gujarat" target="_blank" rel="noopener">Open Maps</a>
+          <button type="button" class="art-btn" data-ics="nikah">Add to Calendar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DAY THREE: RECEPTION / WALIMA -->
+    <section class="event-art-page page-reception" id="reception">
+      <div class="art-glass">
+        <div class="day-eyebrow">Day Three</div>
+        <h2 class="art-event-title">Reception</h2>
+        <div class="art-date" id="recDate">Friday, 18 December 2026</div>
+        <div class="art-time">At 7:00 PM onwards</div>
+        <div class="art-venue-lbl">Venue</div>
+        <div class="art-venue" id="recVenue">Green Farm, Dholka Ahmedabad Highway, Naranpura</div>
+        <div class="art-actions">
+          <a class="art-btn" id="recMap" href="https://www.google.com/maps/search/?api=1&query=Green+Farm+Dholka+Ahmedabad+Highway+Naranpura" target="_blank" rel="noopener">Open Maps</a>
+          <button type="button" class="art-btn" data-ics="reception">Add to Calendar</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- DUAS & WHATSAPP RSVP -->
+    <section class="rsvp-band" id="rsvp">
+      <div class="banner-eyebrow">With Duas &amp; Warm Regards</div>
+      <h2 class="banner-title" style="font-size:2.4rem;">Confirm Your Presence</h2>
+
+      <div class="rsvp-box">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Full Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Imran &amp; Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestAttend">Attendance</label>
+              <select class="ctrl" id="guestAttend">
+                <option value="InshaAllah Attending">InshaAllah Attending</option>
+                <option value="Sending Duas">Sending Duas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label>Attending Events</label>
+            <div class="checks-3">
+              <label class="chk"><input type="checkbox" name="ev" value="Haldi" checked /> Haldi</label>
+              <label class="chk"><input type="checkbox" name="ev" value="Barat & Nikah" checked /> Nikah</label>
+              <label class="chk"><input type="checkbox" name="ev" value="Reception" checked /> Reception</label>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestDua">Duas &amp; Blessings (Optional)</label>
+            <textarea class="ctrl" id="guestDua" rows="2" placeholder="Barakallahu lakuma wa baraka alaikuma..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--gold-bright);margin-top:26px;" id="footerCouple">Mohammad Parvez &amp; Naseem</div>
+      <div style="font-size:0.72rem;opacity:0.78;margin-top:6px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </section>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const cfg = {
+        groom: params.get('groom') || 'Mohammad Parvez',
+        bride: params.get('bride') || 'Naseem',
+        targetIso: params.get('targetIso') || '2026-12-17T16:30',
+        venue: params.get('venue') || 'Gopal Party Plot',
+        city: params.get('city') || 'Vahelal, Gujarat',
+        wa: (params.get('wa') || '919135041918').replace(/[^0-9]/g, '')
+      };
+
+      const groomWords = cfg.groom.trim().split(/\s+/);
+      const groomInit = groomWords[groomWords.length - 1][0] || 'P';
+      const brideInit = cfg.bride.trim()[0] || 'N';
+      const targetDate = new Date(cfg.targetIso);
+      const validTarget = isNaN(targetDate.getTime()) ? new Date('2026-12-17T16:30:00') : targetDate;
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+      function shiftDay(delta, hr, mn) {
+        const d = new Date(validTarget.getTime());
+        d.setDate(d.getDate() + delta);
+        d.setHours(hr, mn, 0, 0);
+        return d;
+      }
+
+      function fmtFull(d) {
+        return days[d.getDay()] + ', ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear();
+      }
+
+      const haldiD = shiftDay(-1, 17, 0);
+      const nikahD = validTarget;
+      const recD = shiftDay(1, 19, 0);
+
+      document.getElementById('envCrest').textContent = groomInit + ' & ' + brideInit;
+      document.getElementById('heroGroom').textContent = cfg.groom;
+      document.getElementById('heroBride').textContent = cfg.bride;
+      document.getElementById('footerCouple').textContent = cfg.groom + ' & ' + cfg.bride;
+      document.getElementById('haldiDate').textContent = fmtFull(haldiD);
+      document.getElementById('nikahDate').textContent = fmtFull(nikahD);
+      document.getElementById('recDate').textContent = fmtFull(recD);
+      if (params.get('venue')) {
+        document.getElementById('nikahVenue').textContent = cfg.venue + ', ' + cfg.city;
+        document.getElementById('nikahMap').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.venue + ', ' + cfg.city);
+      }
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => showToast('Tap music icon to play song'));
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Envelope open
+      const envCurtain = document.getElementById('envCurtain');
+      function openInvite() {
+        envCurtain.classList.add('opened');
+        startMusic();
+      }
+      document.getElementById('openEnvBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openInvite();
+      });
+      document.getElementById('envCard').addEventListener('click', openInvite);
+
+      // Live Countdown
+      function tick() {
+        const diff = Math.max(0, nikahD.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // .ics Calendar export
+      const icsMap = {
+        haldi: { title: 'Haldi Ceremony', start: haldiD, loc: document.getElementById('haldiVenue').textContent },
+        nikah: { title: 'Barat & Nikah', start: nikahD, loc: document.getElementById('nikahVenue').textContent },
+        reception: { title: 'Walima Reception', start: recD, loc: document.getElementById('recVenue').textContent }
+      };
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ics]');
+        if (!btn) return;
+        const item = icsMap[btn.getAttribute('data-ics')];
+        if (!item) return;
+        const end = new Date(item.start.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Nikah//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + cfg.groom + ' & ' + cfg.bride + ' - ' + item.title,
+          'DTSTART:' + fmt(item.start),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + item.loc.replace(/\n/g, ' '),
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = item.title.toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      // RSVP Submit
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const attend = document.getElementById('guestAttend').value;
+        const cnt = document.getElementById('guestCount').value;
+        const evs = Array.from(document.querySelectorAll('input[name="ev"]:checked')).map(x => x.value).join(', ');
+        const dua = document.getElementById('guestDua').value.trim();
+
+        const msg =
+          'Assalamu Alaikum! Nikah RSVP for ' + cfg.groom + ' & ' + cfg.bride + '\n' +
+          'Guest: ' + name + '\n' +
+          'Status: ' + attend + '\n' +
+          'Guests: ' + cnt + '\n' +
+          'Events: ' + (evs || 'All') +
+          (dua ? '\nDua: ' + dua : '');
+
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share Button
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
