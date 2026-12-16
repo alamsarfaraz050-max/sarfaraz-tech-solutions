@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Eshhkeerat &amp; Aiman — Royal Punjabi Scroll Wedding Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-deep: #9c2448;
+      --rose-soft: #d97a96;
+      --gold: #b88a3a;
+      --gold-light: #ebd08c;
+      --cream: #fcf7f1;
+      --ivory: #fffdf9;
+      --navy-night: #12213b;
+      --crimson-royal: #6e1427;
+      --ink: #2b1d1e;
+      --muted: #6c5558;
+      --border-gold: rgba(184, 138, 58, 0.4);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #ebd9d0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #f7ebe3 0%, #e5d2c9 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      box-shadow: 0 24px 72px rgba(74, 34, 42, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING SCROLL RIBBON CURTAIN */
+    .scroll-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(43, 29, 30, 0.54);
+      backdrop-filter: blur(5px);
+      transition: opacity 0.7s ease, visibility 0.7s ease;
+    }
+
+    .scroll-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .scroll-curtain-frame {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      background-image: url('../s/125-scroll-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      position: relative;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .scroll-curtain.opened .scroll-curtain-frame { transform: scale(1.06); }
+
+    .ribbon-seal {
+      background: rgba(255, 253, 249, 0.94);
+      border: 1.5px solid var(--gold);
+      border-radius: 24px;
+      padding: 26px 24px;
+      max-width: 310px;
+      box-shadow: 0 18px 42px rgba(74, 34, 42, 0.28);
+    }
+
+    .mono-big {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.1rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      letter-spacing: 0.04em;
+      line-height: 1;
+    }
+
+    .unroll-btn {
+      margin-top: 18px;
+      padding: 12px 24px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+      background: linear-gradient(135deg, #9c2448 0%, #c03b63 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 26px rgba(156, 36, 72, 0.32);
+      animation: btnGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* FLOATING CONTROLS */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 216px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .ctrl-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--rose-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(74, 34, 42, 0.16);
+    }
+
+    .ctrl-pill.playing {
+      background: var(--rose-deep);
+      color: #fff;
+      border-color: var(--gold-light);
+      animation: ringPulse 2s ease-in-out infinite;
+    }
+
+    @keyframes ringPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(156, 36, 72, 0.45); }
+      50% { box-shadow: 0 0 0 9px rgba(156, 36, 72, 0); }
+    }
+
+    .hashtag-badge {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 45;
+      background: rgba(43, 29, 30, 0.84);
+      backdrop-filter: blur(6px);
+      color: var(--gold-light);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(235, 208, 140, 0.4);
+      pointer-events: none;
+    }
+
+    /* SECTION 1: UNFURLED ROYAL SCROLL HERO */
+    .hero-scroll {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('../s/125-scroll-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 170px 64px 160px;
+      text-align: center;
+    }
+
+    .hero-mono {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.2rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      line-height: 1;
+      text-shadow: 0 2px 8px rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-invite-lbl {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 12px;
+    }
+
+    .hero-name-main {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.72rem;
+      font-weight: 700;
+      color: var(--ink);
+      letter-spacing: 0.05em;
+      margin-top: 8px;
+      line-height: 1.15;
+    }
+
+    .hero-with {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.65rem;
+      color: var(--rose-deep);
+      margin: 4px 0;
+    }
+
+    /* SECTION 2: WAHEGURU BLESSINGS CARD */
+    .band {
+      padding: 38px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(184, 138, 58, 0.24);
+    }
+
+    .blessings-card {
+      background: var(--ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 26px 18px;
+      box-shadow: 0 12px 30px rgba(74, 34, 42, 0.08);
+    }
+
+    .ik-onkar {
+      font-size: 1.85rem;
+      color: var(--rose-deep);
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .bless-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.55;
+      margin-bottom: 8px;
+    }
+
+    .bless-couple {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin: 10px 0;
+      letter-spacing: 0.04em;
+    }
+
+    /* FULL-BLEED CELEBRATION CARDS */
+    .scene-card {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 700px;
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 120px 24px 36px;
+      text-align: center;
+    }
+
+    .scene-glass {
+      background: rgba(255, 253, 249, 0.88);
+      backdrop-filter: blur(6px);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px 20px 18px;
+      max-width: 332px;
+      width: 100%;
+      box-shadow: 0 12px 28px rgba(43, 29, 30, 0.12);
+    }
+
+    .ev-script {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.55rem;
+      color: var(--rose-deep);
+      line-height: 1.05;
+      margin-bottom: 6px;
+    }
+
+    .ev-meta {
+      font-size: 0.84rem;
+      color: var(--ink);
+      line-height: 1.6;
+      font-weight: 500;
+    }
+
+    .pill-btn {
+      margin-top: 12px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: #fff;
+      color: var(--rose-deep);
+      font-size: 0.74rem;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .pill-btn:hover { background: #fbeff2; }
+
+    /* EVENING CARDS (SAGAN & BARAAT) */
+    .night-band {
+      padding: 36px 20px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(160deg, #10203a 0%, #1d355e 55%, #12213b 100%);
+      border-top: 1px solid rgba(235, 208, 140, 0.35);
+    }
+
+    .baraat-band {
+      padding: 36px 20px;
+      text-align: center;
+      color: #fff;
+      background: linear-gradient(160deg, #5d1122 0%, #8a1d35 55%, #4d0e1c 100%);
+      border-top: 1px solid rgba(235, 208, 140, 0.35);
+    }
+
+    .evening-glass {
+      background: rgba(255, 255, 255, 0.1);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(235, 208, 140, 0.45);
+      border-radius: 20px;
+      padding: 24px 18px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .evening-glass .ev-script { color: var(--gold-light); }
+    .evening-glass .ev-meta { color: rgba(255, 255, 255, 0.92); }
+    .evening-glass .pill-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--gold-light);
+      border-color: rgba(235, 208, 140, 0.5);
+    }
+
+    /* VENUE & RSVP */
+    .rsvp-box {
+      background: var(--ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: left;
+      max-width: 372px;
+      margin: 0 auto;
+      box-shadow: 0 12px 30px rgba(74, 34, 42, 0.08);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 138, 58, 0.4);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #9c2448 0%, #c03b63 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 64px;
+      background: linear-gradient(180deg, var(--cream) 0%, #f3e4dc 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 58px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="../s/125-punjabi-scroll-music.mp3"></audio>
+
+  <!-- OPENING ROYAL SCROLL COVER -->
+  <div class="scroll-curtain" id="scrollCurtain">
+    <div class="scroll-curtain-frame">
+      <div class="ribbon-seal">
+        <div class="mono-big" id="coverMono">AE</div>
+        <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-top:6px;">Royal Punjabi Wedding Invitation</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--ink);margin-top:6px;" id="coverNames">Eshhkeerat &amp; Aiman</div>
+        <button type="button" class="unroll-btn" id="unrollBtn">&#10022; Unroll Scroll &amp; Play Music</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-float">
+    <button type="button" class="ctrl-pill" id="musicBtn" title="Play / Pause Music" aria-label="Toggle Music">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="ctrl-pill" id="shareBtn" title="Copy Link" aria-label="Copy Link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <div class="hashtag-badge" id="hashtagBadge">#AimanKiHogyiEsh</div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: UNFURLED ROYAL SCROLL HERO -->
+    <section class="hero-scroll" id="top">
+      <div class="hero-mono" id="heroMono">AE</div>
+      <div class="hero-invite-lbl">You Are Invited To The Wedding Of</div>
+      <div class="hero-name-main" id="heroBride">ESHHKEERAT KAUR</div>
+      <div class="hero-with">with</div>
+      <div class="hero-name-main" id="heroGroom">AIMAN SINGH</div>
+    </section>
+
+    <!-- SECTION 2: WAHEGURU BLESSINGS -->
+    <section class="band" id="blessings">
+      <div class="blessings-card">
+        <div class="ik-onkar">&#2676;</div>
+        <div class="bless-line" style="font-weight:700;color:var(--ink);">With the divine blessings of Waheguru Ji</div>
+        <p class="bless-line">
+          With the heavenly blessings of<br/>
+          Late S. Dharamjit Singh Oberoi &amp; Late Sdr. Kulwant Kaur Oberoi<br/>
+          and Sdr. Dileep Kaur Kohli
+        </p>
+        <p class="bless-line">
+          Together with their families,<br/>
+          <strong>Taranjeet Singh Oberoi &amp; Gursharan Kaur Oberoi</strong><br/>
+          cordially invite you to celebrate the wedding of their beloved daughter
+        </p>
+        <div class="bless-couple" id="blessBride">ESHHKEERAT KAUR</div>
+        <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:1.5rem;color:var(--gold);">with</div>
+        <div class="bless-couple" id="blessGroom">AIMAN SINGH</div>
+        <p class="bless-line">
+          Beloved son of<br/>
+          <strong>S. Gurpreet Singh Ghai &amp; Sdr. Inderpreet Kaur Ghai (Indore)</strong>
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: CARNIVAL (FULL-BLEED ILLUSTRATED) -->
+    <section class="scene-card" style="background-image:url('../s/125-carnival-celebration.webp');" id="carnival">
+      <div class="scene-glass">
+        <div class="ev-script">Carnival</div>
+        <div class="ev-meta">
+          <strong>19th January, 2027</strong> &middot; 12:30 PM onwards<br/>
+          Vatika Garden, <span class="venue-txt">Hotel Sayaji, Indore</span>
+        </div>
+        <button type="button" class="pill-btn" data-ics="carnival">&#128197; Add to Calendar (.ics)</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: SAGAN & ENGAGEMENT -->
+    <section class="night-band" id="sagan">
+      <div class="evening-glass">
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;">Starry Evening Celebration</div>
+        <div class="ev-script">Sagan &amp; Engagement</div>
+        <div class="ev-meta">
+          <strong>19th January, 2027</strong> &middot; 7:30 PM onwards<br/>
+          Vatika Garden, <span class="venue-txt">Hotel Sayaji, Indore</span>
+        </div>
+        <button type="button" class="pill-btn" data-ics="sagan">&#128197; Add to Calendar (.ics)</button>
+      </div>
+    </section>
+
+    <!-- SECTION 5: BARAAT -->
+    <section class="baraat-band" id="baraat">
+      <div class="evening-glass">
+        <div style="font-size:0.68rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold-light);margin-bottom:6px;">Royal Procession &amp; Celebration</div>
+        <div class="ev-script">Baraat</div>
+        <div class="ev-meta">
+          <strong>20th January, 2027</strong> &middot; 7:00 PM onwards<br/>
+          Vrindavan Garden, <span class="venue-txt">Hotel Sayaji, Indore</span>
+        </div>
+        <button type="button" class="pill-btn" data-ics="baraat">&#128197; Add to Calendar (.ics)</button>
+      </div>
+    </section>
+
+    <!-- SECTION 6: ANAND KARAJ (FULL-BLEED GURDWARA) -->
+    <section class="scene-card" style="background-image:url('../s/125-anand-karaj-gurdwara.webp');padding-top:68px;" id="anandKaraj">
+      <div class="scene-glass">
+        <div class="ev-script">Anand Karaj</div>
+        <div class="ev-meta">
+          <strong id="akDateLine">21st January, 2027</strong> &middot; 9:30 AM onwards<br/>
+          Gurdwara LIG, Indore<br/>
+          <span style="font-size:0.78rem;color:var(--rose-deep);font-weight:600;">Followed by Lunch &amp; Doli at Emerald Hall, Hotel Sayaji</span>
+        </div>
+        <button type="button" class="pill-btn" data-ics="anand">&#128197; Add to Calendar (.ics)</button>
+      </div>
+    </section>
+
+    <!-- SECTION 7: VENUE ADDRESS & RSVP -->
+    <section class="band" id="venueRsvp">
+      <div class="blessings-card" style="margin-bottom:22px;">
+        <div style="font-size:0.7rem;font-weight:700;letter-spacing:0.2em;text-transform:uppercase;color:var(--gold);margin-bottom:6px;">Venue Address</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.7rem;font-weight:700;color:var(--rose-deep);" id="venueHeading">Hotel Sayaji, Indore</div>
+        <p style="font-size:0.82rem;color:var(--muted);line-height:1.55;margin:6px 0 12px;">
+          H/1, Maguda Nagar, Vijay Nagar, Scheme No. 54,<br/>Indore, Madhya Pradesh – 452010
+        </p>
+        <a class="pill-btn" id="venueMapBtn" href="https://www.google.com/maps/search/?api=1&query=Hotel+Sayaji+Indore" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
+
+      <div class="rsvp-box">
+        <div style="text-align:center;font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.1rem;color:var(--rose-deep);margin-bottom:10px;">Confirm Your Presence</div>
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Simran &amp; Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestStatus">Response</label>
+              <select class="ctrl" id="guestStatus">
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Sending Blessings">Sending Blessings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">Blessings for the Couple</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Wishing you endless joy &amp; togetherness!"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.15rem;color:var(--rose-deep);" id="footerCouple">Eshhkeerat &amp; Aiman</div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;" id="footerVenue">Hotel Sayaji, Indore</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.75;margin-top:10px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const cfg = {
+        bride: params.get('bride') || 'Eshhkeerat Kaur',
+        groom: params.get('groom') || 'Aiman Singh',
+        dateText: params.get('date') || '21st January, 2027',
+        targetIso: params.get('targetIso') || '2027-01-21T09:30',
+        venue: params.get('venue') || 'Hotel Sayaji, Indore',
+        hashtag: params.get('hashtag') || 'AimanKiHogyiEsh',
+        wa: (params.get('wa') || '919135041918').replace(/[^0-9]/g, '')
+      };
+
+      const brideFirst = cfg.bride.split(' ')[0];
+      const groomFirst = cfg.groom.split(' ')[0];
+      const mono = groomFirst[0].toUpperCase() + brideFirst[0].toUpperCase();
+
+      document.getElementById('coverMono').textContent = mono;
+      document.getElementById('heroMono').textContent = mono;
+      document.getElementById('coverNames').textContent = brideFirst + ' & ' + groomFirst;
+      document.getElementById('heroBride').textContent = cfg.bride.toUpperCase();
+      document.getElementById('heroGroom').textContent = cfg.groom.toUpperCase();
+      document.getElementById('blessBride').textContent = cfg.bride.toUpperCase();
+      document.getElementById('blessGroom').textContent = cfg.groom.toUpperCase();
+      document.getElementById('akDateLine').textContent = cfg.dateText;
+      document.getElementById('venueHeading').textContent = cfg.venue;
+      document.getElementById('footerCouple').textContent = brideFirst + ' & ' + groomFirst;
+      document.getElementById('footerVenue').textContent = cfg.venue;
+      document.getElementById('hashtagBadge').textContent = '#' + cfg.hashtag.replace(/^#/, '');
+      document.querySelectorAll('.venue-txt').forEach(el => { el.textContent = cfg.venue; });
+      document.getElementById('venueMapBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.venue);
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play song');
+        });
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      document.getElementById('unrollBtn').addEventListener('click', () => {
+        document.getElementById('scrollCurtain').classList.add('opened');
+        startMusic();
+      });
+
+      // .ics Calendar Generator
+      const baseDate = new Date(cfg.targetIso);
+      const validBase = isNaN(baseDate.getTime()) ? new Date('2027-01-21T09:30:00') : baseDate;
+      function shiftDate(days, hr, min) {
+        const d = new Date(validBase.getTime());
+        d.setDate(d.getDate() + days);
+        d.setHours(hr, min, 0, 0);
+        return d;
+      }
+
+      const icsMap = {
+        carnival: { title: 'Carnival Celebration', start: shiftDate(-2, 12, 30), loc: 'Vatika Garden, ' + cfg.venue },
+        sagan: { title: 'Sagan & Engagement', start: shiftDate(-2, 19, 30), loc: 'Vatika Garden, ' + cfg.venue },
+        baraat: { title: 'Baraat Celebration', start: shiftDate(-1, 19, 0), loc: 'Vrindavan Garden, ' + cfg.venue },
+        anand: { title: 'Anand Karaj & Doli', start: validBase, loc: 'Gurdwara LIG & ' + cfg.venue }
+      };
+
+      function downloadIcs(key) {
+        const item = icsMap[key];
+        if (!item) return;
+        const end = new Date(item.start.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Wedding//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + brideFirst + ' & ' + groomFirst + ' - ' + item.title,
+          'DTSTART:' + fmt(item.start),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + item.loc,
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = key + '-invite.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      }
+
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-ics]');
+        if (btn) downloadIcs(btn.getAttribute('data-ics'));
+      });
+
+      // RSVP Submit
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const status = document.getElementById('guestStatus').value;
+        const cnt = document.getElementById('guestCount').value;
+        const wish = document.getElementById('guestWish').value.trim();
+        const msg =
+          'Sat Sri Akal! Wedding RSVP for ' + brideFirst + ' & ' + groomFirst + ' (#' + cfg.hashtag + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Response: ' + status + '\n' +
+          'Guests: ' + cnt +
+          (wish ? '\nBlessings: ' + wish : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share Button
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
