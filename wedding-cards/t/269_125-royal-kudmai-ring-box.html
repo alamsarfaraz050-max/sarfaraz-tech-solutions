@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Kudmai — Mehar &amp; Arjan Engagement Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --rose-ink: #8a2443;
+      --rose-deep: #6b1832;
+      --emerald: #123b2e;
+      --gold: #b88c42;
+      --gold-soft: #e6c67e;
+      --ivory: #fdf8f5;
+      --blush: #f9e9ee;
+      --ink: #2c191f;
+      --muted: #6c4d56;
+      --border-gold: rgba(184, 140, 66, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #eedce2; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #faeef2 0%, #ead5dc 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--ivory);
+      box-shadow: 0 24px 72px rgba(107, 24, 50, 0.22);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* STAGE 1 & 2: PEACOCK LOCKET -> EMERALD RING BOX OPENING */
+    .opening-stage {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(44, 25, 31, 0.5);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.75s ease, visibility 0.75s ease;
+    }
+
+    .opening-stage.done {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .opening-frame {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background: #f5dde4;
+    }
+
+    .stage-layer {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: opacity 0.85s ease, transform 1.2s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .layer-locket {
+      background-image: url('../s/125-peacock-locket-closed.webp');
+      z-index: 3;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 64px 24px 28px;
+      text-align: center;
+    }
+
+    .opening-stage.rings-open .layer-locket {
+      opacity: 0;
+      transform: scale(1.08);
+      pointer-events: none;
+    }
+
+    .layer-rings {
+      background-image: url('../s/125-emerald-ring-box.webp');
+      z-index: 2;
+      opacity: 0;
+      transform: scale(0.96);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding-bottom: 72px;
+    }
+
+    .opening-stage.rings-open .layer-rings {
+      opacity: 1;
+      transform: scale(1.04);
+    }
+
+    .opening-stage.zooming .layer-rings {
+      transform: scale(1.45);
+      opacity: 0;
+    }
+
+    .locket-header {
+      margin-top: 126px;
+    }
+
+    .ik-onkar {
+      font-size: 1.5rem;
+      color: var(--rose-ink);
+      font-weight: 700;
+    }
+
+    .kudmai-title {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 3.3rem;
+      color: var(--rose-ink);
+      line-height: 1;
+      margin-top: 4px;
+      text-shadow: 0 2px 14px rgba(255, 255, 255, 0.85);
+    }
+
+    .kudmai-sub {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+
+    .pull-pearl-btn {
+      position: absolute;
+      bottom: 84px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 12px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-soft);
+      background: linear-gradient(135deg, #8a2443 0%, #6b1832 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.25rem;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 12px 28px rgba(107, 24, 50, 0.34);
+      animation: pearlGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes pearlGlow {
+      0%, 100% { transform: translateX(-50%) scale(1); }
+      50% { transform: translateX(-50%) scale(1.05); }
+    }
+
+    .rings-hint {
+      background: rgba(18, 59, 46, 0.9);
+      color: var(--gold-soft);
+      border: 1px solid var(--gold-soft);
+      padding: 9px 20px;
+      border-radius: 999px;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-style: italic;
+      cursor: pointer;
+    }
+
+    .skip-btn {
+      position: absolute;
+      bottom: 22px;
+      left: 20px;
+      z-index: 6;
+      background: rgba(253, 248, 245, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    /* FLOATING PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 15px;
+      background: radial-gradient(circle at 35% 35%, #ffe0ea 0%, #f08ca9 70%, #c93d69 100%);
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0.68;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.74; }
+      85% { opacity: 0.58; }
+      100% { transform: translateY(104vh) translateX(36px) rotate(300deg); opacity: 0; }
+    }
+
+    /* STAGE 3: SUNLIT MUSTARD FIELD HERO */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('../s/125-mustard-field-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 46px 22px 24px;
+      text-align: center;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0 0 48% 0;
+      background: linear-gradient(180deg, rgba(253, 248, 245, 0.84) 0%, rgba(253, 248, 245, 0.45) 68%, rgba(253, 248, 245, 0) 100%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 340px;
+    }
+
+    .hero-bless {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 0.96rem;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.75rem;
+      font-weight: 600;
+      color: var(--ink);
+      line-height: 1.05;
+      margin-top: 6px;
+    }
+
+    .hero-names em {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      color: var(--rose-ink);
+      font-weight: 400;
+      font-size: 2.95rem;
+    }
+
+    .hero-tag {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      margin-top: 10px;
+    }
+
+    .hero-dt {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .hero-venue {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.12rem;
+      font-weight: 600;
+      color: var(--ink);
+      margin-top: 8px;
+    }
+
+    .hero-city {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+      line-height: 1.45;
+    }
+
+    /* VIDEO-STYLE BOTTOM ACTION BAR ON HERO */
+    .hero-action-bar {
+      position: absolute;
+      bottom: 18px;
+      left: 14px;
+      right: 14px;
+      z-index: 6;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+    }
+
+    .action-pill {
+      background: rgba(253, 248, 245, 0.92);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 8px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      box-shadow: 0 6px 16px rgba(44, 25, 31, 0.18);
+      white-space: nowrap;
+    }
+
+    .action-pill.playing {
+      background: var(--emerald);
+      color: var(--gold-soft);
+      border-color: var(--gold-soft);
+    }
+
+    /* SCROLLABLE DETAILS BELOW HERO */
+    .band {
+      padding: 38px 20px;
+      border-top: 1px solid rgba(184, 140, 66, 0.22);
+      text-align: center;
+    }
+
+    .band-emerald {
+      background: linear-gradient(180deg, #123b2e 0%, #0d2b21 100%);
+      color: #fdf8f5;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .band-emerald .eyebrow { color: var(--gold-soft); }
+
+    .band-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 18px;
+    }
+
+    .band-emerald .band-title { color: #fff; }
+
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 344px;
+      margin: 0 auto;
+    }
+
+    .cd-box {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(230, 198, 126, 0.36);
+      border-radius: 12px;
+      padding: 12px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-top: 4px;
+    }
+
+    .program-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-width: 360px;
+      margin: 0 auto;
+    }
+
+    .prog-card {
+      background: #fff;
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: 0 8px 22px rgba(107, 24, 50, 0.06);
+    }
+
+    .prog-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.45rem;
+      font-weight: 700;
+      color: var(--rose-ink);
+    }
+
+    .prog-time {
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin: 3px 0 6px;
+    }
+
+    .prog-desc {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    /* RSVP FORM */
+    .rsvp-card {
+      max-width: 360px;
+      margin: 0 auto;
+      background: #fff;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(107, 24, 50, 0.08);
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--rose-deep);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(138, 36, 67, 0.25);
+      background: var(--ivory);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .btn-submit {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #8a2443 0%, #6b1832 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(107, 24, 50, 0.26);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px 32px;
+      background: linear-gradient(180deg, var(--ivory) 0%, #f4dfe6 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--emerald);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 95;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="../s/125-kudmai-music.mp3"></audio>
+
+  <!-- OPENING: PEACOCK LOCKET -> EMERALD RING BOX -->
+  <div class="opening-stage" id="openingStage">
+    <div class="opening-frame">
+      <div class="stage-layer layer-locket">
+        <div class="locket-header">
+          <div class="ik-onkar">&#2676;</div>
+          <div class="kudmai-title">Kudmai</div>
+          <div class="kudmai-sub">An Engagement Invitation</div>
+        </div>
+        <button type="button" class="pull-pearl-btn" id="pullPearlBtn">&#10022; Pull the pearl</button>
+      </div>
+
+      <div class="stage-layer layer-rings" id="ringsLayer">
+        <button type="button" class="rings-hint" id="enterInviteBtn">Entering Celebration &rarr;</button>
+      </div>
+
+      <button type="button" class="skip-btn" id="skipBtn">Skip opening</button>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <main class="card-shell">
+    <!-- HERO MUSTARD FIELD & BARADARI PALACE -->
+    <section class="hero-section" id="top">
+      <div class="hero-scrim"></div>
+      <div class="hero-content">
+        <div class="ik-onkar">&#2676;</div>
+        <div class="hero-bless">With our families' blessings</div>
+        <h1 class="hero-names"><span id="heroBride">Mehar</span> <em>&amp; <span id="heroGroom">Arjan</span></em></h1>
+        <div class="hero-tag">Engagement</div>
+        <div class="hero-dt"><span id="heroDate">11 February 2029</span> &nbsp;|&nbsp; <span id="heroTime">12:30 PM</span></div>
+        <div class="hero-venue" id="heroVenue">The Baradari Palace</div>
+        <div class="hero-city"><span id="heroCity">Patiala, Punjab</span><br/>Lunch to follow</div>
+      </div>
+
+      <div class="hero-action-bar">
+        <button type="button" class="action-pill" id="replayBtn" title="Replay Opening">&#8634;</button>
+        <a class="action-pill" id="directionsBtn" href="https://www.google.com/maps/search/?api=1&query=The+Baradari+Palace+Patiala+Punjab" target="_blank" rel="noopener">Directions</a>
+        <button type="button" class="action-pill" id="icsBtn">Save to calendar</button>
+        <button type="button" class="action-pill" id="soundBtn" title="Toggle Music">&#9835;</button>
+      </div>
+    </section>
+
+    <!-- COUNTDOWN -->
+    <section class="band band-emerald" id="countdown">
+      <div class="eyebrow">Counting Down To Kudmai</div>
+      <h2 class="band-title">Two Hearts, One Promise</h2>
+      <div class="cd-row">
+        <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+    </section>
+
+    <!-- KUDMAI PROGRAM -->
+    <section class="band" id="program">
+      <div class="eyebrow">Order of Celebrations</div>
+      <h2 class="band-title">Kudmai Schedule</h2>
+      <div class="program-stack">
+        <div class="prog-card">
+          <div class="prog-name">Ardaas &amp; Chunni Ceremony</div>
+          <div class="prog-time">12:30 PM</div>
+          <div class="prog-desc">Sacred family blessings and ceremonial welcome at <span class="venue-inline">The Baradari Palace</span>.</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-name">Ring Exchange</div>
+          <div class="prog-time">1:15 PM</div>
+          <div class="prog-desc">Celebrating the beginning of forever amidst music, rose petals, and family cheer.</div>
+        </div>
+        <div class="prog-card">
+          <div class="prog-name">Royal Punjabi Lunch</div>
+          <div class="prog-time">2:00 PM Onwards</div>
+          <div class="prog-desc">Traditional Patiala hospitality, sweets, and joyous celebration on the palace lawns.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RSVP -->
+    <section class="band" id="rsvp">
+      <div class="eyebrow">Kindly Confirm</div>
+      <h2 class="band-title">Send Your Blessings</h2>
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Full Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Simran &amp; Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestAttend">Attendance</label>
+              <select class="ctrl" id="guestAttend">
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Sending Blessings">Sending Blessings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">Blessings / Message</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Wishing Mehar &amp; Arjan endless joy!"></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.1rem;color:var(--rose-ink);" id="footerCouple">Mehar &amp; Arjan</div>
+      <div style="font-size:0.76rem;color:var(--muted);margin-top:4px;" id="footerVenue">The Baradari Palace, Patiala, Punjab</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.75;margin-top:10px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const cfg = {
+        bride: params.get('bride') || 'Mehar Kaur',
+        groom: params.get('groom') || 'Arjan Singh',
+        dateText: params.get('date') || '11 February 2029',
+        timeText: params.get('time') || '12:30 PM',
+        targetIso: params.get('targetIso') || '2029-02-11T12:30',
+        venue: params.get('venue') || 'The Baradari Palace',
+        city: params.get('city') || 'Patiala, Punjab',
+        wa: (params.get('wa') || '919135041918').replace(/[^0-9]/g, '')
+      };
+
+      const brideFirst = cfg.bride.split(' ')[0];
+      const groomFirst = cfg.groom.split(' ')[0];
+      const targetDate = new Date(cfg.targetIso);
+      const validTarget = isNaN(targetDate.getTime()) ? new Date('2029-02-11T12:30:00') : targetDate;
+
+      document.getElementById('heroBride').textContent = brideFirst;
+      document.getElementById('heroGroom').textContent = groomFirst;
+      document.getElementById('heroDate').textContent = cfg.dateText;
+      document.getElementById('heroTime').textContent = cfg.timeText;
+      document.getElementById('heroVenue').textContent = cfg.venue;
+      document.getElementById('heroCity').textContent = cfg.city;
+      document.getElementById('footerCouple').textContent = brideFirst + ' & ' + groomFirst;
+      document.getElementById('footerVenue').textContent = cfg.venue + ', ' + cfg.city;
+      document.querySelectorAll('.venue-inline').forEach(el => el.textContent = cfg.venue);
+      document.getElementById('directionsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.venue + ', ' + cfg.city);
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const soundBtn = document.getElementById('soundBtn');
+      let isPlaying = false;
+
+      function playMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          soundBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play');
+        });
+      }
+
+      soundBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          playMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          soundBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Two-step Peacock Locket -> Emerald Ring Box -> Mustard Field Hero
+      const openingStage = document.getElementById('openingStage');
+      let openTimer = null;
+
+      function finishOpening() {
+        clearTimeout(openTimer);
+        openingStage.classList.add('zooming');
+        setTimeout(() => openingStage.classList.add('done'), 550);
+      }
+
+      document.getElementById('pullPearlBtn').addEventListener('click', () => {
+        playMusic();
+        openingStage.classList.add('rings-open');
+        openTimer = setTimeout(finishOpening, 2200);
+      });
+
+      document.getElementById('enterInviteBtn').addEventListener('click', finishOpening);
+      document.getElementById('skipBtn').addEventListener('click', () => {
+        clearTimeout(openTimer);
+        openingStage.classList.add('done');
+      });
+
+      document.getElementById('replayBtn').addEventListener('click', () => {
+        clearTimeout(openTimer);
+        openingStage.classList.remove('rings-open', 'zooming', 'done');
+      });
+
+      // Floating petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.animationDuration = (7 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Live Countdown
+      function tick() {
+        const diff = Math.max(0, validTarget.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // Save to Calendar (.ics)
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(validTarget.getTime() + 4 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Kudmai//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + brideFirst + ' & ' + groomFirst + ' - Kudmai Engagement',
+          'DTSTART:' + fmt(validTarget),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + cfg.venue + ', ' + cfg.city,
+          'DESCRIPTION:Kudmai Engagement Ceremony followed by Royal Punjabi Lunch.',
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'kudmai-engagement.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Saved to calendar!');
+      });
+
+      // RSVP WhatsApp
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const attend = document.getElementById('guestAttend').value;
+        const cnt = document.getElementById('guestCount').value;
+        const wish = document.getElementById('guestWish').value.trim();
+        const msg =
+          'Sat Sri Akal! Kudmai Engagement RSVP for ' + brideFirst + ' & ' + groomFirst + ' (' + cfg.dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Response: ' + attend + '\n' +
+          'Guests: ' + cnt +
+          (wish ? '\nBlessings: ' + wish : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
