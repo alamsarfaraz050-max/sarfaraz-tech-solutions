@@ -1045,7 +1045,7 @@
           </div>
         </div>
 
-        <div class="cr-cta"><a class="btn btn-primary" href="#pricing" onclick="goPricing('creatives');return false;">See Plans &amp; Rates</a><span>Monthly plans from ₹499. Posts and posters from ₹49, reels from ₹199.</span></div>
+        <div class="cr-cta"><a class="btn btn-primary" href="#pricing" onclick="goPricing('creatives');return false;">See Plans &amp; Rates</a><span>Monthly plans from ₹499. Single posts from ₹49, logo &amp; brand kit ₹599.</span></div>
 
                 <div class="wcb">
           <div class="wcb-ph" aria-hidden="true"><img src="/wedding-cards/thumbs/07.jpg" alt="" width="92" height="170" loading="lazy"><img src="/wedding-cards/thumbs/01.jpg" alt="" width="106" height="196" loading="lazy"><img src="/wedding-cards/thumbs/41.jpg" alt="" width="92" height="170" loading="lazy"></div>
@@ -1140,12 +1140,8 @@
           <h3 class="cr-sub">Single Items</h3>
           <div class="rates">
             <button type="button" class="rate" data-item="Social post (₹49)"><span>Social post</span><b>₹49</b></button>
-            <button type="button" class="rate" data-item="Poster / flyer (₹49)"><span>Poster / flyer</span><b>₹49</b></button>
-            <button type="button" class="rate" data-item="Ad video / reel (₹199)"><span>Ad video / reel</span><b>₹199</b></button>
             <button type="button" class="rate" data-item="Logo & brand kit (₹599)"><span>Logo &amp; brand kit</span><b>₹599</b></button>
             <button type="button" class="rate" data-item="Wedding card (₹99)"><span>Wedding card</span><b>₹99</b></button>
-            <button type="button" class="rate" data-item="Birthday / event invitation (₹49)"><span>Birthday / event invitation</span><b>₹49</b></button>
-            <button type="button" class="rate" data-item="Visiting card (₹49)"><span>Visiting card</span><b>₹49</b></button>
           </div>
 
           <p class="price-note">Per item, with 2 rounds of changes. A free sample is made before you start.</p>
@@ -2405,9 +2401,9 @@
     function requestPlan(k) {
       const p = PLANS.filter(function (x) { return x.k === k; })[0]; if (!p) return;
       planSel = k; planChosen = true; planOpen = k; paintPlan();
-      openReq({ plan: p.opt }); track("plan_request", { plan: k });
+      if (window.STSOrder) { STSOrder.open({ plan: k }); } else openReq({ plan: p.opt }); track("plan_request", { plan: k });
     }
-    function orderItem(label) { openReq({ plan: PLAN_SINGLE, note: "Single item: " + label }); track("single_item_order", { item: label }); }
+    function orderItem(label) { if (window.STSOrder && /^(Social post|Logo)/.test(label)) { STSOrder.open({ item: /^Social/.test(label) ? "Social post" : "Logo & brand kit" }); track("single_item_order", { item: label }); return; } openReq({ plan: PLAN_SINGLE, note: "Single item: " + label }); track("single_item_order", { item: label }); }
 
     /* ---------- Pricing tabs ---------- */
     function setPTab(name) {
@@ -2904,5 +2900,6 @@
 /* Wedding card orders always use the full order form on the designs page */
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('.rate[data-item^="Wedding card"],a[data-service^="Digital Wedding Card"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();location.href="/wedding-cards/#order"},true);
 </script>
+<script src="/order-flow.js" defer></script>
 </body>
 </html>
