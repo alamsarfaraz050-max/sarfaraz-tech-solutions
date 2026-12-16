@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Liam &amp; Mia — Sage Ribbon &amp; Taj Rambagh Palace Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #fbf8f2;
+      --ivory: #fffdf9;
+      --olive-deep: #3d4736;
+      --sage: #6a7b60;
+      --sage-soft: #dce3d5;
+      --gold: #b89552;
+      --gold-light: #e2c789;
+      --ink: #353129;
+      --muted: #706a5d;
+      --border-gold: rgba(184, 149, 82, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #eae5da; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #f5f1e8 0%, #e4dfd3 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      box-shadow: 0 24px 72px rgba(61, 71, 54, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING 3D SAGE RIBBON DOORS */
+    .doors-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(53, 49, 41, 0.48);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.7s ease 0.45s, visibility 0.7s ease 0.45s;
+    }
+
+    .doors-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .doors-stage {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      perspective: 1400px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .door-leaf {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-image: url('../s/125-sage-ribbon-doors.webp');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+
+    .door-leaf.left {
+      left: 0;
+      background-position: left center;
+      transform-origin: left center;
+      border-right: 1px solid rgba(184, 149, 82, 0.5);
+    }
+
+    .door-leaf.right {
+      right: 0;
+      background-position: right center;
+      transform-origin: right center;
+      border-left: 1px solid rgba(184, 149, 82, 0.5);
+    }
+
+    .doors-curtain.opened .door-leaf.left { transform: rotateY(-108deg); }
+    .doors-curtain.opened .door-leaf.right { transform: rotateY(108deg); }
+
+    .doors-cta-layer {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding-top: 34vh;
+      pointer-events: none;
+      transition: opacity 0.35s ease;
+    }
+
+    .doors-curtain.opened .doors-cta-layer { opacity: 0; }
+
+    .tap-btn {
+      pointer-events: auto;
+      background: rgba(255, 253, 249, 0.92);
+      border: 1.5px solid var(--gold);
+      color: var(--olive-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.45rem;
+      font-weight: 600;
+      padding: 11px 28px;
+      border-radius: 999px;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(53, 49, 41, 0.22);
+      animation: gentleBreath 2.1s ease-in-out infinite;
+    }
+
+    @keyframes gentleBreath {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* FLOATING TOP CONTROLS */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 216px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-pill {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 253, 249, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--olive-deep);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(53, 49, 41, 0.14);
+    }
+
+    .icon-pill.playing {
+      background: var(--olive-deep);
+      color: var(--gold-light);
+      border-color: var(--gold-light);
+      animation: soundGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes soundGlow {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(61, 71, 54, 0.42); }
+      50% { box-shadow: 0 0 0 9px rgba(61, 71, 54, 0); }
+    }
+
+    /* SECTION 1: HERO BANQUET PAVILION */
+    .hero-pavilion {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('../s/125-banquet-pavilion-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 60px 36px 140px;
+      text-align: center;
+    }
+
+    .hero-center {
+      position: relative;
+      z-index: 2;
+      margin-top: 26px;
+    }
+
+    .hero-top-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1rem;
+      color: var(--muted);
+    }
+
+    .hero-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.7rem;
+      font-weight: 500;
+      color: var(--olive-deep);
+      line-height: 1.08;
+      margin: 8px 0;
+    }
+
+    .hero-names .amp {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+      padding: 0 4px;
+    }
+
+    .hero-date {
+      font-size: 0.74rem;
+      font-weight: 600;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .hero-venue-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.02rem;
+      color: var(--sage);
+      margin-top: 6px;
+    }
+
+    /* COMMON SECTIONS */
+    .band {
+      padding: 40px 22px;
+      text-align: center;
+      border-top: 1px solid rgba(184, 149, 82, 0.22);
+    }
+
+    .script-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2rem;
+      font-weight: 500;
+      color: var(--olive-deep);
+      margin-bottom: 6px;
+    }
+
+    .eyebrow-caps {
+      font-size: 0.66rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    /* COUNTDOWN + INTERACTIVE GRAMOPHONE */
+    .cd-row {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      max-width: 340px;
+      margin: 14px auto 26px;
+    }
+
+    .cd-box {
+      background: var(--ivory);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 12px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.95rem;
+      font-weight: 600;
+      color: var(--olive-deep);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.6rem;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 5px;
+    }
+
+    .gramo-wrap {
+      max-width: 210px;
+      margin: 0 auto;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .gramo-img {
+      width: 170px;
+      height: 170px;
+      object-fit: contain;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--cream);
+      transition: transform 0.3s ease;
+    }
+
+    .gramo-wrap:hover .gramo-img { transform: scale(1.04); }
+
+    .gramo-status {
+      margin-top: 8px;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--sage);
+    }
+
+    /* VENUE BAROQUE MEDALLION */
+    .venue-medallion {
+      max-width: 356px;
+      margin: 18px auto 0;
+      background: var(--ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 140px / 96px;
+      padding: 36px 24px;
+      position: relative;
+      box-shadow: 0 12px 30px rgba(61, 71, 54, 0.08);
+    }
+
+    .venue-medallion::before {
+      content: "";
+      position: absolute;
+      inset: 7px;
+      border: 1px dashed rgba(106, 123, 96, 0.35);
+      border-radius: 132px / 88px;
+      pointer-events: none;
+    }
+
+    .venue-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--olive-deep);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin: 6px 0;
+    }
+
+    .venue-city {
+      font-size: 0.82rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .venue-time {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--gold);
+      margin-top: 8px;
+      font-weight: 600;
+    }
+
+    .action-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      max-width: 356px;
+      margin: 18px auto 0;
+    }
+
+    .olive-btn {
+      padding: 11px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--olive-deep);
+      background: var(--olive-deep);
+      color: #fff;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .olive-btn.outline {
+      background: var(--ivory);
+      color: var(--olive-deep);
+    }
+
+    /* ORDER OF THE DAY WINDING TIMELINE */
+    .order-list {
+      max-width: 356px;
+      margin: 22px auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .order-item {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      background: var(--ivory);
+      border: 1px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+      text-align: left;
+    }
+
+    .order-time-badge {
+      min-width: 64px;
+      height: 64px;
+      border-radius: 14px;
+      background: linear-gradient(180deg, #eff3ea 0%, #e2e9da 100%);
+      border: 1px solid rgba(106, 123, 96, 0.32);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      color: var(--olive-deep);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .order-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.32rem;
+      font-weight: 600;
+      color: var(--olive-deep);
+      line-height: 1.15;
+    }
+
+    .order-desc {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 3px;
+      line-height: 1.4;
+    }
+
+    /* RSVP */
+    .rsvp-card {
+      max-width: 356px;
+      margin: 14px auto 0;
+      background: var(--ivory);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      text-align: left;
+    }
+
+    .field { margin-bottom: 13px; }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--olive-deep);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(106, 123, 96, 0.34);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 32px;
+      background: linear-gradient(180deg, var(--cream) 0%, #ebe5d8 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--olive-deep);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="../s/125-sage-palace-music.mp3"></audio>
+
+  <!-- OPENING 3D SAGE RIBBON DOORS -->
+  <div class="doors-curtain" id="doorsCurtain">
+    <div class="doors-stage" id="doorsStage">
+      <div class="door-leaf left"></div>
+      <div class="door-leaf right"></div>
+      <div class="doors-cta-layer">
+        <button type="button" class="tap-btn" id="tapOpenBtn">Tap to open</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="top-float">
+    <button type="button" class="icon-pill" id="musicBtn" title="Play / Pause Music" aria-label="Toggle Music">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="icon-pill" id="shareBtn" title="Copy Link" aria-label="Copy Link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: HERO ROYAL BANQUET PAVILION -->
+    <section class="hero-pavilion" id="top">
+      <div class="hero-center">
+        <div class="hero-top-line">Together with their families</div>
+        <h1 class="hero-names"><span id="heroGroom">Liam</span> <span class="amp">&amp;</span> <span id="heroBride">Mia</span></h1>
+        <div class="hero-date" id="heroDate">22 July 2027</div>
+        <div class="hero-venue-sub" id="heroVenueSub">Taj Rambagh Palace, Jaipur</div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: COUNTDOWN & VINTAGE GRAMOPHONE -->
+    <section class="band" id="countdown">
+      <div class="script-title">Countdown</div>
+      <div class="eyebrow-caps" id="untilLabel">Until 22 July 2027</div>
+      <div class="cd-row">
+        <div class="cd-box"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+        <div class="cd-box"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+      </div>
+
+      <div class="gramo-wrap" id="gramoToggle" role="button" tabindex="0">
+        <img class="gramo-img" src="../s/125-vintage-gramophone.webp" alt="Vintage Gramophone Music Player" />
+        <div class="gramo-status" id="gramoStatus">&#9835; Tap Gramophone to Play</div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: VENUE MEDALLION -->
+    <section class="band" id="venue">
+      <div class="script-title">Join Us To Celebrate<br/>Our Wedding</div>
+      <div class="venue-medallion">
+        <div class="eyebrow-caps" style="margin-bottom:4px;">Location</div>
+        <div class="venue-title" id="venueName">Taj Rambagh Palace</div>
+        <div class="venue-city" id="venueCity">Jaipur, Rajasthan, India</div>
+        <div class="venue-time" id="venueTime">Starts at 4:00 PM</div>
+      </div>
+
+      <div class="action-btns">
+        <a class="olive-btn" id="mapsBtn" href="https://www.google.com/maps/search/?api=1&query=Taj+Rambagh+Palace+Jaipur" target="_blank" rel="noopener">Google Maps</a>
+        <button type="button" class="olive-btn outline" id="icsBtn">Calendar (.ics)</button>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ORDER OF THE DAY -->
+    <section class="band" id="order">
+      <div class="eyebrow-caps">Celebration Schedule</div>
+      <div class="script-title">Order of the Day</div>
+      <div class="order-list">
+        <div class="order-item">
+          <div class="order-time-badge">14:30</div>
+          <div>
+            <div class="order-name">Guest Arrival</div>
+            <div class="order-desc">Welcome refreshments in the sunlit palace gardens.</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-time-badge">15:15</div>
+          <div>
+            <div class="order-name">Wedding Ceremony</div>
+            <div class="order-desc">Sacred union beneath the botanical floral arch.</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-time-badge">15:45</div>
+          <div>
+            <div class="order-name">Vows &amp; Rings</div>
+            <div class="order-desc">Exchange of promises, blessings, and celebratory petals.</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-time-badge">16:30</div>
+          <div>
+            <div class="order-name">Cocktail Hour</div>
+            <div class="order-desc">Aperitifs, portraits, and acoustic melodies by the fountain.</div>
+          </div>
+        </div>
+        <div class="order-item">
+          <div class="order-time-badge">18:00</div>
+          <div>
+            <div class="order-name">Reception</div>
+            <div class="order-desc">Candlelit royal banquet, toasts, and evening celebration.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: RSVP -->
+    <section class="band" id="rsvp">
+      <div class="eyebrow-caps">Kindly Respond</div>
+      <div class="script-title">RSVP</div>
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Arjun &amp; Meera" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestAttend">Attendance</label>
+              <select class="ctrl" id="guestAttend">
+                <option value="Joyfully Accepts">Joyfully Accepts</option>
+                <option value="Regretfully Declines">Regretfully Declines</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestNote">Blessings / Note</label>
+            <textarea class="ctrl" id="guestNote" rows="2" placeholder="Wishing you a lifetime of love &amp; joy!"></textarea>
+          </div>
+          <button type="submit" class="olive-btn" style="width:100%;padding:13px;">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;color:var(--olive-deep);" id="footerCouple">Liam &amp; Mia</div>
+      <div style="font-size:0.72rem;letter-spacing:0.18em;text-transform:uppercase;color:var(--muted);margin-top:4px;" id="footerDate">22 July 2027</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.75;margin-top:12px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const params = new URLSearchParams(window.location.search);
+      const cfg = {
+        groom: params.get('groom') || 'Liam',
+        bride: params.get('bride') || 'Mia',
+        dateText: params.get('date') || '22 July 2027',
+        targetIso: params.get('targetIso') || '2027-07-22T16:00',
+        venue: params.get('venue') || 'Taj Rambagh Palace',
+        city: params.get('city') || 'Jaipur, Rajasthan, India',
+        wa: (params.get('wa') || '919135041918').replace(/[^0-9]/g, '')
+      };
+
+      const groomFirst = cfg.groom.split(' ')[0];
+      const brideFirst = cfg.bride.split(' ')[0];
+      const targetDate = new Date(cfg.targetIso);
+      const validTarget = isNaN(targetDate.getTime()) ? new Date('2027-07-22T16:00:00') : targetDate;
+
+      document.getElementById('heroGroom').textContent = groomFirst;
+      document.getElementById('heroBride').textContent = brideFirst;
+      document.getElementById('heroDate').textContent = cfg.dateText;
+      document.getElementById('heroVenueSub').textContent = cfg.venue + ', ' + cfg.city.split(',')[0];
+      document.getElementById('untilLabel').textContent = 'Until ' + cfg.dateText;
+      document.getElementById('venueName').textContent = cfg.venue;
+      document.getElementById('venueCity').textContent = cfg.city;
+      document.getElementById('mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(cfg.venue + ', ' + cfg.city);
+      document.getElementById('footerCouple').textContent = groomFirst + ' & ' + brideFirst;
+      document.getElementById('footerDate').textContent = cfg.dateText;
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller (top icon + vintage gramophone)
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      const gramoStatus = document.getElementById('gramoStatus');
+      let isPlaying = false;
+
+      function updateMusicUi() {
+        if (isPlaying) {
+          musicBtn.classList.add('playing');
+          gramoStatus.innerHTML = '&#9835; Playing · Tap to Pause';
+        } else {
+          musicBtn.classList.remove('playing');
+          gramoStatus.innerHTML = '&#9835; Tap Gramophone to Play';
+        }
+      }
+
+      function playMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          updateMusicUi();
+        }).catch(() => {
+          showToast('Tap the music icon to play');
+        });
+      }
+
+      function toggleMusic() {
+        if (!isPlaying) {
+          playMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          updateMusicUi();
+          showToast('Music paused');
+        }
+      }
+
+      musicBtn.addEventListener('click', toggleMusic);
+      document.getElementById('gramoToggle').addEventListener('click', toggleMusic);
+
+      // Opening 3D Ribbon Doors
+      const curtain = document.getElementById('doorsCurtain');
+      function openDoors() {
+        curtain.classList.add('opened');
+        playMusic();
+      }
+      document.getElementById('tapOpenBtn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        openDoors();
+      });
+      document.getElementById('doorsStage').addEventListener('click', openDoors);
+
+      // Live Countdown
+      function tick() {
+        const diff = Math.max(0, validTarget.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // .ics download
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(validTarget.getTime() + 4 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Wedding//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + groomFirst + ' & ' + brideFirst + ' Wedding',
+          'DTSTART:' + fmt(validTarget),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + cfg.venue + ', ' + cfg.city,
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = groomFirst.toLowerCase() + '-' + brideFirst.toLowerCase() + '-wedding.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      // WhatsApp RSVP
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const attend = document.getElementById('guestAttend').value;
+        const cnt = document.getElementById('guestCount').value;
+        const note = document.getElementById('guestNote').value.trim();
+        const msg =
+          'Wedding RSVP for ' + groomFirst + ' & ' + brideFirst + ' (' + cfg.dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Response: ' + attend + '\n' +
+          'Guests: ' + cnt +
+          (note ? '\nNote: ' + note : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
