@@ -365,6 +365,22 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
 #fToggle{white-space:nowrap}
 @media(max-width:700px){#tiles{grid-template-columns:repeat(2,1fr)!important}}
 </style>
+<style id="ordv2">
+#ordPanel .otabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px;border-bottom:1px solid var(--line);padding-bottom:8px}#ordPanel .otabs button{border:1px solid var(--line);background:#fff;border-radius:99px;padding:8px 14px;font-weight:700;font-size:.86rem;cursor:pointer;color:#0d1b3d}#ordPanel .otabs button i{font-style:normal;background:#e9ecf3;border-radius:99px;padding:1px 8px;margin-left:4px;font-size:.78rem}#ordPanel .otabs button.on{background:#0d1b3d;color:#fff;border-color:#0d1b3d}#ordPanel .otabs button.on i{background:rgba(255,255,255,.22)}
+#ordPanel .obar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}#ordPanel .obar input{flex:1;min-width:200px;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:16px}#ordPanel .obar select{width:auto;min-width:170px;padding:10px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:14px;background:#fff}
+#ordPanel button.pp{text-align:left;font:inherit;cursor:pointer}#ordPanel .pp.sel{outline:2px solid #1d4ed8;background:#eaf0ff}
+#ordPanel .ord.cl{background:#f7f8fb;opacity:.92}#ordPanel .ord .s.nt{color:#3b4a6b;background:#fffbe6;border-radius:8px;padding:4px 8px;margin-top:6px}
+#cardsView .ob.dng{color:#b3261e;border-color:#f0b4ae}#cardsView .ob.dng:hover{background:#fde2e2}
+#ordPanel details.mo{position:relative;display:inline-block}#ordPanel details.mo summary{list-style:none;cursor:pointer}#ordPanel details.mo summary::-webkit-details-marker{display:none}
+#ordPanel .mm{display:flex;flex-direction:column;gap:6px;margin-top:6px;padding:8px;border:1px solid var(--line);border-radius:12px;background:#fff;box-shadow:0 8px 24px rgba(13,27,61,.14);position:absolute;z-index:5;min-width:230px;left:0}#ordPanel .mm .ob{text-align:left;border-radius:10px}
+@media(max-width:520px){#ordPanel .mm{position:static;box-shadow:none;margin-top:8px}#ordPanel details.mo{display:block;width:100%}}
+dialog.odlg{border:0;border-radius:18px;padding:0;max-width:520px;width:calc(100% - 20px);max-height:calc(100dvh - 20px);overflow:auto;box-shadow:0 24px 70px rgba(10,20,50,.45);color:#14213D}dialog.odlg::backdrop{background:rgba(10,20,50,.6)}
+dialog.odlg form{padding:20px}dialog.odlg h3{margin:0 0 2px;font-size:1.2rem}dialog.odlg .osub{margin:0 0 8px;color:#5b6a8a;font-size:.86rem}dialog.odlg .osub2{margin:6px 0;color:#5b6a8a;font-size:.84rem}
+dialog.odlg label{display:block;font-weight:700;font-size:.82rem;margin:10px 0 4px}dialog.odlg input[type=text],dialog.odlg input[type=tel],dialog.odlg input[type=date],dialog.odlg input[type=time],dialog.odlg input[type=number],dialog.odlg input:not([type]),dialog.odlg textarea,dialog.odlg select{width:100%;padding:10px 12px;border:1px solid #cdd5e6;border-radius:10px;font:inherit;font-size:16px;box-sizing:border-box}
+dialog.odlg .r2{display:grid;grid-template-columns:1fr 1fr;gap:10px}dialog.odlg .orl{display:grid;gap:6px}dialog.odlg label.orr{display:flex;gap:8px;align-items:center;font-weight:600;border:1px solid #dbe2f1;border-radius:10px;padding:8px 10px;margin:0;cursor:pointer}
+dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;border-radius:12px;padding:10px;font-size:.86rem}dialog.odlg .oerr{color:#b3261e;font-size:.84rem;min-height:1.1em;margin:8px 0 0}dialog.odlg .odb{display:flex;gap:10px;justify-content:flex-end;margin-top:12px}
+@media(max-width:520px){dialog.odlg .r2{grid-template-columns:1fr}}
+</style>
 </head>
 <body>
 <div id="lbar" class="hide" aria-hidden="true"></div>
@@ -858,7 +874,7 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
   }
   function renderHome(noFetch) {
     var H = $("homeView"); if (!H) return;
-    var os = allLeads.filter(function (l) { return wedInfo(l); }), S = function (l) { return ordState(l); };
+    var os = allLeads.filter(function (l) { return wedInfo(l) && ordBucket(l) !== "closed" && ordBucket(l) !== "hold"; }), S = function (l) { return ordState(l); };
     var waiting = os.filter(function (l) { return !S(l).paid && !isCod(l); }), ready = os.filter(function (l) { return (S(l).paid || isCod(l)) && !S(l).url; }), tosend = os.filter(function (l) { return S(l).url && !S(l).sent; });
     var due = allLeads.filter(isDue), fresh = allLeads.filter(function (l) { return l.status === "New" && !wedInfo(l); });
     var waitAmt = waiting.reduce(function (s, l) { return s + ordPrice(l, wedInfo(l)); }, 0);
@@ -919,27 +935,70 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
     }
   });
   window.openInCards = function (text) { closeDrawer(); pendingOrder = text; mkOpen = true; setTab("cards"); updateBar(); sendOrder(); };
-  /* ---- Card orders (payment + delivery in a few clicks) ---- */
+  /* ---- Card orders v2: tabs, search, hold, not-making (cancel), notes, manual order ---- */
+  var CX_REASONS = [
+    ["Client cancelled", "Hello {n}, as per your message we have cancelled your wedding card order ({id}). If you want to start again, just message us. Thank you! - Sarfaraz Tech Solutions"],
+    ["Duplicate order", ""],
+    ["Test order", ""],
+    ["Spam / fake order", ""],
+    ["Cannot make this design or date", "Hello {n}, sorry, we are not able to make your wedding card order ({id}) as requested. Please message us and we will suggest another design or arrange a solution. - Sarfaraz Tech Solutions"],
+    ["Payment not received", "Hello {n}, we did not receive the payment for your wedding card order ({id}), so we have closed it. You can order again anytime. - Sarfaraz Tech Solutions"],
+    ["Other", ""]
+  ];
   function ordState(l) {
-    var n = l.notes || "";
-    var urlm = n.match(/Card: (https?:\/\/\S+)/);
-    return { paid: /(^|\n)PAID\b/.test(n) || l.status === "Won", claim: /PAYMENT CLAIMED/.test(n), url: urlm ? urlm[1] : "", sent: /(^|\n)SENT\b/.test(n) };
+    var n = l.notes || "", urlm = n.match(/Card: (https?:\/\/\S+)/), st = "", why = "", until = "", on = "";
+    n.split("\n").forEach(function (ln) {
+      var m = ln.match(/^(CLOSED|HOLD|REOPEN)\b\s*(.*)$/); if (!m) return;
+      if (m[1] === "REOPEN") { st = ""; why = ""; until = ""; on = ""; return; }
+      var p = m[2].split("|").map(function (x) { return x.trim(); }); on = p[0] || "";
+      if (m[1] === "CLOSED") { st = "closed"; why = (p[1] || "Closed") + (p[2] ? " - " + p[2] : ""); until = ""; }
+      else { st = "hold"; until = p[1] || ""; why = p[2] || ""; }
+    });
+    return { paid: /(^|\n)PAID\b/.test(n) || l.status === "Won", claim: /PAYMENT CLAIMED/.test(n), url: urlm ? urlm[1] : "", sent: /(^|\n)SENT\b/.test(n), closed: st === "closed", hold: st === "hold", why: why, until: until, on: on };
   }
+  function ordBucket(l) {
+    var s = ordState(l);
+    if (s.closed) return "closed";
+    if (s.hold && !(s.until && s.until <= today())) return "hold";
+    if (!s.sent || (isCod(l) && !s.paid)) return "todo";
+    return "done";
+  }
+  function ordLive(l) { var b = ordBucket(l); return b === "todo" || b === "done"; }
+  function ordStage(l) {
+    var s = ordState(l), cod = isCod(l);
+    if (!cod && !s.paid) return s.claim ? "claim" : "pay";
+    if (!s.url) return "make";
+    if (!s.sent) return "send";
+    if (cod && !s.paid) return "collect";
+    return "done";
+  }
+  var STAGE_RANK = { claim: 0, make: 1, send: 2, collect: 3, pay: 4, done: 5 };
   function ordPrice(l, w) { var q = parseFloat(String(l.amount || "").replace(/[^0-9.]/g, "")); if (q) return q; return window.STSPrice ? window.STSPrice(+w.n || 0) : 99; }
   function saveLead(l, msg) { saveCache(); renderOrders(); return call({ action: "update", id: l.id, status: l.status, followup: l.followup, amount: l.amount, notes: l.notes }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); toast(msg || "Saved"); }).catch(function (e) { toast("Not saved: " + (e.message || "try again")); }); }
-  var ordAll = false;
-  function renderOrders() {
-    var P = $("ordPanel"); if (!P) return;
-    var os = allLeads.filter(function (l) { return wedInfo(l); }), todo = os.filter(function (l) { return !ordState(l).sent || (isCod(l) && !ordState(l).paid); });
-    var done = os.filter(function (l) { return todo.indexOf(l) < 0; }), list = ordAll ? done : todo;
-    function isCodL(l) { return isCod(l); }
-    var nClaim = todo.filter(function (l) { var s = ordState(l); return !isCod(l) && !s.paid && s.claim; }).length, nPay = todo.filter(function (l) { return !isCod(l) && !ordState(l).paid; }).length, nMake = todo.filter(function (l) { var s = ordState(l); return (s.paid || isCod(l)) && !s.url; }).length, nSend = todo.filter(function (l) { var s = ordState(l); return s.url && !s.sent; }).length, nCol = todo.filter(function (l) { var s = ordState(l); return isCod(l) && !s.paid && s.sent; }).length;
-    var h = '<div class="oh"><h3>' + (ordAll ? "Delivered cards" : "Card orders") + '</h3><span class="sp"></span><button class="ob" id="oAll" type="button">' + (ordAll ? "\u2190 Back to pending orders" : "Delivered cards (" + done.length + ")") + '</button><button class="ob" id="oRef" type="button">Refresh</button><button class="ob" id="oBlank" type="button">+ Blank card</button></div>';
-    h += '<div class="pipe"><div class="pp ' + (nPay ? "hot" : "") + '"><b>' + nPay + '</b><span>Waiting for payment' + (nClaim ? ' (' + nClaim + ' says paid)' : '') + '</span></div><div class="pp ' + (nMake ? "hot" : "") + '"><b>' + nMake + '</b><span>Ready to make</span></div><div class="pp ' + (nSend ? "hot" : "") + '"><b>' + nSend + '</b><span>Card ready to send</span></div><div class="pp"><b>' + nCol + '</b><span>COD: collect payment</span></div></div>';
-    list.forEach(function (l) {
-      var w = wedInfo(l), s = ordState(l), cod = isCod(l), amt = ordPrice(l, w), ph = digits(l.phone), ok = /^\d{10}$/.test(ph), pay, card, acts = "";
-      pay = s.paid ? '<span class="ch ch-g">&#10003; Paid &#8377;' + amt + '</span>' : cod ? '<span class="ch ch-b">Pay on delivery &#8377;' + amt + '</span>' : s.claim ? '<span class="ch ch-a">Client says paid - verify in UPI</span>' : '<span class="ch ch-r">Unpaid &#8377;' + amt + '</span>';
-      card = s.sent ? '<span class="ch ch-g">&#10003; Card sent</span>' : s.url ? '<span class="ch ch-b">Card ready</span>' : '<span class="ch ch-n">Card not made</span>';
+  function addNote(l, line) { l.notes = (l.notes ? l.notes + "\n" : "") + line; }
+  var ordTab = "todo", ordQ = "", ordSt = "", ordSort = "smart", ordAll = false;
+  var MON3 = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+  function fmtD(iso) { var m = /^(\d{4})-(\d{2})-(\d{2})/.exec(iso || ""); return m ? (+m[3]) + " " + MON3[+m[2] - 1] + " " + m[1] : (iso || ""); }
+  function evDays(w) { var m = /^(\d{4}-\d{2}-\d{2})/.exec(w.o.date || ""); if (!m) return null; var a = new Date(m[1] + "T00:00:00"), b = new Date(today() + "T00:00:00"); return Math.round((a - b) / 864e5); }
+  function recvTs(l) { var d = tsDate(l.ts); return d ? d.getTime() : 0; }
+  function ordMatch(l) {
+    if (!ordQ) return true; var w = wedInfo(l), q = ordQ.toLowerCase();
+    var hay = [l.name, l.phone, l.id, w ? w.couple : "", w ? w.o.venue : "", w ? wedLabel(w) : "", l.notes].join(" ").toLowerCase();
+    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) > -1; });
+  }
+  function ordRow(l) {
+    var w = wedInfo(l), s = ordState(l), cod = isCod(l), amt = ordPrice(l, w), ph = digits(l.phone), ok = /^\d{10}$/.test(ph), b = ordBucket(l), chips = "", acts = "", more = "";
+    var pay = s.paid ? '<span class="ch ch-g">&#10003; Paid &#8377;' + amt + '</span>' : cod ? '<span class="ch ch-b">Pay on delivery &#8377;' + amt + '</span>' : s.claim ? '<span class="ch ch-a">Client says paid - verify in UPI</span>' : '<span class="ch ch-r">Unpaid &#8377;' + amt + '</span>';
+    var card = s.sent ? '<span class="ch ch-g">&#10003; Card sent</span>' : s.url ? '<span class="ch ch-b">Card ready</span>' : '<span class="ch ch-n">Card not made</span>';
+    chips = pay + card;
+    var d = evDays(w);
+    if (d !== null && b !== "done" && b !== "closed") chips += d < 0 ? '<span class="ch ch-n">Event passed</span>' : '<span class="ch ' + (d <= 3 ? "ch-r" : d <= 14 ? "ch-a" : "ch-n") + '">' + (d === 0 ? "Event today" : "Event in " + d + " day" + (d === 1 ? "" : "s")) + '</span>';
+    var rt = recvTs(l); if (rt && !s.paid && !cod && b === "todo") { var ag = Math.floor((Date.now() - rt) / 864e5); if (ag >= 2) chips += '<span class="ch ch-r">' + ag + ' days waiting</span>'; }
+    if (b === "hold" || (s.hold && b === "todo")) chips += '<span class="ch ch-a">' + (b === "hold" ? "On hold until " : "Hold ended ") + esc(fmtD(s.until)) + (s.why ? " - " + esc(s.why) : "") + '</span>';
+    if (b === "closed") chips = '<span class="ch ch-n">Closed ' + esc(fmtD(s.on)) + '</span><span class="ch ch-r">' + esc(s.why) + '</span>' + (s.paid ? '<span class="ch ch-a">Was paid &#8377;' + amt + ' - check refund</span>' : "");
+    if (b === "closed") {
+      acts += '<button class="ob pri" data-a="reopen" type="button">Reopen order</button>';
+    } else {
       if (!cod && !s.paid) acts += '<button class="ob ' + (s.claim ? "ok" : "pri") + '" data-a="paid" type="button">&#10003; I received &#8377;' + amt + ' - mark paid</button>';
       if ((s.paid || cod) && !s.url) acts += '<button class="ob pri" data-a="make" type="button">Make card &rarr;</button>';
       if (s.url && !s.sent) acts += '<button class="ob wa" data-a="send" type="button">Send card on WhatsApp</button>';
@@ -947,21 +1006,134 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       if (!s.paid && !cod && !s.url) acts += '<button class="ob" data-a="make" type="button">Make card</button>';
       if (!s.paid && !cod && ok) acts += '<a class="ob wa" target="_blank" rel="noopener" data-a="remind" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + l.name + ", thank you for your wedding card order (" + l.id + ", " + wedLabel(w) + ").\nPlease pay Rs " + amt + " by UPI to 9135041918@upi (Sarfaraz Tech Solutions) and send the payment screenshot here. We will start right away.") + '" style="text-decoration:none">Payment reminder</a>';
       if (s.url) acts += '<button class="ob" data-a="make" type="button">Edit card</button><a class="ob" target="_blank" rel="noopener" href="' + esc(s.url) + '" style="text-decoration:none">Open card</a>';
-      if (ok && s.url && s.sent) acts += '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + l.name + ", your digital wedding card 💍\n" + s.url) + '" style="text-decoration:none">Send again</a>';
-      h += '<div class="ord" data-id="' + esc(l.id) + '">' + wedThumb(w) + '<div class="bd"><b class="n">' + esc(w.couple) + '</b><div class="s">' + esc(wedLabel(w)) + ' &middot; ' + esc((w.o.date || "") + (w.o.venue ? " · " + w.o.venue : "")) + '</div><div class="s">Client: <b>' + esc(l.name) + '</b> &middot; ' + esc(l.phone) + ' &middot; ' + esc(l.id) + '</div><div>' + pay + card + '</div><div class="acts">' + acts + '</div></div></div>';
-    });
-    var inc = allLeads.filter(function (l) { return !wedInfo(l) && /wedding card/i.test(l.service || "") && !/(^|\n)(PAID|SENT)\b/.test(l.notes || "") && l.status !== "Lost" && l.status !== "Won"; });
-    if (inc.length) {
-      h += '<div class="oh" style="margin-top:14px"><h3>Incomplete requests (no wedding details)</h3></div><p class="sub" style="color:#5b6a8a;font-size:.85rem;margin:0 0 8px">These came from an older form. Ask the client to fill the order form so you get design, payment and wedding details.</p>';
-      inc.forEach(function (l) {
-        var ph = digits(l.phone), ok = /^\d{10}$/.test(ph), m = "Hello " + l.name + ", this is Sarfaraz from Sarfaraz Tech Solutions. Thank you for your wedding card request. To start your card, please fill the short order form (design, payment and wedding details): https://sarfaraztechsolutions.in/wedding-cards/ - tap Order Your Card. Or reply here with the couple names, date, venue and the design number you like.";
-        h += '<div class="ord" data-id="' + esc(l.id) + '"><span style="width:34px;height:62px;display:inline-block;background:#eef1f7;border-radius:6px"></span><div class="bd"><b class="n">' + esc(l.name) + ' &middot; ' + esc(l.phone) + '</b><div class="s">Design not chosen &middot; wedding details missing &middot; ' + recvInfo(l) + '</div><div class="tg"><span class="ch ch-r">No details</span><span class="ch ch-r">Unpaid</span></div><div class="acts">' + (ok ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(m) + '" style="text-decoration:none">Ask details on WhatsApp</a>' : "") + '</div></div></div>';
-      });
+      if (ok && s.url && s.sent) acts += '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent("Hello " + l.name + ", your digital wedding card \ud83d\udc8d\n" + s.url) + '" style="text-decoration:none">Send again</a>';
+      more = '<details class="mo"><summary class="ob">More &#9662;</summary><div class="mm">' +
+        (ok ? '<a class="ob" href="tel:+91' + ph + '" data-a="call" style="text-decoration:none">&#128222; Call</a><a class="ob" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '" data-a="chat" style="text-decoration:none">&#128172; WhatsApp chat</a>' : "") +
+        '<button class="ob" data-a="edit" type="button">&#9998; Note / price / follow-up</button>' +
+        '<button class="ob" data-a="copy" type="button">Copy order details</button>' +
+        '<button class="ob" data-a="lead" type="button">Open full request</button>' +
+        (b !== "done" ? '<button class="ob amb" data-a="hold" type="button">&#9208; Put on hold</button>' : "") +
+        '<button class="ob dng" data-a="cancel" type="button">&#10005; Not making this order</button></div></details>';
     }
-    if (!list.length) h += '<div class="empty2">' + (os.length ? "All card orders are done. &#127881;" : "No wedding card orders yet. New orders from the website show up here.") + '</div>';
-    P.innerHTML = h;
+    var lastNote = "", nl = (l.notes || "").split("\n").filter(function (x) { return /^NOTE\b/.test(x); }); if (nl.length) lastNote = '<div class="s nt">&#128221; ' + esc(nl[nl.length - 1].replace(/^NOTE\s*/, "")) + '</div>';
+    return '<div class="ord' + (b === "closed" ? " cl" : "") + '" data-id="' + esc(l.id) + '">' + wedThumb(w) + '<div class="bd"><b class="n">' + esc(w.couple) + '</b><div class="s">' + esc(wedLabel(w)) + ' &middot; ' + esc((w.o.date || "") + (w.o.venue ? " \u00b7 " + w.o.venue : "")) + '</div><div class="s">Client: <b>' + esc(l.name) + '</b> &middot; ' + esc(l.phone) + ' &middot; ' + esc(l.id) + ' &middot; ' + recvInfo(l) + '</div><div>' + chips + '</div>' + lastNote + '<div class="acts">' + acts + more + '</div></div></div>';
+  }
+  function ordLists() {
+    var os = allLeads.filter(function (l) { return wedInfo(l); }), B = { todo: [], hold: [], done: [], closed: [] };
+    os.forEach(function (l) { B[ordBucket(l)].push(l); });
+    return B;
+  }
+  function ordSorted(list) {
+    var a = list.slice();
+    if (ordSort === "new") a.sort(function (x, y) { return recvTs(y) - recvTs(x); });
+    else if (ordSort === "old") a.sort(function (x, y) { return recvTs(x) - recvTs(y); });
+    else if (ordSort === "event") a.sort(function (x, y) { var p = evDays(wedInfo(x)), q = evDays(wedInfo(y)); return (p === null ? 9e4 : p) - (q === null ? 9e4 : q); });
+    else a.sort(function (x, y) { var p = STAGE_RANK[ordStage(x)] - STAGE_RANK[ordStage(y)]; if (p) return p; var e1 = evDays(wedInfo(x)), e2 = evDays(wedInfo(y)); return (e1 === null ? 9e4 : e1) - (e2 === null ? 9e4 : e2); });
+    return a;
+  }
+  function renderOrderList() {
+    var box = $("ordList"); if (!box) return;
+    var B = ordLists(), list = (B[ordTab] || []).filter(ordMatch);
+    if (ordTab === "todo" && ordSt) list = list.filter(function (l) { return ordStage(l) === ordSt || (ordSt === "pay" && ordStage(l) === "claim"); });
+    list = ordSorted(list);
+    var h = list.map(ordRow).join("");
+    if (ordTab === "todo" && !ordQ && !ordSt) {
+      var inc = allLeads.filter(function (l) { return !wedInfo(l) && /wedding card/i.test(l.service || "") && !/(^|\n)(PAID|SENT|CLOSED)\b/.test(l.notes || "") && l.status !== "Lost" && l.status !== "Won"; });
+      if (inc.length) {
+        h += '<div class="oh" style="margin-top:14px"><h3>Incomplete requests (no wedding details)</h3></div><p class="sub" style="color:#5b6a8a;font-size:.85rem;margin:0 0 8px">These came from an older form. Ask the client to fill the order form, or close the request.</p>';
+        inc.forEach(function (l) {
+          var ph = digits(l.phone), ok = /^\d{10}$/.test(ph), m = "Hello " + l.name + ", this is Sarfaraz from Sarfaraz Tech Solutions. Thank you for your wedding card request. To start your card, please fill the short order form (design, payment and wedding details): https://sarfaraztechsolutions.in/wedding-cards/ - tap Order Your Card. Or reply here with the couple names, date, venue and the design number you like.";
+          h += '<div class="ord" data-id="' + esc(l.id) + '"><span style="width:34px;height:62px;display:inline-block;background:#eef1f7;border-radius:6px"></span><div class="bd"><b class="n">' + esc(l.name) + ' &middot; ' + esc(l.phone) + '</b><div class="s">Design not chosen &middot; wedding details missing &middot; ' + recvInfo(l) + '</div><div class="tg"><span class="ch ch-r">No details</span><span class="ch ch-r">Unpaid</span></div><div class="acts">' + (ok ? '<a class="ob wa" target="_blank" rel="noopener" href="https://wa.me/91' + ph + '?text=' + encodeURIComponent(m) + '" style="text-decoration:none">Ask details on WhatsApp</a>' : "") + '<button class="ob dng" data-a="cancel" type="button">&#10005; Close this request</button></div></div></div>';
+        });
+      }
+    }
+    if (!h) {
+      var em = { todo: "Nothing to do here. &#127881;", hold: "No orders on hold.", done: "No delivered cards yet.", closed: "No closed orders." }[ordTab];
+      if (ordQ || ordSt) em = "No orders match your search or filter.";
+      h = '<div class="empty2">' + em + '</div>';
+    }
+    box.innerHTML = h;
+  }
+  function renderOrders() {
+    var P = $("ordPanel"); if (!P) return;
+    if (ordAll) { ordTab = "done"; ordAll = false; }
+    var B = ordLists(), T = B.todo;
+    var cnt = { claim: 0, pay: 0, make: 0, send: 0, collect: 0 }; T.forEach(function (l) { var st = ordStage(l); if (cnt[st] !== undefined) cnt[st]++; });
+    var nPay = cnt.pay + cnt.claim, h = '<div class="oh"><h3>Card orders</h3><span class="sp"></span><button class="ob" id="oNew" type="button">+ New order</button><button class="ob" id="oRef" type="button">Refresh</button><button class="ob" id="oBlank" type="button">+ Blank card</button></div>';
+    h += '<div class="otabs" id="oTabs">' + [["todo", "To do", B.todo.length], ["hold", "On hold", B.hold.length], ["done", "Delivered", B.done.length], ["closed", "Closed", B.closed.length]].map(function (t) { return '<button type="button" data-t="' + t[0] + '" class="' + (ordTab === t[0] ? "on" : "") + '">' + t[1] + ' <i>' + t[2] + '</i></button>'; }).join("") + '</div>';
+    h += '<div class="obar"><input id="oQ" type="search" placeholder="Search name, phone, couple, venue, ID..." value="' + esc(ordQ) + '"><select id="oS"><option value="smart"' + (ordSort === "smart" ? " selected" : "") + '>Smart order</option><option value="event"' + (ordSort === "event" ? " selected" : "") + '>Event date (soonest)</option><option value="new"' + (ordSort === "new" ? " selected" : "") + '>Newest first</option><option value="old"' + (ordSort === "old" ? " selected" : "") + '>Oldest first</option></select></div>';
+    if (ordTab === "todo") h += '<div class="pipe" id="oPipe">' +
+      [["pay", nPay, "Waiting for payment" + (cnt.claim ? " (" + cnt.claim + " says paid)" : "")], ["make", cnt.make, "Ready to make"], ["send", cnt.send, "Card ready to send"], ["collect", cnt.collect, "COD: collect payment"]].map(function (p) { return '<button type="button" data-st="' + p[0] + '" class="pp ' + (p[1] ? "hot " : "") + (ordSt === p[0] ? "sel" : "") + '"><b>' + p[1] + '</b><span>' + p[2] + '</span></button>'; }).join("") + '</div>' + (ordSt ? '<p class="sum">Showing only one stage. <button type="button" class="ob" id="oClr">Show all</button></p>' : "");
+    h += '<div id="ordList"></div>';
+    P.innerHTML = h; renderOrderList();
   }
   function isCod(l) { var w = wedInfo(l); return !!(w && /delivery/i.test(w.o.payment || "")); }
+  /* generic dialog */
+  var ordDlg = null;
+  function ordModal(html, onSave, saveLabel) {
+    if (!ordDlg) { ordDlg = document.createElement("dialog"); ordDlg.className = "odlg"; document.body.appendChild(ordDlg); }
+    ordDlg.innerHTML = '<form method="dialog" novalidate>' + html + '<p class="oerr" id="odErr" role="alert"></p><div class="odb"><button type="button" class="ob" id="odX">Back</button><button type="submit" class="ob pri" id="odOk">' + (saveLabel || "Save") + '</button></div></form>';
+    ordDlg.querySelector("#odX").onclick = function () { ordDlg.close(); };
+    ordDlg.querySelector("form").onsubmit = function (e) { e.preventDefault(); var r = onSave(ordDlg); if (r === false) return; ordDlg.close(); };
+    if (ordDlg.showModal) { if (!ordDlg.open) ordDlg.showModal(); } else ordDlg.setAttribute("open", "");
+  }
+  function odErr(m) { var e = $("odErr"); if (e) e.textContent = m; return false; }
+  function ordHead(l, t) { var w = wedInfo(l); return '<h3>' + t + '</h3><p class="osub">' + (w ? esc(w.couple) + ' &middot; ' : "") + esc(l.name) + ' &middot; ' + esc(l.phone) + ' &middot; ' + esc(l.id) + '</p>'; }
+  function ordCancel(l) {
+    var w = wedInfo(l), s = ordState(l), amt = w ? ordPrice(l, w) : 0, ph = digits(l.phone), ok = /^\d{10}$/.test(ph);
+    var r = CX_REASONS.map(function (x, i) { return '<label class="orr"><input type="radio" name="cxr" value="' + i + '"' + (i === 0 ? " checked" : "") + '> ' + esc(x[0]) + '</label>'; }).join("");
+    var html = ordHead(l, "Not making this order") + '<p class="osub2">The order moves to the <b>Closed</b> tab. Nothing is deleted. You can reopen it any time.</p><div class="orl">' + r + '</div>' +
+      '<label for="cxn">Note (optional)</label><input id="cxn" maxlength="140" placeholder="Example: client changed mind">' +
+      (s.paid ? '<div class="owarn"><b>This order was marked paid (&#8377;' + amt + ').</b><br><label class="orr"><input type="radio" name="cxf" value="Refund due" checked> Refund is due</label><label class="orr"><input type="radio" name="cxf" value="Refunded"> Refund already done</label><label class="orr"><input type="radio" name="cxf" value="No refund"> No refund (service given)</label></div>' : "") +
+      (ok && w ? '<label class="orr" style="margin-top:10px"><input type="checkbox" id="cxw"> Also message the client on WhatsApp</label><textarea id="cxm" rows="3" style="display:none"></textarea>' : "");
+    ordModal(html, function (d) {
+      var i = +d.querySelector("input[name=cxr]:checked").value, why = CX_REASONS[i][0], note = d.querySelector("#cxn").value.trim();
+      addNote(l, "CLOSED " + today() + " | " + why + (note ? " | " + note : ""));
+      if (s.paid) { var f = d.querySelector("input[name=cxf]:checked"); if (f) addNote(l, "REFUND " + today() + " | " + f.value + " | Rs " + amt); }
+      l.status = "Lost"; var waWin = null, cw = d.querySelector("#cxw");
+      if (cw && cw.checked) { var m = (d.querySelector("#cxm").value || "").trim(); if (m) waWin = "https://wa.me/91" + ph + "?text=" + encodeURIComponent(m); }
+      saveLead(l, "Order closed"); if (waWin) window.open(waWin, "_blank");
+    }, "Close order");
+    var d0 = ordDlg, cw0 = d0.querySelector("#cxw"), ta = d0.querySelector("#cxm");
+    function msgFor() { var i = +d0.querySelector("input[name=cxr]:checked").value; return (CX_REASONS[i][1] || "Hello {n}, regarding your wedding card order ({id}): ").replace("{n}", l.name).replace("{id}", l.id); }
+    if (cw0) { cw0.onchange = function () { ta.style.display = cw0.checked ? "block" : "none"; if (cw0.checked) ta.value = msgFor(); }; [].forEach.call(d0.querySelectorAll("input[name=cxr]"), function (x) { x.onchange = function () { if (cw0.checked) ta.value = msgFor(); }; }); }
+  }
+  function ordHold(l) {
+    var d3 = new Date(Date.now() + 3 * 864e5), def = d3.getFullYear() + "-" + pad2(d3.getMonth() + 1) + "-" + pad2(d3.getDate());
+    ordModal(ordHead(l, "Put on hold") + '<p class="osub2">Use this when the client asked to wait. The order leaves your To do list and comes back on the date below.</p><label for="hdd">Bring it back on</label><input id="hdd" type="date" value="' + def + '" min="' + today() + '"><label for="hdn">Reason (optional)</label><input id="hdn" maxlength="140" placeholder="Example: will pay after salary">', function (d) {
+      var dt = d.querySelector("#hdd").value; if (!dt) return odErr("Please choose a date.");
+      addNote(l, "HOLD " + today() + " | " + dt + " | " + d.querySelector("#hdn").value.trim()); l.followup = dt; if (l.status !== "Won") l.status = "Follow-up"; saveLead(l, "Put on hold until " + fmtD(dt));
+    }, "Put on hold");
+  }
+  function ordEdit(l) {
+    var w = wedInfo(l), cur = parseFloat(String(l.amount || "").replace(/[^0-9.]/g, "")) || "";
+    ordModal(ordHead(l, "Note, price and follow-up") + '<label for="edn">Add a note</label><textarea id="edn" rows="2" maxlength="300" placeholder="Example: client will send photos tomorrow"></textarea><div class="r2"><div><label for="eda">Order amount (&#8377;)</label><input id="eda" type="number" inputmode="numeric" min="0" value="' + cur + '" placeholder="' + (w ? ordPrice(l, w) : "") + '"></div><div><label for="edf">Follow-up date</label><input id="edf" type="date" value="' + esc(l.followup || "") + '"></div></div><p class="osub2">Leave the amount empty to use the design price.</p>', function (d) {
+      var n = d.querySelector("#edn").value.trim(), a = d.querySelector("#eda").value.trim(), f = d.querySelector("#edf").value;
+      if (n) addNote(l, "NOTE " + today() + ": " + n); l.amount = a; l.followup = f; saveLead(l, "Saved");
+    }, "Save");
+  }
+  function ordNew() {
+    var L = (window.WC_LIST || []).map(function (x) { return { n: +x.n, name: x.name }; }), ex = (DS && DS.extra) || (cacheGet("sts_designs_v1") || {}).extra || [];
+    ex.forEach(function (e) { if (!L.some(function (x) { return x.n === +e.n; })) L.push({ n: +e.n, name: e.name }); });
+    ordModal('<h3>New order (from WhatsApp / phone)</h3><p class="osub2">Use this when a client orders outside the website. It is saved like a website order, with a Request ID.</p>' +
+      '<div class="r2"><div><label for="nn">Client name *</label><input id="nn" maxlength="60"></div><div><label for="np">WhatsApp number *</label><input id="np" type="tel" inputmode="numeric" maxlength="14"></div></div>' +
+      '<div class="r2"><div><label for="ng">Groom *</label><input id="ng" maxlength="50"></div><div><label for="nb">Bride *</label><input id="nb" maxlength="50"></div></div>' +
+      '<div class="r2"><div><label for="nd">Wedding date *</label><input id="nd" type="date"></div><div><label for="nt">Time</label><input id="nt" type="time" value="19:00"></div></div>' +
+      '<label for="nv">Venue / city *</label><input id="nv" maxlength="100"><label for="nx">Design number *</label><input id="nx" type="number" inputmode="numeric" min="1" placeholder="Example: 86"><p class="osub2" id="nxn"></p>' +
+      '<label>Payment *</label><div class="orl"><label class="orr"><input type="radio" name="npy" value="upi" checked> Pay now by UPI</label><label class="orr"><input type="radio" name="npy" value="cod"> Pay on delivery</label></div><label for="nnote">Note</label><input id="nnote" maxlength="140">', function (d) {
+        var q = function (i) { return d.querySelector(i).value.trim(); }, name = q("#nn"), ph = digits(q("#np")), g = q("#ng"), b = q("#nb"), dt = q("#nd"), v = q("#nv"), num = parseInt(q("#nx"), 10);
+        if (name.length < 2) return odErr("Enter the client name."); if (!/^[6-9]\d{9}$/.test(ph)) return odErr("Enter a valid 10-digit WhatsApp number.");
+        if (!g || !b) return odErr("Enter groom and bride names."); if (!dt) return odErr("Choose the wedding date."); if (!v) return odErr("Enter the venue."); if (!num) return odErr("Enter the design number.");
+        var it = L.filter(function (x) { return x.n === num; })[0], dn = "#" + (num < 10 ? "0" + num : num) + " " + (it ? it.name : ""), cod = d.querySelector("input[name=npy]:checked").value === "cod", price = window.STSPrice ? window.STSPrice(num) : 99, tm = q("#nt");
+        var parts = ["Design: " + dn.trim(), "Payment: " + (cod ? "Pay on delivery" : "Pay now by UPI"), "Client: " + name + " / " + ph, "Groom: " + g, "Bride: " + b, "Date: " + dt + " (" + fmtD(dt) + ")", "Time: " + (t12(tm) || ""), "Venue: " + v, "Functions: Wedding", "Language: English"]; if (q("#nnote")) parts.push("Note: " + q("#nnote")); parts.push("Added by admin");
+        var ok = d.querySelector("#odOk"); ok.disabled = true; ok.textContent = "Saving...";
+        fetch(API, { method: "POST", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify({ name: name, phone: ph, email: "noemail@sarfaraztechsolutions.in", businessType: "Other / Custom Business", service: "Digital Wedding Card (Rs " + price + ") - " + (cod ? "Pay on delivery" : "UPI"), details: ("WEDDING ORDER | " + parts.join(" | ")).slice(0, 1900), website: "" }) })
+          .then(function (r) { return r.json(); }).then(function (j) { if (!j.ok) throw new Error(j.error || "Server error"); ordDlg.close(); toast("Order saved: " + (j.requestId || "")); ordTab = "todo"; load(); setTimeout(renderOrders, 2000); })
+          .catch(function (e) { ok.disabled = false; ok.textContent = "Save order"; odErr("Not saved: " + (e.message || "try again")); });
+        return false;
+      }, "Save order");
+    var nx = ordDlg.querySelector("#nx"); nx.addEventListener("input", function () { var n = parseInt(nx.value, 10), it = L.filter(function (x) { return x.n === n; })[0]; ordDlg.querySelector("#nxn").textContent = it ? "#" + n + " " + it.name : (n ? "Design not found in list" : ""); });
+  }
   /* ---- Wedding Cards sub-tabs: Designs + Prices ---- */
   var wcT = "orders", DS = null, PS = null, dsQ = "", dsCat = "";
   function showWc(t) {
@@ -1295,12 +1467,24 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
     call({ action: "setPrices", base: +$("pB").value, lux: +$("pL").value, lux_from: +$("pF").value, mrp_base: +$("pBm").value || 0, mrp_lux: +$("pLm").value || 0, over: over }).then(function (j) { if (!j.ok) throw new Error(j.error || "Could not save"); PS = j.prices; cacheSet("sts_prices_v1", PS); toast("Prices saved. The website now shows them."); renderPrices(); }).catch(function (er) { $("pE").textContent = er.message || "Could not save"; b.disabled = false; b.textContent = "Save prices"; });
   });
   $("ordPanel").addEventListener("click", function (e) {
-    var t = e.target.closest("button,a"); if (!t) return;
-    if (t.id === "oAll") { ordAll = !ordAll; renderOrders(); return; }
+    var t = e.target.closest("button,a,summary"); if (!t) return;
+    var tb = t.closest("#oTabs"); if (tb && t.getAttribute("data-t")) { ordTab = t.getAttribute("data-t"); ordSt = ""; renderOrders(); return; }
     if (t.id === "oRef") { load(); toast("Refreshing..."); setTimeout(renderOrders, 1800); return; }
     if (t.id === "oBlank") { window._cardLead = null; pendingOrder = ""; mkOpen = true; setTab("cards"); updateBar(); return; }
+    if (t.id === "oNew") { ordNew(); return; }
+    if (t.id === "oClr") { ordSt = ""; renderOrders(); return; }
+    if (t.closest("#oPipe") && t.getAttribute("data-st")) { var sv = t.getAttribute("data-st"); ordSt = ordSt === sv ? "" : sv; renderOrders(); return; }
     var row = t.closest(".ord"), a = t.getAttribute("data-a"); if (!row || !a) return;
-    var l = allLeads.filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!l) return; var w = wedInfo(l), s = ordState(l);
+    var l = allLeads.filter(function (x) { return x.id === row.getAttribute("data-id"); })[0]; if (!l) return;
+    var dt = t.closest("details"); if (dt) dt.open = false;
+    if (a === "call" || a === "chat" || a === "remind") return;
+    if (a === "cancel") { ordCancel(l); return; }
+    if (a === "hold") { ordHold(l); return; }
+    if (a === "edit") { ordEdit(l); return; }
+    if (a === "lead") { openLead(l.id); return; }
+    if (a === "copy") { var tx = (l.details || "").replace(/ \| /g, "\n"); try { navigator.clipboard.writeText(l.id + "\n" + l.name + " " + l.phone + "\n" + tx); toast("Order details copied"); } catch (x) { toast("Could not copy"); } return; }
+    if (a === "reopen") { var s0 = ordState(l); addNote(l, "REOPEN " + today()); l.status = s0.paid ? "Won" : "Contacted"; l.followup = ""; saveLead(l, "Order reopened"); ordTab = "todo"; renderOrders(); return; }
+    var w = wedInfo(l), s = ordState(l);
     if (a === "paid") { window.STSL.askPayment(l, w); return; }
     if (a === "make") { var px = premItem(w.n); if (px) { premMake(l, w, px); return; } window._cardLead = l; window.openInCards(l.details); return; }
     if (a === "send") {
@@ -1309,6 +1493,8 @@ input:focus,select:focus,textarea:focus{border-color:#2f6bff!important;box-shado
       l.notes = (l.notes ? l.notes + "\n" : "") + "SENT " + today(); saveLead(l, "Marked as sent"); window.STSL.logDelivery(l); return;
     }
   });
+  $("ordPanel").addEventListener("input", function (e) { if (e.target.id === "oQ") { ordQ = e.target.value.trim(); renderOrderList(); } });
+  $("ordPanel").addEventListener("change", function (e) { if (e.target.id === "oS") { ordSort = e.target.value; renderOrderList(); } });
   var fT_ = $("fToggle"); if (fT_) fT_.addEventListener("click", function () { var b = document.querySelector("#leadsView .fbar"); b.classList.toggle("open"); fT_.textContent = b.classList.contains("open") ? "Hide filters" : "Filters"; });
   $("tabHome").addEventListener("click", function () { setTab("home"); }); $("tabLeads").addEventListener("click", function () { setTab("leads"); }); $("tabChats").addEventListener("click", function () { setTab("chats"); }); $("tabQa").addEventListener("click", function () { setTab("qa"); });
   $("csvBtn").addEventListener("click", function () {
