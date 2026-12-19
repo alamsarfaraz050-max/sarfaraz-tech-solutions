@@ -538,7 +538,17 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
   function saveCache() { try { sessionStorage.setItem("sts_cache", JSON.stringify({ l: leads.slice().reverse(), c: chats })); } catch (e) {} }
   function isWed(l) { return !!wedInfo(l) || /wedding card/i.test(l.service || ""); }
   function setLeads(a) { allLeads = a; leads = a.filter(function (l) { return !isWed(l); }); }
-  function setData(ls, cs) { setLeads((ls || []).slice().reverse()); chats = cs || []; saveCache(); if (!$("appView").classList.contains("hide")) renderAll(); }
+  var lastSig = "";
+  function setData(ls, cs) {
+    var sig = ""; try { sig = JSON.stringify([ls, cs]); } catch (e) {}
+    var same = !!sig && sig === lastSig; lastSig = sig;
+    setLeads((ls || []).slice().reverse()); chats = cs || []; saveCache();
+    /* Nothing changed on the server: do not redraw (this was making the screen jump). When it did change, keep the scroll position. */
+    if (same || $("appView").classList.contains("hide")) return;
+    var sy = window.scrollY, op = [].map.call(document.querySelectorAll("#ordPanel details.mo[open]"), function (d) { var r = d.closest(".ord"); return r && r.getAttribute("data-id"); });
+    renderAll();
+    window.scrollTo(0, sy); requestAnimationFrame(function () { window.scrollTo(0, sy); });
+  }
   function skeleton() { var r = ""; for (var i = 0; i < 7; i++) r += '<tr class="skl"><td><i style="width:60%"></i></td><td><i style="width:70%"></i></td><td><i style="width:80%"></i></td><td><i style="width:50%"></i></td><td><i style="width:40%"></i></td><td><i style="width:30%"></i></td><td></td></tr>'; $("leadBody").innerHTML = r; }
   function start(haveData) {
     $("loginView").classList.add("hide"); $("appView").classList.remove("hide");
@@ -1052,7 +1062,8 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
       if (ordQ || ordSt) em = "No orders match your search or filter.";
       h = '<div class="empty2">' + em + '</div>';
     }
-    box.innerHTML = h;
+    var sy = window.scrollY, hh = box.offsetHeight; box.style.minHeight = hh + "px";
+    box.innerHTML = h; box.style.minHeight = ""; window.scrollTo(0, sy);
   }
   function renderOrders() {
     var P = $("ordPanel"); if (!P) return;
@@ -1065,7 +1076,9 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
     if (ordTab === "todo") h += '<div class="pipe" id="oPipe">' +
       [["pay", nPay, "Waiting for payment" + (cnt.claim ? " (" + cnt.claim + " says paid)" : "")], ["make", cnt.make, "Ready to make"], ["send", cnt.send, "Card ready to send"], ["collect", cnt.collect, "COD: collect payment"]].map(function (p) { return '<button type="button" data-st="' + p[0] + '" class="pp ' + (p[1] ? "hot " : "") + (ordSt === p[0] ? "sel" : "") + '"><b>' + p[1] + '</b><span>' + p[2] + '</span></button>'; }).join("") + '</div>' + (ordSt ? '<p class="sum">Showing only one stage. <button type="button" class="ob" id="oClr">Show all</button></p>' : "");
     h += '<div id="ordList"></div>';
+    var sy = window.scrollY, hh = P.offsetHeight; P.style.minHeight = hh + "px";
     P.innerHTML = h; renderOrderList();
+    window.scrollTo(0, sy); P.style.minHeight = ""; requestAnimationFrame(function () { window.scrollTo(0, sy); });
   }
   function isCod(l) { var w = wedInfo(l); return !!(w && /delivery/i.test(w.o.payment || "")); }
   /* generic dialog */
@@ -1822,7 +1835,14 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
   }
 
   if (token) { start(); }
-  setInterval(function () { if (token && !document.hidden && $("drawerBg").classList.contains("hide")) load(); }, 120000);
+  var lastTouch = Date.now(); ["pointerdown", "keydown", "scroll", "touchstart"].forEach(function (ev) { window.addEventListener(ev, function () { lastTouch = Date.now(); }, { passive: true, capture: true }); });
+  setInterval(function () {
+    if (!token || document.hidden || !$("drawerBg").classList.contains("hide")) return;
+    if (document.querySelector("dialog[open]")) return;                         /* a form or dialog is open */
+    var ae = document.activeElement; if (ae && /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) && ae.id !== "oQ") return; /* typing somewhere */
+    if (Date.now() - lastTouch < 45000) return;                                  /* you are using the screen right now */
+    load();
+  }, 120000);
 })();
 </script>
 </body>
