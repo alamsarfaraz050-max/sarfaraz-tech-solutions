@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Walima Reception — Sameer Ali &amp; Iram Sehzad</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --ivory: #fbf8f3;
+      --cream: #f5efe6;
+      --rose-ink: #7d3646;
+      --rose-soft: #b67683;
+      --gold: #b68d46;
+      --gold-light: #e2c588;
+      --ink: #342824;
+      --muted: #6f5f58;
+      --border-gold: rgba(182, 141, 70, 0.38);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      scroll-behavior: smooth;
+      background: #eae2d7;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--ivory);
+      box-shadow: 0 24px 70px rgba(52, 40, 36, 0.2);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING SCALLOPED FLORAL RIBBON & WAX SEAL GATEFOLD */
+    .gate-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(52, 40, 36, 0.5);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.65s ease 0.5s, visibility 0.65s ease 0.5s;
+    }
+
+    .gate-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .gate-stage {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      position: relative;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    .gate-leaf {
+      position: absolute;
+      top: 0;
+      width: 50%;
+      height: 100%;
+      background-image: url('/wedding-cards/s/213-floral-ribbon-doors.webp');
+      background-size: 200% 100%;
+      background-repeat: no-repeat;
+      transition: transform 1.05s cubic-bezier(0.22, 1, 0.36, 1);
+      backface-visibility: hidden;
+    }
+
+    .gate-leaf.left {
+      left: 0;
+      background-position: left center;
+      transform-origin: left center;
+    }
+
+    .gate-leaf.right {
+      right: 0;
+      background-position: right center;
+      transform-origin: right center;
+    }
+
+    .gate-curtain.opened .gate-leaf.left { transform: rotateY(-106deg); }
+    .gate-curtain.opened .gate-leaf.right { transform: rotateY(106deg); }
+
+    .seal-trigger-wrap {
+      position: absolute;
+      inset: 0;
+      z-index: 5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      transition: opacity 0.35s ease, transform 0.4s ease;
+    }
+
+    .gate-curtain.opened .seal-trigger-wrap {
+      opacity: 0;
+      transform: scale(0.82);
+    }
+
+    .wax-seal-btn {
+      pointer-events: auto;
+      width: 92px;
+      height: 92px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-light);
+      background: radial-gradient(circle at 35% 30%, #e4c683 0%, #b68d46 65%, #8a6529 100%);
+      color: #fffdf8;
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.95rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 10px 28px rgba(52, 40, 36, 0.36), inset 0 0 0 4px rgba(255, 250, 238, 0.28);
+      animation: sealGlow 2.2s ease-in-out infinite;
+    }
+
+    @keyframes sealGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .seal-hint {
+      margin-top: 14px;
+      background: rgba(251, 248, 243, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--rose-ink);
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.05rem;
+      font-weight: 600;
+      padding: 6px 18px;
+      border-radius: 999px;
+      box-shadow: 0 6px 18px rgba(52, 40, 36, 0.16);
+    }
+
+    /* FLOATING PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 10px;
+      height: 14px;
+      background: radial-gradient(circle at 35% 35%, #ffe6eb 0%, #dfa0ad 72%, #b96e7f 100%);
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0.58;
+      animation: fallPetal linear infinite;
+    }
+
+    @keyframes fallPetal {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.65; }
+      85% { opacity: 0.5; }
+      100% { transform: translateY(104vh) translateX(30px) rotate(290deg); opacity: 0; }
+    }
+
+    /* TOP FLOATING SOUND & SHARE */
+    .top-controls {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 201px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(251, 248, 243, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--rose-ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(52, 40, 36, 0.14);
+    }
+
+    .icon-btn.playing {
+      background: var(--rose-ink);
+      color: #fff;
+      border-color: var(--gold-light);
+      animation: pulseRing 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(125, 54, 70, 0.42); }
+      50% { box-shadow: 0 0 0 9px rgba(125, 54, 70, 0); }
+    }
+
+    /* PAGE 1: MUGHAL ARCH WALIMA INVITATION */
+    .arch-section {
+      position: relative;
+      width: 100%;
+      min-height: 760px;
+      background-image: url('/wedding-cards/s/213-walima-floral-arch.webp');
+      background-size: 100% 100%;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 112px 46px 86px;
+      text-align: center;
+    }
+
+    .bismillah {
+      font-family: 'Amiri', Georgia, serif;
+      font-size: 1.45rem;
+      color: var(--ink);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .host-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .invite-prose {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.98rem;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-top: 4px;
+    }
+
+    .walima-script {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.3rem;
+      color: var(--gold);
+      margin: 10px 0 4px;
+      line-height: 1.08;
+    }
+
+    .couple-script {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.45rem;
+      color: var(--rose-ink);
+      line-height: 1.08;
+      margin-top: 6px;
+    }
+
+    .with-word {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin: 2px 0;
+    }
+
+    .parents-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.94rem;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 14px;
+    }
+
+    .event-meta-box {
+      border-top: 1px solid rgba(182, 141, 70, 0.35);
+      border-bottom: 1px solid rgba(182, 141, 70, 0.35);
+      padding: 12px 10px;
+      width: 100%;
+      max-width: 280px;
+      margin: 6px auto 14px;
+    }
+
+    .meta-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .meta-times {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.5;
+    }
+
+    .meta-venue-lbl {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-top: 10px;
+    }
+
+    .meta-venue {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--rose-ink);
+      margin-top: 2px;
+    }
+
+    .pill-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 8px;
+    }
+
+    .soft-pill {
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 253, 249, 0.94);
+      color: var(--rose-ink);
+      font-size: 0.72rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .soft-pill:hover { background: #f8ecee; }
+
+    /* PAGE 2: LIVE IST COUNTDOWN */
+    .band {
+      padding: 36px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(182, 141, 70, 0.22);
+    }
+
+    .cd-card {
+      background: #fffdf9;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 24px;
+      padding: 22px 16px;
+      max-width: 356px;
+      margin: 0 auto;
+      box-shadow: 0 12px 28px rgba(125, 54, 70, 0.08);
+    }
+
+    .eyebrow {
+      font-size: 0.66rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .section-script {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2rem;
+      color: var(--rose-ink);
+      margin-bottom: 14px;
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-cell {
+      background: var(--ivory);
+      border: 1px solid rgba(182, 141, 70, 0.3);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--rose-ink);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.62rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* PAGE 3: CANDLELIGHT GOLD WREATH LOOKING FORWARD */
+    .wreath-section {
+      position: relative;
+      width: 100%;
+      min-height: 700px;
+      background-image: url('/wedding-cards/s/213-candlelight-gold-wreath.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 130px 54px 160px;
+      text-align: center;
+    }
+
+    .wreath-inner {
+      max-width: 260px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .wreath-heading {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--rose-ink);
+      margin-bottom: 10px;
+    }
+
+    .wreath-names {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--ink);
+    }
+
+    .wreath-note {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 1.08rem;
+      color: var(--muted);
+      margin-top: 16px;
+      line-height: 1.5;
+    }
+
+    /* PAGE 4: WHATSAPP RSVP */
+    .rsvp-card {
+      background: #fffdf9;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 18px;
+      max-width: 356px;
+      margin: 0 auto;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(125, 54, 70, 0.08);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--rose-ink);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(182, 141, 70, 0.4);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #8b3b4c 0%, #6a2837 100%);
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 30px;
+      background: linear-gradient(180deg, var(--ivory) 0%, var(--cream) 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--ink);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 500;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="/wedding-cards/s/213-walima-ribbon-music.mp3"></audio>
+
+  <!-- OPENING SCALLOPED FLORAL RIBBON & WAX SEAL -->
+  <div class="gate-curtain" id="gateCurtain">
+    <div class="gate-stage">
+      <div class="gate-leaf left"></div>
+      <div class="gate-leaf right"></div>
+      <div class="seal-trigger-wrap">
+        <button type="button" class="wax-seal-btn" id="openBtn" aria-label="Tap wax seal to open invitation">
+          <span id="sealMono">S I</span>
+        </button>
+        <div class="seal-hint">Tap Seal to Open &amp; Play Music</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="top-controls">
+    <button type="button" class="icon-btn" id="musicBtn" title="Play / Pause Music" aria-label="Toggle Music">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="icon-btn" id="shareBtn" title="Copy Link" aria-label="Copy Link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- PAGE 1: WALIMA RECEPTION ARCH -->
+    <section class="arch-section" id="top">
+      <div class="bismillah">بِسْمِ اللهِ الرَّحْمٰنِ الرَّحِيْمِ</div>
+      <div class="host-line">Mr. &amp; Mrs. Ahmed Ali</div>
+      <div class="invite-prose">Request The Honour Of Your Presence At The</div>
+      <div class="walima-script">Walima Reception</div>
+      <div class="invite-prose">Of Their Beloved Son</div>
+
+      <div class="couple-script" id="groomName">Sameer Ali</div>
+      <div class="with-word">with</div>
+      <div class="couple-script" id="brideName">Iram Sehzad</div>
+      <div class="parents-sub">D/o Mr. &amp; Mrs. Shehzad</div>
+
+      <div class="event-meta-box">
+        <div class="meta-date" id="eventDateFull">Sunday, 8 November 2026</div>
+        <div class="meta-times">
+          Gathering: <span id="eventTimeText">7:00 PM</span><br/>
+          Dinner: 8:00 PM
+        </div>
+        <div class="meta-venue-lbl">Venue</div>
+        <div class="meta-venue" id="venueDisplay">Aureum Grand Marquee</div>
+      </div>
+
+      <div class="pill-row">
+        <a class="soft-pill" id="mapsBtn" href="https://www.google.com/maps/search/?api=1&query=Aureum+Grand+Marquee" target="_blank" rel="noopener">Open in Maps</a>
+        <button type="button" class="soft-pill" id="icsBtn">Add to Calendar</button>
+      </div>
+    </section>
+
+    <!-- PAGE 2: LIVE IST COUNTDOWN -->
+    <section class="band" id="countdown">
+      <div class="cd-card">
+        <div class="eyebrow">Counting Down InshaAllah</div>
+        <div class="section-script">Until We Celebrate</div>
+        <div class="cd-grid">
+          <div class="cd-cell"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 3: LOOKING FORWARD (CANDLELIGHT GOLD WREATH) -->
+    <section class="wreath-section" id="family">
+      <div class="wreath-inner">
+        <div class="wreath-heading">Looking Forward</div>
+        <div class="wreath-names">
+          Haleema Hassaan<br/>
+          Sadaf Khawaja<br/>
+          Farah Kashif<br/>
+          Tooba Pasha<br/>
+          All Cousins &amp; Friends
+        </div>
+        <div class="wreath-note">
+          Your Presence Would Make<br/>
+          Our Event More Special.<br/>
+          Thank you!
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: WHATSAPP RSVP -->
+    <section class="band" id="rsvp">
+      <div class="eyebrow">Confirm Your Presence</div>
+      <div class="section-script">RSVP &amp; Duas</div>
+      <div class="rsvp-card">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Danish &amp; Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestAttend">Attendance</label>
+              <select class="ctrl" id="guestAttend">
+                <option value="InshaAllah, Attending">InshaAllah, Attending</option>
+                <option value="Sending Duas &amp; Wishes">Sending Duas &amp; Wishes</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4">4 Guests</option>
+                <option value="5+">5+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestDua">Duas / Message</label>
+            <textarea class="ctrl" id="guestDua" rows="2" placeholder="MashaAllah! Wishing the couple a blessed life ahead..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send RSVP on WhatsApp</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2rem;color:var(--rose-ink);" id="footerCouple">Sameer &amp; Iram</div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;" id="footerDate">Sunday, 8 November 2026</div>
+      <div style="font-size:0.68rem;color:var(--muted);opacity:0.75;margin-top:10px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      /* === STS CLIENT OVERRIDE BLOCK (Launch Guide v3) === */
+      const o = window.__STS_OVERRIDE__ || {};
+      const q = new URLSearchParams(window.location.search);
+
+      const groom = o.groom || q.get('groom') || 'Sameer Ali';
+      const bride = o.bride || q.get('bride') || 'Iram Sehzad';
+      const venue = o.venue !== undefined ? (o.venue || '') : (q.get('venue') || 'Aureum Grand Marquee');
+      const city = o.venue !== undefined ? (o.city || '') : (o.city || q.get('city') || '');
+      const wa = String(o.wa || q.get('wa') || '919135041918').replace(/[^0-9]/g, '');
+      const targetIso = o.date || q.get('date') || q.get('targetIso') || '2026-11-08T19:00:00+05:30';
+
+      const parsed = new Date(targetIso);
+      const target = isNaN(parsed.getTime()) ? new Date('2026-11-08T19:00:00+05:30') : parsed;
+
+      // IST (+05:30 = +19800000 ms) formatting via getUTC*
+      const ist = new Date(target.getTime() + 19800000);
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+      const weekday = weekdays[ist.getUTCDay()];
+      const dateText = ist.getUTCDate() + ' ' + months[ist.getUTCMonth()] + ' ' + ist.getUTCFullYear();
+      const rawH = ist.getUTCHours();
+      const mins = String(ist.getUTCMinutes()).padStart(2, '0');
+      const ampm = rawH >= 12 ? 'PM' : 'AM';
+      const hr12 = rawH % 12 || 12;
+      const timeText = hr12 + ':' + mins + ' ' + ampm;
+
+      const cfg = { groom, bride, venue, city, wa, targetIso, target, weekday, dateText, timeText };
+      const fullVenue = cfg.city ? (cfg.venue ? cfg.venue + ', ' + cfg.city : cfg.city) : cfg.venue;
+      const groomFirst = cfg.groom.split(' ')[0];
+      const brideFirst = cfg.bride.split(' ')[0];
+
+      // Bind dynamic values
+      document.getElementById('sealMono').textContent = groomFirst[0] + ' ' + brideFirst[0];
+      document.getElementById('groomName').textContent = cfg.groom;
+      document.getElementById('brideName').textContent = cfg.bride;
+      document.getElementById('eventDateFull').textContent = cfg.weekday + ', ' + cfg.dateText;
+      document.getElementById('eventTimeText').textContent = cfg.timeText;
+      document.getElementById('venueDisplay').textContent = fullVenue;
+      document.getElementById('footerCouple').textContent = groomFirst + ' & ' + brideFirst;
+      document.getElementById('footerDate').textContent = cfg.weekday + ', ' + cfg.dateText;
+      document.getElementById('mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullVenue || 'Walima Venue');
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play');
+        });
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Open gatefold doors + start music
+      const gateCurtain = document.getElementById('gateCurtain');
+      document.getElementById('openBtn').addEventListener('click', () => {
+        gateCurtain.classList.add('opened');
+        startMusic();
+      });
+
+      // Floating petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.animationDuration = (8 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Dynamic Countdown from cfg.target
+      function tick() {
+        const diff = Math.max(0, cfg.target.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // .ics Calendar download
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(cfg.target.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sarfaraz Tech Solutions//Walima//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:Walima Reception - ' + cfg.groom + ' & ' + cfg.bride,
+          'DTSTART:' + fmt(cfg.target),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + fullVenue,
+          'END:VEVENT', 'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'walima-reception.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      // WhatsApp RSVP
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const attend = document.getElementById('guestAttend').value;
+        const cnt = document.getElementById('guestCount').value;
+        const dua = document.getElementById('guestDua').value.trim();
+        const msg =
+          'Assalamu Alaikum! Walima RSVP for ' + cfg.groom + ' & ' + cfg.bride + ' (' + cfg.dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Status: ' + attend + '\n' +
+          'Guests: ' + cnt +
+          (dua ? '\nDuas: ' + dua : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share link
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
