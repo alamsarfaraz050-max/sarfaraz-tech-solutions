@@ -1,0 +1,883 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Mehndi &amp; Qawwali Night — Royal Emerald Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Noto+Nastaliq+Urdu:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald-bg: #07291f;
+      --emerald-deep: #041c15;
+      --emerald-card: rgba(9, 44, 34, 0.88);
+      --gold: #e4ba64;
+      --gold-soft: #f5db9b;
+      --marigold: #f09a2b;
+      --crimson: #8f1d2c;
+      --ivory: #fdf8ef;
+      --muted: #d2cbbd;
+      --border-gold: rgba(228, 186, 100, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #03150f; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ivory);
+      background: radial-gradient(circle at top, #0b3327 0%, #03130e 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--emerald-bg);
+      box-shadow: 0 24px 72px rgba(0, 0, 0, 0.55);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* OPENING EMERALD VELVET STAGE CURTAIN */
+    .open-curtain {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(3, 19, 14, 0.7);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .open-curtain.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .open-stage {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      position: relative;
+      background-image: url('/wedding-cards/s/215-mehndi-cover-stage.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 26px;
+      text-align: center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .open-curtain.opened .open-stage { transform: scale(1.06); }
+
+    .open-scrim {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 50% 48%, rgba(4, 28, 21, 0.76) 0%, rgba(4, 28, 21, 0.35) 60%, rgba(4, 28, 21, 0.15) 100%);
+      pointer-events: none;
+    }
+
+    .open-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 310px;
+    }
+
+    .bismillah-txt {
+      font-family: 'Noto Nastaliq Urdu', 'Cormorant Garamond', serif;
+      font-size: 1.55rem;
+      color: var(--gold-soft);
+      line-height: 1.6;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.6);
+    }
+
+    .cover-script {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.85rem;
+      color: #fff;
+      line-height: 1.05;
+      margin-top: 8px;
+      text-shadow: 0 3px 16px rgba(0, 0, 0, 0.65);
+    }
+
+    .cover-sub {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.96rem;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      font-weight: 700;
+      margin-top: 4px;
+    }
+
+    .open-btn {
+      margin-top: 26px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-soft);
+      background: linear-gradient(135deg, #8f1d2c 0%, #b52b3d 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      cursor: pointer;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+      animation: btnGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 12px 26px rgba(143, 29, 44, 0.45); }
+      50% { transform: scale(1.04); box-shadow: 0 14px 34px rgba(228, 186, 100, 0.55); }
+    }
+
+    /* FLOATING MARIGOLD & GOLD SPARKLE PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 14px;
+      background: radial-gradient(circle at 35% 35%, #ffe38f 0%, #f09a2b 70%, #b85d12 100%);
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0.65;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.72; }
+      85% { opacity: 0.55; }
+      100% { transform: translateY(104vh) translateX(32px) rotate(310deg); opacity: 0; }
+    }
+
+    /* FLOATING MUSIC & SHARE CONTROLS */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 201px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(7, 41, 31, 0.88);
+      backdrop-filter: blur(8px);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+    }
+
+    .icon-btn.playing {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--gold-soft);
+      animation: pulseRing 1.9s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(228, 186, 100, 0.48); }
+      50% { box-shadow: 0 0 0 10px rgba(228, 186, 100, 0); }
+    }
+
+    /* SECTION 1: HERO GROOM SHERWANI PORTRAIT */
+    .hero-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 740px;
+      background-image: url('/wedding-cards/s/215-groom-sherwani-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 120px 24px 28px;
+    }
+
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(125deg, rgba(4, 28, 21, 0.72) 0%, rgba(4, 28, 21, 0.25) 48%, rgba(4, 28, 21, 0) 75%);
+      pointer-events: none;
+    }
+
+    .hero-badge {
+      position: relative;
+      z-index: 2;
+      max-width: 220px;
+      text-align: center;
+      padding: 18px 14px;
+      border-radius: 50%;
+      border: 1px dashed rgba(228, 186, 100, 0.45);
+      background: radial-gradient(circle, rgba(7, 41, 31, 0.72) 0%, rgba(7, 41, 31, 0.2) 100%);
+    }
+
+    .hero-groom-script {
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.3rem;
+      color: #fff;
+      line-height: 1.05;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.65);
+    }
+
+    .hero-event-caps {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-top: 6px;
+      line-height: 1.3;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 20px;
+      left: 20px;
+      z-index: 4;
+      background: rgba(7, 41, 31, 0.9);
+      border: 1px solid var(--border-gold);
+      color: var(--gold-soft);
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 999px;
+      text-decoration: none;
+    }
+
+    /* SECTION 2: QAWWALI TROUPE INVITATION */
+    .qawwali-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 750px;
+      background-image: url('/wedding-cards/s/215-qawwali-troupe-stage.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 136px 26px 210px;
+      text-align: center;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .qawwali-scrim {
+      position: absolute;
+      inset: 0 0 30% 0;
+      background: radial-gradient(circle at 50% 42%, rgba(4, 28, 21, 0.84) 0%, rgba(4, 28, 21, 0.45) 68%, rgba(4, 28, 21, 0) 100%);
+      pointer-events: none;
+    }
+
+    .qawwali-copy {
+      position: relative;
+      z-index: 2;
+      max-width: 340px;
+    }
+
+    .invite-lead {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--ivory);
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    .urdu-title {
+      font-family: 'Noto Nastaliq Urdu', 'Cormorant Garamond', serif;
+      font-size: 1.65rem;
+      color: var(--gold-soft);
+      line-height: 1.9;
+      margin: 6px 0;
+    }
+
+    .couple-highlight {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      margin: 8px 0 4px;
+    }
+
+    .couple-highlight span { color: var(--gold-soft); }
+
+    /* SECTION 3: DETAILS + COUNTDOWN + TIMELINE */
+    .band {
+      padding: 38px 20px;
+      position: relative;
+      border-top: 1px solid var(--border-gold);
+      background: linear-gradient(180deg, #07291f 0%, #051e16 100%);
+      text-align: center;
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 6px;
+    }
+
+    .band-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 18px;
+    }
+
+    .velvet-card {
+      background: var(--emerald-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 22px 18px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+      margin-bottom: 18px;
+    }
+
+    .info-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      padding: 12px 0;
+      border-bottom: 1px dashed rgba(228, 186, 100, 0.26);
+    }
+
+    .info-row:last-child { border-bottom: none; padding-bottom: 0; }
+
+    .info-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(228, 186, 100, 0.12);
+      color: var(--gold-soft);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .info-value {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.32rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .info-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .countdown-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 14px;
+    }
+
+    .cd-box {
+      background: rgba(4, 22, 16, 0.85);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 12px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      color: var(--gold-soft);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.64rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .btn-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+
+    .gold-btn {
+      padding: 9px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--gold);
+      background: rgba(228, 186, 100, 0.14);
+      color: var(--gold-soft);
+      font-size: 0.74rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gold-btn:hover { background: rgba(228, 186, 100, 0.25); }
+
+    /* DRESS CODE SWATCHES */
+    .swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      margin: 12px 0 8px;
+    }
+
+    .swatch {
+      width: 30px;
+      height: 30px;
+      border-radius: 999px;
+      border: 2px solid var(--gold-soft);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+    }
+
+    /* RSVP FORM */
+    .field { margin-bottom: 13px; text-align: left; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--gold-soft);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border-gold);
+      background: rgba(4, 22, 16, 0.9);
+      color: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold-soft);
+      background: linear-gradient(135deg, #8f1d2c 0%, #b52b3d 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.38);
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 20px 32px;
+      background: #041912;
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--gold);
+      color: #041912;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="/wedding-cards/s/215-mehndi-qawwali-music.mp3"></audio>
+
+  <!-- OPENING CURTAIN -->
+  <div class="open-curtain" id="openCurtain">
+    <div class="open-stage">
+      <div class="open-scrim"></div>
+      <div class="open-inner">
+        <div class="bismillah-txt">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="cover-script" id="coverTitle">Usama's</div>
+        <div class="cover-sub">Mehndi &amp; Qawwali Night</div>
+        <button type="button" class="open-btn" id="openBtn">&#10022; Open Invitation &amp; Play Qawwali</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="top-float">
+    <button type="button" class="icon-btn" id="musicBtn" title="Play / Pause Qawwali" aria-label="Toggle Music">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="icon-btn" id="shareBtn" title="Copy Link" aria-label="Share Invitation">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: HERO GROOM SHERWANI -->
+    <section class="hero-section" id="top">
+      <div class="hero-scrim"></div>
+      <div class="hero-badge">
+        <div class="hero-groom-script" id="heroGroomPossessive">Usama's</div>
+        <div class="hero-event-caps">Mehndi<br/>&amp; Qawwali</div>
+      </div>
+      <a href="#invitation" class="hero-scroll">Scroll Details &darr;</a>
+    </section>
+
+    <!-- SECTION 2: QAWWALI TROUPE INVITATION -->
+    <section class="qawwali-stage" id="invitation">
+      <div class="qawwali-scrim"></div>
+      <div class="qawwali-copy">
+        <div class="bismillah-txt">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</div>
+        <div class="invite-lead">You're cordially invited to the</div>
+        <div class="urdu-title">مہندی اور قوالی نائٹ</div>
+        <div class="invite-lead">celebrating our beloved groom &amp; bride</div>
+        <div class="couple-highlight">
+          <span id="groomName">Usama Chohan</span> &amp; <span id="brideName">Aisha</span>
+        </div>
+        <p style="font-size:0.84rem;color:var(--muted);line-height:1.55;margin-top:8px;">
+          Please come with your family and blessings to enjoy an unforgettable evening of Sufi Qawwali, dholki, mehndi, and royal dinner.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECTION 3: INSHA ALLAH DATE, TIME, VENUE & LIVE COUNTDOWN -->
+    <section class="band" id="schedule">
+      <div class="eyebrow">Insha Allah On</div>
+      <h2 class="band-title">Evening Details</h2>
+
+      <div class="velvet-card">
+        <div class="info-row">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+          </div>
+          <div class="info-value" id="fullDateLine">Thursday, 25 February 2027</div>
+          <div class="info-sub">Mark your calendar for a magical night</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+          </div>
+          <div class="info-value" id="timeLine">08:00 PM</div>
+          <div class="info-sub">Mehndi rituals followed by Live Sufi Qawwali &amp; Dinner</div>
+        </div>
+
+        <div class="info-row">
+          <div class="info-icon" aria-hidden="true">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          </div>
+          <div class="info-value" id="venueDisplay">Chohan House, Prem Nagar</div>
+          <div class="info-sub" id="cityDisplay">Silver Star Road, Sialkot</div>
+        </div>
+
+        <div class="btn-row">
+          <a class="gold-btn" id="mapsBtn" href="https://www.google.com/maps/search/?api=1&query=Chohan+House+Prem+Nagar" target="_blank" rel="noopener">Open in Google Maps</a>
+          <button type="button" class="gold-btn" id="icsBtn">Add to Calendar (.ics)</button>
+        </div>
+      </div>
+
+      <div class="velvet-card">
+        <div class="eyebrow">Countdown to Mehndi &amp; Qawwali</div>
+        <div class="countdown-grid">
+          <div class="cd-box"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-box"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+
+      <div class="velvet-card">
+        <div class="eyebrow">Festive Attire</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:700;color:#fff;">Emerald, Marigold &amp; Royal Maroon</div>
+        <div class="swatch-row">
+          <span class="swatch" style="background:#0c4d3a;"></span>
+          <span class="swatch" style="background:#f09a2b;"></span>
+          <span class="swatch" style="background:#8f1d2c;"></span>
+          <span class="swatch" style="background:#e4ba64;"></span>
+        </div>
+        <p class="info-sub">Traditional kurtas, velvet shawls, lehengas, and festive mustard or emerald hues.</p>
+      </div>
+    </section>
+
+    <!-- SECTION 4: RSVP -->
+    <section class="band" id="rsvp">
+      <div class="eyebrow">Confirm Your Presence</div>
+      <h2 class="band-title">RSVP &amp; Duas</h2>
+      <div class="velvet-card">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Full Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Bilal &amp; Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestStatus">Attendance</label>
+              <select class="ctrl" id="guestStatus">
+                <option value="Insha Allah Attending">Insha Allah Attending</option>
+                <option value="Sending Duas">Sending Duas</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">Duas / Message</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Mubarak! Wishing endless blessings and joy..."></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.1rem;color:var(--gold-soft);" id="footerCouple">Usama &amp; Aisha</div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;" id="footerLocation">Chohan House, Prem Nagar, Silver Star Road, Sialkot</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.72;margin-top:12px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      const o = window.__STS_OVERRIDE__ || {};
+      const q = new URLSearchParams(window.location.search);
+      const get = (k, fallback) => (o[k] !== undefined && o[k] !== null && String(o[k]).trim() !== '' ? String(o[k]).trim() : (q.get(k) || fallback));
+
+      const groom = get('groom', 'Usama Chohan');
+      const bride = get('bride', 'Aisha');
+      const venue = get('venue', 'Chohan House, Prem Nagar');
+      const city = o.venue !== undefined ? (o.city || '') : (q.get('city') !== null ? q.get('city') : 'Silver Star Road, Sialkot');
+      const wa = get('wa', '919135041918').replace(/[^0-9]/g, '');
+      const targetIso = get('date', q.get('targetIso') || '2027-02-25T20:00:00+05:30');
+
+      let target = new Date(targetIso);
+      if (isNaN(target.getTime())) target = new Date('2027-02-25T20:00:00+05:30');
+
+      // IST (+05:30 = +19800000 ms) using getUTC*
+      const ist = new Date(target.getTime() + 19800000);
+      const MONTHS = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+      const weekday = DAYS[ist.getUTCDay()];
+      const dayNum = ist.getUTCDate();
+      const monthName = MONTHS[ist.getUTCMonth()];
+      const yearNum = ist.getUTCFullYear();
+      const dateText = dayNum + ' ' + monthName + ' ' + yearNum;
+
+      const hr24 = ist.getUTCHours();
+      const min2 = String(ist.getUTCMinutes()).padStart(2, '0');
+      const ampm = hr24 >= 12 ? 'PM' : 'AM';
+      const hr12 = String(hr24 % 12 || 12).padStart(2, '0');
+      const timeText = hr12 + ':' + min2 + ' ' + ampm;
+
+      const groomFirst = groom.split(/\s+/)[0];
+      const brideFirst = bride.split(/\s+/)[0];
+      const fullVenue = city ? (venue + ', ' + city) : venue;
+
+      // Populate DOM
+      document.getElementById('coverTitle').textContent = groomFirst + "'s";
+      document.getElementById('heroGroomPossessive').textContent = groomFirst + "'s";
+      document.getElementById('groomName').textContent = groom;
+      document.getElementById('brideName').textContent = bride;
+      document.getElementById('fullDateLine').textContent = weekday + ', ' + dateText;
+      document.getElementById('timeLine').textContent = timeText;
+      document.getElementById('venueDisplay').textContent = venue;
+      const cityEl = document.getElementById('cityDisplay');
+      if (city) {
+        cityEl.textContent = city;
+        cityEl.style.display = '';
+      } else {
+        cityEl.textContent = '';
+        cityEl.style.display = 'none';
+      }
+      document.getElementById('footerCouple').textContent = groomFirst + ' & ' + brideFirst;
+      document.getElementById('footerLocation').textContent = fullVenue;
+      document.getElementById('mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullVenue);
+
+      // Toast helper
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play Qawwali');
+        });
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+          showToast('Qawwali music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Tap to open curtain
+      const curtain = document.getElementById('openCurtain');
+      document.getElementById('openBtn').addEventListener('click', () => {
+        curtain.classList.add('opened');
+        startMusic();
+      });
+
+      // Floating marigold petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.animationDuration = (7 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Dynamic Countdown from cfg.target
+      function tick() {
+        const diff = Math.max(0, target.getTime() - Date.now());
+        document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // .ics Calendar download
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(target.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Mehndi Qawwali//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + groomFirst + "'s Mehndi & Qawwali Night (" + groomFirst + ' & ' + brideFirst + ')',
+          'DTSTART:' + fmt(target),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + fullVenue,
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'mehndi-qawwali-night.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      // WhatsApp RSVP
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const status = document.getElementById('guestStatus').value;
+        const cnt = document.getElementById('guestCount').value;
+        const wish = document.getElementById('guestWish').value.trim();
+        const msg =
+          'Assalamu Alaikum! RSVP for ' + groomFirst + "'s Mehndi & Qawwali (" + dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Status: ' + status + '\n' +
+          'Guests: ' + cnt +
+          (wish ? '\nDuas: ' + wish : '');
+        window.open('https://wa.me/' + wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share link
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
