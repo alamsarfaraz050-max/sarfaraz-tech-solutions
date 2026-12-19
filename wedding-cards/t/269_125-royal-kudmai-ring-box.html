@@ -657,7 +657,27 @@
 
   <script>
     (function () {
-      const params = new URLSearchParams(window.location.search);
+      const params = (function () {
+        /* STS: client details arrive from the admin card editor as window.__STS_OVERRIDE__ (groom, bride, venue, city, wa, date ISO +05:30). */
+        const u = new URLSearchParams(window.location.search), o = window.__STS_OVERRIDE__;
+        if (!o) return u;
+        const MN = ['January','February','March','April','May','June','July','August','September','October','November','December'], WN = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+        const dt = o.date ? new Date(o.date) : null, ok = dt && !isNaN(dt.getTime());
+        const q = ok ? new Date(dt.getTime() + 19800000) : null, map = {};
+        if (o.groom) map.groom = o.groom;
+        if (o.bride) map.bride = o.bride;
+        if (o.venue) map.venue = o.venue;
+        map.city = o.city || ' ';
+        if (o.wa) map.wa = o.wa;
+        if (ok) {
+          const h = q.getUTCHours(), mi = q.getUTCMinutes();
+          map.targetIso = o.date;
+          map.date = q.getUTCDate() + ' ' + MN[q.getUTCMonth()] + ' ' + q.getUTCFullYear();
+          map.day = WN[q.getUTCDay()];
+          map.time = ((h % 12) || 12) + ':' + String(mi).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+        }
+        return { get: function (k) { return (k in map && map[k]) ? map[k] : u.get(k); } };
+      })();
       const cfg = {
         bride: params.get('bride') || 'Mehar Kaur',
         groom: params.get('groom') || 'Arjan Singh',
