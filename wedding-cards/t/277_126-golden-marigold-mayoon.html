@@ -1,0 +1,941 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Aisha &amp; Zain — Golden Marigold Mayoon Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --marigold: #d98c16;
+      --gold-rich: #b87410;
+      --amber-soft: #fff5d9;
+      --cream: #fffcf3;
+      --emerald: #174c3c;
+      --plum: #5d1e38;
+      --ink: #2b1d0e;
+      --muted: #6c5130;
+      --border-gold: rgba(184, 116, 16, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #f3e2b7; overflow-x: hidden; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #fff6db 0%, #efdba6 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 460px;
+      background: var(--cream);
+      box-shadow: 0 24px 72px rgba(102, 62, 10, 0.24);
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* OPENING GOLDEN MARIGOLD CURTAIN */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(43, 29, 14, 0.5);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.65s ease, visibility 0.65s ease;
+    }
+
+    .curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-card {
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      position: relative;
+      background-image: url('/wedding-cards/s/126-mayoon-floral-courtyard-bg.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 36px 26px;
+      text-align: center;
+      transition: transform 0.75s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .curtain-overlay.opened .curtain-card { transform: scale(1.06); }
+
+    .curtain-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--gold-rich);
+      margin-bottom: 10px;
+    }
+
+    .curtain-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.9rem;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.05;
+    }
+
+    .curtain-title em {
+      display: block;
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 3.25rem;
+      color: var(--plum);
+    }
+
+    .curtain-couple {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-top: 8px;
+      letter-spacing: 0.04em;
+    }
+
+    .curtain-date {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 6px;
+      letter-spacing: 0.08em;
+    }
+
+    .open-btn {
+      margin-top: 26px;
+      padding: 13px 28px;
+      border-radius: 999px;
+      border: 1.5px solid #f7d87c;
+      background: linear-gradient(135deg, #d98c16 0%, #b46a0a 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(180, 106, 10, 0.36);
+      animation: btnGlow 2s ease-in-out infinite;
+    }
+
+    @keyframes btnGlow {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.045); }
+    }
+
+    /* FLOATING MARIGOLD PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 460px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 12px;
+      height: 15px;
+      background: radial-gradient(circle at 35% 35%, #ffe680 0%, #f5b427 68%, #d97a0d 100%);
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0.78;
+      animation: fallMarigold linear infinite;
+    }
+
+    @keyframes fallMarigold {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      14% { opacity: 0.82; }
+      85% { opacity: 0.65; }
+      100% { transform: translateY(105vh) translateX(42px) rotate(320deg); opacity: 0; }
+    }
+
+    /* FLOATING CONTROLS */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 216px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-pill {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 252, 243, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--gold-rich);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(102, 62, 10, 0.18);
+    }
+
+    .icon-pill.playing {
+      background: var(--marigold);
+      color: #fff;
+      border-color: #fff3c4;
+      animation: pulseRing 2s ease-in-out infinite;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(217, 140, 22, 0.48); }
+      50% { box-shadow: 0 0 0 10px rgba(217, 140, 22, 0); }
+    }
+
+    /* SECTION 1: HERO GOLDEN MARIGOLD STAGE + BRIDE */
+    .hero-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 760px;
+      background-image: url('/wedding-cards/s/126-mayoon-bride-stage-hero.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 158px 46px 24px;
+      text-align: center;
+    }
+
+    .hero-arch-title {
+      position: relative;
+      z-index: 2;
+      max-width: 245px;
+    }
+
+    .hero-arch-title h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.5rem;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1.04;
+      text-shadow: 0 2px 14px rgba(255, 250, 232, 0.95);
+    }
+
+    .hero-arch-title .sub-event {
+      display: block;
+      font-family: 'Great Vibes', 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      font-size: 2.85rem;
+      color: var(--plum);
+      margin-top: 2px;
+    }
+
+    .scroll-pill {
+      position: absolute;
+      bottom: 18px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      background: rgba(255, 252, 243, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 7px 16px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(43, 29, 14, 0.22);
+      white-space: nowrap;
+    }
+
+    /* SECTION 2: TRANSLUCENT AMBER INVITATION CARD */
+    .courtyard-band {
+      position: relative;
+      background-image: linear-gradient(180deg, rgba(255, 252, 243, 0.78) 0%, rgba(255, 247, 224, 0.68) 50%, rgba(255, 252, 243, 0.84) 100%), url('/wedding-cards/s/126-mayoon-floral-courtyard-bg.webp');
+      background-size: cover;
+      background-position: center;
+      padding: 40px 20px;
+      border-top: 1px solid rgba(184, 116, 16, 0.22);
+      text-align: center;
+    }
+
+    .amber-arch-card {
+      background: linear-gradient(180deg, rgba(255, 232, 168, 0.84) 0%, rgba(255, 244, 209, 0.92) 100%);
+      backdrop-filter: blur(8px);
+      border: 1.5px solid rgba(217, 140, 22, 0.55);
+      border-radius: 170px 170px 28px 28px;
+      padding: 44px 20px 28px;
+      max-width: 372px;
+      margin: 0 auto;
+      box-shadow: 0 16px 38px rgba(138, 86, 12, 0.16);
+    }
+
+    .invite-lead {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.15rem;
+      color: var(--ink);
+      font-weight: 600;
+      line-height: 1.35;
+    }
+
+    .invite-main-name {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin: 10px 0 4px;
+      line-height: 1.08;
+    }
+
+    .invite-couple {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 600;
+      font-style: italic;
+      color: var(--plum);
+      margin-bottom: 16px;
+    }
+
+    /* SIGNATURE DATE MEDALLION */
+    .date-medallion {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0;
+      margin: 14px auto 18px;
+      max-width: 310px;
+    }
+
+    .date-wing {
+      flex: 1;
+      padding: 9px 10px;
+      background: rgba(255, 246, 214, 0.9);
+      border: 1.5px solid #d48918;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .date-wing.left { border-radius: 999px 0 0 999px; border-right: none; }
+    .date-wing.right { border-radius: 0 999px 999px 0; border-left: none; }
+
+    .date-center-circle {
+      width: 78px;
+      height: 78px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #fffdf4 0%, #fce096 100%);
+      border: 2px solid #c97b0c;
+      box-shadow: 0 8px 20px rgba(184, 116, 16, 0.25);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      z-index: 2;
+    }
+
+    .date-yr {
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: var(--plum);
+      line-height: 1;
+    }
+
+    .date-day-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2.15rem;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1;
+    }
+
+    .time-label {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 14px;
+    }
+
+    .pin-icon {
+      width: 36px;
+      height: 36px;
+      margin: 0 auto 6px;
+      border-radius: 999px;
+      background: rgba(185, 36, 94, 0.12);
+      color: #b9245e;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .venue-text {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .venue-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 2px;
+      margin-bottom: 16px;
+    }
+
+    .venue-sub:empty {
+      display: none;
+    }
+
+    .btn-row {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .gold-pill-btn {
+      padding: 8px 15px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: #fffdf7;
+      color: var(--ink);
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .gold-pill-btn:hover { background: var(--amber-soft); }
+
+    /* SECTION 3: COUNTDOWN, HIGHLIGHTS & DRESS CODE */
+    .eyebrow {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--gold-rich);
+      margin-bottom: 6px;
+    }
+
+    .sec-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 16px;
+    }
+
+    .glass-box {
+      background: rgba(255, 253, 247, 0.92);
+      border: 1px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 20px 16px;
+      margin-bottom: 16px;
+      box-shadow: 0 10px 26px rgba(138, 86, 12, 0.08);
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+    }
+
+    .cd-cell {
+      background: linear-gradient(180deg, #fff 0%, #fff3cf 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 14px;
+      padding: 11px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--emerald);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .swatch-row {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+      margin: 12px 0 8px;
+    }
+
+    .swatch-item {
+      font-size: 0.68rem;
+      color: var(--muted);
+      font-weight: 600;
+    }
+
+    .swatch-dot {
+      display: block;
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 2px solid #fff;
+      box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+      margin: 0 auto 4px;
+    }
+
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
+      text-align: left;
+    }
+
+    .hl-item {
+      background: #fffaf0;
+      border: 1px solid rgba(184, 116, 16, 0.25);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .hl-item strong {
+      display: block;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.08rem;
+      color: var(--emerald);
+    }
+
+    .hl-item span {
+      font-size: 0.74rem;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    /* SECTION 4: RSVP */
+    .rsvp-box {
+      background: rgba(255, 253, 247, 0.94);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 20px;
+      padding: 22px 18px;
+      text-align: left;
+      box-shadow: 0 12px 28px rgba(138, 86, 12, 0.1);
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--emerald);
+      margin-bottom: 5px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 116, 16, 0.35);
+      background: #fff;
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 12px;
+      border: none;
+      background: linear-gradient(135deg, #174c3c 0%, #246c56 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(23, 76, 60, 0.26);
+    }
+
+    footer {
+      text-align: center;
+      padding: 26px 20px 30px;
+      background: linear-gradient(180deg, var(--cream) 0%, #f9e6b3 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--emerald);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="/wedding-cards/s/126-mayoon-din-shagna-music.mp3"></audio>
+
+  <!-- OPENING MARIGOLD CURTAIN -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-card">
+      <div class="curtain-eyebrow">You Are Cordially Invited</div>
+      <div class="curtain-title">
+        <span id="coverBride">Aisha</span> ki
+        <em id="coverEvent">Mayoon</em>
+      </div>
+      <div class="curtain-couple" id="coverCouple">Celebrating Aisha &amp; Zain</div>
+      <div class="curtain-date" id="coverDate">Tuesday &middot; 23 March 2027</div>
+      <button type="button" class="open-btn" id="openCardBtn">&#10022; Open Invitation &amp; Play Music</button>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="top-float">
+    <button type="button" class="icon-pill" id="musicBtn" title="Toggle Music" aria-label="Toggle Music">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="icon-pill" id="shareBtn" title="Copy Link" aria-label="Copy Link">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: HERO MARIGOLD ARCH + BRIDE -->
+    <section class="hero-stage" id="top">
+      <div class="hero-arch-title">
+        <h1>
+          <span id="heroBride">Aisha</span> ki
+          <span class="sub-event" id="heroEvent">Mayoon</span>
+        </h1>
+      </div>
+      <a href="#invitation" class="scroll-pill">Invitation Details &darr;</a>
+    </section>
+
+    <!-- SECTION 2: TRANSLUCENT AMBER ARCH INVITATION CARD -->
+    <section class="courtyard-band" id="invitation">
+      <div class="amber-arch-card">
+        <div class="invite-lead">You are cordially invited<br/>to attend</div>
+        <div class="invite-main-name" id="inviteTitle">Aisha's Mayoon</div>
+        <div class="invite-couple" id="inviteCouple">Celebrating Aisha &amp; Zain</div>
+
+        <div class="date-medallion">
+          <div class="date-wing left" id="medWeekday">Tuesday</div>
+          <div class="date-center-circle">
+            <span class="date-yr" id="medYear">2027</span>
+            <span class="date-day-num" id="medDay">23</span>
+          </div>
+          <div class="date-wing right" id="medMonth">March</div>
+        </div>
+
+        <div class="time-label" id="timeDisplay">At 7:00 PM</div>
+
+        <div class="pin-icon" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+        </div>
+        <div class="venue-text" id="venueDisplay">At Her Residence</div>
+        <div class="venue-sub" id="cityDisplay">New Delhi</div>
+
+        <div class="btn-row">
+          <a class="gold-pill-btn" id="mapsLink" href="https://www.google.com/maps/search/?api=1&query=At+Her+Residence,+New+Delhi" target="_blank" rel="noopener">Open Maps</a>
+          <button type="button" class="gold-pill-btn" id="icsBtn">Add to Calendar (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: COUNTDOWN, DRESS CODE & HIGHLIGHTS -->
+    <section class="courtyard-band" id="celebration">
+      <div class="eyebrow">Counting Down to the Festivities</div>
+      <h2 class="sec-title">Shades of Marigold &amp; Joy</h2>
+
+      <div class="glass-box">
+        <div class="cd-grid">
+          <div class="cd-cell"><div class="cd-num" id="cdD">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdH">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdM">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdS">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+      </div>
+
+      <div class="glass-box">
+        <div class="eyebrow">Festive Attire</div>
+        <div style="font-family:'Cormorant Garamond',serif;font-size:1.35rem;font-weight:700;color:var(--ink);">Mayoon Dress Code</div>
+        <div class="swatch-row">
+          <div class="swatch-item"><span class="swatch-dot" style="background:#f5b427;"></span>Marigold</div>
+          <div class="swatch-item"><span class="swatch-dot" style="background:#d48918;"></span>Mustard</div>
+          <div class="swatch-item"><span class="swatch-dot" style="background:#fff6dc;"></span>Jasmine</div>
+          <div class="swatch-item"><span class="swatch-dot" style="background:#1c644d;"></span>Mehndi</div>
+        </div>
+        <div class="highlights-grid">
+          <div class="hl-item"><strong>Rasm-e-Mayoon</strong><span>Traditional ubtan &amp; floral blessings for the bride.</span></div>
+          <div class="hl-item"><strong>Dholki &amp; Songs</strong><span>Joyful folk melodies, claps &amp; family dance.</span></div>
+          <div class="hl-item"><strong>Genda Phool Decor</strong><span>Sunlit marigold arch &amp; lantern photo corner.</span></div>
+          <div class="hl-item"><strong>Festive Dinner</strong><span>Warm hospitality, mithai &amp; traditional feast.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHATSAPP RSVP -->
+    <section class="courtyard-band" id="rsvp">
+      <div class="eyebrow">We Would Love To See You</div>
+      <h2 class="sec-title">Confirm Your Presence</h2>
+      <div class="rsvp-box">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Full Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Zara &amp; Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestAttend">Attendance</label>
+              <select class="ctrl" id="guestAttend">
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Sending Blessings">Sending Blessings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">Blessings / Message</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Wishing Aisha &amp; Zain a radiant and blessed celebration!"></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Great Vibes','Cormorant Garamond',serif;font-style:italic;font-size:2.2rem;color:var(--plum);" id="footerTitle">Aisha &amp; Zain</div>
+      <div style="font-size:0.74rem;color:var(--muted);margin-top:4px;" id="footerMeta">23 March 2027 &middot; At Her Residence, New Delhi</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.76;margin-top:10px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      /* === STS CLIENT BLOCK (Admin Launch Guide v3 / STS Design Kit) === */
+      const cfg = (function () {
+        const u = new URLSearchParams(location.search), o = window.__STS_OVERRIDE__ || {};
+        const MN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+        const WD = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+        const c = {
+          groom: o.groom || u.get('groom') || 'Zain',
+          bride: o.bride || u.get('bride') || 'Aisha',
+          event: u.get('event') || 'Mayoon',
+          venue: o.venue || u.get('venue') || 'At Her Residence',
+          city: (o.venue !== undefined ? (o.city || '') : (u.get('city') || 'New Delhi')),
+          wa: String(o.wa || u.get('wa') || '919135041918').replace(/\D/g, ''),
+          targetIso: o.date || u.get('targetIso') || '2027-03-23T19:00:00+05:30'
+        };
+        let d = new Date(c.targetIso);
+        if (isNaN(d.getTime())) d = new Date('2027-03-23T19:00:00+05:30');
+        c.target = d;
+        const q = new Date(d.getTime() + 19800000), h = q.getUTCHours(), m = q.getUTCMinutes();
+        c.weekday = WD[q.getUTCDay()];
+        c.dayNum = q.getUTCDate();
+        c.monthName = MN[q.getUTCMonth()];
+        c.yearNum = q.getUTCFullYear();
+        c.dateText = c.dayNum + ' ' + c.monthName + ' ' + c.yearNum;
+        c.timeText = ((h % 12) || 12) + ':' + String(m).padStart(2, '0') + ' ' + (h < 12 ? 'AM' : 'PM');
+        return c;
+      })();
+
+      const fullVenue = cfg.city ? (cfg.venue + ', ' + cfg.city) : cfg.venue;
+      const coupleText = cfg.bride + ' & ' + cfg.groom;
+
+      document.title = coupleText + ' — Golden Marigold ' + cfg.event;
+      document.getElementById('coverBride').textContent = cfg.bride;
+      document.getElementById('coverEvent').textContent = cfg.event;
+      document.getElementById('coverCouple').textContent = 'Celebrating ' + coupleText;
+      document.getElementById('coverDate').textContent = cfg.weekday + ' \u00B7 ' + cfg.dateText;
+      document.getElementById('heroBride').textContent = cfg.bride;
+      document.getElementById('heroEvent').textContent = cfg.event;
+      document.getElementById('inviteTitle').textContent = cfg.bride + "'s " + cfg.event;
+      document.getElementById('inviteCouple').textContent = 'Celebrating ' + coupleText;
+      document.getElementById('medWeekday').textContent = cfg.weekday;
+      document.getElementById('medYear').textContent = String(cfg.yearNum);
+      document.getElementById('medDay').textContent = String(cfg.dayNum);
+      document.getElementById('medMonth').textContent = cfg.monthName;
+      document.getElementById('timeDisplay').textContent = 'At ' + cfg.timeText;
+      document.getElementById('venueDisplay').textContent = cfg.venue;
+      document.getElementById('cityDisplay').textContent = cfg.city;
+      document.getElementById('mapsLink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullVenue);
+      document.getElementById('footerTitle').textContent = coupleText;
+      document.getElementById('footerMeta').textContent = cfg.dateText + ' \u00B7 ' + fullVenue;
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music controller
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      let isPlaying = false;
+
+      function playMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play');
+        });
+      }
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          playMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Open curtain
+      document.getElementById('openCardBtn').addEventListener('click', () => {
+        document.getElementById('curtainOverlay').classList.add('opened');
+        playMusic();
+      });
+
+      // Petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      for (let i = 0; i < 12; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.animationDuration = (7 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Live IST-anchored Countdown
+      function tick() {
+        const diff = Math.max(0, cfg.target.getTime() - Date.now());
+        document.getElementById('cdD').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdH').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdM').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdS').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // .ics Calendar
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(cfg.target.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Sarfaraz Tech Solutions//Mayoon//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:' + coupleText + ' — ' + cfg.event,
+          'DTSTART:' + fmt(cfg.target),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + fullVenue,
+          'END:VEVENT', 'END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = (cfg.bride + '-' + cfg.groom + '-' + cfg.event).toLowerCase().replace(/[^a-z0-9]+/g, '-') + '.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      // WhatsApp RSVP
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const attend = document.getElementById('guestAttend').value;
+        const cnt = document.getElementById('guestCount').value;
+        const wish = document.getElementById('guestWish').value.trim();
+        const msg =
+          'Assalamu Alaikum / Namaste! RSVP for ' + coupleText + ' (' + cfg.event + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Response: ' + attend + '\n' +
+          'Guests: ' + cnt +
+          (wish ? '\nBlessings: ' + wish : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
