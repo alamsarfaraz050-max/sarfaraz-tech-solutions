@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Care Pharma | Medical Store — Health Care for Every Family</title>
+<meta name="description" content="Care Pharma — Genuine medicines, health devices, vitamins, baby care and licensed pharmacist guidance with fast local delivery. Demo website by Sarfaraz Tech Solutions.">
+<meta property="og:title" content="Care Pharma | Health Care for Every Family">
+<meta property="og:description" content="100% genuine medicines, prescription upload on WhatsApp, health monitors and baby care delivered to your doorstep.">
+<meta name="theme-color" content="#0F766E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        brand: {
+          DEFAULT: '#0F766E',
+          dark: '#0A5550',
+          light: '#CCFBF1',
+          soft: '#F0FDFA',
+          accent: '#0D9488'
+        },
+        ink: '#0F172A'
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #0F172A; background: #FFFFFF; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-white text-slate-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Medical Store website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Medical Store" data-note="Website demo: Care Pharma" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur border-b border-teal-100">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-700 hover:bg-teal-50 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-brand text-white flex items-center justify-center font-bold text-lg flex-none shadow-sm">+</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-brand block truncate">Care Pharma</span>
+          <span class="text-[10px] tracking-[0.18em] uppercase text-slate-500 font-semibold block">Medical Store</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+      <a href="#categories" class="hover:text-brand transition">Categories</a>
+      <a href="#products" class="hover:text-brand transition">Products</a>
+      <a href="#prescription" class="hover:text-brand transition">Upload Rx</a>
+      <a href="#how-it-works" class="hover:text-brand transition">How it works</a>
+      <a href="#reviews" class="hover:text-brand transition">Reviews</a>
+      <a href="#faq" class="hover:text-brand transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-teal-50/80 border border-teal-200/70 rounded-full px-3.5 h-10 w-52 lg:w-60 focus-within:ring-2 focus-within:ring-brand/30">
+        <svg class="w-4 h-4 text-teal-700 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search devices, vitamins..." class="bg-transparent text-sm pl-2 w-full focus:outline-none text-slate-800 placeholder:text-slate-500">
+      </div>
+      <button id="cartBtn" type="button" class="relative h-11 px-3.5 sm:px-5 rounded-full bg-brand hover:bg-brand-dark text-white font-semibold text-sm inline-flex items-center gap-2 transition shadow-sm">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="hidden sm:inline">My Cart</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-teal-100 text-brand-dark text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-slate-900/50 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-teal-100">
+      <span class="font-display font-bold text-xl text-brand">Care Pharma</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-slate-600 hover:bg-teal-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search medicines & devices..." class="w-full h-11 px-3.5 rounded-xl bg-teal-50 border border-teal-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-slate-800">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">Categories</a>
+      <a href="#products" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">Healthcare Essentials</a>
+      <a href="#prescription" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">Upload Prescription</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">Patient Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-teal-50">Contact Store</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-teal-100">
+      <a href="#prescription" class="mobile-nav-link w-full h-11 rounded-full bg-brand text-white font-semibold text-sm inline-flex items-center justify-center">Send Prescription on WhatsApp</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section id="top" class="relative h-[500px] sm:h-[540px] lg:h-[600px] bg-slate-900 overflow-hidden">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Care Pharma licensed pharmacist at modern Indian pharmacy counter" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#062E2B]/[0.92] via-[#062E2B]/[0.72] to-[#062E2B]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-teal-100 text-xs font-semibold tracking-wider uppercase mb-4">Licensed Neighbourhood Pharmacy</span>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Health Care for <span class="italic text-teal-300">Every Family</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-teal-50/90 leading-relaxed max-w-lg">100% genuine medicines, home diagnostic monitors, vitamins and baby care with batch-verified MRP and 60-minute doorstep dispatch.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Order Essentials</a>
+          <a href="#prescription" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Upload Prescription</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Home diagnostic monitors and daily wellness vitamins from Care Pharma" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#062E2B]/[0.92] via-[#062E2B]/[0.72] to-[#062E2B]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-teal-100 text-xs font-semibold tracking-wider uppercase mb-4">Home Diagnostics &amp; Wellness</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Monitor Health <span class="italic text-teal-300">At Home</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-teal-50/90 leading-relaxed max-w-lg">Clinically calibrated BP monitors, glucometers, infrared thermometers and daily supplements backed by brand warranty.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Health Devices</a>
+          <a href="#contact" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Ask a Pharmacist</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Fast temperature-safe medicine delivery in India" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#062E2B]/[0.92] via-[#062E2B]/[0.72] to-[#062E2B]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-teal-400/20 border border-teal-300/30 text-teal-100 text-xs font-semibold tracking-wider uppercase mb-4">Monthly Chronic Refills</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Timely Refills, <span class="italic text-teal-300">Zero Hassle</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-teal-50/90 leading-relaxed max-w-lg">Save up to 15% on monthly diabetes, cardiac and thyroid prescriptions with sealed tamper-proof home delivery.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#prescription" class="h-12 px-6 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Schedule Refill</a>
+          <a href="#categories" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Browse Categories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider Dots -->
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-7 h-2 rounded-full bg-teal-300 transition-all"></button>
+    <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+  </div>
+</section>
+
+<!-- Trust / USP Strip -->
+<section class="bg-brand-soft border-b border-teal-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-white border border-teal-200 text-brand flex items-center justify-center flex-none shadow-2xs">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">100% Genuine Stock</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Batch-verified with GST invoice</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-white border border-teal-200 text-brand flex items-center justify-center flex-none shadow-2xs">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">60-Min Local Delivery</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Express doorstep dispatch</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-white border border-teal-200 text-brand flex items-center justify-center flex-none shadow-2xs">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">Cold-Chain Storage</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Insulated insulin &amp; vaccines</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-white border border-teal-200 text-brand flex items-center justify-center flex-none shadow-2xs">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 10h.01M12 10h.01M16 10h.01M9 16H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-5l-5 5v-5z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">Pharmacist Support</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Dosage &amp; substitute help</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Shop by Care Need</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Healthcare Categories</h2>
+    </div>
+    <p class="text-sm text-slate-600 max-w-md">Tap any category to filter our verified medical essentials, devices and daily family care.</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <button type="button" data-cat-pick="Devices" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Health Monitoring Devices" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Diagnostics</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Health Devices</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Vitamins" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Vitamins and Daily Supplements" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Daily Nutrition</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Vitamins &amp; Care</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="First Aid" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Prescription and First Aid Care" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Rx &amp; Ortho</span>
+        <h3 class="font-display text-lg font-bold leading-snug">First Aid &amp; Rx</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Baby Care" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Gentle Baby and Mother Care" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Dermatologist Tested</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Baby &amp; Mom</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="All" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Ayurveda and Herbal Wellness" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-teal-200 font-semibold">Immunity &amp; Relief</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Ayurveda &amp; All</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Prescription WhatsApp Upload & Quick Refill -->
+<section id="prescription" class="bg-brand-soft border-y border-teal-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-6">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-teal-100 text-brand-dark text-xs font-bold uppercase tracking-wider">Instant Rx Verification</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-3">Order via Doctor's Prescription on WhatsApp</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">Don't want to type medicine names? Fill in your refill preference below and send a photo of your prescription directly to our licensed pharmacist on WhatsApp for an instant bill estimate.</p>
+      <div class="mt-6 grid sm:grid-cols-2 gap-3.5">
+        <div class="bg-white rounded-2xl p-4 border border-teal-100 shadow-2xs">
+          <p class="font-bold text-sm text-brand">Licensed Pharmacist Review</p>
+          <p class="text-xs text-slate-600 mt-1">Every prescription is checked for dosage accuracy and safe substitutes.</p>
+        </div>
+        <div class="bg-white rounded-2xl p-4 border border-teal-100 shadow-2xs">
+          <p class="font-bold text-sm text-brand">Flat 15% Off Monthly Refills</p>
+          <p class="text-xs text-slate-600 mt-1">Auto-reminder for chronic diabetes, BP and cardiac medicines.</p>
+        </div>
+      </div>
+    </div>
+    <div class="lg:col-span-6">
+      <form id="rxForm" class="bg-white rounded-3xl p-6 sm:p-8 shadow-lg border border-teal-100 space-y-4">
+        <div class="flex items-center justify-between border-b border-teal-100 pb-3.5">
+          <div>
+            <h3 class="font-display text-xl font-bold text-slate-900">Quick Prescription &amp; Refill Card</h3>
+            <p class="text-xs text-slate-500 mt-0.5">Prepares a ready WhatsApp message — attach Rx photo in chat</p>
+          </div>
+          <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold">Fast Reply</span>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="rxName" class="block text-xs font-semibold text-slate-700 mb-1">Patient / Caller Name</label>
+            <input id="rxName" type="text" required placeholder="e.g. Rajesh Sharma" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+          </div>
+          <div>
+            <label for="rxPhone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
+            <input id="rxPhone" type="tel" required placeholder="10-digit WhatsApp number" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-3.5">
+          <div>
+            <label for="rxType" class="block text-xs font-semibold text-slate-700 mb-1">Order Type</label>
+            <select id="rxType" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="New Doctor Prescription">New Doctor Prescription</option>
+              <option value="Monthly Chronic Refill (15% Off)">Monthly Chronic Refill (15% Off)</option>
+              <option value="Lab & Home Device Enquiry">Home Device / BP Monitor Enquiry</option>
+            </select>
+          </div>
+          <div>
+            <label for="rxDelivery" class="block text-xs font-semibold text-slate-700 mb-1">Delivery Preference</label>
+            <select id="rxDelivery" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-brand/30">
+              <option value="Express 60-Min Delivery">Express 60-Min Delivery</option>
+              <option value="Same-Day Evening Slot">Same-Day Evening Slot</option>
+              <option value="Store Counter Pickup">Store Counter Pickup</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label for="rxNotes" class="block text-xs font-semibold text-slate-700 mb-1">Medicine Names or Notes (Optional)</label>
+          <textarea id="rxNotes" rows="2" placeholder="Mention specific medicines, pin code, or ask for generic equivalents..." class="w-full p-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-brand/30"></textarea>
+        </div>
+        <button type="submit" class="w-full h-12 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm transition shadow-md">Prepare Prescription WhatsApp Order</button>
+        <div id="rxResult" class="hidden rounded-2xl bg-teal-50 border border-teal-200 p-4 text-sm">
+          <p class="font-semibold text-brand-dark">Prescription request ready!</p>
+          <p id="rxSummary" class="text-xs text-slate-700 mt-1 whitespace-pre-line"></p>
+          <a id="rxWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center gap-2 h-11 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition">Send &amp; Attach Photo on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Verified Pharmacy Catalog</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Healthcare Essentials</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-brand text-white flex-none transition">All</button>
+      <button type="button" data-filter="Devices" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-teal-50 text-slate-700 hover:bg-teal-100 flex-none transition">Devices</button>
+      <button type="button" data-filter="Vitamins" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-teal-50 text-slate-700 hover:bg-teal-100 flex-none transition">Vitamins</button>
+      <button type="button" data-filter="First Aid" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-teal-50 text-slate-700 hover:bg-teal-100 flex-none transition">First Aid</button>
+      <button type="button" data-filter="Baby Care" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-teal-50 text-slate-700 hover:bg-teal-100 flex-none transition">Baby Care</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-teal-50/50 rounded-2xl border border-teal-100 mt-4">
+    <p class="font-display text-xl font-bold text-slate-800">No matching products found</p>
+    <p class="text-sm text-slate-600 mt-1">Try another keyword or upload your prescription directly above.</p>
+    <button id="resetFilterBtn" type="button" class="mt-4 h-11 px-6 rounded-full bg-brand text-white text-sm font-semibold">Show All Products</button>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+  <div class="rounded-3xl bg-gradient-to-r from-[#0A5550] via-[#0F766E] to-[#115E59] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-teal-300/20 text-teal-100 text-xs font-bold uppercase tracking-wider">Senior Citizen &amp; Family Plan</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Save 15% on Monthly Medicine Refills + Free Home Delivery</h2>
+      <p class="text-sm sm:text-base text-teal-50/90 mt-2">Orders above ₹799 qualify for zero delivery fee and complimentary pharmacist dosage chart.</p>
+    </div>
+    <div class="flex flex-wrap gap-3 flex-none">
+      <a href="#prescription" class="h-12 px-7 rounded-full bg-white text-brand-dark font-bold text-sm inline-flex items-center justify-center hover:bg-teal-50 transition">Start Monthly Refill</a>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-slate-50 border-y border-slate-200/70 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Simple 3-Step Process</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">How Ordering Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+        <span class="w-10 h-10 rounded-full bg-brand text-white font-bold text-sm inline-flex items-center justify-center">01</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-slate-900">Select Items or Upload Rx</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Add health devices, vitamins or baby essentials to your cart, or share your doctor's prescription via WhatsApp.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+        <span class="w-10 h-10 rounded-full bg-brand text-white font-bold text-sm inline-flex items-center justify-center">02</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-slate-900">Pharmacist Verification</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Our registered pharmacist confirms batch expiry, cold-chain packing and shares your final discounted invoice.</p>
+      </div>
+      <div class="bg-white rounded-2xl p-6 border border-slate-200/80 shadow-2xs">
+        <span class="w-10 h-10 rounded-full bg-brand text-white font-bold text-sm inline-flex items-center justify-center">03</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-slate-900">60-Minute Doorstep Delivery</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Sealed tamper-proof delivery to your home with UPI, card or cash-on-delivery convenience.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <img src="img/hero-1.jpg" width="1920" height="823" loading="lazy" alt="Inside Care Pharma licensed medical store" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-md">
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand">About Care Pharma</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Trusted Clinical Care Right in Your Neighbourhood</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">Care Pharma combines the reliability of a neighbourhood family chemist with the speed of WhatsApp ordering. Every medicine and health device is sourced directly from authorized stockists, stored under temperature-monitored shelves and billed transparently.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-5 border-t border-teal-100">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-brand">12,000+</p>
+          <p class="text-xs text-slate-600 mt-0.5">Families Served</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-brand">60 Min</p>
+          <p class="text-xs text-slate-600 mt-0.5">Avg Local Dispatch</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-brand">100%</p>
+          <p class="text-xs text-slate-600 mt-0.5">Genuine Batch Seal</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews (3) -->
+<section id="reviews" class="bg-brand-soft border-y border-teal-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Verified Families</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">What Our Customers Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-white rounded-2xl p-6 border border-teal-100 shadow-2xs">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"I send my father's monthly BP and sugar prescription on WhatsApp and Care Pharma delivers sealed strips with a proper GST bill in under an hour."</p>
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <p class="font-bold text-sm text-slate-900">Ananya Verma</p>
+          <p class="text-xs text-slate-500">Monthly Refill Customer</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-teal-100 shadow-2xs">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Ordered a digital BP monitor and compressor nebulizer late evening. The pharmacist even called to explain how to calibrate the cuff properly."</p>
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <p class="font-bold text-sm text-slate-900">Vikramaditya Nair</p>
+          <p class="text-xs text-slate-500">Home Diagnostics Buyer</p>
+        </div>
+      </article>
+      <article class="bg-white rounded-2xl p-6 border border-teal-100 shadow-2xs">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Genuine baby skincare and vitamin drops without worrying about counterfeit online packs. Super neat packaging and polite delivery staff."</p>
+        <div class="mt-4 pt-3 border-t border-slate-100">
+          <p class="font-bold text-sm text-slate-900">Meera Deshmukh</p>
+          <p class="text-xs text-slate-500">Baby Care Customer</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5 Questions) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-brand">Common Questions</span>
+    <h2 class="font-display text-2xl sm:text-4xl font-bold text-slate-900 mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3" id="faqList">
+    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-4 hover:bg-teal-50/50">
+        <span>How do I send my doctor's prescription?</span>
+        <span class="faq-icon text-brand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Use the Quick Prescription Card above or tap WhatsApp order. Once the chat opens, simply attach a clear photo of your doctor's prescription and our pharmacist will confirm availability and total cost.</div>
+    </div>
+    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-4 hover:bg-teal-50/50">
+        <span>Are all medicines and health devices 100% genuine?</span>
+        <span class="faq-icon text-brand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes. Every item is procured from authorized pharmaceutical distributors and dispatched with batch number, expiry date and GST invoice.</div>
+    </div>
+    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-4 hover:bg-teal-50/50">
+        <span>How fast is local home delivery?</span>
+        <span class="faq-icon text-brand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Express local orders are dispatched within 60 minutes during store hours. You can also schedule a same-day evening delivery slot or opt for quick counter pickup.</div>
+    </div>
+    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-4 hover:bg-teal-50/50">
+        <span>Do medical devices like BP monitors carry brand warranty?</span>
+        <span class="faq-icon text-brand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes, all diagnostic devices (BP monitors, glucometers, infrared thermometers and nebulizers) include standard 1 to 3-year manufacturer warranty cards inside the box.</div>
+    </div>
+    <div class="border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-slate-900 flex items-center justify-between gap-4 hover:bg-teal-50/50">
+        <span>Can I return unopened strips or devices?</span>
+        <span class="faq-icon text-brand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Unopened, non-cold-chain medicine strips and sealed healthcare items can be returned or exchanged within 7 days with the original bill.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-slate-900 text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-teal-300">Pharmacy Desk</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Need Medicine Guidance or Bulk Enquiry?</h2>
+      <p class="text-sm text-slate-300 mt-3 leading-relaxed">Message our pharmacist team for medicine availability, home healthcare devices, or monthly family refills.</p>
+      <div class="mt-6 space-y-3 text-sm text-slate-300">
+        <p><strong class="text-white">Store Hours:</strong> 8:00 AM – 10:30 PM (Open All Days)</p>
+        <p><strong class="text-white">Sample Location:</strong> Main Market Healthcare Plaza, Sample City, India</p>
+        <p><strong class="text-white">Delivery:</strong> Express 60-Min Local Dispatch &amp; Counter Pickup</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="contactForm" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold text-teal-200 mb-1">Your Name</label>
+            <input id="cName" type="text" required placeholder="Full name" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-semibold text-teal-200 mb-1">Phone / WhatsApp</label>
+            <input id="cPhone" type="tel" required placeholder="10-digit number" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-semibold text-teal-200 mb-1">How can our pharmacist help?</label>
+          <textarea id="cMsg" rows="3" required placeholder="Medicine enquiry, home device question, or refill schedule..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-teal-400"></textarea>
+        </div>
+        <button type="submit" class="h-12 px-7 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-sm transition">Prepare WhatsApp Message</button>
+        <div id="contactResult" class="hidden rounded-2xl bg-teal-950/80 border border-teal-500/40 p-4 text-sm">
+          <p class="font-semibold text-teal-200">Message ready to send:</p>
+          <p id="contactPreview" class="text-xs text-slate-200 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-950 text-slate-400 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-xl text-white">Care Pharma</span>
+      <p class="text-xs text-slate-400 mt-1">Health Care for Every Family &middot; Sample Medical Store Website</p>
+      <p class="text-xs text-slate-500 mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#products" class="text-xs hover:text-white transition">Catalog</a>
+      <a href="#prescription" class="text-xs hover:text-white transition">Upload Rx</a>
+      <a href="#faq" class="text-xs hover:text-white transition">FAQ</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Medical Store" data-title="Get a Website Like This" class="h-11 px-5 rounded-full bg-teal-400 hover:bg-teal-300 text-slate-950 font-bold text-xs transition">Get a website like this</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slate-700 hover:bg-teal-50 inline-flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-slate-100 aspect-[3/4] sm:aspect-auto">
+      <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-teal-50 text-brand text-xs font-bold"></span>
+        <h3 id="qvTitle" class="font-display text-2xl font-bold text-slate-900 mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-brand mt-2"></p>
+        <p id="qvDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+        <p id="qvMeta" class="text-xs text-slate-500 mt-3 bg-teal-50/70 rounded-xl p-3 border border-teal-100"></p>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-slate-200 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-11 text-slate-700 font-bold hover:text-brand">-</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-11 text-slate-700 font-bold hover:text-brand">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm transition">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end">
+  <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/55 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-teal-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-bold text-slate-900">Your Pharmacy Cart</h3>
+        <p class="text-xs text-slate-500">Free local delivery above ₹799</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-slate-600 hover:bg-teal-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-teal-100 bg-teal-50/40 space-y-3">
+      <div class="flex items-center justify-between text-base font-bold text-slate-900">
+        <span>Total Payable</span>
+        <span id="cartTotal" class="text-brand">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+        <input id="orderPhone" type="tel" placeholder="Phone Number" class="h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-brand/30">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-brand hover:bg-brand-dark text-white font-bold text-sm transition shadow">Place Order</button>
+      <div id="orderConfirmation" class="hidden rounded-2xl bg-white border border-teal-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-brand-dark">Sample Order Summary Ready</p>
+        <pre id="orderSummaryText" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans bg-teal-50/60 p-2.5 rounded-xl max-h-36 overflow-y-auto"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '919135041918';
+const PRODUCTS = [
+  { id: 'cp1', name: 'Automatic Digital BP Monitor', cat: 'Devices', price: 1890, badge: 'Bestseller', img: 'img/prod-01.jpg', short: 'Upper-arm cuff with irregular heartbeat alert & 60-reading memory.', meta: '3-Year Brand Warranty • Batteries + Adapter Ready' },
+  { id: 'cp2', name: 'Non-Contact IR Thermometer', cat: 'Devices', price: 1150, badge: 'Fast 1-Sec', img: 'img/prod-02.jpg', short: 'Clinically accurate forehead fever scanner with tri-color LCD alert.', meta: '1-Year Warranty • Silent Night Mode for Kids' },
+  { id: 'cp3', name: 'Smart Blood Glucometer Kit', cat: 'Devices', price: 1290, badge: 'With 25 Strips', img: 'img/prod-03.jpg', short: '5-second sugar testing meter with lancing pen and 25 test strips.', meta: 'Lifetime Meter Warranty • Minimal 0.5µL Blood Sample' },
+  { id: 'cp4', name: 'Daily Multivitamin + D3 K2 Pack', cat: 'Vitamins', price: 649, badge: 'Immunity', img: 'img/prod-04.jpg', short: '60 vegetarian tablets supporting bone strength, energy & daily immunity.', meta: 'FSSAI Certified • Zero Added Sugar • 2-Month Supply' },
+  { id: 'cp5', name: 'Piston Compressor Nebulizer', cat: 'Devices', price: 1650, badge: 'Adult + Kid Mask', img: 'img/prod-05.jpg', short: 'Low-noise respiratory aerosol therapy machine for home asthma & cough care.', meta: '2-Year Warranty • Includes Adult & Pediatric Masks' },
+  { id: 'cp6', name: 'Orthopedic Hinged Knee Brace', cat: 'First Aid', price: 790, badge: 'Pain Relief', img: 'img/prod-06.jpg', short: 'Breathable neoprene compression support for joint stability & recovery.', meta: 'Universal Adjustable Fit • Washable Soft Lining' },
+  { id: 'cp7', name: 'Family 48-Piece First-Aid Box', cat: 'First Aid', price: 899, badge: 'Home Essential', img: 'img/prod-07.jpg', short: 'Complete antiseptic, sterile gauze, bandages, scissors & burn gel kit.', meta: 'Hard-Shell Portable Case • Ideal for Home & Car' },
+  { id: 'cp8', name: 'Gentle Baby Skincare Gift Set', cat: 'Baby Care', price: 980, badge: 'Tear-Free', img: 'img/prod-08.jpg', short: 'Dermatologist-tested baby lotion, wash and massage oil with chamomile.', meta: 'Paraben-Free • pH 5.5 Balanced for Newborns' }
+];
+
+const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+let activeCat = 'All';
+let searchTerm = '';
+let cart = [];
+let qvProduct = null;
+let qvCount = 1;
+
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCat === 'All' || p.cat === activeCat;
+    const q = searchTerm.trim().toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  if (!list.length) {
+    productGrid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+  productGrid.innerHTML = list.map(p => `
+    <article class="group bg-white rounded-2xl border border-slate-200/80 overflow-hidden shadow-2xs hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-brand-dark text-[11px] font-bold shadow-xs">${p.badge}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-brand">${p.cat}</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-slate-900 mt-0.5 leading-snug cursor-pointer hover:text-brand" onclick="openQuickView('${p.id}')">${p.name}</h3>
+        <p class="text-xs text-slate-600 mt-1 line-clamp-2 flex-1">${p.short}</p>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-bold text-slate-900">${formatINR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-brand hover:bg-brand-dark text-white text-xs font-bold transition">+ Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setCategory(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.className = 'filter-tab h-11 px-4 rounded-full text-sm font-semibold flex-none transition ' + (on ? 'bg-brand text-white' : 'bg-teal-50 text-slate-700 hover:bg-teal-100');
+  });
+  renderProducts();
+}
+
+document.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-cat-pick]').forEach(b => b.addEventListener('click', () => {
+  setCategory(b.dataset.catPick);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}));
+
+function syncSearch(val) {
+  searchTerm = val;
+  document.getElementById('headerSearch').value = val;
+  document.getElementById('mobileSearch').value = val;
+  renderProducts();
+}
+document.getElementById('headerSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => { syncSearch(''); setCategory('All'); });
+
+function openQuickView(id) {
+  qvProduct = PRODUCTS.find(p => p.id === id);
+  if (!qvProduct) return;
+  qvCount = 1;
+  document.getElementById('qvImg').src = qvProduct.img;
+  document.getElementById('qvImg').alt = qvProduct.name;
+  document.getElementById('qvBadge').textContent = qvProduct.badge;
+  document.getElementById('qvTitle').textContent = qvProduct.name;
+  document.getElementById('qvPrice').textContent = formatINR(qvProduct.price);
+  document.getElementById('qvDesc').textContent = qvProduct.short;
+  document.getElementById('qvMeta').textContent = qvProduct.meta;
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeQuickView() {
+  const m = document.getElementById('qvModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvCount = Math.max(1, qvCount - 1); document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvCount += 1; document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvAddBtn').addEventListener('click', () => {
+  if (qvProduct) addToCart(qvProduct.id, qvCount);
+  closeQuickView();
+});
+
+function addToCart(id, qty) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...prod, qty });
+  renderCart();
+  openCart();
+}
+function updateCartQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm">Your pharmacy cart is empty.<br>Add healthcare items to place a sample order.</div>';
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex gap-3 p-3 rounded-2xl border border-slate-200/80 bg-white">
+      <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-slate-900 truncate">${item.name}</p>
+        <p class="text-xs font-bold text-brand mt-0.5">${formatINR(item.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-slate-200 rounded-full">
+          <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 text-xs font-bold text-slate-700">-</button>
+          <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+          <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 text-xs font-bold text-slate-700">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-sm text-slate-900">${formatINR(item.price * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.remove('hidden');
+  d.classList.add('flex');
+}
+function closeCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.add('hidden');
+  d.classList.remove('flex');
+}
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const name = document.getElementById('orderName').value.trim() || 'Guest Customer';
+  const phone = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Care Pharma,\nI would like to place a sample pharmacy order:\n\n${lines}\n\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('orderConfirmation').classList.remove('hidden');
+});
+
+// Prescription Form
+document.getElementById('rxForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('rxName').value.trim();
+  const phone = document.getElementById('rxPhone').value.trim();
+  const type = document.getElementById('rxType').value;
+  const del = document.getElementById('rxDelivery').value;
+  const notes = document.getElementById('rxNotes').value.trim() || 'Will attach prescription photo in WhatsApp chat.';
+  const msg = `Hello Care Pharma Pharmacist,\nPrescription / Refill Request:\nName: ${name}\nPhone: ${phone}\nType: ${type}\nDelivery: ${del}\nNotes: ${notes}`;
+  document.getElementById('rxSummary').textContent = msg;
+  document.getElementById('rxWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('rxResult').classList.remove('hidden');
+});
+
+// Contact Form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Care Pharma,\nEnquiry from ${name} (${phone}):\n${m}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+// FAQ Accordion
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = !ans.classList.contains('hidden');
+    document.querySelectorAll('.faq-ans').forEach(a => a.classList.add('hidden'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { ans.classList.remove('hidden'); icon.textContent = '−'; }
+  });
+});
+
+// Mobile Menu
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+// Hero Slider
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goSlide(idx) {
+  curSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => {
+    d.classList.toggle('w-7', i === idx);
+    d.classList.toggle('bg-teal-300', i === idx);
+    d.classList.toggle('w-2.5', i !== idx);
+    d.classList.toggle('bg-white/50', i !== idx);
+  });
+}
+dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5500);
+
+renderProducts();
+renderCart();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

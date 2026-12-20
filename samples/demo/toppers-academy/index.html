@@ -1,0 +1,895 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Toppers Academy | Learn Smart for Every Exam — JEE, NEET &amp; Boards Coaching</title>
+  <meta name="description" content="Toppers Academy is a focused Indian coaching institute for JEE, NEET, Class 11–12 Boards, and Class 9–10 Foundation with small batches, weekly CBT tests, and 1-on-1 doubt clinics.">
+  <meta property="og:title" content="Toppers Academy | Learn Smart for Every Exam">
+  <meta property="og:description" content="Focused coaching for JEE, NEET, Boards, and Foundation with small batches, printed modules, and weekly test analytics.">
+  <meta name="theme-color" content="#1D4ED8">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            royal: '#1D4ED8',
+            royalDark: '#1E3A8A',
+            navyDeep: '#0F1E4A',
+            sunGold: '#F59E0B',
+            ivory: '#F8FAFC',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8FAFC; color: #0F172A; }
+    .hero-slide { transition: opacity 0.65s ease; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-ivory text-slate-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Coaching Institute website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Coaching Institute" data-note="Website demo: Toppers Academy" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-50 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-slate-800 hover:bg-slate-100 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex flex-col leading-none min-w-0">
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-royalDark truncate">Toppers <span class="text-royal">Academy</span></span>
+        <span class="text-[10px] tracking-[0.22em] uppercase text-slate-500">Coaching Institute</span>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-600">
+      <a href="#streams" class="hover:text-royal transition">Streams</a>
+      <a href="#courses" class="hover:text-royal transition">Courses</a>
+      <a href="#batches" class="hover:text-royal transition">Batches &amp; Fees</a>
+      <a href="#demo-class" class="hover:text-royal transition">Free Demo</a>
+      <a href="#reviews" class="hover:text-royal transition">Results</a>
+      <a href="#faq" class="hover:text-royal transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-slate-100 rounded-full px-3 h-10 border border-slate-200 focus-within:border-royal">
+        <svg class="w-4 h-4 text-slate-400 mr-2 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/></svg>
+        <input id="desktopSearch" type="search" placeholder="Search JEE, NEET, test..." class="bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none w-40 lg:w-48">
+      </div>
+      <button id="cartOpenBtn" type="button" class="relative inline-flex items-center justify-center gap-2 bg-royal hover:bg-royalDark text-white font-semibold text-sm h-11 px-3.5 sm:px-5 rounded-full transition shadow-lg shadow-royal/20">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+        <span class="hidden sm:inline">My Enrollment</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-sunGold text-navyDeep rounded-full">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-sm"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white text-slate-900 p-6 flex flex-col gap-5 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+      <span class="font-serif text-xl font-bold text-royalDark">Toppers <span class="text-royal">Academy</span></span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 inline-flex items-center justify-center rounded-lg hover:bg-slate-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex items-center bg-slate-100 rounded-xl px-3 h-11 border border-slate-200">
+      <input id="mobileSearch" type="search" placeholder="Search courses..." class="bg-transparent text-sm text-slate-800 placeholder-slate-400 focus:outline-none w-full">
+    </div>
+    <nav class="flex flex-col gap-1 text-base font-medium">
+      <a href="#streams" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">Exam Streams</a>
+      <a href="#courses" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">Courses &amp; Modules</a>
+      <a href="#batches" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">Batches &amp; Fee Table</a>
+      <a href="#demo-class" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">Book Free Demo Class</a>
+      <a href="#how" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">Student Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-slate-100">Counselor Enquiry</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-slate-200">
+      <a href="#demo-class" class="mobile-nav-link w-full inline-flex items-center justify-center h-11 rounded-full bg-royal text-white font-semibold text-sm">Book Free Demo</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- Hero Slider -->
+  <section class="relative bg-navyDeep text-white overflow-hidden">
+    <div class="relative min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-center">
+      <div id="heroSlides" class="absolute inset-0">
+        <div class="hero-slide absolute inset-0 opacity-100" data-slide="0">
+          <img src="img/hero-1.jpg" width="1920" height="823" alt="Toppers Academy smart classroom with physics faculty teaching" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E4A]/[0.92] via-[#0F1E4A]/[0.72] to-[#0F1E4A]/[0.20]"></div>
+        </div>
+        <div class="hero-slide absolute inset-0 opacity-0" data-slide="1">
+          <img src="img/hero-2.jpg" width="1920" height="823" loading="lazy" alt="Students collaborating in Toppers Academy reference library" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E4A]/[0.92] via-[#0F1E4A]/[0.72] to-[#0F1E4A]/[0.20]"></div>
+        </div>
+        <div class="hero-slide absolute inset-0 opacity-0" data-slide="2">
+          <img src="img/hero-3.jpg" width="1920" height="823" loading="lazy" alt="1-on-1 doubt solving session with senior mentor" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E4A]/[0.92] via-[#0F1E4A]/[0.72] to-[#0F1E4A]/[0.20]"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-sunGold/20 border border-sunGold/50 text-amber-200 text-xs font-semibold tracking-widest uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-sunGold"></span> Admissions Open 2026–27 &middot; Up to 60% Scholarship
+          </span>
+          <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+            Learn Smart for <span class="italic text-sunGold">Every Exam</span>
+          </h1>
+          <p id="heroSub" class="mt-4 sm:mt-5 text-base sm:text-lg text-blue-100 max-w-xl leading-relaxed">
+            Focused classroom &amp; hybrid coaching for JEE Main/Adv, NEET UG, Class 11–12 Boards, and Class 9–10 Foundation — capped at 30 students per batch.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#batches" class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-sunGold hover:bg-amber-400 text-navyDeep font-bold text-sm sm:text-base transition shadow-lg">
+              View Batches &amp; Fees
+            </a>
+            <a href="#demo-class" class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-semibold text-sm sm:text-base transition">
+              Book Free Demo Class
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-blue-100">
+            <span class="flex items-center gap-1.5"><span class="text-sunGold font-bold">&#10003;</span> Max 30 Students/Batch</span>
+            <span class="flex items-center gap-1.5"><span class="text-sunGold font-bold">&#10003;</span> Weekly CBT &amp; OMR Tests</span>
+            <span class="flex items-center gap-1.5"><span class="text-sunGold font-bold">&#10003;</span> Daily Doubt Counters</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-5 right-4 sm:right-8 z-10 flex items-center gap-2">
+        <button id="prevSlide" type="button" aria-label="Previous slide" class="w-11 h-11 rounded-full bg-navyDeep/60 hover:bg-royal border border-white/25 text-white inline-flex items-center justify-center transition">&larr;</button>
+        <div class="flex items-center gap-1.5 px-2">
+          <button type="button" class="hero-dot w-6 h-2 rounded-full bg-sunGold transition-all" data-dot="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot w-2 h-2 rounded-full bg-white/40 transition-all" data-dot="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot w-2 h-2 rounded-full bg-white/40 transition-all" data-dot="2" aria-label="Slide 3"></button>
+        </div>
+        <button id="nextSlide" type="button" aria-label="Next slide" class="w-11 h-11 rounded-full bg-navyDeep/60 hover:bg-royal border border-white/25 text-white inline-flex items-center justify-center transition">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust / USP Strip -->
+  <section class="bg-royalDark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sunGold/20 text-sunGold flex items-center justify-center font-bold flex-none">30</div>
+        <div>
+          <h3 class="font-semibold text-sm">Small Batch Cap</h3>
+          <p class="text-xs text-blue-200 mt-0.5">Personal attention to every learner</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sunGold/20 text-sunGold flex items-center justify-center font-bold flex-none">IIT</div>
+        <div>
+          <h3 class="font-semibold text-sm">Ex-IIT &amp; AIIMS Faculty</h3>
+          <p class="text-xs text-blue-200 mt-0.5">Concept-first teaching, zero rote</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sunGold/20 text-sunGold flex items-center justify-center font-bold flex-none">52</div>
+        <div>
+          <h3 class="font-semibold text-sm">Weekly Mock Tests</h3>
+          <p class="text-xs text-blue-200 mt-0.5">Parent SMS &amp; rank analytics</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sunGold/20 text-sunGold flex items-center justify-center font-bold flex-none">1:1</div>
+        <div>
+          <h3 class="font-semibold text-sm">Daily Doubt Clinic</h3>
+          <p class="text-xs text-blue-200 mt-0.5">Clear every chapter before exams</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories / Exam Streams (5) -->
+  <section id="streams" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">Academic Streams</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Five Focused Pathways</h2>
+      </div>
+      <p class="text-sm text-slate-600 max-w-md">Select your target exam stream to filter matching classroom programs, test series, and printed modules.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+      <button type="button" data-cat-jump="JEE" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="IIT JEE Engineering Preparation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/90 via-navyDeep/30 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">JEE Main &amp; Adv</p>
+          <p class="text-xs text-blue-200">Class 11, 12 &amp; Dropper</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="NEET" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="NEET UG Medical Preparation" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/90 via-navyDeep/30 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">NEET UG Medical</p>
+          <p class="text-xs text-blue-200">NCERT Line-by-Line</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Boards" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Class 11 and 12 Board Exams" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/90 via-navyDeep/30 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Class 11–12 Boards</p>
+          <p class="text-xs text-blue-200">CBSE, ISC &amp; State</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Foundation" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Class 9 and 10 Foundation and Olympiad" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/90 via-navyDeep/30 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Foundation 9–10</p>
+          <p class="text-xs text-blue-200">Boards + Olympiads</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Test Series" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition col-span-2 sm:col-span-1">
+        <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="All-India Test Series and Printed Modules" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-navyDeep/90 via-navyDeep/30 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Test Series &amp; Kits</p>
+          <p class="text-xs text-blue-200">CBT + Printed Books</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- Featured Courses & Study Kits (8 unique photos) -->
+  <section id="courses" class="py-14 sm:py-20 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">2026–27 Programs</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Courses, Mentorship &amp; Study Kits</h2>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filterTabs">
+          <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-royal text-white transition">All</button>
+          <button type="button" data-filter="JEE" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">JEE</button>
+          <button type="button" data-filter="NEET" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">NEET</button>
+          <button type="button" data-filter="Boards" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Boards</button>
+          <button type="button" data-filter="Foundation" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Foundation</button>
+          <button type="button" data-filter="Test Series" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-slate-100 text-slate-700 hover:bg-slate-200 transition">Test Series</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+      <div id="emptyState" class="hidden text-center py-12">
+        <p class="text-slate-600 font-medium">No courses matched your search.</p>
+        <button id="resetFilterBtn" type="button" class="mt-3 h-11 px-5 rounded-full bg-royal text-white text-sm font-semibold">Show All Courses</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS-SPECIFIC BLOCK 1: Batches & Transparent Fee Table -->
+  <section id="batches" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">Upcoming Batches</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Batch Schedule &amp; Transparent Fee Structure</h2>
+      </div>
+      <span class="text-xs sm:text-sm text-slate-600 bg-amber-50 border border-amber-200 px-4 py-2 rounded-full font-medium">Easy 0% EMI &amp; Merit Scholarships Available</span>
+    </div>
+
+    <div class="bg-white rounded-3xl border border-slate-200 shadow-sm overflow-hidden">
+      <div class="overflow-x-auto">
+        <table class="w-full text-left border-collapse min-w-[640px]">
+          <thead>
+            <tr class="bg-navyDeep text-white text-xs uppercase tracking-wider">
+              <th class="py-4 px-5">Batch Name</th>
+              <th class="py-4 px-4">Target Exam</th>
+              <th class="py-4 px-4">Timings</th>
+              <th class="py-4 px-4">Annual Fee</th>
+              <th class="py-4 px-5 text-right">Action</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-slate-200 text-sm">
+            <tr class="hover:bg-blue-50/40">
+              <td class="py-4 px-5 font-bold text-slate-900">Lakshya JEE 2-Year<span class="block text-xs font-normal text-slate-500">Starts 10 Jan &middot; 8 seats left</span></td>
+              <td class="py-4 px-4">JEE Main + Adv (Class 11)</td>
+              <td class="py-4 px-4">Mon–Fri, 4:00 PM – 7:00 PM</td>
+              <td class="py-4 px-4 font-extrabold text-royal">&#8377;84,000</td>
+              <td class="py-4 px-5 text-right"><button type="button" onclick="addBatchToCart('batch-jee','Lakshya JEE 2-Year Batch',84000)" class="h-10 px-4 rounded-full bg-royal hover:bg-royalDark text-white text-xs font-bold transition">Add to List</button></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40">
+              <td class="py-4 px-5 font-bold text-slate-900">Sankalp NEET UG<span class="block text-xs font-normal text-slate-500">Starts 15 Jan &middot; 6 seats left</span></td>
+              <td class="py-4 px-4">NEET Medical (Class 11/12)</td>
+              <td class="py-4 px-4">Mon–Fri, 3:30 PM – 6:30 PM</td>
+              <td class="py-4 px-4 font-extrabold text-royal">&#8377;78,000</td>
+              <td class="py-4 px-5 text-right"><button type="button" onclick="addBatchToCart('batch-neet','Sankalp NEET UG Batch',78000)" class="h-10 px-4 rounded-full bg-royal hover:bg-royalDark text-white text-xs font-bold transition">Add to List</button></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40">
+              <td class="py-4 px-5 font-bold text-slate-900">Board Toppers 12th<span class="block text-xs font-normal text-slate-500">Starts 18 Jan &middot; PCM / PCB</span></td>
+              <td class="py-4 px-4">CBSE / ISC Class 12 Boards</td>
+              <td class="py-4 px-4">Tue–Sat, 5:00 PM – 7:30 PM</td>
+              <td class="py-4 px-4 font-extrabold text-royal">&#8377;42,000</td>
+              <td class="py-4 px-5 text-right"><button type="button" onclick="addBatchToCart('batch-board','Board Toppers Class 12 Batch',42000)" class="h-10 px-4 rounded-full bg-royal hover:bg-royalDark text-white text-xs font-bold transition">Add to List</button></td>
+            </tr>
+            <tr class="hover:bg-blue-50/40">
+              <td class="py-4 px-5 font-bold text-slate-900">Olympiad Foundation<span class="block text-xs font-normal text-slate-500">Weekend + Weekday options</span></td>
+              <td class="py-4 px-4">Class 9 &amp; 10 + NTSE/NSO</td>
+              <td class="py-4 px-4">Sat–Sun, 9:00 AM – 1:00 PM</td>
+              <td class="py-4 px-4 font-extrabold text-royal">&#8377;32,000</td>
+              <td class="py-4 px-5 text-right"><button type="button" onclick="addBatchToCart('batch-found','Foundation Class 9-10 Batch',32000)" class="h-10 px-4 rounded-full bg-royal hover:bg-royalDark text-white text-xs font-bold transition">Add to List</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS-SPECIFIC BLOCK 2: Free Demo Class Booking Form -->
+  <section id="demo-class" class="py-16 bg-navyDeep text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div>
+        <span class="inline-block px-3.5 py-1 rounded-full bg-sunGold/20 text-sunGold text-xs font-bold tracking-widest uppercase">Attend Before You Decide</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3">Book 2 Free Live Demo Classes</h2>
+        <p class="text-blue-200 mt-3 text-sm sm:text-base leading-relaxed">Sit inside an actual Physics or Biology lecture, interact with our faculty, and receive a free diagnostic aptitude report — with zero admission pressure.</p>
+        <div class="mt-6 grid grid-cols-2 gap-4 text-sm">
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <p class="font-bold text-sunGold text-lg">94.6%</p>
+            <p class="text-xs text-blue-100 mt-1">Students scoring 90%+ in Boards</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-white/10 border border-white/10">
+            <p class="font-bold text-sunGold text-lg">420+</p>
+            <p class="text-xs text-blue-100 mt-1">IIT, NIT &amp; Govt Medical Selections</p>
+          </div>
+        </div>
+      </div>
+
+      <form id="demoClassForm" class="bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-navyDeep">Reserve Your Demo Seat</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="dName" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Student Name</label>
+            <input id="dName" type="text" required placeholder="e.g. Aarav Joshi" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal">
+          </div>
+          <div>
+            <label for="dPhone" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Parent / Student Mobile</label>
+            <input id="dPhone" type="tel" required placeholder="10-digit WhatsApp number" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal">
+          </div>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label for="dExam" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Target Exam</label>
+            <select id="dExam" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-royal">
+              <option>JEE Main &amp; Advanced</option>
+              <option>NEET UG Medical</option>
+              <option>Class 11–12 Boards</option>
+              <option>Class 9–10 Foundation</option>
+            </select>
+          </div>
+          <div>
+            <label for="dMode" class="block text-xs font-semibold uppercase tracking-wider text-slate-600 mb-1">Preferred Mode</label>
+            <select id="dMode" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-royal">
+              <option>Offline Classroom Demo</option>
+              <option>Live Online Demo</option>
+              <option>Weekend Scholarship Test</option>
+            </select>
+          </div>
+        </div>
+        <button type="submit" class="w-full h-12 rounded-full bg-royal hover:bg-royalDark text-white font-bold text-sm transition">Book Free Demo on WhatsApp</button>
+        <div id="demoResult" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm">
+          <p class="font-bold text-emerald-900">Demo seat request ready!</p>
+          <p id="demoPreview" class="text-xs text-emerald-800 mt-1 whitespace-pre-line"></p>
+          <a id="demoWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Confirm on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- Offer Banner -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 py-14">
+    <div class="rounded-3xl bg-gradient-to-r from-royal to-navyDeep text-white p-7 sm:p-12 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-sunGold text-navyDeep text-xs font-extrabold tracking-widest uppercase">T-SAT Scholarship Exam</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-3">Win Up to 60% Tuition Fee Waiver</h2>
+        <p class="text-blue-100 text-sm sm:text-base mt-2 max-w-xl">Appear for the Toppers Scholarship &amp; Aptitude Test every Sunday at 10 AM and unlock direct fee scholarships plus free printed modules.</p>
+      </div>
+      <a href="#demo-class" class="inline-flex items-center justify-center h-12 px-8 rounded-full bg-sunGold hover:bg-amber-400 text-navyDeep font-bold text-sm sm:text-base flex-none transition">Register for T-SAT</a>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">Our 3-Step System</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">How Toppers Academy Works</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-ivory border border-slate-200">
+          <span class="w-11 h-11 rounded-xl bg-royal text-white font-bold inline-flex items-center justify-center">01</span>
+          <h3 class="font-serif text-xl font-bold mt-4">Attend Free Demo &amp; Test</h3>
+          <p class="text-sm text-slate-600 mt-2">Experience our teaching clarity first-hand and take a short diagnostic test to match the right batch pace.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-ivory border border-slate-200">
+          <span class="w-11 h-11 rounded-xl bg-sunGold text-navyDeep font-bold inline-flex items-center justify-center">02</span>
+          <h3 class="font-serif text-xl font-bold mt-4">Concept + DPP Practice</h3>
+          <p class="text-sm text-slate-600 mt-2">Every class ends with a Daily Practice Problem sheet and same-day doubt counter support.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-ivory border border-slate-200">
+          <span class="w-11 h-11 rounded-xl bg-royal text-white font-bold inline-flex items-center justify-center">03</span>
+          <h3 class="font-serif text-xl font-bold mt-4">Weekly Rank Analytics</h3>
+          <p class="text-sm text-slate-600 mt-2">CBT &amp; OMR mock tests generate chapter-wise accuracy reports shared with both student and parents.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-xl aspect-[16/10] bg-navyDeep">
+        <img src="img/hero-2.jpg" width="1920" height="823" loading="lazy" alt="Toppers Academy study library and faculty" class="w-full h-full object-cover">
+      </div>
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">About Toppers Academy</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Small Batches. Deep Concepts. Proven Ranks.</h2>
+        <p class="text-slate-600 mt-4 leading-relaxed">
+          Unlike mega-factory classrooms where 200 students sit passively, Toppers Academy caps every section at 30 students. Our senior IIT, NIT, and medical faculty know every student by name, track weekly error logs, and mentor parents closely through board and entrance milestones.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mt-7 pt-7 border-t border-slate-200">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-royalDark">12+</p>
+            <p class="text-xs text-slate-500 mt-1">Years Academic Legacy</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-royal">420+</p>
+            <p class="text-xs text-slate-500 mt-1">Top College Selections</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-royalDark">1:15</p>
+            <p class="text-xs text-slate-500 mt-1">Mentor-Student Ratio</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews (3) -->
+  <section id="reviews" class="py-16 bg-white border-y border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">Student &amp; Parent Voices</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Trusted by Families Across India</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="p-6 rounded-2xl bg-ivory border border-slate-200">
+          <div class="text-amber-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"Scored 99.2 percentile in JEE Main. The daily doubt room after class and Prof. Deshpande's physics intuition sheets made rotational mechanics my strongest chapter."</p>
+          <p class="font-semibold text-sm mt-4">Pranav Tiwari <span class="text-slate-500 font-normal">&middot; JEE Batch</span></p>
+        </article>
+        <article class="p-6 rounded-2xl bg-ivory border border-slate-200">
+          <div class="text-amber-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"As a parent, I loved receiving weekly OMR test scores and attendance updates. My daughter improved from 480 to 655 in NEET mock tests within 8 months."</p>
+          <p class="font-semibold text-sm mt-4">Mrs. Sunita Agarwal <span class="text-slate-500 font-normal">&middot; Parent, Lucknow</span></p>
+        </article>
+        <article class="p-6 rounded-2xl bg-ivory border border-slate-200">
+          <div class="text-amber-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"The Class 12 Board + CUET hybrid plan helped me score 97.4% in CBSE PCM while staying completely calm before exams."</p>
+          <p class="font-semibold text-sm mt-4">Ishita Banerjee <span class="text-slate-500 font-normal">&middot; Boards Batch</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (5 Questions) -->
+  <section id="faq" class="py-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">Admissions FAQ</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Frequently Asked Questions</h2>
+    </div>
+    <div class="space-y-3">
+      <details class="group bg-white rounded-2xl border border-slate-200 p-5" open>
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>What is the maximum batch size at Toppers Academy?</span>
+          <span class="text-royal font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">We strictly cap every classroom batch at 30 students so faculty can monitor notebooks, solve doubts during lectures, and track weekly test performance individually.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>Are printed study modules and DPPs included in the course fee?</span>
+          <span class="text-royal font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes. All full-year classroom and hybrid programs include hardcover subject modules, daily practice problem (DPP) booklets, and access to our CBT test portal.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>Can fees be paid in installments?</span>
+          <span class="text-royal font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes, parents can opt for 3 quarterly installments or 0% monthly EMI plans. Scholarship waivers from T-SAT are applied upfront.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>What happens if a student misses a class due to school exams?</span>
+          <span class="text-royal font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">Every lecture is recorded in HD on our student portal, and students can also book a 1-on-1 backup doubt session with subject faculty the same week.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-slate-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>Do you offer a standalone All-India Test Series for external students?</span>
+          <span class="text-royal font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes! External students can enroll in our CBT JEE Test Series or OMR NEET Test Series directly from the Courses section above.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 bg-slate-100 border-t border-slate-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-royal">Academic Counseling</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Talk to Our Academic Counselor</h2>
+        <p class="text-slate-600 mt-3 text-sm sm:text-base leading-relaxed">Unsure which batch fits your child's school schedule or target rank? Send a quick message and get a personalized roadmap on WhatsApp.</p>
+        <div class="mt-6 space-y-2.5 text-sm text-slate-700">
+          <p><strong>Campus Hours:</strong> Mon–Sun, 8:00 AM – 8:00 PM</p>
+          <p><strong>Sample Campus:</strong> 3rd Floor, Vidya Arcade, Civil Lines / South Extension (Demo Address)</p>
+          <p><strong>Library &amp; CBT Lab:</strong> Quiet self-study library open daily for enrolled students</p>
+        </div>
+      </div>
+
+      <form id="contactForm" class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-lg space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-navyDeep">Quick Enquiry</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="cName" type="text" required placeholder="Parent / Student Name" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal">
+          <input id="cPhone" type="tel" required placeholder="WhatsApp Mobile Number" class="w-full h-11 px-4 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal">
+        </div>
+        <textarea id="cMsg" rows="3" required placeholder="Ask about Class 11/12 timings, scholarship test, or hostel tie-ups..." class="w-full p-3.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-royal"></textarea>
+        <button type="submit" class="w-full h-12 rounded-full bg-royal hover:bg-royalDark text-white font-bold text-sm transition">Prepare WhatsApp Enquiry</button>
+        <div id="contactResult" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm">
+          <p class="font-semibold text-emerald-900">Enquiry message ready!</p>
+          <p id="contactPreview" class="text-xs text-emerald-800 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-navyDeep text-blue-200 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <p class="font-serif text-2xl font-bold text-white">Toppers <span class="text-sunGold">Academy</span></p>
+      <p class="text-sm mt-2 leading-relaxed">Small-batch JEE, NEET, Board, and Olympiad coaching built on conceptual mastery and transparent weekly analytics.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Quick Links</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#streams" class="hover:text-white">Exam Streams</a></li>
+        <li><a href="#courses" class="hover:text-white">Courses &amp; Study Kits</a></li>
+        <li><a href="#batches" class="hover:text-white">Batches &amp; Fee Table</a></li>
+        <li><a href="#demo-class" class="hover:text-white">Book Free Demo Class</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Want a Website Like This?</p>
+      <p class="text-sm mb-4">Launch a modern coaching institute portal with batch tables, demo class forms, and WhatsApp admissions.</p>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Coaching Institute" data-title="Get a Website Like This" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-sunGold hover:bg-amber-400 text-navyDeep font-bold text-sm transition">
+        Get a website like this
+      </button>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 px-4 text-center text-xs text-blue-300/70">
+    Demo website by Sarfaraz Tech Solutions &middot; Sample content for demonstration only.
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-slate-950/75 backdrop-blur-sm"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slate-900 shadow flex items-center justify-center font-bold text-lg">&times;</button>
+    <div class="aspect-[3/4] sm:aspect-auto bg-slate-100">
+      <img id="qvImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-3 py-1 rounded-full bg-blue-50 text-royal text-xs font-bold uppercase"></span>
+        <h3 id="qvTitle" class="font-serif text-2xl font-bold mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-extrabold text-royalDark mt-2"></p>
+        <p id="qvDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+        <ul id="qvPerks" class="mt-4 space-y-1.5 text-xs text-slate-700"></ul>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-slate-300 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-full font-bold text-lg">&minus;</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-full font-bold text-lg">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-royal hover:bg-royalDark text-white font-semibold text-sm transition">Add to Enrollment</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Enrollment / Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/65 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-navyDeep">My Enrollment List</h3>
+        <p class="text-xs text-slate-500">Review selected courses &amp; confirm on WhatsApp</p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Close drawer" class="w-11 h-11 rounded-full hover:bg-slate-100 inline-flex items-center justify-center text-2xl">&times;</button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-slate-200 bg-ivory space-y-3">
+      <div class="flex items-center justify-between text-base font-bold">
+        <span>Total Fee Estimate</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Student / Parent Name" class="h-11 px-3.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-royal">
+        <input id="orderPhone" type="tel" placeholder="Mobile Number" class="h-11 px-3.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-royal">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-royal hover:bg-royalDark text-white font-bold text-sm transition">Place Enrollment Request</button>
+
+      <div id="orderBox" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs space-y-2">
+        <p class="font-bold text-emerald-900 text-sm">Sample Enrollment Ready!</p>
+        <pre id="orderSummaryText" class="whitespace-pre-wrap font-sans text-emerald-900 bg-white/80 p-3 rounded-xl border border-emerald-100"></pre>
+        <a id="waOrderLink" href="#" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Send on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const INR = n => '₹' + Number(n).toLocaleString('en-IN');
+
+const HERO_DATA = [
+  { title: 'Learn Smart for <span class="italic text-sunGold">Every Exam</span>', sub: 'Focused classroom & hybrid coaching for JEE Main/Adv, NEET UG, Class 11–12 Boards, and Class 9–10 Foundation — capped at 30 students per batch.' },
+  { title: 'Small Batches, <span class="italic text-sunGold">Big Ranks</span>', sub: 'Dedicated reference library, printed study modules, and weekly OMR/CBT analytics to build exam temperament early.' },
+  { title: 'Daily 1-on-1 <span class="italic text-sunGold">Doubt Clinics</span>', sub: 'Never carry an unsolved numerical home. Our senior faculty sit with students daily until every concept clicks.' }
+];
+
+const PRODUCTS = [
+  { id: 'ta-1', name: 'JEE Main & Adv Classroom', cat: 'JEE', price: 84000, badge: 'Flagship', img: 'img/prod-01.jpg', desc: 'Comprehensive Physics, Chemistry & Maths program with weekly CBT mocks and 18 printed modules.', perks: ['Max 30 students per batch', 'Daily Practice Problem (DPP) sheets', 'Ex-IIT senior faculty'] },
+  { id: 'ta-2', name: 'NEET UG Medical Target', cat: 'NEET', price: 78000, badge: 'NCERT Focus', img: 'img/prod-02.jpg', desc: 'Line-by-line NCERT Biology, Organic Chemistry, and Physics numerical drills for 650+ scores.', perks: ['Weekly 720-mark OMR tests', 'Dedicated medical mentors', 'Biology diagram revision bank'] },
+  { id: 'ta-3', name: 'Class 12 Boards Mastery', cat: 'Boards', price: 42000, badge: '95%+ Track', img: 'img/prod-03.jpg', desc: 'Structured subjective answer-writing practice, derivations, and 15 full-length pre-board mocks.', perks: ['CBSE & ISC syllabus aligned', 'Answer-sheet evaluation feedback', 'CUET bridge module included'] },
+  { id: 'ta-4', name: 'Hybrid Live Online Batch', cat: 'Foundation', price: 24999, badge: 'Live + Rec', img: 'img/prod-04.jpg', desc: 'Interactive 2-way live classes from home with recorded HD backups and printed couriered books.', perks: ['Live doubt raise-hand feature', 'Parent performance app', 'Weekend offline test access'] },
+  { id: 'ta-5', name: 'Complete Printed Module Kit', cat: 'Test Series', price: 5999, badge: '18 Books', img: 'img/prod-05.jpg', desc: 'Curated hardcover theory books, 4,500+ graded PYQs, and formula flashcards for self-study.', perks: ['Updated 2026 NTA pattern', 'QR-code video solutions', 'Pan-India courier delivery'] },
+  { id: 'ta-6', name: 'All-India CBT Test Series', cat: 'Test Series', price: 3999, badge: '32 Tests', img: 'img/prod-06.jpg', desc: 'Real NTA-interface computer-based mock tests with percentile predictor and time-per-question audit.', perks: ['18 part-syllabus + 14 full mocks', 'Error-log generator', 'Offline CBT center option'] },
+  { id: 'ta-7', name: '1-on-1 Rank Booster Mentorship', cat: 'JEE', price: 14999, badge: 'Personal', img: 'img/prod-07.jpg', desc: '10-week private mentorship with senior faculty to fix weak chapters and exam-day strategy.', perks: ['Weekly 1-on-1 study audit', 'Custom revision timetable', 'Direct WhatsApp doubt support'] },
+  { id: 'ta-8', name: 'Foundation & Olympiad (9–10)', cat: 'Foundation', price: 32000, badge: 'Early Start', img: 'img/prod-08.jpg', desc: 'Build rock-solid Science & Maths fundamentals for school toppers, NSO, IMO, and future JEE/NEET.', perks: ['Zero-pressure concept building', 'Olympiad workbook set', 'Scholarship felicitation rewards'] }
+];
+
+let activeFilter = 'All';
+let searchTerm = '';
+let cart = [];
+let currentSlide = 0;
+let qvProduct = null;
+let qvQuantity = 1;
+
+function showSlide(idx) {
+  currentSlide = (idx + HERO_DATA.length) % HERO_DATA.length;
+  document.querySelectorAll('.hero-slide').forEach((el, i) => { el.style.opacity = i === currentSlide ? '1' : '0'; });
+  document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+    dot.className = 'hero-dot h-2 rounded-full transition-all ' + (i === currentSlide ? 'w-6 bg-sunGold' : 'w-2 bg-white/40');
+  });
+  document.getElementById('heroTitle').innerHTML = HERO_DATA[currentSlide].title;
+  document.getElementById('heroSub').textContent = HERO_DATA[currentSlide].sub;
+}
+document.getElementById('prevSlide').addEventListener('click', () => showSlide(currentSlide - 1));
+document.getElementById('nextSlide').addEventListener('click', () => showSlide(currentSlide + 1));
+document.querySelectorAll('.hero-dot').forEach(d => d.addEventListener('click', () => showSlide(Number(d.dataset.dot))));
+setInterval(() => showSlide(currentSlide + 1), 6500);
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  const q = searchTerm.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (activeFilter === 'All' || p.cat === activeFilter) && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+  if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map(p => `
+    <article class="group bg-ivory rounded-2xl overflow-hidden border border-slate-200 flex flex-col hover:shadow-xl transition">
+      <div class="relative aspect-[3/4] overflow-hidden bg-slate-100">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-navyDeep/90 text-sunGold text-[11px] font-bold">${p.badge}</span>
+        <button type="button" onclick="openQuickView('${p.id}')" class="absolute bottom-2.5 right-2.5 h-9 px-3 rounded-full bg-white/95 hover:bg-royal hover:text-white text-slate-900 text-xs font-bold shadow transition">Details</button>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-royal">${p.cat}</span>
+        <h3 class="font-serif text-base sm:text-lg font-bold leading-snug mt-1">${p.name}</h3>
+        <p class="text-xs text-slate-600 mt-1 line-clamp-2 flex-1">${p.desc}</p>
+        <div class="mt-3 pt-3 border-t border-slate-200 flex items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base text-navyDeep">${INR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-royal hover:bg-royalDark text-white text-xs font-semibold transition">Enroll</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    const on = t.dataset.filter === cat;
+    t.className = 'filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ' + (on ? 'bg-royal text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200');
+  });
+  renderProducts();
+}
+document.querySelectorAll('.filter-tab').forEach(t => t.addEventListener('click', () => setFilter(t.dataset.filter)));
+document.querySelectorAll('[data-cat-jump]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setFilter(btn.dataset.catJump);
+    document.getElementById('courses').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+function handleSearch(val) { searchTerm = val; renderProducts(); }
+document.getElementById('desktopSearch').addEventListener('input', e => handleSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => handleSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => {
+  searchTerm = '';
+  document.getElementById('desktopSearch').value = '';
+  document.getElementById('mobileSearch').value = '';
+  setFilter('All');
+});
+
+function openQuickView(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  qvProduct = p; qvQuantity = 1;
+  document.getElementById('qvImg').src = p.img;
+  document.getElementById('qvImg').alt = p.name;
+  document.getElementById('qvBadge').textContent = p.badge;
+  document.getElementById('qvTitle').textContent = p.name;
+  document.getElementById('qvPrice').textContent = INR(p.price);
+  document.getElementById('qvDesc').textContent = p.desc;
+  document.getElementById('qvPerks').innerHTML = p.perks.map(k => `<li><span class="text-royal font-bold mr-1.5">&#10003;</span>${k}</li>`).join('');
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeQuickView() { const m = document.getElementById('qvModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvQuantity = Math.max(1, qvQuantity - 1); document.getElementById('qvQty').textContent = qvQuantity; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvQuantity += 1; document.getElementById('qvQty').textContent = qvQuantity; });
+document.getElementById('qvAddBtn').addEventListener('click', () => { if (qvProduct) { addToCart(qvProduct.id, qvQuantity); closeQuickView(); openCart(); } });
+
+function addToCart(id, qty) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, qty });
+  updateCartUI();
+}
+function addBatchToCart(id, name, price) {
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id, name, price, img: 'img/hero-1.jpg', qty: 1 });
+  updateCartUI(); openCart();
+}
+function changeCartQty(id, delta) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+}
+function updateCartUI() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = INR(total);
+  const wrap = document.getElementById('cartItems');
+  if (!cart.length) {
+    wrap.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm">No courses selected yet. Add a batch, test series, or study kit to continue.</div>';
+    document.getElementById('orderBox').classList.add('hidden');
+    return;
+  }
+  wrap.innerHTML = cart.map(c => `
+    <div class="flex gap-3 p-3 rounded-2xl bg-ivory border border-slate-200 items-center">
+      <img src="${c.img}" width="64" height="64" alt="${c.name}" class="w-16 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm truncate">${c.name}</p>
+        <p class="text-xs font-bold text-royal mt-0.5">${INR(c.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-slate-300 rounded-full bg-white h-8">
+          <button type="button" onclick="changeCartQty('${c.id}', -1)" class="w-8 h-full font-bold">&minus;</button>
+          <span class="px-2 text-xs font-bold">${c.qty}</span>
+          <button type="button" onclick="changeCartQty('${c.id}', 1)" class="w-8 h-full font-bold">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) { alert('Please add a course or batch first.'); return; }
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  if (!name || !phone) { alert('Please enter student/parent name and mobile number.'); return; }
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const lines = cart.map((c, i) => `${i + 1}. ${c.name} x${c.qty} — ${INR(c.price * c.qty)}`).join('\n');
+  const msg = `Hello Toppers Academy! Enrollment Enquiry:\n${lines}\n\nEstimated Total: ${INR(total)}\nName: ${name}\nPhone: ${phone}\n(Demo order via Sarfaraz Tech Solutions)`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('waOrderLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('orderBox').classList.remove('hidden');
+});
+
+document.getElementById('demoClassForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('dName').value.trim();
+  const phone = document.getElementById('dPhone').value.trim();
+  const exam = document.getElementById('dExam').value;
+  const mode = document.getElementById('dMode').value;
+  const msg = `Hello Toppers Academy! Free Demo Class Booking:\nStudent: ${name}\nPhone: ${phone}\nTarget Exam: ${exam}\nMode: ${mode}`;
+  document.getElementById('demoPreview').textContent = msg;
+  document.getElementById('demoWaLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('demoResult').classList.remove('hidden');
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const note = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Toppers Academy! Academic Counseling Enquiry:\nName: ${name}\nPhone: ${phone}\nQuery: ${note}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+renderProducts();
+updateCartUI();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

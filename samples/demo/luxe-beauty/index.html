@@ -1,0 +1,950 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luxe Beauty | Cosmetics — Makeup for Every Mood</title>
+<meta name="description" content="Luxe Beauty — Authentic lipsticks, silk matte foundations, rose-gold palettes, skincare serums and luxury gift sets. Demo website by Sarfaraz Tech Solutions.">
+<meta property="og:title" content="Luxe Beauty | Makeup for Every Mood">
+<meta property="og:description" content="Explore authentic cosmetics, skincare serums, signature perfumes and complimentary luxury gift wrapping.">
+<meta name="theme-color" content="#9D174D">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        rosebrand: {
+          DEFAULT: '#9D174D',
+          dark: '#831843',
+          soft: '#FDF2F8',
+          blush: '#FDF8FA',
+          gold: '#F472B6'
+        },
+        charcoal: '#18181B'
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #18181B; background: #FDF8FA; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-rosebrand-blush text-zinc-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Cosmetics website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Cosmetics" data-note="Website demo: Luxe Beauty" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur border-b border-pink-100">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-zinc-700 hover:bg-pink-50 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-full bg-rosebrand text-white flex items-center justify-center font-display italic font-bold text-lg flex-none shadow-sm">L</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-rosebrand block truncate">Luxe Beauty</span>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-zinc-500 font-semibold block">Cosmetics</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-zinc-700">
+      <a href="#categories" class="hover:text-rosebrand transition">Collections</a>
+      <a href="#products" class="hover:text-rosebrand transition">Shop Beauty</a>
+      <a href="#shade-finder" class="hover:text-rosebrand transition">Shade Studio</a>
+      <a href="#how-it-works" class="hover:text-rosebrand transition">How it works</a>
+      <a href="#reviews" class="hover:text-rosebrand transition">Reviews</a>
+      <a href="#faq" class="hover:text-rosebrand transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-pink-50/70 border border-pink-200/80 rounded-full px-3.5 h-10 w-52 lg:w-60 focus-within:ring-2 focus-within:ring-rosebrand/30">
+        <svg class="w-4 h-4 text-rosebrand flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search lipsticks, serums..." class="bg-transparent text-sm pl-2 w-full focus:outline-none text-zinc-800 placeholder:text-zinc-500">
+      </div>
+      <button id="cartBtn" type="button" class="relative h-11 px-3.5 sm:px-5 rounded-full bg-rosebrand hover:bg-rosebrand-dark text-white font-semibold text-sm inline-flex items-center gap-2 transition shadow-sm">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="hidden sm:inline">My Bag</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-pink-100 text-rosebrand-dark text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-zinc-950/55 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-pink-100">
+      <span class="font-display font-bold text-xl text-rosebrand">Luxe Beauty</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-zinc-600 hover:bg-pink-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search makeup & skincare..." class="w-full h-11 px-3.5 rounded-xl bg-pink-50 border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand/30">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-zinc-800">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Collections</a>
+      <a href="#products" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Shop Beauty</a>
+      <a href="#shade-finder" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Shade Finder &amp; Combos</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Customer Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Contact Studio</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-pink-100">
+      <a href="#shade-finder" class="mobile-nav-link w-full h-11 rounded-full bg-rosebrand text-white font-semibold text-sm inline-flex items-center justify-center">Explore Bridal Combos</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section id="top" class="relative h-[500px] sm:h-[540px] lg:h-[600px] bg-charcoal overflow-hidden">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Indian model applying Luxe Beauty velvet matte lipstick" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#230916]/[0.92] via-[#230916]/[0.72] to-[#230916]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-400/20 border border-pink-300/30 text-pink-100 text-xs font-semibold tracking-wider uppercase mb-4">Curated Beauty Edit</span>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Makeup for <span class="italic text-pink-300">Every Mood</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-pink-50/90 leading-relaxed max-w-lg">Velvet lipsticks, silk foundations, eye palettes, vitamin serums and signature fragrances crafted for Indian skin tones.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Beauty</a>
+          <a href="#shade-finder" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Find Your Shade</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Luxury rose gold cosmetics flatlay by Luxe Beauty" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#230916]/[0.92] via-[#230916]/[0.72] to-[#230916]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-400/20 border border-pink-300/30 text-pink-100 text-xs font-semibold tracking-wider uppercase mb-4">Festive &amp; Bridal Glamour</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Velvet Pigment, <span class="italic text-pink-300">Zero Transfer</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-pink-50/90 leading-relaxed max-w-lg">Humidity-proof matte lipsticks, 24-hour kajal and luminous rose-gold highlighters made for celebrations.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Explore Bestsellers</a>
+          <a href="#categories" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Browse Collections</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Luxe Beauty radiant skincare and bridal gift boxes" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#230916]/[0.92] via-[#230916]/[0.72] to-[#230916]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-400/20 border border-pink-300/30 text-pink-100 text-xs font-semibold tracking-wider uppercase mb-4">Complimentary Gift Wrapping</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Glow Rituals &amp; <span class="italic text-pink-300">Gift Hampers</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-pink-50/90 leading-relaxed max-w-lg">Pair 15% Vitamin C glow serums with signature rose perfumes and add complimentary satin gift wrapping in your bag.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#shade-finder" class="h-12 px-6 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Gift Combos</a>
+          <a href="#contact" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Chat on WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider Dots -->
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-7 h-2 rounded-full bg-pink-300 transition-all"></button>
+    <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+  </div>
+</section>
+
+<!-- Trust / USP Row -->
+<section class="bg-white border-b border-pink-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-rosebrand-soft text-rosebrand flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-zinc-900">100% Authentic Brands</h3>
+        <p class="text-xs text-zinc-600 mt-0.5">Direct brand-sealed cosmetics</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-rosebrand-soft text-rosebrand flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-zinc-900">Free Luxury Gift Wrap</h3>
+        <p class="text-xs text-zinc-600 mt-0.5">Toggle inside your bag</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-rosebrand-soft text-rosebrand flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-zinc-900">Cruelty-Free Formulas</h3>
+        <p class="text-xs text-zinc-600 mt-0.5">Dermatologist tested shades</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-rosebrand-soft text-rosebrand flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-zinc-900">Pan-India Safe Shipping</h3>
+        <p class="text-xs text-zinc-600 mt-0.5">Bubble-wrapped glass care</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-rosebrand">Explore Collections</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 mt-1">Beauty Categories</h2>
+    </div>
+    <p class="text-sm text-zinc-600 max-w-md">Handpicked color cosmetics, active skincare and signature perfumes curated for Indian skin tones.</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <button type="button" data-cat-pick="Lips & Face" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Velvet Lipsticks Collection" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Velvet Matte</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Lips &amp; Face</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Eyes" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Eye Palettes and Kajal" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Smudge-Proof</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Eyes &amp; Palettes</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Skincare" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Glow Serums and Skincare" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Active Glow</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Skincare</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Fragrance" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Eau de Parfum Fragrances" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Long-Lasting</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Fragrance</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Tools" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Bridal Gift Sets and Makeup Brushes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-zinc-950/85 via-zinc-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Gift Ready</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Brushes &amp; Sets</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Shade Finder & Curated Beauty Combos + Gift-Wrap Sync -->
+<section id="shade-finder" class="bg-charcoal text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-10">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-pink-400">Personalised Beauty Bar</span>
+        <h2 class="font-display text-2xl sm:text-4xl font-bold mt-1">Shade Finder &amp; Curated Value Combos</h2>
+      </div>
+      <label class="inline-flex items-center gap-3 bg-white/10 border border-pink-400/30 rounded-full px-4 py-2.5 cursor-pointer self-start lg:self-auto">
+        <input id="heroGiftToggle" type="checkbox" class="w-4 h-4 accent-pink-500 rounded">
+        <span class="text-xs sm:text-sm font-semibold text-pink-100">Add Complimentary Satin Gift Wrap to Bag (₹0)</span>
+      </label>
+    </div>
+
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <!-- Interactive Shade Finder -->
+      <div class="lg:col-span-5 bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+        <div>
+          <h3 class="font-display text-xl font-bold text-white">Find Your Lip &amp; Base Match</h3>
+          <p class="text-xs text-zinc-300 mt-1">Select your Indian skin undertone to reveal our stylist's recommended pairing.</p>
+          <div class="mt-4 flex flex-wrap gap-2" id="toneButtons">
+            <button type="button" data-tone="fair" class="tone-btn h-11 px-4 rounded-full text-xs font-bold bg-pink-600 text-white transition">Fair / Cool</button>
+            <button type="button" data-tone="medium" class="tone-btn h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-zinc-200 hover:bg-white/20 transition">Medium / Warm</button>
+            <button type="button" data-tone="dusky" class="tone-btn h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-zinc-200 hover:bg-white/20 transition">Dusky / Golden</button>
+          </div>
+          <div id="toneResult" class="mt-5 rounded-2xl bg-black/35 border border-pink-400/25 p-4 space-y-2">
+            <div class="flex items-center gap-2.5">
+              <span id="toneSwatch" class="w-7 h-7 rounded-full border-2 border-white/60 flex-none" style="background:#9D174D"></span>
+              <div>
+                <p id="toneTitle" class="font-bold text-sm text-pink-200">Rosewood Berry + Ivory Silk</p>
+                <p id="toneSub" class="text-xs text-zinc-300">Best for Fair to Light Cool undertones</p>
+              </div>
+            </div>
+            <p id="toneTip" class="text-xs text-zinc-300 leading-relaxed pt-1">Pair Velvet Matte Lipstick (Rosewood 04) with Silk Matte Foundation (Ivory 110) for a soft daytime flush that transitions effortlessly into evening wear.</p>
+          </div>
+        </div>
+        <button id="addTonePairBtn" type="button" class="mt-5 w-full h-11 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-xs transition">Add Matched Lipstick + Foundation (₹2,140)</button>
+      </div>
+
+      <!-- 2 Curated Beauty Combos -->
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-5">
+        <div class="bg-gradient-to-br from-rosebrand-dark to-zinc-900 border border-pink-400/25 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-pink-400/20 text-pink-200 text-[11px] font-bold uppercase">Save ₹450</span>
+            <h3 class="font-display text-2xl font-bold mt-3">Bridal Glow Trio</h3>
+            <p class="text-xs text-pink-100/80 mt-2 leading-relaxed">Includes 12-Pan Rose Gold Eyeshadow Palette, Velvet Matte Lipstick &amp; Waterproof Kajal Duo in a satin keepsake box.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-pink-50/90">
+              <li>&#10003; 12-Hr Sweat-Resistant Finish</li>
+              <li>&#10003; Free Satin Ribbon Gift Box</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <span class="text-xs line-through text-pink-200/60 block">₹3,140</span>
+              <span class="text-xl font-bold text-white">₹2,690</span>
+            </div>
+            <button type="button" onclick="addCombo('combo-bridal', 'Bridal Glow Trio (3-Pc Gift Set)', 2690, 'img/cat-5.jpg')" class="h-11 px-5 rounded-full bg-white text-rosebrand-dark font-bold text-xs hover:bg-pink-50 transition">+ Add Combo</button>
+          </div>
+        </div>
+
+        <div class="bg-white/5 border border-white/10 rounded-3xl p-6 flex flex-col justify-between">
+          <div>
+            <span class="inline-block px-2.5 py-1 rounded-full bg-amber-400/20 text-amber-200 text-[11px] font-bold uppercase">Save ₹300</span>
+            <h3 class="font-display text-2xl font-bold mt-3">Everyday Office Glow Kit</h3>
+            <p class="text-xs text-zinc-300 mt-2 leading-relaxed">15% Vitamin C Glow Serum + Silk Matte Foundation + Blush &amp; Highlighter Compact for breathable 9-to-6 radiance.</p>
+            <ul class="mt-4 space-y-1.5 text-xs text-zinc-200">
+              <li>&#10003; Non-Comedogenic &amp; Lightweight</li>
+              <li>&#10003; Suitable for All Indian Skin Types</li>
+            </ul>
+          </div>
+          <div class="mt-6 pt-4 border-t border-white/10 flex items-center justify-between">
+            <div>
+              <span class="text-xs line-through text-zinc-400 block">₹3,380</span>
+              <span class="text-xl font-bold text-white">₹3,080</span>
+            </div>
+            <button type="button" onclick="addCombo('combo-office', 'Everyday Office Glow Kit (3-Pc)', 3080, 'img/cat-3.jpg')" class="h-11 px-5 rounded-full bg-pink-500 text-white font-bold text-xs hover:bg-pink-400 transition">+ Add Combo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-rosebrand">Signature Catalog</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 mt-1">Bestselling Beauty</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-rosebrand text-white flex-none transition">All</button>
+      <button type="button" data-filter="Lips & Face" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-zinc-800 hover:bg-pink-200/70 flex-none transition">Lips &amp; Face</button>
+      <button type="button" data-filter="Eyes" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-zinc-800 hover:bg-pink-200/70 flex-none transition">Eyes</button>
+      <button type="button" data-filter="Skincare" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-zinc-800 hover:bg-pink-200/70 flex-none transition">Skincare</button>
+      <button type="button" data-filter="Fragrance" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-zinc-800 hover:bg-pink-200/70 flex-none transition">Fragrance</button>
+      <button type="button" data-filter="Tools" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-zinc-800 hover:bg-pink-200/70 flex-none transition">Tools</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-pink-100 mt-4">
+    <p class="font-display text-xl font-bold text-zinc-800">No beauty items matched</p>
+    <p class="text-sm text-zinc-600 mt-1">Try searching for lipstick, serum, kajal or perfume.</p>
+    <button id="resetFilterBtn" type="button" class="mt-4 h-11 px-6 rounded-full bg-rosebrand text-white text-sm font-semibold">Show All Beauty</button>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+  <div class="rounded-3xl bg-gradient-to-r from-[#831843] via-[#9D174D] to-[#4C0519] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-pink-300/20 text-pink-100 text-xs font-bold uppercase tracking-wider">Festive Gift Privilege</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Free Mini Velvet Lip Tint on Orders Above ₹1,999</h2>
+      <p class="text-sm sm:text-base text-pink-100/90 mt-2">Plus complimentary luxury satin gift wrapping and a handwritten message card on every hamper.</p>
+    </div>
+    <a href="#products" class="h-12 px-7 rounded-full bg-white text-rosebrand-dark font-bold text-sm inline-flex items-center justify-center hover:bg-pink-50 transition flex-none">Shop Now</a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white border-y border-pink-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-rosebrand">Effortless Ordering</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 mt-1">How Luxe Beauty Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-rosebrand-blush rounded-2xl p-6 border border-pink-100">
+        <span class="w-10 h-10 rounded-full bg-rosebrand text-white font-bold text-sm inline-flex items-center justify-center">01</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-zinc-900">Pick Shades &amp; Combos</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Use our Shade Finder or browse lipsticks, palettes, serums and perfumes tailored for Indian undertones.</p>
+      </div>
+      <div class="bg-rosebrand-blush rounded-2xl p-6 border border-pink-100">
+        <span class="w-10 h-10 rounded-full bg-rosebrand text-white font-bold text-sm inline-flex items-center justify-center">02</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-zinc-900">Add Free Gift Wrap</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Toggle luxury satin gift wrapping inside your bag before confirming your order summary on WhatsApp.</p>
+      </div>
+      <div class="bg-rosebrand-blush rounded-2xl p-6 border border-pink-100">
+        <span class="w-10 h-10 rounded-full bg-rosebrand text-white font-bold text-sm inline-flex items-center justify-center">03</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-zinc-900">Sealed Doorstep Delivery</h3>
+        <p class="text-sm text-zinc-600 mt-2 leading-relaxed">Every glass bottle and compact is double-cushioned and dispatched with same-day local or express courier.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <img src="img/hero-2.jpg" width="1920" height="823" loading="lazy" alt="Luxe Beauty boutique cosmetics collection" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-md">
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-rosebrand">Our Story</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 mt-1">Authentic Luxury Beauty Without the Guesswork</h2>
+      <p class="text-sm sm:text-base text-zinc-600 mt-4 leading-relaxed">Luxe Beauty curates dermatologist-tested color cosmetics, glow skincare and artisanal fragrances designed to flatter Indian complexions in warm, humid weather. From bridal trousseaus to everyday office essentials, every product is 100% authentic and fresh-batch sealed.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-5 border-t border-pink-200/70">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-rosebrand">40+</p>
+          <p class="text-xs text-zinc-600 mt-0.5">Curated Shades</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-rosebrand">100%</p>
+          <p class="text-xs text-zinc-600 mt-0.5">Original Sealed</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-rosebrand">4.9/5</p>
+          <p class="text-xs text-zinc-600 mt-0.5">Beauty Lovers Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews (3) -->
+<section id="reviews" class="bg-white border-y border-pink-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-rosebrand">Community Love</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 mt-1">Reviews From Beauty Lovers</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-rosebrand-blush rounded-2xl p-6 border border-pink-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-zinc-700 leading-relaxed">"The Velvet Matte Lipstick lasted through a full sangeet dinner without drying my lips. Loved the complimentary satin gift box too!"</p>
+        <div class="mt-4 pt-3 border-t border-pink-100">
+          <p class="font-bold text-sm text-zinc-900">Rhea Kapoor</p>
+          <p class="text-xs text-zinc-500">Bridal Trio Buyer</p>
+        </div>
+      </article>
+      <article class="bg-rosebrand-blush rounded-2xl p-6 border border-pink-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-zinc-700 leading-relaxed">"Finding the right warm undertone foundation online is always tricky, but the shade guide matched my skin spot-on."</p>
+        <div class="mt-4 pt-3 border-t border-pink-100">
+          <p class="font-bold text-sm text-zinc-900">Nandini Iyer</p>
+          <p class="text-xs text-zinc-500">Silk Foundation Customer</p>
+        </div>
+      </article>
+      <article class="bg-rosebrand-blush rounded-2xl p-6 border border-pink-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-zinc-700 leading-relaxed">"Ordered Velvet Rose Eau de Parfum and the brush set for my sister's birthday. Arrived beautifully wrapped and smells divine."</p>
+        <div class="mt-4 pt-3 border-t border-pink-100">
+          <p class="font-bold text-sm text-zinc-900">Sana Mirza</p>
+          <p class="text-xs text-zinc-500">Gift Hamper Buyer</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5 Questions) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-rosebrand">Beauty Helpdesk</span>
+    <h2 class="font-display text-2xl sm:text-4xl font-bold text-zinc-900 mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-zinc-900 flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>Are all Luxe Beauty products 100% authentic and fresh batch?</span>
+        <span class="faq-icon text-rosebrand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">Yes, every lipstick, serum, palette and perfume is sourced directly from authorized brand distributors with minimum 18 months shelf life remaining.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-zinc-900 flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>Is luxury gift wrapping really complimentary?</span>
+        <span class="faq-icon text-rosebrand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">Yes! Simply enable the Luxury Gift Wrap toggle in our Shade Bar or inside your Bag drawer and we'll pack your order in a rose-ribbon keepsake box at no extra charge.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-zinc-900 flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>How do I pick the right foundation or lipstick shade?</span>
+        <span class="faq-icon text-rosebrand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">Use our interactive Shade Finder above or message our beauty advisor on WhatsApp with a natural-light selfie for a personalized shade recommendation.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-zinc-900 flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>Do you accept bridal trousseau or bulk gifting orders?</span>
+        <span class="faq-icon text-rosebrand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">Yes, we curate custom bridal makeup kits and bridesmaid hampers with special slab discounts. Use the contact form below to request a custom quote.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-zinc-900 flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>What is your return policy for cosmetics?</span>
+        <span class="faq-icon text-rosebrand text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-zinc-600 leading-relaxed">Sealed, unused items or any transit-damaged products are eligible for hassle-free replacement within 7 days of delivery.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-charcoal text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-pink-400">Beauty Concierge</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Need Shade Help or Bridal Hampers?</h2>
+      <p class="text-sm text-zinc-300 mt-3 leading-relaxed">Reach out to our beauty stylists for personalized shade matching, skincare routines or bulk festive hampers.</p>
+      <div class="mt-6 space-y-3 text-sm text-zinc-300">
+        <p><strong class="text-white">Boutique Hours:</strong> 10:30 AM – 9:00 PM (Mon – Sun)</p>
+        <p><strong class="text-white">Sample Address:</strong> Rose Arcade, High Street, Sample City, India</p>
+        <p><strong class="text-white">Specialties:</strong> Bridal Trousseau Kits &amp; Same-Day Gift Delivery</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="contactForm" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold text-pink-200 mb-1">Your Name</label>
+            <input id="cName" type="text" required placeholder="Full name" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-pink-400">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-semibold text-pink-200 mb-1">WhatsApp Number</label>
+            <input id="cPhone" type="tel" required placeholder="10-digit number" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-pink-400">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-semibold text-pink-200 mb-1">Tell us what you're looking for</label>
+          <textarea id="cMsg" rows="3" required placeholder="Shade suggestion, bridal hamper budget, or product availability..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-zinc-400 focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+        </div>
+        <button type="submit" class="h-12 px-7 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-sm transition">Prepare WhatsApp Message</button>
+        <div id="contactResult" class="hidden rounded-2xl bg-pink-950/80 border border-pink-400/40 p-4 text-sm">
+          <p class="font-semibold text-pink-200">Message ready to send:</p>
+          <p id="contactPreview" class="text-xs text-zinc-200 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 font-bold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-zinc-950 text-zinc-400 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-xl text-white">Luxe Beauty</span>
+      <p class="text-xs text-zinc-400 mt-1">Makeup for Every Mood &middot; Sample Cosmetics Website</p>
+      <p class="text-xs text-zinc-500 mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#products" class="text-xs hover:text-white transition">Shop Beauty</a>
+      <a href="#shade-finder" class="text-xs hover:text-white transition">Shade Studio</a>
+      <a href="#faq" class="text-xs hover:text-white transition">FAQ</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Cosmetics" data-title="Get a Website Like This" class="h-11 px-5 rounded-full bg-pink-500 hover:bg-pink-400 text-white font-bold text-xs transition">Get a website like this</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-zinc-950/65 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-zinc-700 hover:bg-pink-50 inline-flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-pink-50 aspect-[3/4] sm:aspect-auto">
+      <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-pink-50 text-rosebrand text-xs font-bold"></span>
+        <h3 id="qvTitle" class="font-display text-2xl font-bold text-zinc-900 mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-rosebrand mt-2"></p>
+        <p id="qvDesc" class="text-sm text-zinc-600 mt-3 leading-relaxed"></p>
+        <p id="qvMeta" class="text-xs text-zinc-600 mt-3 bg-pink-50/70 rounded-xl p-3 border border-pink-100"></p>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-zinc-200 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-11 text-zinc-700 font-bold hover:text-rosebrand">-</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-11 text-zinc-700 font-bold hover:text-rosebrand">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-rosebrand hover:bg-rosebrand-dark text-white font-bold text-sm transition">Add to Bag</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end">
+  <div id="cartBackdrop" class="absolute inset-0 bg-zinc-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-pink-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-bold text-zinc-900">Your Beauty Bag</h3>
+        <p class="text-xs text-zinc-500">Free mini lip tint above ₹1,999</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close bag" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-zinc-600 hover:bg-pink-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-pink-100 bg-rosebrand-blush space-y-3">
+      <label class="flex items-center justify-between gap-2 bg-white border border-pink-200 rounded-xl px-3.5 py-2.5 cursor-pointer">
+        <span class="flex items-center gap-2 text-xs font-semibold text-zinc-800">
+          <input id="cartGiftToggle" type="checkbox" class="w-4 h-4 accent-rosebrand rounded">
+          Complimentary Luxury Gift Wrap
+        </span>
+        <span class="text-xs font-bold text-emerald-700">FREE</span>
+      </label>
+      <div class="flex items-center justify-between text-base font-bold text-zinc-900">
+        <span>Total Payable</span>
+        <span id="cartTotal" class="text-rosebrand">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3 rounded-xl border border-zinc-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand/30">
+        <input id="orderPhone" type="tel" placeholder="Phone Number" class="h-11 px-3 rounded-xl border border-zinc-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-rosebrand/30">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-rosebrand hover:bg-rosebrand-dark text-white font-bold text-sm transition shadow">Place Order</button>
+      <div id="orderConfirmation" class="hidden rounded-2xl bg-white border border-pink-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-rosebrand-dark">Sample Order Summary Ready</p>
+        <pre id="orderSummaryText" class="text-[11px] text-zinc-700 whitespace-pre-wrap font-sans bg-pink-50/70 p-2.5 rounded-xl max-h-36 overflow-y-auto"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '919135041918';
+const PRODUCTS = [
+  { id: 'lb1', name: 'Velvet Matte Lipstick — Berry Rose', cat: 'Lips & Face', price: 790, badge: 'Bestseller', img: 'img/prod-01.jpg', short: 'One-stroke intense berry pigment enriched with jojoba oil & vitamin E.', meta: '12-Hr Transfer-Proof • Paraben-Free • Cruelty-Free' },
+  { id: 'lb2', name: 'Silk Matte Liquid Foundation SPF 25', cat: 'Lips & Face', price: 1350, badge: 'Indian Shades', img: 'img/prod-02.jpg', short: 'Weightless buildable medium-to-full coverage that never oxidizes.', meta: '30 ml Glass Pump • Humidity-Proof • 12 Indian Undertones' },
+  { id: 'lb3', name: '12-Pan Rose Gold Eyeshadow Palette', cat: 'Eyes', price: 1590, badge: 'Bridal Pick', img: 'img/prod-03.jpg', short: 'Buttery mattes and metallic rose-gold shimmers for festive glam.', meta: 'Zero Fallout Formula • Built-in Full Mirror' },
+  { id: 'lb4', name: '15% Vitamin C + Hyaluronic Glow Serum', cat: 'Skincare', price: 1140, badge: 'Radiant Skin', img: 'img/prod-04.jpg', short: 'Brightens dullness, fades dark spots and hydrates under makeup.', meta: '30 ml Amber Dropper • Dermatologist Tested' },
+  { id: 'lb5', name: '24H Waterproof Kajal & Mascara Duo', cat: 'Eyes', price: 760, badge: 'Smudge-Proof', img: 'img/prod-05.jpg', short: 'Carbon-black ophthalmologist-tested kajal paired with lash-lift mascara.', meta: 'Safe for Contact Lens Wearers • Intense Jet Black' },
+  { id: 'lb6', name: 'Blush & Champagne Highlighter Compact', cat: 'Lips & Face', price: 890, badge: '2-in-1 Glow', img: 'img/prod-06.jpg', short: 'Silky rose blush and fine champagne pearl highlighter in one compact.', meta: 'Finely Milled Talc-Free Powder • Travel Friendly' },
+  { id: 'lb7', name: 'Velvet Rose & Oud Eau de Parfum', cat: 'Fragrance', price: 1990, badge: 'Signature Scent', img: 'img/prod-07.jpg', short: 'Long-lasting Damascus rose, pink pepper and warm amber-oud base.', meta: '50 ml Eau de Parfum • 10+ Hour Wear Time' },
+  { id: 'lb8', name: '6-Piece Rose Gold Pro Brush Set', cat: 'Tools', price: 1250, badge: 'Soft Vegan', img: 'img/prod-08.jpg', short: 'Ultra-plush cruelty-free bristles for foundation, blush, contour & eyes.', meta: 'Includes Velvet Roll Pouch • Shed-Free Ferrules' }
+];
+
+const TONES = {
+  fair: { swatch: '#9D174D', title: 'Rosewood Berry + Ivory Silk', sub: 'Best for Fair to Light Cool undertones', tip: 'Pair Velvet Matte Lipstick (Rosewood 04) with Silk Matte Foundation (Ivory 110) for a soft daytime flush that transitions effortlessly into evening wear.' },
+  medium: { swatch: '#B45309', title: 'Spiced Terracotta + Warm Honey', sub: 'Best for Medium / Wheatish Warm undertones', tip: 'Warm terracotta rose tones brighten wheatish skin instantly. Pair with Silk Matte Foundation (Warm Honey 220) for a seamless satin-matte finish.' },
+  dusky: { swatch: '#7F1D1D', title: 'Deep Plum Wine + Golden Caramel', sub: 'Best for Dusky / Deep Golden undertones', tip: 'Rich berry-wine pigments look regal on golden-deep complexions. Pair with Silk Matte Foundation (Caramel 340) without any ashy cast.' }
+};
+
+const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+let activeCat = 'All';
+let searchTerm = '';
+let cart = [];
+let giftWrap = false;
+let qvProduct = null;
+let qvCount = 1;
+
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCat === 'All' || p.cat === activeCat;
+    const q = searchTerm.trim().toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  if (!list.length) {
+    productGrid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+  productGrid.innerHTML = list.map(p => `
+    <article class="group bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-2xs hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-pink-50 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-rosebrand-dark text-[11px] font-bold shadow-xs">${p.badge}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-rosebrand">${p.cat}</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-zinc-900 mt-0.5 leading-snug cursor-pointer hover:text-rosebrand" onclick="openQuickView('${p.id}')">${p.name}</h3>
+        <p class="text-xs text-zinc-600 mt-1 line-clamp-2 flex-1">${p.short}</p>
+        <div class="mt-3 pt-3 border-t border-pink-100 flex items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-bold text-zinc-900">${formatINR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-rosebrand hover:bg-rosebrand-dark text-white text-xs font-bold transition">+ Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setCategory(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.className = 'filter-tab h-11 px-4 rounded-full text-sm font-semibold flex-none transition ' + (on ? 'bg-rosebrand text-white' : 'bg-pink-100/70 text-zinc-800 hover:bg-pink-200/70');
+  });
+  renderProducts();
+}
+
+document.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-cat-pick]').forEach(b => b.addEventListener('click', () => {
+  setCategory(b.dataset.catPick);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}));
+
+function syncSearch(val) {
+  searchTerm = val;
+  document.getElementById('headerSearch').value = val;
+  document.getElementById('mobileSearch').value = val;
+  renderProducts();
+}
+document.getElementById('headerSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => { syncSearch(''); setCategory('All'); });
+
+// Gift Wrap Sync
+const heroGiftToggle = document.getElementById('heroGiftToggle');
+const cartGiftToggle = document.getElementById('cartGiftToggle');
+function syncGiftWrap(val) {
+  giftWrap = val;
+  heroGiftToggle.checked = val;
+  cartGiftToggle.checked = val;
+}
+heroGiftToggle.addEventListener('change', e => syncGiftWrap(e.target.checked));
+cartGiftToggle.addEventListener('change', e => syncGiftWrap(e.target.checked));
+
+// Shade Finder
+document.querySelectorAll('.tone-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const t = TONES[btn.dataset.tone];
+    document.querySelectorAll('.tone-btn').forEach(b => {
+      const on = b === btn;
+      b.className = 'tone-btn h-11 px-4 rounded-full text-xs font-bold transition ' + (on ? 'bg-pink-600 text-white' : 'bg-white/10 text-zinc-200 hover:bg-white/20');
+    });
+    document.getElementById('toneSwatch').style.background = t.swatch;
+    document.getElementById('toneTitle').textContent = t.title;
+    document.getElementById('toneSub').textContent = t.sub;
+    document.getElementById('toneTip').textContent = t.tip;
+  });
+});
+document.getElementById('addTonePairBtn').addEventListener('click', () => {
+  addToCart('lb1', 1, false);
+  addToCart('lb2', 1, true);
+});
+
+function addCombo(id, name, price, img) {
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id, name, price, img, qty: 1 });
+  renderCart();
+  openCart();
+}
+
+function openQuickView(id) {
+  qvProduct = PRODUCTS.find(p => p.id === id);
+  if (!qvProduct) return;
+  qvCount = 1;
+  document.getElementById('qvImg').src = qvProduct.img;
+  document.getElementById('qvImg').alt = qvProduct.name;
+  document.getElementById('qvBadge').textContent = qvProduct.badge;
+  document.getElementById('qvTitle').textContent = qvProduct.name;
+  document.getElementById('qvPrice').textContent = formatINR(qvProduct.price);
+  document.getElementById('qvDesc').textContent = qvProduct.short;
+  document.getElementById('qvMeta').textContent = qvProduct.meta;
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeQuickView() {
+  const m = document.getElementById('qvModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvCount = Math.max(1, qvCount - 1); document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvCount += 1; document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvAddBtn').addEventListener('click', () => {
+  if (qvProduct) addToCart(qvProduct.id, qvCount);
+  closeQuickView();
+});
+
+function addToCart(id, qty, showDrawer = true) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...prod, qty });
+  renderCart();
+  if (showDrawer) openCart();
+}
+function updateCartQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-zinc-500 text-sm">Your beauty bag is empty.<br>Add makeup, skincare or a combo to place a sample order.</div>';
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex gap-3 p-3 rounded-2xl border border-pink-100 bg-white">
+      <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-zinc-900 truncate">${item.name}</p>
+        <p class="text-xs font-bold text-rosebrand mt-0.5">${formatINR(item.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-pink-200 rounded-full">
+          <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 text-xs font-bold text-zinc-700">-</button>
+          <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+          <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 text-xs font-bold text-zinc-700">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-sm text-zinc-900">${formatINR(item.price * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.remove('hidden');
+  d.classList.add('flex');
+}
+function closeCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.add('hidden');
+  d.classList.remove('flex');
+}
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const name = document.getElementById('orderName').value.trim() || 'Guest Customer';
+  const phone = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n');
+  const wrapLine = giftWrap ? 'Luxury Gift Wrap: YES (Complimentary)' : 'Luxury Gift Wrap: No';
+  const msg = `Hello Luxe Beauty,\nI would like to place a sample cosmetics order:\n\n${lines}\n\n${wrapLine}\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('orderConfirmation').classList.remove('hidden');
+});
+
+// Contact Form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Luxe Beauty,\nEnquiry from ${name} (${phone}):\n${m}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+// FAQ Accordion
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = !ans.classList.contains('hidden');
+    document.querySelectorAll('.faq-ans').forEach(a => a.classList.add('hidden'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { ans.classList.remove('hidden'); icon.textContent = '−'; }
+  });
+});
+
+// Mobile Menu
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+// Hero Slider
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goSlide(idx) {
+  curSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => {
+    d.classList.toggle('w-7', i === idx);
+    d.classList.toggle('bg-pink-300', i === idx);
+    d.classList.toggle('w-2.5', i !== idx);
+    d.classList.toggle('bg-white/50', i !== idx);
+  });
+}
+dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5500);
+
+renderProducts();
+renderCart();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

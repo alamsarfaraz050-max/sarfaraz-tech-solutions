@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fresh Kirana | Daily Needs, Delivered Fresh — Neighbourhood Grocery Store</title>
+  <meta name="description" content="Fresh Kirana delivers farm-fresh vegetables, seasonal fruits, aged basmati rice, A2 dairy, cold-pressed oils, and monthly family ration boxes straight to your doorstep.">
+  <meta property="og:title" content="Fresh Kirana | Daily Needs, Delivered Fresh">
+  <meta property="og:description" content="Farm-fresh produce, pure staples, A2 dairy, and express 60-minute doorstep delivery with easy WhatsApp ordering.">
+  <meta name="theme-color" content="#15803D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            forest: '#15803D',
+            forestDark: '#0C3B1E',
+            cream: '#FDFBF7',
+            harvest: '#D97706',
+            earth: '#292524',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { overflow-x: hidden; max-width: 100%; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #FDFBF7; color: #1C1917; }
+    .hero-slide { transition: opacity 0.65s ease; }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-cream text-stone-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Grocery Store website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Grocery Store" data-note="Website demo: Fresh Kirana" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-50 bg-cream/95 backdrop-blur border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-lg text-stone-800 hover:bg-stone-200/70 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex flex-col leading-none min-w-0">
+        <span class="font-serif text-xl sm:text-2xl font-bold tracking-tight text-forestDark truncate">Fresh <span class="text-forest">Kirana</span></span>
+        <span class="text-[10px] tracking-[0.22em] uppercase text-stone-500">Grocery Store</span>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-stone-600">
+      <a href="#aisles" class="hover:text-forest transition">Aisles</a>
+      <a href="#essentials" class="hover:text-forest transition">Shop Fresh</a>
+      <a href="#delivery-slot" class="hover:text-forest transition">Delivery Slots</a>
+      <a href="#ration-box" class="hover:text-forest transition">Monthly Box</a>
+      <a href="#reviews" class="hover:text-forest transition">Reviews</a>
+      <a href="#faq" class="hover:text-forest transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-white rounded-full px-3 h-10 border border-stone-300 focus-within:border-forest">
+        <svg class="w-4 h-4 text-stone-400 mr-2 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path stroke-linecap="round" d="m21 21-4.35-4.35"/></svg>
+        <input id="desktopSearch" type="search" placeholder="Search rice, ghee, apples..." class="bg-transparent text-sm text-stone-800 placeholder-stone-400 focus:outline-none w-40 lg:w-48">
+      </div>
+      <button id="cartOpenBtn" type="button" class="relative inline-flex items-center justify-center gap-2 bg-forest hover:bg-forestDark text-white font-semibold text-sm h-11 px-3.5 sm:px-5 rounded-full transition shadow-lg shadow-forest/20">
+        <svg class="w-5 h-5 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="hidden sm:inline">My Basket</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 text-xs font-bold bg-amber-300 text-forestDark rounded-full">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-black/60 backdrop-blur-sm"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-cream text-stone-900 p-6 flex flex-col gap-5 shadow-2xl">
+    <div class="flex items-center justify-between border-b border-stone-200 pb-4">
+      <span class="font-serif text-xl font-bold text-forestDark">Fresh <span class="text-forest">Kirana</span></span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 inline-flex items-center justify-center rounded-lg hover:bg-stone-200">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="flex items-center bg-white rounded-xl px-3 h-11 border border-stone-300">
+      <input id="mobileSearch" type="search" placeholder="Search groceries..." class="bg-transparent text-sm text-stone-800 placeholder-stone-400 focus:outline-none w-full">
+    </div>
+    <nav class="flex flex-col gap-1 text-base font-medium">
+      <a href="#aisles" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">Shop by Aisle</a>
+      <a href="#essentials" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">Fresh Essentials</a>
+      <a href="#delivery-slot" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">Express Delivery Slots</a>
+      <a href="#ration-box" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">Monthly Ration Box</a>
+      <a href="#how" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">Customer Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-lg hover:bg-stone-200/70">Bulk / Society Order</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-stone-200">
+      <a href="#essentials" class="mobile-nav-link w-full inline-flex items-center justify-center h-11 rounded-full bg-forest text-white font-semibold text-sm">Start Shopping</a>
+    </div>
+  </div>
+</div>
+
+<main id="top">
+  <!-- Hero Slider -->
+  <section class="relative bg-forestDark text-white overflow-hidden">
+    <div class="relative min-h-[520px] sm:min-h-[580px] lg:min-h-[640px] flex items-center">
+      <div id="heroSlides" class="absolute inset-0">
+        <div class="hero-slide absolute inset-0 opacity-100" data-slide="0">
+          <img src="img/hero-1.jpg" width="1920" height="823" alt="Fresh Kirana organic produce counter with apples, spinach, and tomatoes" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0C2918]/[0.92] via-[#0C2918]/[0.72] to-[#0C2918]/[0.20]"></div>
+        </div>
+        <div class="hero-slide absolute inset-0 opacity-0" data-slide="1">
+          <img src="img/hero-2.jpg" width="1920" height="823" loading="lazy" alt="Indian pantry staples, basmati rice, lentils, and whole spices" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0C2918]/[0.92] via-[#0C2918]/[0.72] to-[#0C2918]/[0.20]"></div>
+        </div>
+        <div class="hero-slide absolute inset-0 opacity-0" data-slide="2">
+          <img src="img/hero-3.jpg" width="1920" height="823" loading="lazy" alt="Fresh Kirana doorstep express grocery delivery" class="w-full h-full object-cover object-center">
+          <div class="absolute inset-0 bg-gradient-to-r from-[#0C2918]/[0.92] via-[#0C2918]/[0.72] to-[#0C2918]/[0.20]"></div>
+        </div>
+      </div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+        <div class="max-w-2xl">
+          <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-400/20 border border-emerald-300/40 text-emerald-100 text-xs font-semibold tracking-widest uppercase mb-5">
+            <span class="w-2 h-2 rounded-full bg-amber-300"></span> Free Home Delivery Above &#8377;499 &middot; Fresh Morning Stock
+          </span>
+          <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold leading-[1.08] tracking-tight text-white">
+            Daily Needs, <span class="italic text-amber-300">Delivered Fresh</span>
+          </h1>
+          <p id="heroSub" class="mt-4 sm:mt-5 text-base sm:text-lg text-emerald-100 max-w-xl leading-relaxed">
+            Handpicked farm vegetables, seasonal fruits, stone-ground chakki atta, A2 Bilona ghee, and everyday kirana essentials delivered in 60 minutes.
+          </p>
+          <div class="mt-7 flex flex-wrap gap-3">
+            <a href="#essentials" class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-amber-400 hover:bg-amber-300 text-forestDark font-bold text-sm sm:text-base transition shadow-lg">
+              Shop Fresh Now
+            </a>
+            <a href="#ration-box" class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur border border-white/30 text-white font-semibold text-sm sm:text-base transition">
+              Monthly Ration Box
+            </a>
+          </div>
+          <div class="mt-8 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-emerald-100">
+            <span class="flex items-center gap-1.5"><span class="text-amber-300 font-bold">&#10003;</span> 6 AM Mandi Fresh</span>
+            <span class="flex items-center gap-1.5"><span class="text-amber-300 font-bold">&#10003;</span> Exact Weight Guarantee</span>
+            <span class="flex items-center gap-1.5"><span class="text-amber-300 font-bold">&#10003;</span> No-Questions Replacement</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="absolute bottom-5 right-4 sm:right-8 z-10 flex items-center gap-2">
+        <button id="prevSlide" type="button" aria-label="Previous slide" class="w-11 h-11 rounded-full bg-forestDark/60 hover:bg-forest border border-white/25 text-white inline-flex items-center justify-center transition">&larr;</button>
+        <div class="flex items-center gap-1.5 px-2">
+          <button type="button" class="hero-dot w-6 h-2 rounded-full bg-amber-300 transition-all" data-dot="0" aria-label="Slide 1"></button>
+          <button type="button" class="hero-dot w-2 h-2 rounded-full bg-white/40 transition-all" data-dot="1" aria-label="Slide 2"></button>
+          <button type="button" class="hero-dot w-2 h-2 rounded-full bg-white/40 transition-all" data-dot="2" aria-label="Slide 3"></button>
+        </div>
+        <button id="nextSlide" type="button" aria-label="Next slide" class="w-11 h-11 rounded-full bg-forestDark/60 hover:bg-forest border border-white/25 text-white inline-flex items-center justify-center transition">&rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Trust / USP Strip -->
+  <section class="bg-forest text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-5">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center font-bold flex-none">60m</div>
+        <div>
+          <h3 class="font-semibold text-sm">Express Slot Delivery</h3>
+          <p class="text-xs text-emerald-100 mt-0.5">Choose instant or morning slots</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center font-bold flex-none">A+</div>
+        <div>
+          <h3 class="font-semibold text-sm">Hand-Sorted Produce</h3>
+          <p class="text-xs text-emerald-100 mt-0.5">Triple-checked before packing</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center font-bold flex-none">&#8377;0</div>
+        <div>
+          <h3 class="font-semibold text-sm">Zero Hidden Charges</h3>
+          <p class="text-xs text-emerald-100 mt-0.5">Honest local kirana pricing</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-white/15 text-amber-300 flex items-center justify-center font-bold flex-none">100%</div>
+        <div>
+          <h3 class="font-semibold text-sm">Instant Replacement</h3>
+          <p class="text-xs text-emerald-100 mt-0.5">Not fresh? Replaced immediately</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Categories / Grocery Aisles (5) -->
+  <section id="aisles" class="py-14 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Shop by Aisle</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Five Fresh Aisles</h2>
+      </div>
+      <p class="text-sm text-stone-600 max-w-md">Tap any aisle to filter farm-fresh produce, pantry staples, A2 dairy, and dry fruits below.</p>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+      <button type="button" data-cat-jump="Vegetables" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Farm fresh vegetables" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Vegetables</p>
+          <p class="text-xs text-emerald-200">Harvested Daily</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Fruits" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Orchard fresh seasonal fruits" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Fresh Fruits</p>
+          <p class="text-xs text-emerald-200">Orchard Picks</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Staples" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Rice, atta, and unpolished dals" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Atta, Rice &amp; Dal</p>
+          <p class="text-xs text-emerald-200">Unpolished Staples</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Dairy & Ghee" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition">
+        <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="A2 cow milk, paneer, curd, and desi ghee" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Dairy &amp; Ghee</p>
+          <p class="text-xs text-emerald-200">Pure A2 Farm Milk</p>
+        </div>
+      </button>
+      <button type="button" data-cat-jump="Dry Fruits & Combos" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-md hover:shadow-xl transition col-span-2 sm:col-span-1">
+        <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Whole spices and premium dry fruits" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent"></div>
+        <div class="absolute bottom-3 left-3 right-3 text-white">
+          <p class="font-serif text-lg font-bold">Spices &amp; Dry Fruits</p>
+          <p class="text-xs text-emerald-200">Handpicked Grade-A</p>
+        </div>
+      </button>
+    </div>
+  </section>
+
+  <!-- BUSINESS-SPECIFIC BLOCK 1: Express Delivery Slot Picker -->
+  <section id="delivery-slot" class="max-w-7xl mx-auto px-4 sm:px-6 pb-12">
+    <div class="bg-white rounded-3xl border border-stone-200 p-6 sm:p-8 shadow-sm">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-5">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Live Delivery Slots</span>
+          <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-1">Choose Your Preferred Delivery Slot</h2>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-600">Selected slot auto-attaches to your WhatsApp basket order.</p>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-3" id="slotButtons">
+        <button type="button" data-slot="Express 60-Min Delivery (Today)" class="slot-btn text-left p-4 rounded-2xl border-2 border-forest bg-emerald-50 transition">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-forestDark">Express 60-Min</span>
+            <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-forest text-white">Selected</span>
+          </div>
+          <p class="text-xs text-stone-600 mt-1">Dispatched within 15 mins &middot; Ideal for urgent kitchen needs</p>
+        </button>
+        <button type="button" data-slot="Evening Slot (5:00 PM – 8:00 PM Today)" class="slot-btn text-left p-4 rounded-2xl border border-stone-200 bg-cream hover:border-forest transition">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-stone-900">Evening 5–8 PM</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700">Available</span>
+          </div>
+          <p class="text-xs text-stone-600 mt-1">Fresh evening mandi stock &middot; Free above &#8377;499</p>
+        </button>
+        <button type="button" data-slot="Tomorrow Morning (7:00 AM – 10:00 AM)" class="slot-btn text-left p-4 rounded-2xl border border-stone-200 bg-cream hover:border-forest transition">
+          <div class="flex items-center justify-between">
+            <span class="font-bold text-sm text-stone-900">Morning 7–10 AM</span>
+            <span class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full bg-stone-200 text-stone-700">Popular</span>
+          </div>
+          <p class="text-xs text-stone-600 mt-1">Delivered with fresh A2 milk &amp; leafy greens</p>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Featured Grocery Products (8 unique photos) -->
+  <section id="essentials" class="py-14 sm:py-20 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+        <div>
+          <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Daily Bestsellers</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Fresh Picks &amp; Pantry Staples</h2>
+        </div>
+        <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1" id="filterTabs">
+          <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-forest text-white transition">All</button>
+          <button type="button" data-filter="Staples" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Staples</button>
+          <button type="button" data-filter="Dairy & Ghee" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Dairy &amp; Ghee</button>
+          <button type="button" data-filter="Vegetables" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Vegetables</button>
+          <button type="button" data-filter="Fruits" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Fruits</button>
+          <button type="button" data-filter="Dry Fruits & Combos" class="filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Dry Fruits &amp; Combos</button>
+        </div>
+      </div>
+
+      <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+      <div id="emptyState" class="hidden text-center py-12">
+        <p class="text-stone-600 font-medium">No grocery items matched your search.</p>
+        <button id="resetFilterBtn" type="button" class="mt-3 h-11 px-5 rounded-full bg-forest text-white text-sm font-semibold">Show All Items</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- BUSINESS-SPECIFIC BLOCK 2: Monthly Family Ration Bundle -->
+  <section id="ration-box" class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="rounded-3xl bg-forestDark text-white overflow-hidden grid grid-cols-1 lg:grid-cols-2 shadow-2xl">
+      <div class="p-7 sm:p-12 flex flex-col justify-center">
+        <span class="inline-block w-fit px-3.5 py-1 rounded-full bg-amber-400 text-forestDark text-xs font-extrabold uppercase tracking-widest">Save &#8377;380 Every Month</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-4">Monthly Family Ration Box</h2>
+        <p class="text-emerald-100 text-sm sm:text-base mt-3 leading-relaxed">Skip the monthly supermarket queue. One curated crate packed with 10 kg Sharbati Atta, 5 kg Aged Basmati, 3 kg Unpolished Dals, 2 L Cold-Pressed Oil, and fresh whole spices.</p>
+        <div class="mt-6 flex items-baseline gap-3">
+          <span class="font-serif text-4xl font-bold text-amber-300">&#8377;2,499</span>
+          <span class="text-sm text-emerald-200 line-through">&#8377;2,879</span>
+          <span class="text-xs text-emerald-100">&middot; Free doorstep delivery</span>
+        </div>
+        <div class="mt-7 flex flex-wrap gap-3">
+          <button type="button" onclick="addToCart('fk-8', 1); openCart();" class="h-12 px-7 rounded-full bg-amber-400 hover:bg-amber-300 text-forestDark font-bold text-sm transition">Add Ration Box to Basket</button>
+          <a href="#contact" class="inline-flex items-center justify-center h-12 px-6 rounded-full border border-white/30 hover:bg-white/10 text-white font-semibold text-sm transition">Customize List</a>
+        </div>
+      </div>
+      <div class="aspect-[4/3] lg:aspect-auto">
+        <img src="img/prod-08.jpg" width="900" height="1200" loading="lazy" alt="Fresh Kirana Monthly Family Ration Box" class="w-full h-full object-cover">
+      </div>
+    </div>
+  </section>
+
+  <!-- Offer Banner -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 pb-16">
+    <div class="rounded-3xl bg-gradient-to-r from-harvest to-amber-700 text-white p-7 sm:p-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6 shadow-xl">
+      <div>
+        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold tracking-widest uppercase">First Order Bonus</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">Free 1 kg Farm Tomatoes on Orders Above &#8377;999</h2>
+        <p class="text-amber-100 text-sm mt-1">Order directly on WhatsApp with zero app commissions or surge fees.</p>
+      </div>
+      <a href="#essentials" class="inline-flex items-center justify-center h-12 px-7 rounded-full bg-white text-stone-900 hover:bg-cream font-bold text-sm flex-none transition">Fill Your Basket</a>
+    </div>
+  </section>
+
+  <!-- How It Works -->
+  <section id="how" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-12">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Simple Ordering</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">How Fresh Kirana Works</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="p-6 rounded-2xl bg-cream border border-stone-200">
+          <span class="w-11 h-11 rounded-xl bg-forest text-white font-bold inline-flex items-center justify-center">01</span>
+          <h3 class="font-serif text-xl font-bold mt-4">Pick Fresh Items &amp; Slot</h3>
+          <p class="text-sm text-stone-600 mt-2">Add vegetables, fruits, dairy, or staples to your basket and choose your 60-min or morning delivery slot.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cream border border-stone-200">
+          <span class="w-11 h-11 rounded-xl bg-harvest text-white font-bold inline-flex items-center justify-center">02</span>
+          <h3 class="font-serif text-xl font-bold mt-4">Confirm on WhatsApp</h3>
+          <p class="text-sm text-stone-600 mt-2">Tap "Place Order" to send your itemized list directly to our neighbourhood store desk.</p>
+        </div>
+        <div class="p-6 rounded-2xl bg-cream border border-stone-200">
+          <span class="w-11 h-11 rounded-xl bg-forest text-white font-bold inline-flex items-center justify-center">03</span>
+          <h3 class="font-serif text-xl font-bold mt-4">Check Quality &amp; Pay</h3>
+          <p class="text-sm text-stone-600 mt-2">Inspect freshness at your doorstep and pay via UPI or cash — with instant replacement on any item.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- About Us -->
+  <section class="py-16 sm:py-20 max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
+      <div class="rounded-3xl overflow-hidden shadow-xl aspect-[16/10] bg-forestDark">
+        <img src="img/hero-1.jpg" width="1920" height="823" loading="lazy" alt="Fresh Kirana neighbourhood grocery store" class="w-full h-full object-cover">
+      </div>
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Our Promise</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Neighbourhood Trust Meets Modern Speed</h2>
+        <p class="text-stone-600 mt-4 leading-relaxed">
+          Fresh Kirana blends the personal care of your trusted family kirana store with transparent online pricing and express doorstep delivery. We source directly from regional farms and verified mills every morning — zero cold-storage staleness, zero inflated packaging fees.
+        </p>
+        <div class="grid grid-cols-3 gap-4 mt-7 pt-7 border-t border-stone-200">
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-forestDark">3,500+</p>
+            <p class="text-xs text-stone-500 mt-1">Monthly Families</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-forest">60 Min</p>
+            <p class="text-xs text-stone-500 mt-1">Avg Express Delivery</p>
+          </div>
+          <div>
+            <p class="font-serif text-2xl sm:text-3xl font-bold text-forestDark">100%</p>
+            <p class="text-xs text-stone-500 mt-1">Pure &amp; Unpolished</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews (3) -->
+  <section id="reviews" class="py-16 bg-white border-y border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <div class="text-center max-w-xl mx-auto mb-10">
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Happy Kitchens</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">What Our Customers Say</h2>
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <article class="p-6 rounded-2xl bg-cream border border-stone-200">
+          <div class="text-amber-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"The stone-ground Sharbati atta stays soft even in the evening tiffin, and the morning 7 AM vegetables arrive crisp with zero bruised pieces."</p>
+          <p class="font-semibold text-sm mt-4">Kavita Nair <span class="text-stone-500 font-normal">&middot; Noida</span></p>
+        </article>
+        <article class="p-6 rounded-2xl bg-cream border border-stone-200">
+          <div class="text-amber-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Love the Monthly Family Ration Box! Saves me an entire Sunday evening at the supermarket, and their A2 Bilona ghee aroma is unmatched."</p>
+          <p class="font-semibold text-sm mt-4">Rajeshwar Gupta <span class="text-stone-500 font-normal">&middot; Jaipur</span></p>
+        </article>
+        <article class="p-6 rounded-2xl bg-cream border border-stone-200">
+          <div class="text-amber-500 text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Ordering on WhatsApp takes 30 seconds and there are no crazy handling or rain surge fees like quick-commerce apps."</p>
+          <p class="font-semibold text-sm mt-4">Neha Malhotra <span class="text-stone-500 font-normal">&middot; Chandigarh</span></p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ (5 Questions) -->
+  <section id="faq" class="py-16 max-w-4xl mx-auto px-4 sm:px-6">
+    <div class="text-center mb-10">
+      <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Store FAQ</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-1">Frequently Asked Questions</h2>
+    </div>
+    <div class="space-y-3">
+      <details class="group bg-white rounded-2xl border border-stone-200 p-5" open>
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>What is the minimum order for free home delivery?</span>
+          <span class="text-forest font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-stone-600 mt-3 leading-relaxed">Orders above &#8377;499 qualify for completely free doorstep delivery. Orders below &#8377;499 carry a flat &#8377;25 local delivery fee.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-stone-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>How do I pay for my grocery order?</span>
+          <span class="text-forest font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-stone-600 mt-3 leading-relaxed">You can pay on delivery via UPI (GPay, PhonePe, Paytm) or Cash after checking your produce and bill at the doorstep.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-stone-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>Can I customize items inside the Monthly Family Ration Box?</span>
+          <span class="text-forest font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes! Swap mustard oil for groundnut oil, or adjust dal and rice weights in the WhatsApp message before dispatch.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-stone-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>Are your dals and spices unpolished?</span>
+          <span class="text-forest font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes. Our dals are 100% unpolished without artificial oil or marble polish, retaining natural protein and quick-cooking taste.</p>
+      </details>
+      <details class="group bg-white rounded-2xl border border-stone-200 p-5">
+        <summary class="flex items-center justify-between cursor-pointer font-semibold text-sm sm:text-base list-none">
+          <span>What if an item is damaged or not fresh?</span>
+          <span class="text-forest font-bold text-xl group-open:rotate-45 transition">+</span>
+        </summary>
+        <p class="text-sm text-stone-600 mt-3 leading-relaxed">Simply return it to the delivery associate at the door or send a photo on WhatsApp within 6 hours for an immediate free replacement or refund.</p>
+      </details>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="py-16 bg-stone-100 border-t border-stone-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+      <div>
+        <span class="text-xs font-bold tracking-[0.2em] uppercase text-forest">Custom &amp; Bulk Orders</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-2">Send Your Custom Kirana List</h2>
+        <p class="text-stone-600 mt-3 text-sm sm:text-base leading-relaxed">Need items not listed above, society bulk orders, or daily morning A2 milk subscriptions? Type your list and send it directly to our store desk.</p>
+        <div class="mt-6 space-y-2.5 text-sm text-stone-700">
+          <p><strong>Store Timings:</strong> Open Daily, 6:30 AM – 10:00 PM</p>
+          <p><strong>Sample Store:</strong> Shop 14, Green Market Complex, Sector 45 (Demo Address)</p>
+          <p><strong>Delivery Radius:</strong> Within 5 km &middot; Eco-friendly reusable kraft bags</p>
+        </div>
+      </div>
+
+      <form id="contactForm" class="bg-white rounded-3xl p-6 sm:p-8 border border-stone-200 shadow-lg space-y-4">
+        <h3 class="font-serif text-2xl font-bold text-forestDark">Custom List / Subscription</h3>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <input id="cName" type="text" required placeholder="Your Name" class="w-full h-11 px-4 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-forest">
+          <input id="cPhone" type="tel" required placeholder="WhatsApp Number" class="w-full h-11 px-4 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-forest">
+        </div>
+        <textarea id="cMsg" rows="3" required placeholder="e.g. 2L daily morning A2 milk, 5kg MP Sharbati atta, 1kg fresh bhindi..." class="w-full p-3.5 rounded-xl border border-stone-300 text-sm focus:outline-none focus:border-forest"></textarea>
+        <button type="submit" class="w-full h-12 rounded-full bg-forest hover:bg-forestDark text-white font-bold text-sm transition">Prepare WhatsApp List</button>
+        <div id="contactResult" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-sm">
+          <p class="font-semibold text-emerald-900">Your kirana list is ready!</p>
+          <p id="contactPreview" class="text-xs text-emerald-800 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </section>
+</main>
+
+<!-- Footer -->
+<footer class="bg-forestDark text-emerald-100 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 md:grid-cols-3 gap-8">
+    <div>
+      <p class="font-serif text-2xl font-bold text-white">Fresh <span class="text-amber-300">Kirana</span></p>
+      <p class="text-sm mt-2 leading-relaxed">Farm-fresh vegetables, pure staples, A2 dairy, and express doorstep delivery with honest neighbourhood pricing.</p>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Quick Links</p>
+      <ul class="space-y-2 text-sm">
+        <li><a href="#aisles" class="hover:text-white">Shop by Aisle</a></li>
+        <li><a href="#essentials" class="hover:text-white">Fresh Essentials</a></li>
+        <li><a href="#delivery-slot" class="hover:text-white">Express Delivery Slots</a></li>
+        <li><a href="#ration-box" class="hover:text-white">Monthly Ration Box</a></li>
+      </ul>
+    </div>
+    <div>
+      <p class="text-xs font-bold uppercase tracking-widest text-white mb-3">Want a Website Like This?</p>
+      <p class="text-sm mb-4">Launch your own online grocery &amp; kirana ordering store with delivery slots and zero-commission WhatsApp checkout.</p>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Grocery Store" data-title="Get a Website Like This" class="inline-flex items-center justify-center h-11 px-6 rounded-full bg-amber-400 hover:bg-amber-300 text-forestDark font-bold text-sm transition">
+        Get a website like this
+      </button>
+    </div>
+  </div>
+  <div class="border-t border-white/10 py-5 px-4 text-center text-xs text-emerald-200/70">
+    Demo website by Sarfaraz Tech Solutions &middot; Sample content for demonstration only.
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-black/75 backdrop-blur-sm"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid grid-cols-1 sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-stone-900 shadow flex items-center justify-center font-bold text-lg">&times;</button>
+    <div class="aspect-[3/4] sm:aspect-auto bg-stone-100">
+      <img id="qvImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-3 py-1 rounded-full bg-emerald-50 text-forest text-xs font-bold uppercase"></span>
+        <h3 id="qvTitle" class="font-serif text-2xl font-bold mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-extrabold text-forestDark mt-2"></p>
+        <p id="qvDesc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
+        <ul id="qvPerks" class="mt-4 space-y-1.5 text-xs text-stone-700"></ul>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-stone-300 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-full font-bold text-lg">&minus;</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-full font-bold text-lg">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-forest hover:bg-forestDark text-white font-semibold text-sm transition">Add to Basket</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-black/65 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-stone-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-forestDark">My Fresh Basket</h3>
+        <p class="text-xs text-stone-500">Pay via UPI / Cash at doorstep</p>
+      </div>
+      <button id="cartCloseBtn" type="button" aria-label="Close basket" class="w-11 h-11 rounded-full hover:bg-stone-100 inline-flex items-center justify-center text-2xl">&times;</button>
+    </div>
+
+    <div class="px-5 py-3 bg-emerald-50 border-b border-emerald-100 flex items-center justify-between gap-2 text-xs">
+      <span class="font-semibold text-forestDark">Slot:</span>
+      <select id="cartSlotSelect" class="bg-white border border-emerald-200 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-forestDark focus:outline-none">
+        <option value="Express 60-Min Delivery (Today)">Express 60-Min (Today)</option>
+        <option value="Evening Slot (5:00 PM – 8:00 PM Today)">Evening 5–8 PM (Today)</option>
+        <option value="Tomorrow Morning (7:00 AM – 10:00 AM)">Morning 7–10 AM (Tomorrow)</option>
+      </select>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-stone-200 bg-cream space-y-3">
+      <div class="flex items-center justify-between text-base font-bold">
+        <span>Basket Total</span>
+        <span id="cartTotal">&#8377;0</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest">
+        <input id="orderPhone" type="tel" placeholder="Mobile Number" class="h-11 px-3.5 rounded-xl border border-stone-300 text-sm bg-white focus:outline-none focus:border-forest">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-forest hover:bg-forestDark text-white font-bold text-sm transition">Place Order</button>
+
+      <div id="orderBox" class="hidden p-4 rounded-2xl bg-emerald-50 border border-emerald-200 text-xs space-y-2">
+        <p class="font-bold text-emerald-900 text-sm">Sample Order Ready!</p>
+        <pre id="orderSummaryText" class="whitespace-pre-wrap font-sans text-emerald-900 bg-white/80 p-3 rounded-xl border border-emerald-100"></pre>
+        <a id="waOrderLink" href="#" target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm">Send on WhatsApp</a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const INR = n => '₹' + Number(n).toLocaleString('en-IN');
+
+const HERO_DATA = [
+  { title: 'Daily Needs, <span class="italic text-amber-300">Delivered Fresh</span>', sub: 'Handpicked farm vegetables, seasonal fruits, stone-ground chakki atta, A2 Bilona ghee, and everyday kirana essentials delivered in 60 minutes.' },
+  { title: 'Pure Unpolished <span class="italic text-amber-300">Pantry Staples</span>', sub: '2-year aged Dehradun Basmati, MP Sharbati wheat atta, and cold-pressed kachi ghani oils sourced straight from trusted mills.' },
+  { title: 'Express 60-Min <span class="italic text-amber-300">Doorstep Drop</span>', sub: 'Pick your convenient delivery slot, check freshness at the door, and pay via UPI or cash with zero app surge charges.' }
+];
+
+const PRODUCTS = [
+  { id: 'fk-1', name: 'Royal Aged Basmati Rice (5 kg)', cat: 'Staples', price: 699, badge: '2-Yr Aged', img: 'img/prod-01.jpg', desc: 'Extra-long slender grains with rich aroma, ideal for everyday pulao and festive biryani.', perks: ['Non-sticky fluffy grains', 'Hygienically cleaned', 'Resealable eco pouch'] },
+  { id: 'fk-2', name: 'A2 Gir Cow Bilona Ghee (500 ml)', cat: 'Dairy & Ghee', price: 849, badge: 'Pure A2', img: 'img/prod-02.jpg', desc: 'Small-batch hand-churned curd ghee with golden granular danedar texture and rich aroma.', perks: ['Lab-tested zero adulteration', 'Packed in glass jar', 'Direct from Gujarat farms'] },
+  { id: 'fk-3', name: 'Organic Vine Tomatoes (1 kg)', cat: 'Vegetables', price: 68, badge: '6 AM Pick', img: 'img/prod-03.jpg', desc: 'Firm, juicy red heirloom tomatoes harvested at sunrise for rich gravies and salads.', perks: ['Chemical-residue free', 'Hand-sorted before packing', 'Exact digital weight'] },
+  { id: 'fk-4', name: 'Kashmiri Red Apples (1 kg)', cat: 'Fruits', price: 189, badge: 'Crisp & Sweet', img: 'img/prod-04.jpg', desc: 'Naturally wax-free, crunchy orchard apples delivered straight from Himalayan cold-chain.', perks: ['Zero wax coating', '6–7 medium apples/kg', 'Cushioned kraft pack'] },
+  { id: 'fk-5', name: 'Cold-Pressed Mustard Oil (1 L)', cat: 'Staples', price: 245, badge: 'Kachi Ghani', img: 'img/prod-05.jpg', desc: 'Wood-pressed pure yellow & black sarson oil retaining natural pungency and heart-healthy fats.', perks: ['Single-press extraction', 'Zero chemical refining', 'Glass bottle option'] },
+  { id: 'fk-6', name: 'MP Sharbati Chakki Atta (10 kg)', cat: 'Staples', price: 465, badge: 'Fresh Mill', img: 'img/prod-06.jpg', desc: 'Stone-ground whole wheat flour milled in small weekly batches for ultra-soft rotis.', perks: ['100% whole wheat bran', 'Milled within 7 days', 'Zero maida mixing'] },
+  { id: 'fk-7', name: 'Royal Dry Fruit Trio (750 g)', cat: 'Dry Fruits & Combos', price: 949, badge: 'Grade-A', img: 'img/prod-07.jpg', desc: '250 g each of California almonds, W240 jumbo cashews, and snow-white Kashmiri walnut kernels.', perks: ['Vacuum-sealed freshness', 'No broken pieces', 'Great for daily snacking'] },
+  { id: 'fk-8', name: 'Monthly Family Ration Box', cat: 'Dry Fruits & Combos', price: 2499, badge: 'Save ₹380', img: 'img/prod-08.jpg', desc: 'Complete 1-month kitchen box: 10 kg Atta, 5 kg Basmati, 3 kg Dals, 2 L Oil & whole spices.', perks: ['Free doorstep delivery', 'Customizable on WhatsApp', 'Best value for families'] }
+];
+
+let activeFilter = 'All';
+let searchTerm = '';
+let selectedSlot = 'Express 60-Min Delivery (Today)';
+let cart = [];
+let currentSlide = 0;
+let qvProduct = null;
+let qvQuantity = 1;
+
+function showSlide(idx) {
+  currentSlide = (idx + HERO_DATA.length) % HERO_DATA.length;
+  document.querySelectorAll('.hero-slide').forEach((el, i) => { el.style.opacity = i === currentSlide ? '1' : '0'; });
+  document.querySelectorAll('.hero-dot').forEach((dot, i) => {
+    dot.className = 'hero-dot h-2 rounded-full transition-all ' + (i === currentSlide ? 'w-6 bg-amber-300' : 'w-2 bg-white/40');
+  });
+  document.getElementById('heroTitle').innerHTML = HERO_DATA[currentSlide].title;
+  document.getElementById('heroSub').textContent = HERO_DATA[currentSlide].sub;
+}
+document.getElementById('prevSlide').addEventListener('click', () => showSlide(currentSlide - 1));
+document.getElementById('nextSlide').addEventListener('click', () => showSlide(currentSlide + 1));
+document.querySelectorAll('.hero-dot').forEach(d => d.addEventListener('click', () => showSlide(Number(d.dataset.dot))));
+setInterval(() => showSlide(currentSlide + 1), 6500);
+
+function selectDeliverySlot(slot) {
+  selectedSlot = slot;
+  document.getElementById('cartSlotSelect').value = slot;
+  document.querySelectorAll('.slot-btn').forEach(btn => {
+    const on = btn.dataset.slot === slot;
+    btn.className = 'slot-btn text-left p-4 rounded-2xl transition ' + (on ? 'border-2 border-forest bg-emerald-50' : 'border border-stone-200 bg-cream hover:border-forest');
+    const badge = btn.querySelector('span:last-child');
+    if (badge) {
+      badge.textContent = on ? 'Selected' : 'Choose';
+      badge.className = 'text-[11px] font-bold px-2.5 py-0.5 rounded-full ' + (on ? 'bg-forest text-white' : 'bg-stone-200 text-stone-700');
+    }
+  });
+}
+document.querySelectorAll('.slot-btn').forEach(b => b.addEventListener('click', () => selectDeliverySlot(b.dataset.slot)));
+document.getElementById('cartSlotSelect').addEventListener('change', e => selectDeliverySlot(e.target.value));
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  const q = searchTerm.trim().toLowerCase();
+  const list = PRODUCTS.filter(p => (activeFilter === 'All' || p.cat === activeFilter) && (!q || p.name.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+  if (!list.length) { grid.innerHTML = ''; empty.classList.remove('hidden'); return; }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map(p => `
+    <article class="group bg-cream rounded-2xl overflow-hidden border border-stone-200 flex flex-col hover:shadow-xl transition">
+      <div class="relative aspect-[3/4] overflow-hidden bg-stone-100">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-forestDark/90 text-amber-300 text-[11px] font-bold">${p.badge}</span>
+        <button type="button" onclick="openQuickView('${p.id}')" class="absolute bottom-2.5 right-2.5 h-9 px-3 rounded-full bg-white/95 hover:bg-forest hover:text-white text-stone-900 text-xs font-bold shadow transition">Quick View</button>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-forest">${p.cat}</span>
+        <h3 class="font-serif text-base sm:text-lg font-bold leading-snug mt-1">${p.name}</h3>
+        <p class="text-xs text-stone-600 mt-1 line-clamp-2 flex-1">${p.desc}</p>
+        <div class="mt-3 pt-3 border-t border-stone-200 flex items-center justify-between gap-2">
+          <span class="font-extrabold text-sm sm:text-base text-forestDark">${INR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-forest hover:bg-forestDark text-white text-xs font-semibold transition">Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function setFilter(cat) {
+  activeFilter = cat;
+  document.querySelectorAll('.filter-tab').forEach(t => {
+    const on = t.dataset.filter === cat;
+    t.className = 'filter-tab h-11 px-4 rounded-full text-xs sm:text-sm font-semibold whitespace-nowrap transition ' + (on ? 'bg-forest text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200');
+  });
+  renderProducts();
+}
+document.querySelectorAll('.filter-tab').forEach(t => t.addEventListener('click', () => setFilter(t.dataset.filter)));
+document.querySelectorAll('[data-cat-jump]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    setFilter(btn.dataset.catJump);
+    document.getElementById('essentials').scrollIntoView({ behavior: 'smooth' });
+  });
+});
+
+function handleSearch(val) { searchTerm = val; renderProducts(); }
+document.getElementById('desktopSearch').addEventListener('input', e => handleSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => handleSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => {
+  searchTerm = '';
+  document.getElementById('desktopSearch').value = '';
+  document.getElementById('mobileSearch').value = '';
+  setFilter('All');
+});
+
+function openQuickView(id) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  qvProduct = p; qvQuantity = 1;
+  document.getElementById('qvImg').src = p.img;
+  document.getElementById('qvImg').alt = p.name;
+  document.getElementById('qvBadge').textContent = p.badge;
+  document.getElementById('qvTitle').textContent = p.name;
+  document.getElementById('qvPrice').textContent = INR(p.price);
+  document.getElementById('qvDesc').textContent = p.desc;
+  document.getElementById('qvPerks').innerHTML = p.perks.map(k => `<li><span class="text-forest font-bold mr-1.5">&#10003;</span>${k}</li>`).join('');
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeQuickView() { const m = document.getElementById('qvModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvQuantity = Math.max(1, qvQuantity - 1); document.getElementById('qvQty').textContent = qvQuantity; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvQuantity += 1; document.getElementById('qvQty').textContent = qvQuantity; });
+document.getElementById('qvAddBtn').addEventListener('click', () => { if (qvProduct) { addToCart(qvProduct.id, qvQuantity); closeQuickView(); openCart(); } });
+
+function addToCart(id, qty) {
+  const p = PRODUCTS.find(x => x.id === id);
+  if (!p) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ id: p.id, name: p.name, price: p.price, img: p.img, qty });
+  updateCartUI();
+}
+function changeCartQty(id, delta) {
+  const idx = cart.findIndex(c => c.id === id);
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+}
+function updateCartUI() {
+  const count = cart.reduce((s, c) => s + c.qty, 0);
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = INR(total);
+  const wrap = document.getElementById('cartItems');
+  if (!cart.length) {
+    wrap.innerHTML = '<div class="text-center py-12 text-stone-500 text-sm">Your basket is empty. Add fresh vegetables, staples, or the Monthly Ration Box to continue.</div>';
+    document.getElementById('orderBox').classList.add('hidden');
+    return;
+  }
+  wrap.innerHTML = cart.map(c => `
+    <div class="flex gap-3 p-3 rounded-2xl bg-cream border border-stone-200 items-center">
+      <img src="${c.img}" width="64" height="64" alt="${c.name}" class="w-16 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm truncate">${c.name}</p>
+        <p class="text-xs font-bold text-forest mt-0.5">${INR(c.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-stone-300 rounded-full bg-white h-8">
+          <button type="button" onclick="changeCartQty('${c.id}', -1)" class="w-8 h-full font-bold">&minus;</button>
+          <span class="px-2 text-xs font-bold">${c.qty}</span>
+          <button type="button" onclick="changeCartQty('${c.id}', 1)" class="w-8 h-full font-bold">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+document.getElementById('cartOpenBtn').addEventListener('click', openCart);
+document.getElementById('cartCloseBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) { alert('Please add items to your basket first.'); return; }
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and mobile number.'); return; }
+  const total = cart.reduce((s, c) => s + c.price * c.qty, 0);
+  const lines = cart.map((c, i) => `${i + 1}. ${c.name} x${c.qty} — ${INR(c.price * c.qty)}`).join('\n');
+  const msg = `Hello Fresh Kirana! Grocery Order:\n${lines}\n\nDelivery Slot: ${selectedSlot}\nTotal: ${INR(total)}\nName: ${name}\nPhone: ${phone}\n(Demo order via Sarfaraz Tech Solutions)`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('waOrderLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('orderBox').classList.remove('hidden');
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const listText = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Fresh Kirana! Custom Kirana List:\nName: ${name}\nPhone: ${phone}\nDelivery Slot: ${selectedSlot}\nItems:\n${listText}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(a => a.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+renderProducts();
+updateCartUI();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
