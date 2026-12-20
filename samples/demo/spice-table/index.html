@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Spice Table — Taste That Feels Like Home | Fine Indian Dining</title>
+<meta name="description" content="Authentic North Indian thalis, Hyderabadi dum biryani, live clay-tandoor kebabs, and classic desserts cooked fresh with whole spices at Spice Table.">
+<meta property="og:title" content="Spice Table — Taste That Feels Like Home">
+<meta property="og:description" content="Order fresh Indian meals online or reserve your dining table on WhatsApp. Royal thalis, dum biryani, tandoor platters & more.">
+<meta name="theme-color" content="#8B1E1E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        crimson: { DEFAULT: '#8B1E1E', deep: '#260909', soft: '#A82929' },
+        turmeric: { DEFAULT: '#D98A16', light: '#F5C15C', pale: '#FDF2DC' },
+        cream: '#FDF9F3'
+      },
+      fontFamily: {
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; background: #FDF9F3; color: #241410; font-family: Inter, system-ui, sans-serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-turmeric/30 selection:text-crimson">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Restaurant website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Restaurant" data-note="Website demo: Spice Table" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-50 bg-cream/95 backdrop-blur border-b border-crimson/10">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" aria-label="Open menu" class="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-crimson hover:bg-crimson/5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-crimson text-turmeric-light font-serif font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">ST</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-lg sm:text-xl font-bold text-crimson tracking-tight">Spice Table</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-turmeric font-semibold">Fine Indian Kitchen</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-crimson/80">
+      <a href="#categories" class="hover:text-crimson transition">Specialties</a>
+      <a href="#menu" class="hover:text-crimson transition">Full Menu</a>
+      <a href="#table-booking" class="hover:text-crimson transition">Book a Table</a>
+      <a href="#how-it-works" class="hover:text-crimson transition">How It Works</a>
+      <a href="#reviews" class="hover:text-crimson transition">Reviews</a>
+      <a href="#contact" class="hover:text-crimson transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="hidden md:flex items-center bg-white border border-crimson/15 rounded-full px-3 py-1.5 focus-within:border-turmeric transition w-52 lg:w-60">
+        <svg class="w-4 h-4 text-crimson/50 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search biryani, paneer, naan..." class="w-full bg-transparent text-xs px-2 outline-none text-crimson placeholder:text-crimson/40">
+      </div>
+      <button id="cartBtn" aria-label="Open food order tray" class="min-h-[44px] px-3 sm:px-4 rounded-full bg-crimson text-white hover:bg-crimson-soft transition inline-flex items-center gap-2 text-sm font-semibold shadow-sm">
+        <svg class="w-5 h-5 text-turmeric-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="hidden sm:inline">My Tray</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-turmeric text-white text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-[70] hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-crimson-deep/70 backdrop-blur-sm"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-cream p-6 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-crimson/10">
+        <span class="font-serif text-xl font-bold text-crimson">Spice Table</span>
+        <button id="closeMenuBtn" aria-label="Close menu" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-crimson hover:bg-crimson/5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="mt-4">
+        <input id="mobileSearch" type="search" placeholder="Search dishes..." class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 bg-white text-sm outline-none focus:border-turmeric">
+      </div>
+      <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-crimson">
+        <a href="#categories" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">Culinary Specialties</a>
+        <a href="#menu" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">Order Menu</a>
+        <a href="#table-booking" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">Reserve a Table</a>
+        <a href="#how-it-works" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">How It Works</a>
+        <a href="#about" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">Our Kitchen</a>
+        <a href="#faq" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">FAQs</a>
+        <a href="#contact" class="mobile-link py-3 px-3 rounded-xl hover:bg-crimson/5">Party Orders</a>
+      </nav>
+    </div>
+    <a href="https://wa.me/919135041918?text=Hi%20Spice%20Table%2C%20I%20would%20like%20to%20book%20a%20table%20or%20place%20a%20food%20order." target="_blank" rel="noopener" class="min-h-[48px] rounded-xl bg-crimson text-white font-semibold text-sm flex items-center justify-center">Order on WhatsApp</a>
+  </div>
+</div>
+
+<!-- Hero Carousel -->
+<section class="relative overflow-hidden bg-crimson-deep min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex items-center">
+  <div class="absolute inset-0">
+    <div class="hero-slide active">
+      <img src="img/hero-1.jpg" width="1920" height="823" alt="Royal Indian feast spread in hammered copper handis" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#260909]/[0.92] via-[#260909]/[0.72] to-[#260909]/[0.20]"></div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/hero-2.jpg" width="1920" height="823" alt="Warm candlelit fine Indian dining restaurant interior" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#260909]/[0.92] via-[#260909]/[0.72] to-[#260909]/[0.20]"></div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/hero-3.jpg" width="1920" height="823" alt="Steaming clay-oven tandoori platter with seekh kebabs and paneer tikka" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#260909]/[0.92] via-[#260909]/[0.72] to-[#260909]/[0.20]"></div>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-turmeric/25 border border-turmeric-light/40 text-turmeric-light text-xs font-semibold tracking-wider uppercase mb-5">
+        <span class="w-2 h-2 rounded-full bg-turmeric-light"></span> Dine-In &bull; Takeaway &bull; 35-Min Delivery
+      </span>
+      <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
+        Taste That Feels <span class="italic text-turmeric-light">Like Home</span>
+      </h1>
+      <p id="heroSub" class="mt-4 sm:mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+        Slow-simmered 24-hour dal makhani, charcoal-kissed tandoor platters, royal dum biryani, and hand-ground whole spices served piping hot to your table.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#menu" class="min-h-[48px] px-6 sm:px-7 rounded-full bg-turmeric hover:bg-turmeric-light text-crimson-deep font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition shadow-lg">
+          Explore Menu
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#table-booking" class="min-h-[48px] px-6 sm:px-7 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur font-semibold text-sm sm:text-base inline-flex items-center justify-center transition">
+          Reserve a Table
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-white/80 font-medium">
+        <span>&#10003; Fresh Whole Spices</span>
+        <span>&#10003; Separate Veg &amp; Non-Veg Counters</span>
+        <span>&#10003; Party Catering</span>
+      </div>
+    </div>
+
+    <div class="mt-10 flex items-center gap-2">
+      <button class="hero-dot w-8 h-2 rounded-full bg-turmeric-light transition-all" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all" data-slide="1" aria-label="Slide 2"></button>
+      <button class="hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all" data-slide="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Trust / USP Row -->
+<section class="bg-white border-b border-crimson/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-turmeric-pale text-crimson flex items-center justify-center shrink-0 font-bold">01</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-crimson">Freshly Ground Spices</h3>
+        <p class="text-xs text-stone-600 mt-0.5">House-roasted whole masalas every morning, zero artificial colour.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-turmeric-pale text-crimson flex items-center justify-center shrink-0 font-bold">02</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-crimson">Live Clay Tandoor</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Charcoal-baked naans and smoky tikkas made to order.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-turmeric-pale text-crimson flex items-center justify-center shrink-0 font-bold">03</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-crimson">Hygienic Kitchen</h3>
+        <p class="text-xs text-stone-600 mt-0.5">FSSAI-grade kitchen with spill-proof hot thermal boxes.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-turmeric-pale text-crimson flex items-center justify-center shrink-0 font-bold">04</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-crimson">Party &amp; Family Packs</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Bulk handi combos and private dining for 10 to 150 guests.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">From Our Kitchen</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-1">Explore Culinary Specialties</h2>
+    </div>
+    <p class="text-sm text-stone-600 max-w-md">Tap any category to jump straight to our freshly prepared menu items.</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+    <button data-cat-jump="Main Course" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Royal Thalis and Curries" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-crimson-deep/90 via-crimson-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-turmeric-light font-semibold">Signature</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Royal Curries</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Biryani & Thali" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Dum Biryani" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-crimson-deep/90 via-crimson-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-turmeric-light font-semibold">Clay Handi</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Dum Biryani</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Tandoor" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Tandoor Starters" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-crimson-deep/90 via-crimson-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-turmeric-light font-semibold">Charcoal Grill</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Tandoor Starters</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Breads" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Artisan Indian Breads" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-crimson-deep/90 via-crimson-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-turmeric-light font-semibold">Hot &amp; Flaky</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Artisan Breads</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Desserts & Drinks" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Indian Desserts and Lassi" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-crimson-deep/90 via-crimson-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-turmeric-light font-semibold">Sweet Finishes</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Desserts &amp; Drinks</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Signature Menu (12) -->
+<section id="menu" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">Order Online or Dine-In</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-1">Chef's Signature Menu</h2>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <button id="vegOnlyBtn" class="min-h-[44px] px-4 rounded-full border border-emerald-600/40 bg-white text-emerald-700 text-xs font-bold inline-flex items-center gap-2 hover:bg-emerald-50 transition">
+        <span class="w-3 h-3 rounded-sm border-2 border-emerald-600 inline-flex items-center justify-center"><span class="w-1.5 h-1.5 rounded-full bg-emerald-600"></span></span>
+        Pure Veg Only
+      </button>
+      <input id="catalogSearch" type="search" placeholder="Search dishes, paneer, kebab..." class="min-h-[44px] w-full sm:w-60 px-4 rounded-full border border-crimson/15 bg-white text-sm outline-none focus:border-turmeric">
+    </div>
+  </div>
+
+  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+    <button data-filter="All" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-crimson text-white">All Dishes (12)</button>
+    <button data-filter="Main Course" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-crimson/15 text-crimson hover:border-turmeric">Main Course</button>
+    <button data-filter="Biryani & Thali" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-crimson/15 text-crimson hover:border-turmeric">Biryani &amp; Thali</button>
+    <button data-filter="Tandoor" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-crimson/15 text-crimson hover:border-turmeric">Tandoor</button>
+    <button data-filter="Breads" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-crimson/15 text-crimson hover:border-turmeric">Breads</button>
+    <button data-filter="Desserts & Drinks" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-crimson/15 text-crimson hover:border-turmeric">Desserts &amp; Drinks</button>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+  <p id="emptyState" class="hidden text-center py-12 text-stone-500 text-sm">No matching dishes found. Try turning off Pure Veg or clearing search.</p>
+</section>
+
+<!-- Business-Specific Section: Interactive Table Reservation & Party Planner -->
+<section id="table-booking" class="bg-crimson text-white py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-5">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-turmeric/25 border border-turmeric-light/40 text-turmeric-light text-xs font-bold uppercase tracking-wider">Instant Confirmation</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3 leading-tight">Reserve Your Table at Spice Table</h2>
+      <p class="text-white/80 text-sm sm:text-base mt-3 leading-relaxed">Planning a family dinner, anniversary candlelight table, or corporate lunch? Pick your date, slot, and seating style — get instant confirmation on WhatsApp.</p>
+      <div class="mt-6 grid grid-cols-2 gap-3 text-xs sm:text-sm">
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+          <p class="text-turmeric-light font-bold">Lunch Hours</p>
+          <p class="text-white/85 mt-0.5">12:00 PM &ndash; 3:45 PM</p>
+        </div>
+        <div class="p-3.5 rounded-2xl bg-white/10 border border-white/15">
+          <p class="text-turmeric-light font-bold">Dinner Hours</p>
+          <p class="text-white/85 mt-0.5">7:00 PM &ndash; 11:30 PM</p>
+        </div>
+      </div>
+    </div>
+
+    <form id="tableForm" class="lg:col-span-7 bg-white text-crimson-deep rounded-3xl p-5 sm:p-8 shadow-2xl space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Guest Name *</label>
+          <input id="tbName" required type="text" placeholder="e.g. Rohan Mehta" class="w-full min-h-[44px] px-4 rounded-xl border border-crimson/15 bg-cream text-sm outline-none focus:border-turmeric">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Number of Guests</label>
+          <select id="tbGuests" class="w-full min-h-[44px] px-4 rounded-xl border border-crimson/15 bg-cream text-sm outline-none focus:border-turmeric">
+            <option>2 Guests (Couple Table)</option>
+            <option selected>4 Guests (Family Booth)</option>
+            <option>6 Guests (Group Table)</option>
+            <option>8&ndash;12 Guests (Private Dining)</option>
+            <option>15+ Guests (Celebration Hall)</option>
+          </select>
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-3 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Preferred Date</label>
+          <input id="tbDate" type="date" class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 bg-cream text-sm outline-none focus:border-turmeric">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Time Slot</label>
+          <select id="tbTime" class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 bg-cream text-sm outline-none focus:border-turmeric">
+            <option>1:00 PM (Lunch)</option>
+            <option>2:30 PM (Lunch)</option>
+            <option selected>8:00 PM (Dinner)</option>
+            <option>9:15 PM (Dinner)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Seating Area</label>
+          <select id="tbArea" class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 bg-cream text-sm outline-none focus:border-turmeric">
+            <option>Main Brass Hall</option>
+            <option>Candlelight Booth</option>
+            <option>Private Family Alcove</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-crimson mb-1.5">Special Request (Optional)</label>
+        <input id="tbNote" type="text" placeholder="e.g. Birthday dessert, Jain food preference, high chair" class="w-full min-h-[44px] px-4 rounded-xl border border-crimson/15 bg-cream text-sm outline-none focus:border-turmeric">
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-xl bg-crimson hover:bg-crimson-soft text-white font-bold text-sm sm:text-base transition">
+        Confirm Table Reservation on WhatsApp &rarr;
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <div class="rounded-3xl bg-gradient-to-r from-crimson-deep via-crimson to-crimson-soft p-7 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-turmeric text-crimson-deep text-xs font-extrabold uppercase tracking-wider">Weekend Family Feast</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-3">Complimentary Gulab Jamun Platter on Orders Above ₹1,499</h2>
+      <p class="text-white/80 text-sm sm:text-base mt-2">Order directly via WhatsApp for zero aggregator markups, fresher delivery, and generous family portions.</p>
+    </div>
+    <a href="#menu" class="min-h-[48px] px-7 rounded-full bg-turmeric hover:bg-turmeric-light text-crimson-deep font-bold text-sm sm:text-base inline-flex items-center justify-center whitespace-nowrap transition shrink-0">
+      Order Direct Now
+    </a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white py-16 sm:py-20 border-y border-crimson/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">Simple Ordering</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-1">Fresh Food in 4 Quick Steps</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-6 rounded-2xl bg-cream border border-crimson/10">
+        <span class="font-serif text-3xl font-bold text-turmeric">01</span>
+        <h3 class="font-serif text-xl font-bold text-crimson mt-2">Pick Your Dishes</h3>
+        <p class="text-sm text-stone-600 mt-2">Filter by Veg, Tandoor, Biryani, or Curries and build your tray.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-cream border border-crimson/10">
+        <span class="font-serif text-3xl font-bold text-turmeric">02</span>
+        <h3 class="font-serif text-xl font-bold text-crimson mt-2">Send on WhatsApp</h3>
+        <p class="text-sm text-stone-600 mt-2">Confirm dine-in, takeaway, or home delivery in one tap.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-cream border border-crimson/10">
+        <span class="font-serif text-3xl font-bold text-turmeric">03</span>
+        <h3 class="font-serif text-xl font-bold text-crimson mt-2">Cooked Fresh</h3>
+        <p class="text-sm text-stone-600 mt-2">Our chefs fire up the tandoor and finish your gravies to order.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-cream border border-crimson/10">
+        <span class="font-serif text-3xl font-bold text-turmeric">04</span>
+        <h3 class="font-serif text-xl font-bold text-crimson mt-2">Served Piping Hot</h3>
+        <p class="text-sm text-stone-600 mt-2">Enjoy at our restaurant or delivered hot in spill-proof boxes.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+  <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-6">
+      <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
+        <img src="img/hero-2.jpg" width="1920" height="823" loading="lazy" alt="Spice Table warm Indian dining room" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">Our Heritage Kitchen</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-2 leading-tight">Heirloom Recipes, Slow-Cooked with Patience</h2>
+      <p class="text-stone-600 text-sm sm:text-base mt-4 leading-relaxed">
+        At Spice Table, every gravy begins with whole Kashmiri chillies, green cardamom, and sun-cured tomatoes simmered in heavy copper vessels. Whether it is a comforting weekday thali or a Sunday family celebration, every plate tastes unmistakably crafted from scratch.
+      </p>
+      <div class="grid grid-cols-3 gap-4 mt-7 pt-7 border-t border-crimson/10">
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-crimson">24 Hr</span>
+          <p class="text-xs text-stone-500 mt-1">Simmered Dal</p>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-crimson">50+</span>
+          <p class="text-xs text-stone-500 mt-1">Signature Dishes</p>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-crimson">4.9/5</span>
+          <p class="text-xs text-stone-500 mt-1">Diner Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Customer Reviews -->
+<section id="reviews" class="bg-white py-16 sm:py-20 border-y border-crimson/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">Guest Love</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-1">What Our Diners Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="p-6 rounded-2xl bg-cream border border-crimson/10 flex flex-col justify-between">
+        <div>
+          <div class="text-turmeric text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"The Dal Makhani and garlic naan are easily the best in town. Warm ambience, attentive service, and generous portions for the whole family."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-crimson/10">
+          <p class="font-semibold text-sm text-crimson">Meera &amp; Vivek Kapoor</p>
+          <p class="text-xs text-stone-500">Weekend Family Dinner</p>
+        </div>
+      </article>
+      <article class="p-6 rounded-2xl bg-cream border border-crimson/10 flex flex-col justify-between">
+        <div>
+          <div class="text-turmeric text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Ordered Hyderabadi Dum Biryani handis for 25 guests at home via WhatsApp. Delivered piping hot right on time and everyone asked for the restaurant name!"</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-crimson/10">
+          <p class="font-semibold text-sm text-crimson">Farhan Qureshi</p>
+          <p class="text-xs text-stone-500">House Party Catering</p>
+        </div>
+      </article>
+      <article class="p-6 rounded-2xl bg-cream border border-crimson/10 flex flex-col justify-between">
+        <div>
+          <div class="text-turmeric text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Love their Pure Veg filter and Jain-friendly options. The Paneer Tikka Lababdar and Shahi Tukda are absolute must-tries."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-crimson/10">
+          <p class="font-semibold text-sm text-crimson">Pooja Jain</p>
+          <p class="text-xs text-stone-500">Regular Diner</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="text-center mb-10">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">Good to Know</p>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-crimson/10 p-5" open>
+      <summary class="font-semibold text-crimson cursor-pointer list-none flex items-center justify-between gap-4">
+        Do you maintain separate cooking sections for Veg and Non-Veg?
+        <span class="text-turmeric text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes, we have dedicated utensils, tandoors, and prep counters for Vegetarian and Non-Vegetarian dishes.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-crimson/10 p-5">
+      <summary class="font-semibold text-crimson cursor-pointer list-none flex items-center justify-between gap-4">
+        Are Jain (no onion, no garlic) dishes available?
+        <span class="text-turmeric text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes! Most of our paneer curries, dals, and biryanis can be freshly prepared in Jain style on request.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-crimson/10 p-5">
+      <summary class="font-semibold text-crimson cursor-pointer list-none flex items-center justify-between gap-4">
+        How fast is direct home delivery?
+        <span class="text-turmeric text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Orders within 6 km are delivered hot in 30&ndash;40 minutes directly by our trained delivery riders.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-crimson/10 p-5">
+      <summary class="font-semibold text-crimson cursor-pointer list-none flex items-center justify-between gap-4">
+        Can we book bulk party packs or house-party catering?
+        <span class="text-turmeric text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes, we cater for birthdays, pujas, and office lunches from 10 to 150 guests with custom per-plate packages.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-crimson/10 p-5">
+      <summary class="font-semibold text-crimson cursor-pointer list-none flex items-center justify-between gap-4">
+        Is valet parking available for dine-in guests?
+        <span class="text-turmeric text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Complimentary valet parking is available throughout lunch and dinner hours.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-white border-t border-crimson/10 py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-turmeric">Catering &amp; Enquiries</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-crimson mt-1">Plan a Party or Bulk Order</h2>
+      <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">Hosting a family gathering or corporate lunch? Send us your guest count and preferred dishes for a custom WhatsApp quote.</p>
+      <div class="mt-6 space-y-3 text-sm text-crimson">
+        <p><strong>Location:</strong> Sample Culinary Boulevard, Indiranagar / South Delhi</p>
+        <p><strong>Timings:</strong> Daily 12:00 PM &ndash; 11:30 PM</p>
+        <p><strong>Services:</strong> Dine-in, Takeaway, Direct Delivery &amp; Catering</p>
+      </div>
+    </div>
+    <form id="contactForm" class="lg:col-span-7 bg-cream p-6 sm:p-8 rounded-3xl border border-crimson/10 space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Your Name *</label>
+          <input id="cName" required type="text" placeholder="e.g. Priya Sharma" class="w-full min-h-[44px] px-4 rounded-xl border border-crimson/15 bg-white text-sm outline-none focus:border-turmeric">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-crimson mb-1.5">Phone / WhatsApp *</label>
+          <input id="cPhone" required type="tel" placeholder="10-digit mobile number" class="w-full min-h-[44px] px-4 rounded-xl border border-crimson/15 bg-white text-sm outline-none focus:border-turmeric">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-crimson mb-1.5">Enquiry Details</label>
+        <textarea id="cMsg" rows="3" placeholder="e.g. Family dinner catering for 30 guests on Sunday evening" class="w-full p-4 rounded-xl border border-crimson/15 bg-white text-sm outline-none focus:border-turmeric"></textarea>
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-xl bg-crimson hover:bg-crimson-soft text-white font-bold text-sm sm:text-base transition">
+        Send Enquiry on WhatsApp &rarr;
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-crimson-deep text-white/80 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-serif text-2xl font-bold text-white">Spice Table</span>
+      <p class="text-xs text-white/60 mt-1">Taste That Feels Like Home &bull; Sample Restaurant Showcase</p>
+      <p class="text-xs text-turmeric-light mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#menu" class="text-xs hover:text-white px-2 py-1">Menu</a>
+      <a href="#table-booking" class="text-xs hover:text-white px-2 py-1">Book Table</a>
+      <a href="#faq" class="text-xs hover:text-white px-2 py-1">FAQs</a>
+      <button data-req data-service="Custom Software / Web Portal" data-biz="Restaurant" data-title="Get a Website Like This" class="min-h-[44px] px-5 rounded-full bg-turmeric hover:bg-turmeric-light text-crimson-deep font-bold text-xs sm:text-sm transition">
+        Get a website like this
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="quickModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+  <div id="quickBackdrop" class="absolute inset-0 bg-crimson-deep/75 backdrop-blur-sm"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl grid sm:grid-cols-2">
+    <button id="closeQuick" aria-label="Close quick view" class="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-full bg-white/90 text-crimson flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="aspect-[4/3] sm:aspect-auto bg-stone-100">
+      <img id="qImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qBadge" class="inline-block px-2.5 py-1 rounded-full bg-turmeric-pale text-crimson text-[11px] font-bold uppercase tracking-wider"></span>
+        <h3 id="qTitle" class="font-serif text-2xl font-bold text-crimson mt-2"></h3>
+        <p id="qMeta" class="text-xs text-stone-500 mt-1"></p>
+        <p id="qPrice" class="text-2xl font-bold text-crimson mt-3"></p>
+        <p id="qDesc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
+      </div>
+      <button id="qAddBtn" class="mt-6 w-full min-h-[48px] rounded-xl bg-crimson hover:bg-crimson-soft text-white font-semibold text-sm transition">Add to My Tray</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-[85] hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-crimson-deep/70 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-cream shadow-2xl flex flex-col">
+    <div class="p-5 bg-white border-b border-crimson/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-crimson">Your Food Tray</h3>
+        <p class="text-xs text-stone-500">Freshly prepared on order</p>
+      </div>
+      <button id="closeCart" aria-label="Close tray" class="min-w-[44px] min-h-[44px] rounded-xl hover:bg-crimson/5 inline-flex items-center justify-center text-crimson">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 bg-white border-t border-crimson/10 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-stone-600 font-medium">Order Total</span>
+        <strong id="cartTotal" class="text-lg font-bold text-crimson">₹0</strong>
+      </div>
+      <select id="orderMode" class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 text-sm bg-cream outline-none focus:border-turmeric">
+        <option>Home Delivery (35 mins)</option>
+        <option>Self Takeaway</option>
+        <option>Pre-Order for Dine-In</option>
+      </select>
+      <input id="orderName" type="text" placeholder="Your Name *" class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 text-sm outline-none focus:border-turmeric">
+      <input id="orderPhone" type="tel" placeholder="Phone / WhatsApp *" class="w-full min-h-[44px] px-3.5 rounded-xl border border-crimson/15 text-sm outline-none focus:border-turmeric">
+      <button id="placeOrderBtn" class="w-full min-h-[48px] rounded-xl bg-crimson hover:bg-crimson-soft text-white font-bold text-sm transition">
+        Place Order
+      </button>
+      <div id="orderResult" class="hidden p-3.5 rounded-xl bg-turmeric-pale/70 border border-turmeric/40 space-y-2.5">
+        <p class="text-xs font-semibold text-crimson">Sample Order Ready:</p>
+        <pre id="orderText" class="text-[11px] whitespace-pre-wrap font-sans text-stone-700 max-h-28 overflow-y-auto"></pre>
+        <a id="waOrderLink" target="_blank" rel="noopener" class="w-full min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center">
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const DISHES = [
+  { id: 'st1', name: 'Old Delhi Butter Chicken', category: 'Main Course', veg: false, spice: 'Mild', price: 485, badge: 'Chef Special', img: 'img/prod-01.jpg', serves: 'Serves 2', desc: 'Charcoal-roasted tandoori chicken simmered in velvety smoked tomato, cashew and white-butter makhani gravy.' },
+  { id: 'st2', name: '24-Hour Slow Dal Makhani', category: 'Main Course', veg: true, spice: 'Mild', price: 365, badge: 'Bestseller', img: 'img/prod-02.jpg', serves: 'Serves 2', desc: 'Whole black urad lentils slow-cooked overnight over charcoal embers, finished with white butter and cream.' },
+  { id: 'st3', name: 'Paneer Tikka Lababdar', category: 'Main Course', veg: true, spice: 'Medium', price: 410, badge: 'Pure Veg', img: 'img/prod-03.jpg', serves: 'Serves 2', desc: 'Malai cottage cheese cubes charred in clay tandoor and folded into spiced tomato-onion cashew gravy.' },
+  { id: 'st4', name: 'Kashmiri Mutton Rogan Josh', category: 'Main Course', veg: false, spice: 'Medium', price: 595, badge: 'Royal Classic', img: 'img/prod-04.jpg', serves: 'Serves 2', desc: 'Tender bone-in lamb slow-braised with Kashmiri red chilli, fennel, dry ginger and aromatic whole spices.' },
+  { id: 'st5', name: 'Amritsari Kulcha & Pindi Chole', category: 'Breads', veg: true, spice: 'Medium', price: 315, badge: 'Punjab Fav', img: 'img/prod-05.jpg', serves: 'Serves 1-2', desc: 'Crisp layered potato-paneer stuffed tandoori kulcha served with tangy Pindi chole and tamarind chutney.' },
+  { id: 'st6', name: 'Crispy Hara Bhara Kebab', category: 'Tandoor', veg: true, spice: 'Mild', price: 295, badge: 'Pure Veg', img: 'img/prod-06.jpg', serves: '6 Pieces', desc: 'Spinach, green pea and roasted cashew patties pan-seared golden and paired with fresh pudina chutney.' },
+  { id: 'st7', name: 'Kesaria Mango Lassi', category: 'Desserts & Drinks', veg: true, spice: 'Sweet', price: 185, badge: 'House Fav', img: 'img/prod-07.jpg', serves: '350 ml', desc: 'Chilled hand-churned curd blended with Alphonso mango pulp, saffron strands and crushed pistachios.' },
+  { id: 'st8', name: 'Shahi Tukda with Saffron Rabri', category: 'Desserts & Drinks', veg: true, spice: 'Sweet', price: 245, badge: 'Royal Sweet', img: 'img/prod-08.jpg', serves: 'Serves 2', desc: 'Ghee-toasted brioche steeped in cardamom syrup, drenched in thickened saffron rabri and slivered nuts.' },
+  { id: 'st9', name: 'Maharaja Brass Veg Thali', category: 'Biryani & Thali', veg: true, spice: 'Medium', price: 495, badge: 'Complete Meal', img: 'img/cat-1.jpg', serves: 'Serves 1', desc: 'Dal Makhani, Paneer Lababdar, seasonal sabzi, saffron pulao, 2 butter naans, boondi raita and gulab jamun.' },
+  { id: 'st10', name: 'Hyderabadi Clay-Pot Dum Biryani', category: 'Biryani & Thali', veg: false, spice: 'Spiced', price: 465, badge: 'Handi Dum', img: 'img/cat-2.jpg', serves: 'Serves 2', desc: 'Aged basmati rice layered with saffron, mint, fried onions and spiced meat sealed in terracotta handi.' },
+  { id: 'st11', name: 'Smoky Tandoori Mixed Platter', category: 'Tandoor', veg: false, spice: 'Spiced', price: 625, badge: 'Group Starter', img: 'img/cat-3.jpg', serves: 'Serves 3', desc: 'Assortment of malai chicken tikka, classic paneer tikka skewers, mint chutney and laccha onions.' },
+  { id: 'st12', name: 'Garlic Naan & Lachha Basket', category: 'Breads', veg: true, spice: 'Mild', price: 225, badge: 'Freshly Baked', img: 'img/cat-4.jpg', serves: '4 Breads', desc: 'Basket of two roasted garlic butter naans and two flaky multi-layered tandoori lachha parathas.' }
+];
+
+const formatINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+let activeCategory = 'All';
+let vegOnly = false;
+let searchTerm = '';
+let cart = [];
+
+function renderMenu() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  const q = searchTerm.trim().toLowerCase();
+  const list = DISHES.filter(d => {
+    const matchCat = activeCategory === 'All' || d.category === activeCategory;
+    const matchVeg = !vegOnly || d.veg;
+    const matchQ = !q || (d.name + ' ' + d.category + ' ' + d.desc).toLowerCase().includes(q);
+    return matchCat && matchVeg && matchQ;
+  });
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map(d => `
+    <article class="bg-white rounded-2xl border border-crimson/10 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-stone-100 overflow-hidden group cursor-pointer" onclick="openQuick('${d.id}')">
+        <img src="${d.img}" width="900" height="1200" loading="lazy" alt="${d.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-crimson/90 text-turmeric-light text-[10px] sm:text-[11px] font-bold">${d.badge}</span>
+        <span class="absolute top-2.5 right-2.5 w-5 h-5 rounded bg-white/95 flex items-center justify-center shadow" title="${d.veg ? 'Veg' : 'Non-Veg'}">
+          <span class="w-3 h-3 rounded-sm border-2 ${d.veg ? 'border-emerald-600' : 'border-red-600'} inline-flex items-center justify-center">
+            <span class="w-1.5 h-1.5 rounded-full ${d.veg ? 'bg-emerald-600' : 'bg-red-600'}"></span>
+          </span>
+        </span>
+      </div>
+      <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-[11px] text-turmeric font-semibold uppercase tracking-wider">${d.serves} &bull; ${d.spice}</p>
+          <h3 class="font-serif text-sm sm:text-base font-bold text-crimson mt-0.5 line-clamp-2 leading-snug">${d.name}</h3>
+          <p class="text-xs text-stone-500 mt-1 line-clamp-2 hidden sm:block">${d.desc}</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-crimson/10">
+          <div class="text-base sm:text-lg font-bold text-crimson">${formatINR(d.price)}</div>
+          <div class="mt-2.5 grid grid-cols-2 gap-1.5 sm:gap-2">
+            <button onclick="openQuick('${d.id}')" class="min-h-[44px] rounded-xl border border-crimson/20 text-crimson text-xs font-semibold hover:bg-crimson/5 transition">Details</button>
+            <button onclick="addToCart('${d.id}')" class="min-h-[44px] rounded-xl bg-crimson text-white text-xs font-semibold hover:bg-crimson-soft transition">Add +</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function addToCart(id) {
+  const item = DISHES.find(d => d.id === id);
+  if (!item) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += 1;
+  else cart.push({ ...item, qty: 1 });
+  updateCartUI();
+  openCart();
+}
+function changeQty(id, delta) {
+  const ex = cart.find(c => c.id === id);
+  if (!ex) return;
+  ex.qty += delta;
+  if (ex.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-stone-500 text-sm">Your tray is empty.<br>Add your favourite dishes from the menu.</div>';
+    return;
+  }
+  box.innerHTML = cart.map(i => `
+    <div class="bg-white p-3 rounded-2xl border border-crimson/10 flex gap-3 items-center">
+      <img src="${i.img}" width="64" height="85" alt="${i.name}" class="w-16 h-20 rounded-xl object-cover shrink-0">
+      <div class="flex-1 min-w-0">
+        <h4 class="font-serif font-bold text-sm text-crimson truncate">${i.name}</h4>
+        <p class="text-xs font-bold text-stone-700 mt-1">${formatINR(i.price * i.qty)}</p>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="changeQty('${i.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg border border-crimson/15 font-bold text-crimson">-</button>
+        <span class="w-5 text-center text-xs font-bold">${i.qty}</span>
+        <button onclick="changeQty('${i.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg border border-crimson/15 font-bold text-crimson">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let curQuick = null;
+function openQuick(id) {
+  const d = DISHES.find(x => x.id === id);
+  if (!d) return;
+  curQuick = id;
+  document.getElementById('qImg').src = d.img;
+  document.getElementById('qImg').alt = d.name;
+  document.getElementById('qBadge').textContent = d.badge;
+  document.getElementById('qTitle').textContent = d.name;
+  document.getElementById('qMeta').textContent = `${d.veg ? 'Pure Veg' : 'Non-Veg'} • ${d.serves} • ${d.spice}`;
+  document.getElementById('qPrice').textContent = formatINR(d.price);
+  document.getElementById('qDesc').textContent = d.desc;
+  const m = document.getElementById('quickModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeQuick() { const m = document.getElementById('quickModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+document.getElementById('closeQuick').onclick = closeQuick;
+document.getElementById('quickBackdrop').onclick = closeQuick;
+document.getElementById('qAddBtn').onclick = () => { if (curQuick) { closeQuick(); addToCart(curQuick); } };
+
+function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+document.getElementById('cartBtn').onclick = openCart;
+document.getElementById('closeCart').onclick = closeCart;
+document.getElementById('cartBackdrop').onclick = closeCart;
+
+document.getElementById('placeOrderBtn').onclick = () => {
+  if (!cart.length) { alert('Please add at least one dish to your tray.'); return; }
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const mode = document.getElementById('orderMode').value;
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx+1}. ${i.name} x${i.qty} = ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Spice Table,\nNew Food Order (${mode}):\n\n${lines}\n\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderText').textContent = msg;
+  document.getElementById('waOrderLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('orderResult').classList.remove('hidden');
+};
+
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.onclick = () => {
+    activeCategory = btn.dataset.filter;
+    document.querySelectorAll('.filter-tab').forEach(b => {
+      b.className = 'filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-crimson/15 text-crimson hover:border-turmeric';
+    });
+    btn.className = 'filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-crimson text-white';
+    renderMenu();
+  };
+});
+document.querySelectorAll('[data-cat-jump]').forEach(btn => {
+  btn.onclick = () => {
+    const tab = document.querySelector(`.filter-tab[data-filter="${btn.dataset.catJump}"]`);
+    if (tab) tab.click();
+    document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });
+  };
+});
+document.getElementById('vegOnlyBtn').onclick = function() {
+  vegOnly = !vegOnly;
+  this.classList.toggle('bg-emerald-600', vegOnly);
+  this.classList.toggle('text-white', vegOnly);
+  this.classList.toggle('bg-white', !vegOnly);
+  this.classList.toggle('text-emerald-700', !vegOnly);
+  renderMenu();
+};
+['headerSearch', 'mobileSearch', 'catalogSearch'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', e => {
+    searchTerm = e.target.value;
+    ['headerSearch', 'mobileSearch', 'catalogSearch'].forEach(o => {
+      const other = document.getElementById(o);
+      if (other && other !== el) other.value = searchTerm;
+    });
+    renderMenu();
+  });
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick = () => mobileMenu.classList.remove('hidden');
+document.getElementById('closeMenuBtn').onclick = () => mobileMenu.classList.add('hidden');
+document.getElementById('mobileMenuBackdrop').onclick = () => mobileMenu.classList.add('hidden');
+document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+
+const HERO_COPY = [
+  { t: 'Taste That Feels <span class="italic text-turmeric-light">Like Home</span>', s: 'Slow-simmered 24-hour dal makhani, charcoal-kissed tandoor platters, royal dum biryani, and hand-ground whole spices served piping hot.' },
+  { t: 'Warm Evenings &amp; <span class="italic text-turmeric-light">Royal Hospitality</span>', s: 'Gather around hammered copper handis and brass lamps for unforgettable family dinners and intimate celebrations.' },
+  { t: 'Fresh From Our <span class="italic text-turmeric-light">Live Clay Tandoor</span>', s: 'Smoky seekh kebabs, charred paneer tikka, and blistered garlic naan straight from charcoal embers.' }
+];
+let curSlide = 0;
+function showSlide(n) {
+  curSlide = n;
+  document.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.hero-dot').forEach((d, i) => {
+    d.className = i === n ? 'hero-dot w-8 h-2 rounded-full bg-turmeric-light transition-all' : 'hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all';
+  });
+  document.getElementById('heroTitle').innerHTML = HERO_COPY[n].t;
+  document.getElementById('heroSub').textContent = HERO_COPY[n].s;
+}
+document.querySelectorAll('.hero-dot').forEach(d => d.onclick = () => showSlide(Number(d.dataset.slide)));
+setInterval(() => showSlide((curSlide + 1) % 3), 5500);
+
+document.getElementById('tableForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Hello Spice Table, I would like to reserve a table:\nName: ${document.getElementById('tbName').value.trim()}\nGuests: ${document.getElementById('tbGuests').value}\nDate: ${document.getElementById('tbDate').value || 'Today'}\nSlot: ${document.getElementById('tbTime').value}\nSeating: ${document.getElementById('tbArea').value}\nNote: ${document.getElementById('tbNote').value.trim() || 'None'}`;
+  window.open('https://wa.me/919135041918?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Hello Spice Table,\nName: ${document.getElementById('cName').value.trim()}\nPhone: ${document.getElementById('cPhone').value.trim()}\nCatering / Enquiry: ${document.getElementById('cMsg').value.trim() || 'Party order enquiry'}`;
+  window.open('https://wa.me/919135041918?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+renderMenu();
+updateCartUI();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

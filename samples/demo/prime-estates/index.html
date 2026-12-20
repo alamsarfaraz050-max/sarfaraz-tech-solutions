@@ -1,0 +1,942 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prime Estates — Find a Home for Every Dream | Luxury Real Estate India</title>
+<meta name="description" content="Explore RERA-verified luxury apartments, independent villas, residential plots, and commercial spaces across India with Prime Estates. Free site visits and home loan assistance.">
+<meta property="og:title" content="Prime Estates — Find a Home for Every Dream">
+<meta property="og:description" content="Verified luxury flats, villas, RERA plots & commercial spaces with clear legal titles, interactive EMI calculator, and instant WhatsApp site-visit booking.">
+<meta name="theme-color" content="#0F2942">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        navy: { DEFAULT: '#0F2942', deep: '#091828', soft: '#1B3B5A' },
+        gold: { DEFAULT: '#C59B27', light: '#E6C86E', pale: '#FBF4DE' },
+        ivory: '#FBF9F5'
+      },
+      fontFamily: {
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; background: #FBF9F5; color: #16202A; font-family: Inter, system-ui, sans-serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.fade-up { opacity: 0; transform: translateY(18px); transition: opacity .6s ease, transform .6s ease; }
+.fade-up.visible { opacity: 1; transform: translateY(0); }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+input[type="range"] { accent-color: #C59B27; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-gold/30 selection:text-navy">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Real Estate website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Real Estate" data-note="Website demo: Prime Estates" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-50 bg-ivory/95 backdrop-blur border-b border-navy/10">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" aria-label="Open menu" class="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-navy hover:bg-navy/5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-navy text-gold font-serif font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">PE</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-lg sm:text-xl font-bold text-navy tracking-tight">Prime Estates</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-gold font-semibold">RERA Verified Realty</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-navy/80">
+      <a href="#categories" class="hover:text-navy transition">Property Types</a>
+      <a href="#properties" class="hover:text-navy transition">Listings</a>
+      <a href="#emi-calculator" class="hover:text-navy transition">EMI Calculator</a>
+      <a href="#how-it-works" class="hover:text-navy transition">How It Works</a>
+      <a href="#reviews" class="hover:text-navy transition">Reviews</a>
+      <a href="#contact" class="hover:text-navy transition">Contact</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="hidden md:flex items-center bg-white border border-navy/15 rounded-full px-3 py-1.5 focus-within:border-gold transition w-52 lg:w-60">
+        <svg class="w-4 h-4 text-navy/50 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search 3 BHK, Villa, Plot..." class="w-full bg-transparent text-xs px-2 outline-none text-navy placeholder:text-navy/40">
+      </div>
+      <button id="cartBtn" aria-label="Open property shortlist" class="min-h-[44px] px-3 sm:px-4 rounded-full bg-navy text-white hover:bg-navy-soft transition inline-flex items-center gap-2 text-sm font-semibold shadow-sm">
+        <svg class="w-5 h-5 text-gold" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6h-5v6H4a1 1 0 01-1-1v-9.5z"/></svg>
+        <span class="hidden sm:inline">Shortlist</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-gold text-navy text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-[70] hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-navy-deep/70 backdrop-blur-sm"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-ivory p-6 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-navy/10">
+        <span class="font-serif text-xl font-bold text-navy">Prime Estates</span>
+        <button id="closeMenuBtn" aria-label="Close menu" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-navy hover:bg-navy/5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="mt-4">
+        <input id="mobileSearch" type="search" placeholder="Search flats, villas, plots..." class="w-full min-h-[44px] px-3.5 rounded-xl border border-navy/15 bg-white text-sm outline-none focus:border-gold">
+      </div>
+      <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-navy">
+        <a href="#categories" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">Property Types</a>
+        <a href="#properties" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">Featured Listings</a>
+        <a href="#emi-calculator" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">Home Loan EMI Calculator</a>
+        <a href="#how-it-works" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">How It Works</a>
+        <a href="#about" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">About Us</a>
+        <a href="#faq" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">FAQs</a>
+        <a href="#contact" class="mobile-link py-3 px-3 rounded-xl hover:bg-navy/5">Book Site Visit</a>
+      </nav>
+    </div>
+    <a href="https://wa.me/919135041918?text=Hi%20Prime%20Estates%2C%20I%20would%20like%20to%20schedule%20a%20free%20property%20site%20visit." target="_blank" rel="noopener" class="min-h-[48px] rounded-xl bg-navy text-white font-semibold text-sm flex items-center justify-center gap-2">WhatsApp Property Advisor</a>
+  </div>
+</div>
+
+<!-- Hero Banner Carousel -->
+<section class="relative overflow-hidden bg-navy-deep min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex items-center">
+  <div id="heroSlides" class="absolute inset-0">
+    <div class="hero-slide active">
+      <img src="img/hero-1.jpg" width="1920" height="823" alt="Luxury residential high-rise apartment towers at golden hour" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#091828]/[0.92] via-[#091828]/[0.72] to-[#091828]/[0.20]"></div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/hero-2.jpg" width="1920" height="823" alt="Contemporary luxury courtyard villa with swimming pool at twilight" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#091828]/[0.92] via-[#091828]/[0.72] to-[#091828]/[0.20]"></div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/hero-3.jpg" width="1920" height="823" alt="Sunlit luxury penthouse living room overlooking city skyline" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#091828]/[0.92] via-[#091828]/[0.72] to-[#091828]/[0.20]"></div>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-semibold tracking-wider uppercase mb-5">
+        <span class="w-2 h-2 rounded-full bg-gold"></span> RERA Approved &bull; Zero Hidden Charges
+      </span>
+      <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
+        Find a Home for <span class="italic text-gold-light">Every Dream</span>
+      </h1>
+      <p id="heroSub" class="mt-4 sm:mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+        Handpicked luxury apartments, independent villas, RERA-approved plots, and prime commercial spaces with verified legal titles and complimentary chauffeur-driven site visits.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#properties" class="min-h-[48px] px-6 sm:px-7 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition shadow-lg">
+          Explore Properties
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#emi-calculator" class="min-h-[48px] px-6 sm:px-7 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur font-semibold text-sm sm:text-base inline-flex items-center justify-center transition">
+          Calculate Home EMI
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-white/80 font-medium">
+        <span>&#10003; 100% Clear Titles</span>
+        <span>&#10003; Direct Builder Pricing</span>
+        <span>&#10003; SBI &amp; HDFC Approved</span>
+      </div>
+    </div>
+
+    <div class="mt-10 flex items-center gap-2">
+      <button class="hero-dot w-8 h-2 rounded-full bg-gold transition-all" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all" data-slide="1" aria-label="Slide 2"></button>
+      <button class="hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all" data-slide="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Trust / USP Row -->
+<section class="bg-white border-b border-navy/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gold-pale text-navy flex items-center justify-center shrink-0 font-bold">01</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-navy">RERA Verified</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Every listing checked for registration &amp; title clarity.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gold-pale text-navy flex items-center justify-center shrink-0 font-bold">02</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-navy">Free Site Visits</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Guided weekend &amp; weekday tours with floor plans.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gold-pale text-navy flex items-center justify-center shrink-0 font-bold">03</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-navy">Loan Assistance</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Quick sanction tie-ups with leading Indian banks.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-gold-pale text-navy flex items-center justify-center shrink-0 font-bold">04</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-navy">Legal Support</h3>
+        <p class="text-xs text-slate-600 mt-0.5">End-to-end registry, stamp duty &amp; possession help.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Curated Portfolio</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Explore by Property Type</h2>
+    </div>
+    <p class="text-sm text-slate-600 max-w-md">Tap any category to filter our verified residential and commercial inventory instantly.</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+    <button data-cat-jump="Apartments" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Luxury Apartments" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">3 &amp; 4 BHK</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Luxury Apartments</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Villas" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Independent Villas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">Gated Estates</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Independent Villas</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Plots" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="RERA Plots" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">Clear Registry</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">RERA Plots</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Commercial" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Commercial Spaces" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">High Yield</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Commercial Hubs</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Ready-to-Move" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Ready to Move Homes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-navy-deep/90 via-navy-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-gold-light font-semibold">OC Received</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Ready-to-Move</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Featured Properties (12) -->
+<section id="properties" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Verified Inventory</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Featured Properties</h2>
+    </div>
+    <div class="flex flex-wrap items-center gap-2">
+      <input id="catalogSearch" type="search" placeholder="Filter by BHK, location, type..." class="min-h-[44px] w-full sm:w-64 px-4 rounded-full border border-navy/15 bg-white text-sm outline-none focus:border-gold">
+    </div>
+  </div>
+
+  <!-- Filter Tabs -->
+  <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+    <button data-filter="All" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-navy text-white">All Properties (12)</button>
+    <button data-filter="Apartments" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-navy/15 text-navy hover:border-gold">Apartments</button>
+    <button data-filter="Villas" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-navy/15 text-navy hover:border-gold">Villas</button>
+    <button data-filter="Plots" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-navy/15 text-navy hover:border-gold">Plots</button>
+    <button data-filter="Commercial" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-navy/15 text-navy hover:border-gold">Commercial</button>
+    <button data-filter="Ready-to-Move" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-navy/15 text-navy hover:border-gold">Ready-to-Move</button>
+  </div>
+
+  <!-- 2-col mobile, 4-col desktop -->
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+  <p id="emptyState" class="hidden text-center py-12 text-slate-500 text-sm">No matching properties found. Try clearing your search or selecting "All Properties".</p>
+</section>
+
+<!-- Business-Specific Section: Interactive Home Loan EMI Calculator + Site Visit -->
+<section id="emi-calculator" class="bg-navy text-white py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+      <div class="lg:col-span-5">
+        <span class="inline-block px-3.5 py-1 rounded-full bg-gold/20 border border-gold/40 text-gold-light text-xs font-bold uppercase tracking-wider">Smart Financial Planning</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3 leading-tight">Home Loan EMI &amp; Eligibility Estimator</h2>
+        <p class="text-white/75 text-sm sm:text-base mt-3 leading-relaxed">Plan your monthly outgo before booking a site visit. Adjust property price, down payment, interest rate, and tenure to get instant Indian bank EMI estimates.</p>
+        <div class="mt-6 space-y-3 text-sm text-white/85">
+          <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold/25 text-gold-light inline-flex items-center justify-center text-xs">&#10003;</span> Starting 8.35% p.a. with SBI, HDFC &amp; ICICI tie-ups</div>
+          <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold/25 text-gold-light inline-flex items-center justify-center text-xs">&#10003;</span> Doorstep document pickup &amp; zero processing fee offers</div>
+          <div class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-gold/25 text-gold-light inline-flex items-center justify-center text-xs">&#10003;</span> Instant pre-approval letter in 48 working hours</div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-7 bg-white text-navy rounded-3xl p-5 sm:p-8 shadow-2xl">
+        <div class="grid sm:grid-cols-2 gap-5">
+          <div class="space-y-5">
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <span>Property Value</span>
+                <span id="emiPriceLbl" class="text-navy font-bold">₹1,25,00,000</span>
+              </div>
+              <input id="emiPrice" type="range" min="4000000" max="50000000" step="500000" value="12500000" class="w-full h-2 rounded-lg cursor-pointer">
+              <div class="flex justify-between text-[11px] text-slate-400 mt-1"><span>₹40L</span><span>₹5Cr</span></div>
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <span>Down Payment (<span id="emiDownPct">20</span>%)</span>
+                <span id="emiDownLbl" class="text-navy font-bold">₹25,00,000</span>
+              </div>
+              <input id="emiDown" type="range" min="15" max="50" step="5" value="20" class="w-full h-2 rounded-lg cursor-pointer">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <span>Interest Rate (p.a.)</span>
+                <span id="emiRateLbl" class="text-navy font-bold">8.5%</span>
+              </div>
+              <input id="emiRate" type="range" min="7.5" max="11.5" step="0.1" value="8.5" class="w-full h-2 rounded-lg cursor-pointer">
+            </div>
+            <div>
+              <div class="flex justify-between text-xs sm:text-sm font-semibold mb-1.5">
+                <span>Loan Tenure</span>
+                <span id="emiTenureLbl" class="text-navy font-bold">20 Years</span>
+              </div>
+              <input id="emiTenure" type="range" min="5" max="30" step="1" value="20" class="w-full h-2 rounded-lg cursor-pointer">
+            </div>
+          </div>
+
+          <div class="bg-ivory rounded-2xl p-5 flex flex-col justify-between border border-navy/10">
+            <div>
+              <p class="text-xs uppercase tracking-wider font-bold text-gold">Estimated Monthly EMI</p>
+              <p id="emiMonthly" class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">₹86,782</p>
+              <div class="mt-5 space-y-2.5 text-xs sm:text-sm border-t border-navy/10 pt-4">
+                <div class="flex justify-between"><span class="text-slate-600">Loan Amount</span><strong id="emiPrincipal">₹1,00,00,000</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Total Interest</span><strong id="emiInterest">₹1,08,27,758</strong></div>
+                <div class="flex justify-between"><span class="text-slate-600">Total Payable</span><strong id="emiTotal">₹2,08,27,758</strong></div>
+              </div>
+              <div class="mt-4">
+                <div class="h-2.5 rounded-full bg-navy/10 overflow-hidden flex">
+                  <div id="emiBarPrincipal" class="bg-navy h-full" style="width:48%"></div>
+                  <div id="emiBarInterest" class="bg-gold h-full" style="width:52%"></div>
+                </div>
+                <div class="flex justify-between text-[11px] text-slate-500 mt-1.5">
+                  <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-navy inline-block"></i> Principal</span>
+                  <span class="flex items-center gap-1"><i class="w-2 h-2 rounded-full bg-gold inline-block"></i> Interest</span>
+                </div>
+              </div>
+            </div>
+            <button id="emiWhatsappBtn" class="mt-5 w-full min-h-[48px] rounded-xl bg-navy hover:bg-navy-soft text-white font-semibold text-sm transition flex items-center justify-center gap-2">
+              Get Loan Pre-Approval on WhatsApp
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <div class="rounded-3xl bg-gradient-to-r from-navy-deep via-navy to-navy-soft p-7 sm:p-12 text-white relative overflow-hidden shadow-xl">
+    <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+      <div class="max-w-2xl">
+        <span class="inline-block px-3 py-1 rounded-full bg-gold text-navy text-xs font-extrabold uppercase tracking-wider">Festive Direct-Builder Offer</span>
+        <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-3">Zero Brokerage + Complimentary Modular Kitchen on Selected Ready Homes</h2>
+        <p class="text-white/80 text-sm sm:text-base mt-2">Book a guided weekend site visit this month and unlock exclusive developer floor-rise waivers on 3 &amp; 4 BHK residences.</p>
+      </div>
+      <a href="#contact" class="min-h-[48px] px-7 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-sm sm:text-base inline-flex items-center justify-center whitespace-nowrap transition shrink-0">
+        Claim Site Visit Pass
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white py-16 sm:py-20 border-y border-navy/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Transparent Buying Process</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">From Shortlist to Keys in 4 Simple Steps</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-6 rounded-2xl bg-ivory border border-navy/10">
+        <span class="font-serif text-3xl font-bold text-gold">01</span>
+        <h3 class="font-serif text-xl font-bold text-navy mt-2">Shortlist Homes</h3>
+        <p class="text-sm text-slate-600 mt-2">Browse verified flats, villas, or plots and add your top picks to your shortlist.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-ivory border border-navy/10">
+        <span class="font-serif text-3xl font-bold text-gold">02</span>
+        <h3 class="font-serif text-xl font-bold text-navy mt-2">Free Site Tour</h3>
+        <p class="text-sm text-slate-600 mt-2">Our advisor arranges a guided visit with sample flat tours and neighbourhood briefing.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-ivory border border-navy/10">
+        <span class="font-serif text-3xl font-bold text-gold">03</span>
+        <h3 class="font-serif text-xl font-bold text-navy mt-2">Legal &amp; Loan Check</h3>
+        <p class="text-sm text-slate-600 mt-2">Review RERA papers, title search reports, and lock in the best bank home-loan rate.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-ivory border border-navy/10">
+        <span class="font-serif text-3xl font-bold text-gold">04</span>
+        <h3 class="font-serif text-xl font-bold text-navy mt-2">Smooth Handover</h3>
+        <p class="text-sm text-slate-600 mt-2">Complete registry, stamp duty, and collect your keys with zero last-minute surprises.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+  <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-6">
+      <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
+        <img src="img/prod-08.jpg" width="900" height="1200" loading="lazy" alt="Prime Estates luxury residential clubhouse and pool" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">About Prime Estates</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-2 leading-tight">14 Years of Trust, Clarity, and Landmark Addresses</h2>
+      <p class="text-slate-600 text-sm sm:text-base mt-4 leading-relaxed">
+        Prime Estates is a boutique Indian real estate advisory built for homebuyers and investors who value transparent pricing and ironclad legal documentation. We partner only with Grade-A developers and RERA-compliant townships.
+      </p>
+      <div class="grid grid-cols-3 gap-4 mt-7 pt-7 border-t border-navy/10">
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-navy">1,800+</span>
+          <p class="text-xs text-slate-500 mt-1">Happy Families</p>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-navy">45+</span>
+          <p class="text-xs text-slate-500 mt-1">RERA Projects</p>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-navy">4.9/5</span>
+          <p class="text-xs text-slate-500 mt-1">Client Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Customer Reviews -->
+<section id="reviews" class="bg-white py-16 sm:py-20 border-y border-navy/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Homeowner Stories</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Trusted by Families Across India</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="p-6 rounded-2xl bg-ivory border border-navy/10 flex flex-col justify-between">
+        <div>
+          <div class="text-gold text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"Prime Estates showed us 4 RERA-approved 3 BHK apartments in one Sunday tour and got our HDFC loan sanctioned in 3 days. Zero pushy sales tactics."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-navy/10">
+          <p class="font-semibold text-sm text-navy">Siddharth &amp; Neha Kulkarni</p>
+          <p class="text-xs text-slate-500">Bought 3 BHK Sky Residence</p>
+        </div>
+      </article>
+      <article class="p-6 rounded-2xl bg-ivory border border-navy/10 flex flex-col justify-between">
+        <div>
+          <div class="text-gold text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"We were nervous about buying a residential plot, but their legal team shared the complete chain of documents and RERA certificate before we paid a rupee."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-navy/10">
+          <p class="font-semibold text-sm text-navy">Rajeshwar Singhania</p>
+          <p class="text-xs text-slate-500">Bought Corner Township Plot</p>
+        </div>
+      </article>
+      <article class="p-6 rounded-2xl bg-ivory border border-navy/10 flex flex-col justify-between">
+        <div>
+          <div class="text-gold text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-slate-700 leading-relaxed">"Super smooth NRI buying experience. Virtual video tours, transparent cost sheet, and prompt WhatsApp updates right through registry."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-navy/10">
+          <p class="font-semibold text-sm text-navy">Dr. Ananya Deshmukh</p>
+          <p class="text-xs text-slate-500">Bought 4 BHK Courtyard Villa</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="text-center mb-10">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Common Questions</p>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-navy/10 p-5" open>
+      <summary class="font-semibold text-navy cursor-pointer list-none flex items-center justify-between gap-4">
+        Are all listed properties RERA registered?
+        <span class="text-gold text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes. Every residential and commercial project listed on Prime Estates carries an active RERA registration number and verified title search report.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-navy/10 p-5">
+      <summary class="font-semibold text-navy cursor-pointer list-none flex items-center justify-between gap-4">
+        Is there any fee for booking a site visit?
+        <span class="text-gold text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">No, site visits are 100% complimentary. You can shortlist multiple properties and visit them in a single guided tour.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-navy/10 p-5">
+      <summary class="font-semibold text-navy cursor-pointer list-none flex items-center justify-between gap-4">
+        Do you charge brokerage on new builder projects?
+        <span class="text-gold text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">We charge zero brokerage on direct developer primary launches. You receive official builder cost sheets and direct allotment.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-navy/10 p-5">
+      <summary class="font-semibold text-navy cursor-pointer list-none flex items-center justify-between gap-4">
+        Can you help with home loan sanction and registry?
+        <span class="text-gold text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes, our in-house finance desk assists with SBI, HDFC, ICICI, and Axis Bank home loans, plus complete stamp duty and registry paperwork.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-navy/10 p-5">
+      <summary class="font-semibold text-navy cursor-pointer list-none flex items-center justify-between gap-4">
+        Can NRIs inspect properties remotely before flying in?
+        <span class="text-gold text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Absolutely. We host live WhatsApp video walkthroughs of sample flats, actual construction sites, and surrounding roads.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-white border-t border-navy/10 py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-gold">Talk to an Advisor</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-navy mt-1">Schedule Your Free Site Visit</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-3 leading-relaxed">Share your preferred configuration and budget. Our property advisor will reply on WhatsApp with brochures, floor plans, and weekend visit slots.</p>
+      <div class="mt-6 space-y-3 text-sm text-navy">
+        <p><strong>Experience Lounge:</strong> Sample Business Park, MG Road Corridor, India</p>
+        <p><strong>Visiting Hours:</strong> Open All Days, 10:00 AM &ndash; 7:30 PM</p>
+        <p><strong>Advisory Desk:</strong> WhatsApp Support Available</p>
+      </div>
+    </div>
+    <form id="contactForm" class="lg:col-span-7 bg-ivory p-6 sm:p-8 rounded-3xl border border-navy/10 space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1.5">Full Name *</label>
+          <input id="cName" required type="text" placeholder="e.g. Amit Verma" class="w-full min-h-[44px] px-4 rounded-xl border border-navy/15 bg-white text-sm outline-none focus:border-gold">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1.5">Phone / WhatsApp *</label>
+          <input id="cPhone" required type="tel" placeholder="10-digit mobile number" class="w-full min-h-[44px] px-4 rounded-xl border border-navy/15 bg-white text-sm outline-none focus:border-gold">
+        </div>
+      </div>
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1.5">Property Interest</label>
+          <select id="cType" class="w-full min-h-[44px] px-4 rounded-xl border border-navy/15 bg-white text-sm outline-none focus:border-gold">
+            <option>3 / 4 BHK Luxury Apartment</option>
+            <option>Independent Villa</option>
+            <option>RERA Residential Plot</option>
+            <option>Commercial Retail / Office</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-navy mb-1.5">Target Budget</label>
+          <select id="cBudget" class="w-full min-h-[44px] px-4 rounded-xl border border-navy/15 bg-white text-sm outline-none focus:border-gold">
+            <option>₹50 Lakh &ndash; ₹1 Crore</option>
+            <option>₹1 Crore &ndash; ₹2.5 Crore</option>
+            <option>₹2.5 Crore &ndash; ₹5 Crore</option>
+            <option>Above ₹5 Crore</option>
+          </select>
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-navy mb-1.5">Preferred Visit Date or Notes</label>
+        <textarea id="cMsg" rows="3" placeholder="e.g. Saturday 11 AM site visit for ready-to-move 3 BHK" class="w-full p-4 rounded-xl border border-navy/15 bg-white text-sm outline-none focus:border-gold"></textarea>
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-xl bg-navy hover:bg-navy-soft text-white font-bold text-sm sm:text-base transition">
+        Prepare WhatsApp Enquiry &rarr;
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-navy-deep text-white/80 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-serif text-2xl font-bold text-white">Prime Estates</span>
+      <p class="text-xs text-white/60 mt-1">Find a Home for Every Dream &bull; Sample Real Estate Showcase</p>
+      <p class="text-xs text-gold-light mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#properties" class="text-xs hover:text-white px-2 py-1">Listings</a>
+      <a href="#emi-calculator" class="text-xs hover:text-white px-2 py-1">EMI Calculator</a>
+      <a href="#faq" class="text-xs hover:text-white px-2 py-1">FAQs</a>
+      <button data-req data-service="Custom Software / Web Portal" data-biz="Real Estate" data-title="Get a Website Like This" class="min-h-[44px] px-5 rounded-full bg-gold hover:bg-gold-light text-navy font-bold text-xs sm:text-sm transition">
+        Get a website like this
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="quickModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+  <div id="quickBackdrop" class="absolute inset-0 bg-navy-deep/75 backdrop-blur-sm"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl grid sm:grid-cols-2">
+    <button id="closeQuick" aria-label="Close quick view" class="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-full bg-white/90 text-navy flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="aspect-[4/3] sm:aspect-auto bg-slate-100">
+      <img id="qImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qBadge" class="inline-block px-2.5 py-1 rounded-full bg-gold-pale text-navy text-[11px] font-bold uppercase tracking-wider"></span>
+        <h3 id="qTitle" class="font-serif text-2xl font-bold text-navy mt-2"></h3>
+        <p id="qLoc" class="text-xs text-slate-500 mt-1"></p>
+        <p id="qPrice" class="text-2xl font-bold text-navy mt-3"></p>
+        <p id="qDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+        <div id="qSpecs" class="grid grid-cols-2 gap-2 mt-4 text-xs"></div>
+      </div>
+      <div class="mt-6 flex gap-2">
+        <button id="qAddBtn" class="flex-1 min-h-[48px] rounded-xl bg-navy hover:bg-navy-soft text-white font-semibold text-sm transition">Add to Shortlist</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Shortlist / Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-[85] hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-navy-deep/70 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+    <div class="p-5 bg-white border-b border-navy/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-navy">Your Property Shortlist</h3>
+        <p class="text-xs text-slate-500">Book a combined site visit on WhatsApp</p>
+      </div>
+      <button id="closeCart" aria-label="Close shortlist" class="min-w-[44px] min-h-[44px] rounded-xl hover:bg-navy/5 inline-flex items-center justify-center text-navy">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 bg-white border-t border-navy/10 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-slate-600 font-medium">Shortlisted Value</span>
+        <strong id="cartTotal" class="text-lg font-bold text-navy">₹0</strong>
+      </div>
+      <input id="orderName" type="text" placeholder="Your Full Name *" class="w-full min-h-[44px] px-3.5 rounded-xl border border-navy/15 text-sm outline-none focus:border-gold">
+      <input id="orderPhone" type="tel" placeholder="Phone / WhatsApp Number *" class="w-full min-h-[44px] px-3.5 rounded-xl border border-navy/15 text-sm outline-none focus:border-gold">
+      <button id="placeOrderBtn" class="w-full min-h-[48px] rounded-xl bg-navy hover:bg-navy-soft text-white font-bold text-sm transition">
+        Place Site-Visit Request
+      </button>
+      <div id="orderResult" class="hidden p-3.5 rounded-xl bg-gold-pale/70 border border-gold/40 space-y-2.5">
+        <p class="text-xs font-semibold text-navy">Sample Enquiry Prepared:</p>
+        <pre id="orderText" class="text-[11px] whitespace-pre-wrap font-sans text-slate-700 max-h-28 overflow-y-auto"></pre>
+        <a id="waOrderLink" target="_blank" rel="noopener" class="w-full min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center gap-2">
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const PROPERTIES = [
+  { id: 'pe1', name: 'The Aurelia 3 BHK Sky Suite', category: 'Apartments', location: 'Golf Course Ext., Sector 65', price: 18500000, badge: 'RERA Verified', img: 'img/prod-01.jpg', area: '2,180 sq.ft', possession: 'Ready to Move', facing: 'East Park View', desc: 'Corner 3 BHK residence with Italian marble flooring, 3-side open ventilation, and private elevator lobby.' },
+  { id: 'pe2', name: 'Skyline Crest 4 BHK Penthouse', category: 'Apartments', location: 'Bandra West Corridor', price: 42500000, badge: 'Limited Deck', img: 'img/prod-02.jpg', area: '3,650 sq.ft', possession: 'Dec 2027', facing: 'Sunset Skyline', desc: 'Duplex penthouse with 650 sq.ft private landscaped terrace deck, VRV air conditioning, and smart home automation.' },
+  { id: 'pe3', name: 'Courtyard Heritage 4 BHK Villa', category: 'Villas', location: 'Whitefield Green Belt', price: 34000000, badge: 'Bestseller', img: 'img/prod-03.jpg', area: '3,400 sq.ft', possession: 'Ready to Move', facing: 'North-East', desc: 'Independent sandstone-facade villa with wooden pergola courtyard, private lawn, and 2 covered EV parking bays.' },
+  { id: 'pe4', name: 'Verandah Park 3 BHK + Study', category: 'Ready-to-Move', location: 'Koregaon Park Annexe', price: 16200000, badge: 'OC Received', img: 'img/prod-04.jpg', area: '1,960 sq.ft', possession: 'Immediate', facing: 'Garden Facing', desc: 'Move-in-ready family home featuring a bespoke quartz island modular kitchen and utility balcony.' },
+  { id: 'pe5', name: 'Oakwood Retreat Master Suite', category: 'Ready-to-Move', location: 'Jubilee Hills Enclave', price: 21500000, badge: 'Zero Brokerage', img: 'img/prod-05.jpg', area: '2,420 sq.ft', possession: 'Immediate', facing: 'East Facing', desc: 'Sunlit 3 BHK with solid oak flooring in bedrooms, walk-in wardrobe, and lush tree-canopy views.' },
+  { id: 'pe6', name: 'Palm Avenue Corner RERA Plot', category: 'Plots', location: 'Yamuna Expressway Township', price: 7800000, badge: 'Clear Registry', img: 'img/prod-06.jpg', area: '240 sq.yd', possession: 'Immediate', facing: 'Park Corner', desc: 'Gated township corner residential plot with 60-ft paved road, underground power lines, and clubhouse access.' },
+  { id: 'pe7', name: 'High-Street Flagship Showroom', category: 'Commercial', location: 'Cyber Hub Business District', price: 28000000, badge: '8.2% Rental Yield', img: 'img/prod-07.jpg', area: '1,450 sq.ft', possession: 'Ready to Lease', facing: 'Main Boulevard', desc: 'Double-height ground-floor glass retail storefront ideal for flagship apparel, jewellery, or cafe brands.' },
+  { id: 'pe8', name: 'Lagoon Bay Resort Residences', category: 'Villas', location: 'Alibaug Coastal Enclave', price: 39500000, badge: 'Clubhouse Pool', img: 'img/prod-08.jpg', area: '3,800 sq.ft', possession: 'Mar 2027', facing: 'Pool & Palms', desc: 'Holiday-style luxury villa community with infinity pool, spa pavilion, and 24x7 concierge security.' },
+  { id: 'pe9', name: 'Regency Heights 2.5 BHK Smart', category: 'Apartments', location: 'Noida Expressway Sector 150', price: 11200000, badge: 'New Launch', img: 'img/cat-1.jpg', area: '1,540 sq.ft', possession: 'Aug 2027', facing: 'Central Greens', desc: 'Low-density sports-city apartment with 80% open greens, jogging track, and metro connectivity.' },
+  { id: 'pe10', name: 'Stonebridge Duplex Bungalow', category: 'Villas', location: 'Sarjapur Villa Corridor', price: 29500000, badge: 'Gated Community', img: 'img/cat-2.jpg', area: '2,950 sq.ft', possession: 'Ready to Move', facing: 'East', desc: 'Private duplex bungalow with landscaped front lawn, home office nook, and rainwater harvesting.' },
+  { id: 'pe11', name: 'Emerald Greens Avenue Plot', category: 'Plots', location: 'Devanahalli Airport Road', price: 6400000, badge: 'Bank Approved', img: 'img/cat-3.jpg', area: '1,800 sq.ft', possession: 'Immediate', facing: 'North', desc: 'DTCP & RERA approved residential plot 15 mins from international airport with ready water & sewage lines.' },
+  { id: 'pe12', name: 'Apex Glass Tower Office Suite', category: 'Commercial', location: 'BKC Financial Corridor', price: 22000000, badge: 'Grade-A Office', img: 'img/cat-4.jpg', area: '1,200 sq.ft', possession: 'Immediate', facing: 'Atrium View', desc: 'Plug-and-play corporate suite in LEED Gold certified commercial tower with high-speed elevators.' }
+];
+
+const formatINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+let activeCategory = 'All';
+let searchTerm = '';
+let cart = [];
+
+function renderProducts() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  const q = searchTerm.trim().toLowerCase();
+  const list = PROPERTIES.filter(p => {
+    const matchCat = activeCategory === 'All' || p.category === activeCategory;
+    const matchQ = !q || (p.name + ' ' + p.location + ' ' + p.category + ' ' + p.desc).toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map(p => `
+    <article class="bg-white rounded-2xl border border-navy/10 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden group cursor-pointer" onclick="openQuick('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-navy/90 text-gold-light text-[10px] sm:text-[11px] font-bold tracking-wide">${p.badge}</span>
+        <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/95 text-navy text-[10px] sm:text-xs font-semibold shadow">${p.area}</span>
+      </div>
+      <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-[11px] text-gold font-semibold uppercase tracking-wider truncate">${p.location}</p>
+          <h3 class="font-serif text-sm sm:text-base font-bold text-navy mt-0.5 line-clamp-2 leading-snug">${p.name}</h3>
+          <p class="text-xs text-slate-500 mt-1 line-clamp-2 hidden sm:block">${p.desc}</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-navy/10">
+          <div class="text-sm sm:text-lg font-bold text-navy">${formatINR(p.price)}</div>
+          <div class="mt-2.5 grid grid-cols-2 gap-1.5 sm:gap-2">
+            <button onclick="openQuick('${p.id}')" class="min-h-[44px] rounded-xl border border-navy/20 text-navy text-xs font-semibold hover:bg-navy/5 transition">Details</button>
+            <button onclick="addToCart('${p.id}')" class="min-h-[44px] rounded-xl bg-navy text-white text-xs font-semibold hover:bg-navy-soft transition">Shortlist</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function addToCart(id) {
+  const item = PROPERTIES.find(p => p.id === id);
+  if (!item) return;
+  const existing = cart.find(c => c.id === id);
+  if (existing) existing.qty += 1;
+  else cart.push({ ...item, qty: 1 });
+  updateCartUI();
+  openCart();
+}
+
+function changeQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm">Your shortlist is empty.<br>Tap <strong>Shortlist</strong> on any property to book a site visit.</div>';
+    return;
+  }
+  box.innerHTML = cart.map(i => `
+    <div class="bg-white p-3 rounded-2xl border border-navy/10 flex gap-3 items-center">
+      <img src="${i.img}" width="72" height="96" alt="${i.name}" class="w-16 h-20 rounded-xl object-cover shrink-0">
+      <div class="flex-1 min-w-0">
+        <h4 class="font-serif font-bold text-sm text-navy truncate">${i.name}</h4>
+        <p class="text-[11px] text-slate-500 truncate">${i.location}</p>
+        <p class="text-xs font-bold text-navy mt-1">${formatINR(i.price)}</p>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="changeQty('${i.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg border border-navy/15 font-bold text-navy">-</button>
+        <span class="w-5 text-center text-xs font-bold">${i.qty}</span>
+        <button onclick="changeQty('${i.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg border border-navy/15 font-bold text-navy">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let currentQuickId = null;
+function openQuick(id) {
+  const p = PROPERTIES.find(x => x.id === id);
+  if (!p) return;
+  currentQuickId = id;
+  document.getElementById('qImg').src = p.img;
+  document.getElementById('qImg').alt = p.name;
+  document.getElementById('qBadge').textContent = p.badge;
+  document.getElementById('qTitle').textContent = p.name;
+  document.getElementById('qLoc').textContent = p.location;
+  document.getElementById('qPrice').textContent = formatINR(p.price);
+  document.getElementById('qDesc').textContent = p.desc;
+  document.getElementById('qSpecs').innerHTML = `
+    <div class="p-2.5 rounded-xl bg-ivory"><span class="text-slate-400 block">Area</span><strong class="text-navy">${p.area}</strong></div>
+    <div class="p-2.5 rounded-xl bg-ivory"><span class="text-slate-400 block">Possession</span><strong class="text-navy">${p.possession}</strong></div>
+    <div class="p-2.5 rounded-xl bg-ivory"><span class="text-slate-400 block">Facing</span><strong class="text-navy">${p.facing}</strong></div>
+    <div class="p-2.5 rounded-xl bg-ivory"><span class="text-slate-400 block">Category</span><strong class="text-navy">${p.category}</strong></div>
+  `;
+  const m = document.getElementById('quickModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeQuick() {
+  const m = document.getElementById('quickModal');
+  m.classList.add('hidden'); m.classList.remove('flex');
+}
+document.getElementById('closeQuick').onclick = closeQuick;
+document.getElementById('quickBackdrop').onclick = closeQuick;
+document.getElementById('qAddBtn').onclick = () => { if (currentQuickId) { closeQuick(); addToCart(currentQuickId); } };
+
+function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+document.getElementById('cartBtn').onclick = openCart;
+document.getElementById('closeCart').onclick = closeCart;
+document.getElementById('cartBackdrop').onclick = closeCart;
+
+document.getElementById('placeOrderBtn').onclick = () => {
+  if (!cart.length) { alert('Please shortlist at least one property first.'); return; }
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx+1}. ${i.name} (${i.location}) x${i.qty} - ${formatINR(i.price)}`).join('\n');
+  const msg = `Hello Prime Estates,\nI would like to book a Free Site Visit for my shortlisted properties:\n\n${lines}\n\nTotal Shortlist Value: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderText').textContent = msg;
+  document.getElementById('waOrderLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('orderResult').classList.remove('hidden');
+};
+
+// Filter Tabs & Category Jump
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.onclick = () => {
+    activeCategory = btn.dataset.filter;
+    document.querySelectorAll('.filter-tab').forEach(b => {
+      b.className = 'filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-navy/15 text-navy hover:border-gold';
+    });
+    btn.className = 'filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-navy text-white';
+    renderProducts();
+  };
+});
+document.querySelectorAll('[data-cat-jump]').forEach(btn => {
+  btn.onclick = () => {
+    const target = btn.dataset.catJump;
+    const tab = document.querySelector(`.filter-tab[data-filter="${target}"]`);
+    if (tab) tab.click();
+    document.getElementById('properties').scrollIntoView({ behavior: 'smooth' });
+  };
+});
+
+// Search Sync
+['headerSearch', 'mobileSearch', 'catalogSearch'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', e => {
+    searchTerm = e.target.value;
+    ['headerSearch', 'mobileSearch', 'catalogSearch'].forEach(other => {
+      const o = document.getElementById(other);
+      if (o && o !== el) o.value = searchTerm;
+    });
+    renderProducts();
+  });
+});
+
+// Mobile Menu
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick = () => mobileMenu.classList.remove('hidden');
+document.getElementById('closeMenuBtn').onclick = () => mobileMenu.classList.add('hidden');
+document.getElementById('mobileMenuBackdrop').onclick = () => mobileMenu.classList.add('hidden');
+document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+
+// Hero Carousel
+const HERO_COPY = [
+  { t: 'Find a Home for <span class="italic text-gold-light">Every Dream</span>', s: 'Handpicked luxury apartments, independent villas, RERA-approved plots, and prime commercial spaces with verified legal titles and complimentary site visits.' },
+  { t: 'Private Villas Built for <span class="italic text-gold-light">Generations</span>', s: 'Low-density gated courtyard villas with private gardens, clubhouse pools, and 100% clear freehold registry.' },
+  { t: 'Sky Residences with <span class="italic text-gold-light">Timeless Views</span>', s: 'Ready-to-move 3 & 4 BHK residences with zero brokerage on direct builder inventory and quick bank loan approvals.' }
+];
+let curSlide = 0;
+function showSlide(n) {
+  curSlide = n;
+  document.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.hero-dot').forEach((d, i) => {
+    d.className = i === n ? 'hero-dot w-8 h-2 rounded-full bg-gold transition-all' : 'hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all';
+  });
+  document.getElementById('heroTitle').innerHTML = HERO_COPY[n].t;
+  document.getElementById('heroSub').textContent = HERO_COPY[n].s;
+}
+document.querySelectorAll('.hero-dot').forEach(d => d.onclick = () => showSlide(Number(d.dataset.slide)));
+setInterval(() => showSlide((curSlide + 1) % 3), 5500);
+
+// Interactive Home Loan EMI Calculator
+function calcEMI() {
+  const price = Number(document.getElementById('emiPrice').value);
+  const downPct = Number(document.getElementById('emiDown').value);
+  const rate = Number(document.getElementById('emiRate').value);
+  const years = Number(document.getElementById('emiTenure').value);
+  const downAmt = Math.round(price * downPct / 100);
+  const principal = price - downAmt;
+  const r = rate / 12 / 100;
+  const n = years * 12;
+  const emi = principal * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1);
+  const totalPay = emi * n;
+  const interest = totalPay - principal;
+  const pPct = Math.round((principal / totalPay) * 100);
+
+  document.getElementById('emiPriceLbl').textContent = formatINR(price);
+  document.getElementById('emiDownPct').textContent = downPct;
+  document.getElementById('emiDownLbl').textContent = formatINR(downAmt);
+  document.getElementById('emiRateLbl').textContent = rate.toFixed(1) + '%';
+  document.getElementById('emiTenureLbl').textContent = years + ' Years';
+  document.getElementById('emiMonthly').textContent = formatINR(emi);
+  document.getElementById('emiPrincipal').textContent = formatINR(principal);
+  document.getElementById('emiInterest').textContent = formatINR(interest);
+  document.getElementById('emiTotal').textContent = formatINR(totalPay);
+  document.getElementById('emiBarPrincipal').style.width = pPct + '%';
+  document.getElementById('emiBarInterest').style.width = (100 - pPct) + '%';
+}
+['emiPrice', 'emiDown', 'emiRate', 'emiTenure'].forEach(id => document.getElementById(id).addEventListener('input', calcEMI));
+document.getElementById('emiWhatsappBtn').onclick = () => {
+  const msg = `Hi Prime Estates, I checked the Home Loan EMI Calculator:\nProperty Value: ${document.getElementById('emiPriceLbl').textContent}\nLoan Amount: ${document.getElementById('emiPrincipal').textContent}\nTenure: ${document.getElementById('emiTenureLbl').textContent} @ ${document.getElementById('emiRateLbl').textContent}\nEst. EMI: ${document.getElementById('emiMonthly').textContent}/month\nPlease help me with bank pre-approval & site visits.`;
+  window.open('https://wa.me/919135041918?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+};
+
+// Contact Form -> WhatsApp
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const type = document.getElementById('cType').value;
+  const budget = document.getElementById('cBudget').value;
+  const notes = document.getElementById('cMsg').value.trim() || 'Looking for weekend site visit';
+  const msg = `Hello Prime Estates,\nName: ${name}\nPhone: ${phone}\nLooking for: ${type}\nBudget: ${budget}\nNotes: ${notes}`;
+  window.open('https://wa.me/919135041918?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+renderProducts();
+updateCartUI();
+calcEMI();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

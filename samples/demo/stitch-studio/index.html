@@ -1,0 +1,877 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stitch Studio — Perfect Fit, Every Time | Bespoke Tailor &amp; Boutique</title>
+<meta name="description" content="Custom bridal saree blouses, hand-embroidered lehengas, Anarkali suits, menswear Bandhgalas, and express 48-hour alterations with free home measurement pickup at Stitch Studio.">
+<meta property="og:title" content="Stitch Studio — Perfect Fit, Every Time">
+<meta property="og:description" content="Bespoke Indian tailoring & boutique with live stitching cost estimator, doorstep measurement pickup, and WhatsApp booking.">
+<meta name="theme-color" content="#6D1D3A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        wine: { DEFAULT: '#6D1D3A', deep: '#240914', soft: '#8B2A4E' },
+        beige: { DEFAULT: '#D6C3A5', light: '#EFE5D5', pale: '#F7F1E8' },
+        ivory: '#FAF6F1'
+      },
+      fontFamily: {
+        serif: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; background: #FAF6F1; color: #26161C; font-family: Inter, system-ui, sans-serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="antialiased selection:bg-beige/50 selection:text-wine">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Tailor &amp; Boutique website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Tailor & Boutique" data-note="Website demo: Stitch Studio" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-50 bg-ivory/95 backdrop-blur border-b border-wine/10">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" aria-label="Open menu" class="lg:hidden min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-wine hover:bg-wine/5">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-wine text-beige-light font-serif font-bold text-lg flex items-center justify-center shrink-0 shadow-sm">SS</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif text-lg sm:text-xl font-bold text-wine tracking-tight">Stitch Studio</span>
+          <span class="hidden sm:block text-[10px] uppercase tracking-[0.22em] text-wine/65 font-semibold">Bespoke Atelier</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-wine/80">
+      <a href="#categories" class="hover:text-wine transition">Collections</a>
+      <a href="#services" class="hover:text-wine transition">Stitching Menu</a>
+      <a href="#stitch-estimator" class="hover:text-wine transition">Cost Estimator</a>
+      <a href="#how-it-works" class="hover:text-wine transition">How It Works</a>
+      <a href="#reviews" class="hover:text-wine transition">Reviews</a>
+      <a href="#contact" class="hover:text-wine transition">Home Pickup</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="hidden md:flex items-center bg-white border border-wine/15 rounded-full px-3 py-1.5 focus-within:border-wine transition w-52 lg:w-60">
+        <svg class="w-4 h-4 text-wine/50 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 105.5 5.5a7.5 7.5 0 0011.15 11.15z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search blouse, lehenga, suit..." class="w-full bg-transparent text-xs px-2 outline-none text-wine placeholder:text-wine/40">
+      </div>
+      <button id="cartBtn" aria-label="Open stitching bag" class="min-h-[44px] px-3 sm:px-4 rounded-full bg-wine text-white hover:bg-wine-soft transition inline-flex items-center gap-2 text-sm font-semibold shadow-sm">
+        <svg class="w-5 h-5 text-beige-light" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="hidden sm:inline">My Bag</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-beige text-wine-deep text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-[70] hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-wine-deep/70 backdrop-blur-sm"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-ivory p-6 flex flex-col justify-between shadow-2xl">
+    <div>
+      <div class="flex items-center justify-between pb-5 border-b border-wine/10">
+        <span class="font-serif text-xl font-bold text-wine">Stitch Studio</span>
+        <button id="closeMenuBtn" aria-label="Close menu" class="min-w-[44px] min-h-[44px] inline-flex items-center justify-center rounded-xl text-wine hover:bg-wine/5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+      <div class="mt-4">
+        <input id="mobileSearch" type="search" placeholder="Search blouse, lehenga..." class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 bg-white text-sm outline-none focus:border-wine">
+      </div>
+      <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-wine">
+        <a href="#categories" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">Tailoring Specialties</a>
+        <a href="#services" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">Stitching Services</a>
+        <a href="#stitch-estimator" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">Stitching Estimator</a>
+        <a href="#how-it-works" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">How It Works</a>
+        <a href="#about" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">Our Atelier</a>
+        <a href="#faq" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">FAQs</a>
+        <a href="#contact" class="mobile-link py-3 px-3 rounded-xl hover:bg-wine/5">Book Home Pickup</a>
+      </nav>
+    </div>
+    <a href="https://wa.me/919135041918?text=Hi%20Stitch%20Studio%2C%20I%20would%20like%20to%20book%20a%20free%20home%20measurement%20visit." target="_blank" rel="noopener" class="min-h-[48px] rounded-xl bg-wine text-white font-semibold text-sm flex items-center justify-center">Book Home Measurement</a>
+  </div>
+</div>
+
+<!-- Hero Carousel -->
+<section class="relative overflow-hidden bg-wine-deep min-h-[540px] sm:min-h-[600px] lg:min-h-[650px] flex items-center">
+  <div class="absolute inset-0">
+    <div class="hero-slide active">
+      <img src="img/hero-1.jpg" width="1920" height="823" alt="Luxury Indian bridal boutique atelier with draped silk saree" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#240914]/[0.92] via-[#240914]/[0.72] to-[#240914]/[0.20]"></div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/hero-2.jpg" width="1920" height="823" alt="Bespoke tailoring worktable with maroon silk, zardozi trim and brass shears" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#240914]/[0.92] via-[#240914]/[0.72] to-[#240914]/[0.20]"></div>
+    </div>
+    <div class="hero-slide">
+      <img src="img/hero-3.jpg" width="1920" height="823" alt="Upscale Indian designer boutique showroom with embroidered lehengas" class="w-full h-full object-cover object-center">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#240914]/[0.92] via-[#240914]/[0.72] to-[#240914]/[0.20]"></div>
+    </div>
+  </div>
+
+  <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24 w-full">
+    <div class="max-w-2xl">
+      <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-beige/20 border border-beige/40 text-beige-light text-xs font-semibold tracking-wider uppercase mb-5">
+        <span class="w-2 h-2 rounded-full bg-beige"></span> Free Home Pickup &bull; 48-Hr Express Available
+      </span>
+      <h1 id="heroTitle" class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.1] tracking-tight">
+        Perfect Fit, <span class="italic text-beige-light">Every Time</span>
+      </h1>
+      <p id="heroSub" class="mt-4 sm:mt-5 text-base sm:text-lg text-white/85 leading-relaxed max-w-xl">
+        Bespoke bridal blouses, hand-embroidered lehengas, Anarkali suits, menswear Bandhgalas, and precision alterations — crafted by master karigars with complimentary doorstep measurement pickup.
+      </p>
+      <div class="mt-7 flex flex-wrap items-center gap-3">
+        <a href="#services" class="min-h-[48px] px-6 sm:px-7 rounded-full bg-beige hover:bg-beige-light text-wine-deep font-bold text-sm sm:text-base inline-flex items-center justify-center gap-2 transition shadow-lg">
+          Explore Stitching Menu
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17 8l4 4m0 0l-4 4m4-4H3"/></svg>
+        </a>
+        <a href="#stitch-estimator" class="min-h-[48px] px-6 sm:px-7 rounded-full bg-white/10 hover:bg-white/20 text-white border border-white/30 backdrop-blur font-semibold text-sm sm:text-base inline-flex items-center justify-center transition">
+          Estimate Stitching Cost
+        </a>
+      </div>
+      <div class="mt-8 flex flex-wrap gap-x-6 gap-y-2 text-xs sm:text-sm text-white/80 font-medium">
+        <span>&#10003; Lady Master Tailors</span>
+        <span>&#10003; Free Trial &amp; Refit</span>
+        <span>&#10003; On-Time Wedding Delivery</span>
+      </div>
+    </div>
+
+    <div class="mt-10 flex items-center gap-2">
+      <button class="hero-dot w-8 h-2 rounded-full bg-beige transition-all" data-slide="0" aria-label="Slide 1"></button>
+      <button class="hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all" data-slide="1" aria-label="Slide 2"></button>
+      <button class="hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all" data-slide="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Trust / USP Row -->
+<section class="bg-white border-b border-wine/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-beige-pale text-wine flex items-center justify-center shrink-0 font-bold">01</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-wine">Home Measurement</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Lady stylist visits your home to collect fabric &amp; measurements.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-beige-pale text-wine flex items-center justify-center shrink-0 font-bold">02</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-wine">Master Karigars</h3>
+        <p class="text-xs text-stone-600 mt-0.5">15+ years experience in bridal zardozi, maggam &amp; couture cuts.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-beige-pale text-wine flex items-center justify-center shrink-0 font-bold">03</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-wine">48-Hr Express</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Urgent wedding or travel outfit ready in 2 working days.</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-11 h-11 rounded-2xl bg-beige-pale text-wine flex items-center justify-center shrink-0 font-bold">04</div>
+      <div>
+        <h3 class="font-semibold text-sm sm:text-base text-wine">Free Refit Guarantee</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Complimentary post-delivery adjustments until fit is 100%.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-9">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">Atelier Specialties</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-1">Tailoring Categories</h2>
+    </div>
+    <p class="text-sm text-stone-600 max-w-md">Choose a category to explore transparent stitching rates and turnaround times.</p>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-5">
+    <button data-cat-jump="Bridal Blouses" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Designer Bridal Blouses" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-wine-deep/90 via-wine-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-beige-light font-semibold">Padded &amp; Zardozi</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Bridal Blouses</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Suits & Anarkali" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Anarkali and Ethnic Suits" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-wine-deep/90 via-wine-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-beige-light font-semibold">Custom Cuts</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Suits &amp; Anarkali</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Bridal Lehengas" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Bridal Lehengas and Drapes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-wine-deep/90 via-wine-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-beige-light font-semibold">Couture</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Bridal Lehengas</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Menswear" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Bespoke Menswear Bandhgala" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-wine-deep/90 via-wine-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-beige-light font-semibold">Sherwani &amp; Suits</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Menswear</h3>
+      </div>
+    </button>
+    <button data-cat-jump="Finishing & Alterations" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Precision Alterations and Saree Finishing" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-wine-deep/90 via-wine-deep/25 to-transparent"></div>
+      <div class="absolute bottom-0 inset-x-0 p-4">
+        <span class="text-[11px] uppercase tracking-wider text-beige-light font-semibold">Same-Day Care</span>
+        <h3 class="font-serif text-lg sm:text-xl font-bold text-white leading-tight">Alterations</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Featured Stitching Services (12) -->
+<section id="services" class="max-w-7xl mx-auto px-4 sm:px-6 pb-16 sm:pb-24">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">Transparent Tailoring Tariff</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-1">Bespoke Stitching Services</h2>
+    </div>
+    <input id="catalogSearch" type="search" placeholder="Search blouse, maggam, suit, pico..." class="min-h-[44px] w-full sm:w-64 px-4 rounded-full border border-wine/15 bg-white text-sm outline-none focus:border-wine">
+  </div>
+
+  <div class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-4 mb-6">
+    <button data-filter="All" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-wine text-white">All Services (12)</button>
+    <button data-filter="Bridal Blouses" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-wine/15 text-wine hover:border-wine">Bridal Blouses</button>
+    <button data-filter="Suits & Anarkali" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-wine/15 text-wine hover:border-wine">Suits &amp; Anarkali</button>
+    <button data-filter="Bridal Lehengas" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-wine/15 text-wine hover:border-wine">Bridal Lehengas</button>
+    <button data-filter="Menswear" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-wine/15 text-wine hover:border-wine">Menswear</button>
+    <button data-filter="Finishing & Alterations" class="filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-wine/15 text-wine hover:border-wine">Finishing &amp; Alterations</button>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6"></div>
+  <p id="emptyState" class="hidden text-center py-12 text-stone-500 text-sm">No matching services found. Try clearing your search.</p>
+</section>
+
+<!-- Business-Specific Section: Interactive Custom Stitching & Measurement Estimator -->
+<section id="stitch-estimator" class="bg-wine text-white py-16 sm:py-24">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-5">
+      <span class="inline-block px-3.5 py-1 rounded-full bg-beige/20 border border-beige/40 text-beige-light text-xs font-bold uppercase tracking-wider">Instant Atelier Quote</span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold mt-3 leading-tight">Custom Stitching Cost Estimator</h2>
+      <p class="text-white/80 text-sm sm:text-base mt-3 leading-relaxed">Configure your outfit style, lining, hand-embroidery level, and delivery speed to see your exact stitching price upfront — then add it directly to your bag or book home pickup.</p>
+      <div class="mt-6 space-y-2.5 text-sm text-white/85">
+        <p>&#10003; Includes premium cotton/crepe lining &amp; finishing</p>
+        <p>&#10003; Custom necklines, dori, tassels &amp; Princess/Sabyasachi cuts</p>
+        <p>&#10003; Free doorstep fabric pickup within city limits</p>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bg-white text-wine-deep rounded-3xl p-5 sm:p-8 shadow-2xl">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-wine mb-1.5">Garment Type</label>
+          <select id="estGarment" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 bg-ivory text-sm outline-none focus:border-wine">
+            <option value="1450" data-label="Designer Padded Blouse">Designer Padded Blouse (₹1,450)</option>
+            <option value="2200" data-label="Custom Anarkali Suit">Custom Anarkali Suit (₹2,200)</option>
+            <option value="4500" data-label="Bridal Can-Can Lehenga">Bridal Can-Can Lehenga (₹4,500)</option>
+            <option value="2800" data-label="Pre-Draped Ready Saree">Pre-Draped Ready Saree (₹2,800)</option>
+            <option value="5200" data-label="Mens Silk Bandhgala">Mens Silk Bandhgala (₹5,200)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-wine mb-1.5">Lining &amp; Structure</label>
+          <select id="estLining" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 bg-ivory text-sm outline-none focus:border-wine">
+            <option value="0" data-label="Standard Cotton Lining">Standard Cotton Lining (Included)</option>
+            <option value="450" data-label="Premium Silk/Crepe + Cups">Premium Silk/Crepe + Cups (+₹450)</option>
+            <option value="950" data-label="Bridal Can-Can + Heavy Boning">Bridal Can-Can + Boning (+₹950)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-wine mb-1.5">Hand Embroidery Add-On</label>
+          <select id="estWork" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 bg-ivory text-sm outline-none focus:border-wine">
+            <option value="0" data-label="No Extra Embroidery">No Extra Embroidery (₹0)</option>
+            <option value="1200" data-label="Neckline & Sleeve Maggam">Neckline &amp; Sleeve Maggam (+₹1,200)</option>
+            <option value="3200" data-label="Heavy Bridal Zardozi Work">Heavy Bridal Zardozi Work (+₹3,200)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-wine mb-1.5">Delivery Turnaround</label>
+          <select id="estSpeed" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 bg-ivory text-sm outline-none focus:border-wine">
+            <option value="0" data-label="Standard (5-7 Days)">Standard 5&ndash;7 Days (₹0)</option>
+            <option value="650" data-label="Express (48 Hours)">Express 48 Hours (+₹650)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="mt-6 p-5 rounded-2xl bg-ivory border border-wine/10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs uppercase tracking-wider font-bold text-wine/65">Estimated Tailoring Total</p>
+          <p id="estTotal" class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-0.5">₹1,450</p>
+          <p id="estSummary" class="text-xs text-stone-500 mt-1">Designer Padded Blouse &bull; Standard Cotton Lining</p>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-2">
+          <button id="estAddBtn" type="button" class="min-h-[48px] px-5 rounded-xl bg-wine hover:bg-wine-soft text-white font-semibold text-sm transition">Add to Bag</button>
+          <button id="estWaBtn" type="button" class="min-h-[48px] px-5 rounded-xl border border-wine text-wine hover:bg-wine/5 font-semibold text-sm transition">Book Pickup</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-20">
+  <div class="rounded-3xl bg-gradient-to-r from-wine-deep via-wine to-wine-soft p-7 sm:p-12 text-white shadow-xl flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-beige text-wine-deep text-xs font-extrabold uppercase tracking-wider">Bridal Trousseau Package</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold mt-3">Flat 15% Off on 5+ Bridal Blouses &amp; Family Wedding Outfits</h2>
+      <p class="text-white/80 text-sm sm:text-base mt-2">Includes complimentary handmade silk latkans, saree fall-pico finishing, and dedicated bridal trial sessions.</p>
+    </div>
+    <a href="#contact" class="min-h-[48px] px-7 rounded-full bg-beige hover:bg-beige-light text-wine-deep font-bold text-sm sm:text-base inline-flex items-center justify-center whitespace-nowrap transition shrink-0">
+      Book Trousseau Consult
+    </a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white py-16 sm:py-20 border-y border-wine/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">Effortless Tailoring</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-1">How Stitch Studio Works</h2>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      <div class="p-6 rounded-2xl bg-ivory border border-wine/10">
+        <span class="font-serif text-3xl font-bold text-wine/40">01</span>
+        <h3 class="font-serif text-xl font-bold text-wine mt-2">Choose Style</h3>
+        <p class="text-sm text-stone-600 mt-2">Pick services from our menu or share your reference photo on WhatsApp.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-ivory border border-wine/10">
+        <span class="font-serif text-3xl font-bold text-wine/40">02</span>
+        <h3 class="font-serif text-xl font-bold text-wine mt-2">Home Pickup</h3>
+        <p class="text-sm text-stone-600 mt-2">Our lady designer collects your fabric and takes exact measurements at home.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-ivory border border-wine/10">
+        <span class="font-serif text-3xl font-bold text-wine/40">03</span>
+        <h3 class="font-serif text-xl font-bold text-wine mt-2">Craft &amp; Trial</h3>
+        <p class="text-sm text-stone-600 mt-2">Master tailors cut, embroider, and finish your garment with couture precision.</p>
+      </div>
+      <div class="p-6 rounded-2xl bg-ivory border border-wine/10">
+        <span class="font-serif text-3xl font-bold text-wine/40">04</span>
+        <h3 class="font-serif text-xl font-bold text-wine mt-2">Doorstep Delivery</h3>
+        <p class="text-sm text-stone-600 mt-2">Steam-pressed outfit delivered in a garment bag with free refit support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section id="about" class="max-w-7xl mx-auto px-4 sm:px-6 py-16 sm:py-24">
+  <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+    <div class="lg:col-span-6">
+      <div class="rounded-3xl overflow-hidden shadow-xl aspect-[4/3]">
+        <img src="img/prod-05.jpg" width="900" height="1200" loading="lazy" alt="Intricate Indian hand embroidery on wooden frame" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-6">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">About Stitch Studio</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-2 leading-tight">Where Traditional Karigari Meets Modern Silhouettes</h2>
+      <p class="text-stone-600 text-sm sm:text-base mt-4 leading-relaxed">
+        Founded by fashion pattern-makers and third-generation embroidery karigars, Stitch Studio brings boutique-grade fitting to your doorstep. We keep your digital measurement profile on file so every future order fits effortlessly without repeated trips.
+      </p>
+      <div class="grid grid-cols-3 gap-4 mt-7 pt-7 border-t border-wine/10">
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-wine">9,500+</span>
+          <p class="text-xs text-stone-500 mt-1">Outfits Stitched</p>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-wine">98.6%</span>
+          <p class="text-xs text-stone-500 mt-1">First-Try Fit</p>
+        </div>
+        <div>
+          <span class="font-serif text-2xl sm:text-3xl font-bold text-wine">4.9/5</span>
+          <p class="text-xs text-stone-500 mt-1">Bride Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 Customer Reviews -->
+<section id="reviews" class="bg-white py-16 sm:py-20 border-y border-wine/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-12">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">Client Stories</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-1">Loved by Brides &amp; Families</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="p-6 rounded-2xl bg-ivory border border-wine/10 flex flex-col justify-between">
+        <div>
+          <div class="text-wine text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Got all 6 of my wedding saree blouses and bridal lehenga stitched here. Not a single shoulder slip — the zardozi sleeve finish looked straight out of a designer flagship."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-wine/10">
+          <p class="font-semibold text-sm text-wine">Rhea Malhotra</p>
+          <p class="text-xs text-stone-500">Bridal Trousseau Client</p>
+        </div>
+      </article>
+      <article class="p-6 rounded-2xl bg-ivory border border-wine/10 flex flex-col justify-between">
+        <div>
+          <div class="text-wine text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Their 48-hour express service saved me before my brother's sangeet! Pre-draped my mother's Banarasi saree so neatly I could wear it in 2 minutes."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-wine/10">
+          <p class="font-semibold text-sm text-wine">Nandini Iyer</p>
+          <p class="text-xs text-stone-500">Pre-Draped Saree &amp; Blouse</p>
+        </div>
+      </article>
+      <article class="p-6 rounded-2xl bg-ivory border border-wine/10 flex flex-col justify-between">
+        <div>
+          <div class="text-wine text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+          <p class="text-sm text-stone-700 leading-relaxed">"Ordered an ivory raw silk Bandhgala and charcoal 3-piece suit. Crisp lapel roll, sharp shoulders, and delivered on the promised date."</p>
+        </div>
+        <div class="mt-5 pt-4 border-t border-wine/10">
+          <p class="font-semibold text-sm text-wine">Karanvir Gill</p>
+          <p class="text-xs text-stone-500">Bespoke Menswear</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-16 sm:py-20">
+  <div class="text-center mb-10">
+    <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">Tailoring FAQs</p>
+    <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-wine/10 p-5" open>
+      <summary class="font-semibold text-wine cursor-pointer list-none flex items-center justify-between gap-4">
+        Do you provide a lady designer for home measurements?
+        <span class="text-wine text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes, a trained lady stylist visits your home to take measurements, discuss neckline/sleeve patterns, and collect your unstitched fabric.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-wine/10 p-5">
+      <summary class="font-semibold text-wine cursor-pointer list-none flex items-center justify-between gap-4">
+        Can I share a Pinterest or Instagram design photo?
+        <span class="text-wine text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Absolutely! Send any inspiration photo on WhatsApp and our master cutter will replicate the exact cut and embroidery layout to your body proportions.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-wine/10 p-5">
+      <summary class="font-semibold text-wine cursor-pointer list-none flex items-center justify-between gap-4">
+        How long does standard vs express stitching take?
+        <span class="text-wine text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Standard tailoring takes 5&ndash;7 working days. Express 48-hour delivery is available for blouses, suits, and alterations.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-wine/10 p-5">
+      <summary class="font-semibold text-wine cursor-pointer list-none flex items-center justify-between gap-4">
+        What if an outfit needs minor loosening or tightening after delivery?
+        <span class="text-wine text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">We leave generous inside margins and offer free alterations within 15 days of delivery so your fit is 100% comfortable.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-wine/10 p-5">
+      <summary class="font-semibold text-wine cursor-pointer list-none flex items-center justify-between gap-4">
+        Do you source matching lining, latkans, and borders?
+        <span class="text-wine text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-stone-600 mt-3 leading-relaxed">Yes, we dye-match cotton/crepe linings, handcrafted silk tassels, gota trims, and padded cups right at our studio.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-white border-t border-wine/10 py-16 sm:py-20">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-10 items-start">
+    <div class="lg:col-span-5">
+      <p class="text-xs font-bold uppercase tracking-[0.22em] text-wine/65">Doorstep Atelier</p>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-wine mt-1">Book Free Home Measurement Pickup</h2>
+      <p class="text-sm sm:text-base text-stone-600 mt-3 leading-relaxed">Tell us what you need stitched and your preferred pickup slot. Our boutique coordinator will confirm on WhatsApp.</p>
+      <div class="mt-6 space-y-3 text-sm text-wine">
+        <p><strong>Atelier Address:</strong> Sample Designer Arcade, Hauz Khas / Bandra, India</p>
+        <p><strong>Studio Hours:</strong> Tue &ndash; Sun, 10:30 AM &ndash; 8:00 PM</p>
+        <p><strong>Pickup Service:</strong> Complimentary above ₹1,500 order</p>
+      </div>
+    </div>
+    <form id="contactForm" class="lg:col-span-7 bg-ivory p-6 sm:p-8 rounded-3xl border border-wine/10 space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-semibold text-wine mb-1.5">Your Name *</label>
+          <input id="cName" required type="text" placeholder="e.g. Kriti Nair" class="w-full min-h-[44px] px-4 rounded-xl border border-wine/15 bg-white text-sm outline-none focus:border-wine">
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-wine mb-1.5">Phone / WhatsApp *</label>
+          <input id="cPhone" required type="tel" placeholder="10-digit mobile number" class="w-full min-h-[44px] px-4 rounded-xl border border-wine/15 bg-white text-sm outline-none focus:border-wine">
+        </div>
+      </div>
+      <div>
+        <label class="block text-xs font-semibold text-wine mb-1.5">Outfits &amp; Preferred Pickup Slot</label>
+        <textarea id="cMsg" rows="3" placeholder="e.g. 2 bridal saree blouses + 1 Anarkali suit, Saturday 4 PM home visit" class="w-full p-4 rounded-xl border border-wine/15 bg-white text-sm outline-none focus:border-wine"></textarea>
+      </div>
+      <button type="submit" class="w-full min-h-[48px] rounded-xl bg-wine hover:bg-wine-soft text-white font-bold text-sm sm:text-base transition">
+        Book Measurement on WhatsApp &rarr;
+      </button>
+    </form>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-wine-deep text-white/80 py-12">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-serif text-2xl font-bold text-white">Stitch Studio</span>
+      <p class="text-xs text-white/60 mt-1">Perfect Fit, Every Time &bull; Sample Tailor &amp; Boutique Showcase</p>
+      <p class="text-xs text-beige-light mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#services" class="text-xs hover:text-white px-2 py-1">Services</a>
+      <a href="#stitch-estimator" class="text-xs hover:text-white px-2 py-1">Estimator</a>
+      <a href="#faq" class="text-xs hover:text-white px-2 py-1">FAQs</a>
+      <button data-req data-service="Custom Software / Web Portal" data-biz="Tailor & Boutique" data-title="Get a Website Like This" class="min-h-[44px] px-5 rounded-full bg-beige hover:bg-beige-light text-wine-deep font-bold text-xs sm:text-sm transition">
+        Get a website like this
+      </button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="quickModal" class="fixed inset-0 z-[80] hidden items-center justify-center p-4">
+  <div id="quickBackdrop" class="absolute inset-0 bg-wine-deep/75 backdrop-blur-sm"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl grid sm:grid-cols-2">
+    <button id="closeQuick" aria-label="Close quick view" class="absolute top-3 right-3 z-10 min-w-[44px] min-h-[44px] rounded-full bg-white/90 text-wine flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="aspect-[4/3] sm:aspect-auto bg-stone-100">
+      <img id="qImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qBadge" class="inline-block px-2.5 py-1 rounded-full bg-beige-pale text-wine text-[11px] font-bold uppercase tracking-wider"></span>
+        <h3 id="qTitle" class="font-serif text-2xl font-bold text-wine mt-2"></h3>
+        <p id="qMeta" class="text-xs text-stone-500 mt-1"></p>
+        <p id="qPrice" class="text-2xl font-bold text-wine mt-3"></p>
+        <p id="qDesc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
+      </div>
+      <button id="qAddBtn" class="mt-6 w-full min-h-[48px] rounded-xl bg-wine hover:bg-wine-soft text-white font-semibold text-sm transition">Add to Stitching Bag</button>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-[85] hidden">
+  <div id="cartBackdrop" class="absolute inset-0 bg-wine-deep/70 backdrop-blur-sm"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-ivory shadow-2xl flex flex-col">
+    <div class="p-5 bg-white border-b border-wine/10 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif text-xl font-bold text-wine">Your Stitching Bag</h3>
+        <p class="text-xs text-stone-500">Schedule pickup &amp; confirm on WhatsApp</p>
+      </div>
+      <button id="closeCart" aria-label="Close bag" class="min-w-[44px] min-h-[44px] rounded-xl hover:bg-wine/5 inline-flex items-center justify-center text-wine">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 bg-white border-t border-wine/10 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="text-stone-600 font-medium">Estimated Total</span>
+        <strong id="cartTotal" class="text-lg font-bold text-wine">₹0</strong>
+      </div>
+      <select id="pickupSlot" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 text-sm bg-ivory outline-none focus:border-wine">
+        <option>Free Home Measurement Pickup</option>
+        <option>Studio Walk-In Appointment</option>
+        <option>48-Hr Express Pickup</option>
+      </select>
+      <input id="orderName" type="text" placeholder="Your Full Name *" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 text-sm outline-none focus:border-wine">
+      <input id="orderPhone" type="tel" placeholder="Phone / WhatsApp *" class="w-full min-h-[44px] px-3.5 rounded-xl border border-wine/15 text-sm outline-none focus:border-wine">
+      <button id="placeOrderBtn" class="w-full min-h-[48px] rounded-xl bg-wine hover:bg-wine-soft text-white font-bold text-sm transition">
+        Place Stitching Order
+      </button>
+      <div id="orderResult" class="hidden p-3.5 rounded-xl bg-beige-pale border border-beige space-y-2.5">
+        <p class="text-xs font-semibold text-wine">Sample Booking Prepared:</p>
+        <pre id="orderText" class="text-[11px] whitespace-pre-wrap font-sans text-stone-700 max-h-28 overflow-y-auto"></pre>
+        <a id="waOrderLink" target="_blank" rel="noopener" class="w-full min-h-[44px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm flex items-center justify-center">
+          Send on WhatsApp
+        </a>
+      </div>
+    </div>
+  </aside>
+</div>
+
+<script>
+const SERVICES = [
+  { id: 'ss1', name: 'Bridal Banarasi Padded Blouse', category: 'Bridal Blouses', time: '4-5 Days', price: 1650, badge: 'Bestseller', img: 'img/prod-01.jpg', desc: 'Princess-cut padded silk blouse with custom deep back dori, piping finish, and handmade gold silk latkans.' },
+  { id: 'ss2', name: 'Floor-Length Anarkali Gown', category: 'Suits & Anarkali', time: '6-7 Days', price: 2850, badge: 'Designer Cut', img: 'img/prod-02.jpg', desc: 'Full-flare kalidar Anarkali stitched with soft crepe lining, concealed side zip, and pearl neckline finish.' },
+  { id: 'ss3', name: 'Punjabi Patiala Salwar Suit', category: 'Suits & Anarkali', time: '4-5 Days', price: 1550, badge: 'Everyday Luxe', img: 'img/prod-03.jpg', desc: 'Tailored kurta with rich multi-pleated Patiala salwar, matching cotton lining, and crisp dupatta edging.' },
+  { id: 'ss4', name: 'Pre-Draped Ready-to-Wear Saree', category: 'Bridal Lehengas', time: '3-4 Days', price: 2800, badge: '1-Min Drape', img: 'img/prod-04.jpg', desc: 'Convert any heirloom silk or organza saree into a zip-up pre-pleated saree with optional embroidered waist belt.' },
+  { id: 'ss5', name: 'Custom Maggam & Aari Handwork', category: 'Bridal Blouses', time: '7-9 Days', price: 3900, badge: 'Master Karigar', img: 'img/prod-05.jpg', desc: 'Bespoke antique gold zari, pearl, and dabka hand-embroidery on sleeves and neckline stretched on wooden adda.' },
+  { id: 'ss6', name: 'Mens Bespoke 3-Piece Wool Suit', category: 'Menswear', time: '7-10 Days', price: 6800, badge: 'Savile Finish', img: 'img/prod-06.jpg', desc: 'Half-canvas tailored jacket, waistcoat, and flat-front trousers cut to exact shoulder slope and posture.' },
+  { id: 'ss7', name: 'Festive Nehru Jacket & Kurta Set', category: 'Menswear', time: '5-6 Days', price: 3400, badge: 'Wedding Fav', img: 'img/prod-07.jpg', desc: 'Structured band-collar silk Nehru jacket paired with tailored raw-silk kurta and churidar or straight pajama.' },
+  { id: 'ss8', name: 'Silk Saree Fall, Pico & Kuchu', category: 'Finishing & Alterations', time: '48 Hours', price: 650, badge: 'Express Care', img: 'img/prod-08.jpg', desc: 'Pre-washed colour-matched cotton fall, invisible hand-hemming, and artisan gold tassel kuchu border.' },
+  { id: 'ss9', name: 'Zardozi Bridal Blouse Tailoring', category: 'Bridal Blouses', time: '6-7 Days', price: 2450, badge: 'Bridal Special', img: 'img/cat-1.jpg', desc: 'Heavy-work bridal blouse tailoring with reinforced seams, skin-friendly backing, and complimentary trial.' },
+  { id: 'ss10', name: 'Chanderi Festive Kurta & Pant', category: 'Suits & Anarkali', time: '4-5 Days', price: 1750, badge: 'Fine Finish', img: 'img/cat-2.jpg', desc: 'A-line or straight silk kurta with gota patti trim and tailored cigarette pants with pockets.' },
+  { id: 'ss11', name: 'Bridal Can-Can Lehenga Stitching', category: 'Bridal Lehengas', time: '7-8 Days', price: 4800, badge: 'Couture Fit', img: 'img/cat-3.jpg', desc: 'Multi-panel bridal lehenga assembly with double can-can skirt, side zip, drawstring belt, and bridal tassels.' },
+  { id: 'ss12', name: 'Precision Garment Alteration Pack', category: 'Finishing & Alterations', time: '24-48 Hours', price: 550, badge: 'Quick Turnaround', img: 'img/cat-5.jpg', desc: 'Bundle of up to 3 alterations — trouser tapering, blouse refitting, sleeve shortening, or zip replacement.' }
+];
+
+const formatINR = n => '₹' + Math.round(n).toLocaleString('en-IN');
+let activeCategory = 'All';
+let searchTerm = '';
+let cart = [];
+
+function renderServices() {
+  const grid = document.getElementById('productGrid');
+  const empty = document.getElementById('emptyState');
+  const q = searchTerm.trim().toLowerCase();
+  const list = SERVICES.filter(s => {
+    const matchCat = activeCategory === 'All' || s.category === activeCategory;
+    const matchQ = !q || (s.name + ' ' + s.category + ' ' + s.desc).toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+  if (!list.length) {
+    grid.innerHTML = '';
+    empty.classList.remove('hidden');
+    return;
+  }
+  empty.classList.add('hidden');
+  grid.innerHTML = list.map(s => `
+    <article class="bg-white rounded-2xl border border-wine/10 overflow-hidden shadow-sm hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-stone-100 overflow-hidden group cursor-pointer" onclick="openQuick('${s.id}')">
+        <img src="${s.img}" width="900" height="1200" loading="lazy" alt="${s.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-wine/90 text-beige-light text-[10px] sm:text-[11px] font-bold">${s.badge}</span>
+        <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/95 text-wine text-[10px] sm:text-xs font-semibold shadow">${s.time}</span>
+      </div>
+      <div class="p-3 sm:p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <p class="text-[11px] text-wine/65 font-semibold uppercase tracking-wider truncate">${s.category}</p>
+          <h3 class="font-serif text-sm sm:text-base font-bold text-wine mt-0.5 line-clamp-2 leading-snug">${s.name}</h3>
+          <p class="text-xs text-stone-500 mt-1 line-clamp-2 hidden sm:block">${s.desc}</p>
+        </div>
+        <div class="mt-3 pt-2.5 border-t border-wine/10">
+          <div class="text-base sm:text-lg font-bold text-wine">${formatINR(s.price)}</div>
+          <div class="mt-2.5 grid grid-cols-2 gap-1.5 sm:gap-2">
+            <button onclick="openQuick('${s.id}')" class="min-h-[44px] rounded-xl border border-wine/20 text-wine text-xs font-semibold hover:bg-wine/5 transition">Details</button>
+            <button onclick="addToCart('${s.id}')" class="min-h-[44px] rounded-xl bg-wine text-white text-xs font-semibold hover:bg-wine-soft transition">Add +</button>
+          </div>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function addToCart(id, customObj) {
+  const item = customObj || SERVICES.find(s => s.id === id);
+  if (!item) return;
+  const ex = cart.find(c => c.id === item.id);
+  if (ex) ex.qty += 1;
+  else cart.push({ ...item, qty: 1 });
+  updateCartUI();
+  openCart();
+}
+function changeQty(id, delta) {
+  const ex = cart.find(c => c.id === id);
+  if (!ex) return;
+  ex.qty += delta;
+  if (ex.qty <= 0) cart = cart.filter(c => c.id !== id);
+  updateCartUI();
+}
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-stone-500 text-sm">Your stitching bag is empty.<br>Add any outfit service or use our Cost Estimator.</div>';
+    return;
+  }
+  box.innerHTML = cart.map(i => `
+    <div class="bg-white p-3 rounded-2xl border border-wine/10 flex gap-3 items-center">
+      <img src="${i.img}" width="64" height="85" alt="${i.name}" class="w-16 h-20 rounded-xl object-cover shrink-0">
+      <div class="flex-1 min-w-0">
+        <h4 class="font-serif font-bold text-sm text-wine truncate">${i.name}</h4>
+        <p class="text-[11px] text-stone-500 truncate">${i.time || 'Custom Stitch'}</p>
+        <p class="text-xs font-bold text-wine mt-1">${formatINR(i.price * i.qty)}</p>
+      </div>
+      <div class="flex items-center gap-1">
+        <button onclick="changeQty('${i.id}', -1)" class="min-w-[36px] min-h-[36px] rounded-lg border border-wine/15 font-bold text-wine">-</button>
+        <span class="w-5 text-center text-xs font-bold">${i.qty}</span>
+        <button onclick="changeQty('${i.id}', 1)" class="min-w-[36px] min-h-[36px] rounded-lg border border-wine/15 font-bold text-wine">+</button>
+      </div>
+    </div>
+  `).join('');
+}
+
+let curQuick = null;
+function openQuick(id) {
+  const s = SERVICES.find(x => x.id === id);
+  if (!s) return;
+  curQuick = id;
+  document.getElementById('qImg').src = s.img;
+  document.getElementById('qImg').alt = s.name;
+  document.getElementById('qBadge').textContent = s.badge;
+  document.getElementById('qTitle').textContent = s.name;
+  document.getElementById('qMeta').textContent = `${s.category} • Delivery in ${s.time}`;
+  document.getElementById('qPrice').textContent = formatINR(s.price);
+  document.getElementById('qDesc').textContent = s.desc;
+  const m = document.getElementById('quickModal');
+  m.classList.remove('hidden'); m.classList.add('flex');
+}
+function closeQuick() { const m = document.getElementById('quickModal'); m.classList.add('hidden'); m.classList.remove('flex'); }
+document.getElementById('closeQuick').onclick = closeQuick;
+document.getElementById('quickBackdrop').onclick = closeQuick;
+document.getElementById('qAddBtn').onclick = () => { if (curQuick) { closeQuick(); addToCart(curQuick); } };
+
+function openCart() { document.getElementById('cartDrawer').classList.remove('hidden'); }
+function closeCart() { document.getElementById('cartDrawer').classList.add('hidden'); }
+document.getElementById('cartBtn').onclick = openCart;
+document.getElementById('closeCart').onclick = closeCart;
+document.getElementById('cartBackdrop').onclick = closeCart;
+
+document.getElementById('placeOrderBtn').onclick = () => {
+  if (!cart.length) { alert('Please add at least one stitching service first.'); return; }
+  const name = document.getElementById('orderName').value.trim();
+  const phone = document.getElementById('orderPhone').value.trim();
+  const slot = document.getElementById('pickupSlot').value;
+  if (!name || !phone) { alert('Please enter your name and phone number.'); return; }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx+1}. ${i.name} x${i.qty} = ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Stitch Studio,\nNew Tailoring Booking (${slot}):\n\n${lines}\n\nEstimated Total: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderText').textContent = msg;
+  document.getElementById('waOrderLink').href = 'https://wa.me/919135041918?text=' + encodeURIComponent(msg);
+  document.getElementById('orderResult').classList.remove('hidden');
+};
+
+// Estimator Logic
+function updateEstimator() {
+  const g = document.getElementById('estGarment');
+  const l = document.getElementById('estLining');
+  const w = document.getElementById('estWork');
+  const sp = document.getElementById('estSpeed');
+  const total = Number(g.value) + Number(l.value) + Number(w.value) + Number(sp.value);
+  const gLbl = g.options[g.selectedIndex].dataset.label;
+  const lLbl = l.options[l.selectedIndex].dataset.label;
+  const wLbl = w.options[w.selectedIndex].dataset.label;
+  const spLbl = sp.options[sp.selectedIndex].dataset.label;
+  document.getElementById('estTotal').textContent = formatINR(total);
+  document.getElementById('estSummary').textContent = `${gLbl} • ${lLbl} • ${wLbl} • ${spLbl}`;
+  return { total, gLbl, lLbl, wLbl, spLbl };
+}
+['estGarment', 'estLining', 'estWork', 'estSpeed'].forEach(id => document.getElementById(id).addEventListener('change', updateEstimator));
+document.getElementById('estAddBtn').onclick = () => {
+  const e = updateEstimator();
+  addToCart(null, {
+    id: 'custom-' + Date.now(),
+    name: `${e.gLbl} (Custom)`,
+    time: e.spLbl,
+    price: e.total,
+    img: 'img/cat-1.jpg'
+  });
+};
+document.getElementById('estWaBtn').onclick = () => {
+  const e = updateEstimator();
+  const msg = `Hello Stitch Studio, I used your Cost Estimator:\nGarment: ${e.gLbl}\nLining: ${e.lLbl}\nEmbroidery: ${e.wLbl}\nTurnaround: ${e.spLbl}\nEstimated Price: ${formatINR(e.total)}\nPlease schedule a free home measurement pickup.`;
+  window.open('https://wa.me/919135041918?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+};
+
+document.querySelectorAll('.filter-tab').forEach(btn => {
+  btn.onclick = () => {
+    activeCategory = btn.dataset.filter;
+    document.querySelectorAll('.filter-tab').forEach(b => {
+      b.className = 'filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-white border border-wine/15 text-wine hover:border-wine';
+    });
+    btn.className = 'filter-tab min-h-[44px] px-5 rounded-full text-sm font-semibold whitespace-nowrap bg-wine text-white';
+    renderServices();
+  };
+});
+document.querySelectorAll('[data-cat-jump]').forEach(btn => {
+  btn.onclick = () => {
+    const tab = document.querySelector(`.filter-tab[data-filter="${btn.dataset.catJump}"]`);
+    if (tab) tab.click();
+    document.getElementById('services').scrollIntoView({ behavior: 'smooth' });
+  };
+});
+['headerSearch', 'mobileSearch', 'catalogSearch'].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener('input', e => {
+    searchTerm = e.target.value;
+    ['headerSearch', 'mobileSearch', 'catalogSearch'].forEach(o => {
+      const other = document.getElementById(o);
+      if (other && other !== el) other.value = searchTerm;
+    });
+    renderServices();
+  });
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').onclick = () => mobileMenu.classList.remove('hidden');
+document.getElementById('closeMenuBtn').onclick = () => mobileMenu.classList.add('hidden');
+document.getElementById('mobileMenuBackdrop').onclick = () => mobileMenu.classList.add('hidden');
+document.querySelectorAll('.mobile-link').forEach(a => a.onclick = () => mobileMenu.classList.add('hidden'));
+
+const HERO_COPY = [
+  { t: 'Perfect Fit, <span class="italic text-beige-light">Every Time</span>', s: 'Bespoke bridal blouses, hand-embroidered lehengas, Anarkali suits, menswear Bandhgalas, and precision alterations with free home pickup.' },
+  { t: 'Handcrafted Zardozi &amp; <span class="italic text-beige-light">Bridal Couture</span>', s: 'Master karigars bring heirloom maggam, aari, and bridal blouse patterns to life with guaranteed wedding-week delivery.' },
+  { t: 'Doorstep Atelier, <span class="italic text-beige-light">Zero Hassle</span>', s: 'Lady stylists take your measurements at home and deliver steam-pressed outfits in garment bags with free refit support.' }
+];
+let curSlide = 0;
+function showSlide(n) {
+  curSlide = n;
+  document.querySelectorAll('.hero-slide').forEach((s, i) => s.classList.toggle('active', i === n));
+  document.querySelectorAll('.hero-dot').forEach((d, i) => {
+    d.className = i === n ? 'hero-dot w-8 h-2 rounded-full bg-beige transition-all' : 'hero-dot w-2.5 h-2 rounded-full bg-white/40 transition-all';
+  });
+  document.getElementById('heroTitle').innerHTML = HERO_COPY[n].t;
+  document.getElementById('heroSub').textContent = HERO_COPY[n].s;
+}
+document.querySelectorAll('.hero-dot').forEach(d => d.onclick = () => showSlide(Number(d.dataset.slide)));
+setInterval(() => showSlide((curSlide + 1) % 3), 5500);
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const msg = `Hello Stitch Studio,\nName: ${document.getElementById('cName').value.trim()}\nPhone: ${document.getElementById('cPhone').value.trim()}\nPickup / Tailoring Request: ${document.getElementById('cMsg').value.trim() || 'Home measurement pickup'}`;
+  window.open('https://wa.me/919135041918?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+});
+
+renderServices();
+updateCartUI();
+updateEstimator();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
