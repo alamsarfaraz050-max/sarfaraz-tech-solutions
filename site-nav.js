@@ -44,16 +44,21 @@
   document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
 
   function ready() {
-    document.body.appendChild(dr);
-    var tgt = document.querySelector(".stsdb") || document.querySelector("header .hd") || document.querySelector("header nav.top") || document.querySelector(".nav-in") || document.querySelector("header");
+    var mm = document.querySelector("#mobileMenu nav");
+    if (mm) {
+      var cls = "m-link py-3 px-3 rounded-xl hover:bg-slate-100", h = '<div style="margin:10px 4px 4px;padding-top:10px;border-top:1px solid #e2e8f0;font-size:.7rem;letter-spacing:1.2px;font-weight:800;color:#94a3b8">OUR OTHER SOLUTIONS</div>';
+      L.forEach(function (x) { if (x[1] === "/" || x[1] === "/#pricing" || cur(x[1])) return; h += x[2] === "wc" ? '<a href="' + x[1] + '" style="display:block;margin:6px 0;padding:12px;border-radius:12px;background:linear-gradient(120deg,#7a1424,#a3243a);color:#ffecc0">' + x[0] + "</a>" : '<a href="' + x[1] + '" class="' + cls + '">' + x[0].replace("&", "&amp;") + "</a>"; });
+      mm.insertAdjacentHTML("beforeend", h);
+    } else { document.body.appendChild(dr); }
+    var tgt = mm ? null : document.querySelector(".stsdb") || document.querySelector("header .hd") || document.querySelector("header nav.top") || document.querySelector(".nav-in") || document.querySelector("header > div") || document.querySelector("header");
     var b = document.createElement("button"); b.type = "button"; b.className = "stsn-b"; b.setAttribute("aria-label", "Open menu");
     b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     b.addEventListener("click", function () { open(true); });
     if (tgt) {
-      var bgEl = tgt.matches && tgt.matches(".hd,.nav-in,nav.top") ? (tgt.closest("header") || tgt) : tgt;
+      var bgEl = tgt.closest("header") || tgt;
       b.style.color = lum(bgEl) < 0.5 ? "#fff" : "#14213D";
       tgt.insertBefore(b, tgt.firstChild);
-    } else {
+    } else if (!mm) {
       b.style.cssText += ";position:fixed;top:10px;left:10px;z-index:2147482000;background:#fff;color:#14213D";
       document.body.appendChild(b);
     }
@@ -62,7 +67,7 @@
       var ex = document.createElement("div"); ex.className = "sts-ex";
       var wcl = L.filter(function (x) { return x[1] !== "/"; }).map(function (x) { return '<a class="' + x[2] + '" href="' + x[1] + '">' + x[0].replace("&", "&amp;") + "</a>"; }).join("");
       ex.innerHTML = "<b>Explore Sarfaraz Tech Solutions</b><div>" + '<a href="/">Home</a>' + wcl + "</div>";
-      var host = f.querySelector(".container,.footer-in,.in") || f; host.insertBefore(ex, host.firstChild);
+      var host = f.querySelector(".container,.footer-in,.in"); if (host) { host.insertBefore(ex, host.firstChild); } else { ex.style.cssText += ";max-width:80rem;margin:0 auto;padding:16px 16px 0"; f.insertBefore(ex, f.firstChild); }
     }
     if (window.matchMedia("(max-width:640px)").matches) {
       var pb = parseFloat(getComputedStyle(document.body).paddingBottom) || 0; if (pb < 84) document.body.style.paddingBottom = "84px";
