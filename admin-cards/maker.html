@@ -76,6 +76,7 @@ details>summary{color:#14452f}
 <details class="more"><summary>More options (optional)</summary>
 <label>Families (last page)</label><input id="fam" placeholder="The Sharma &amp; Verma Families">
 <label>Google Maps search text (auto from venue)</label><input id="mapq" placeholder="The Grand Pavilion, New Delhi">
+<label>Google Maps link of venue (optional)</label><input id="mapurl" placeholder="https://maps.app.goo.gl/..."><div style="font-size:.75rem;color:#666;margin:2px 0 6px">Google Maps app → venue → Share → Copy link → paste here. If empty, the venue name search is used.</div>
 <label>Time text shown on card (auto)</label><input id="time" placeholder="7:00 PM onwards">
 <label>Dress code</label><input id="dress" placeholder="Dress code: Pastels">
 <label>Tagline (Haldi / Mehendi / Sangeet classic cards)</label><input id="tagline" placeholder="Wear yellow, bring your laughter.">
@@ -143,7 +144,7 @@ function chips(){$('chips').innerHTML=cats.map(c=>'<button class="chip'+(c===cat
 function grid(){$('dg').innerHTML=Object.keys(T).filter(k=>cat==='All'||T[k].cat===cat).map(k=>'<button class="dt'+(k===cur?' on':'')+'" data-k="'+k+'"><img src="'+TH(k)+'" alt=""><span>#'+k+' '+T[k].name+'</span></button>').join('');document.querySelectorAll('.dt').forEach(b=>b.onclick=()=>pick(b.dataset.k))}
 function dsum(){if(!cur)return;$('dsimg').src=TH(cur);$('dsname').textContent='#'+cur+' '+T[cur].name;$('dscat').textContent=T[cur].cat;$('dsprice').textContent='Price: \u20B9'+price();$('priceTxt').innerHTML='\u20B9'+price();$('dsch').textContent='Change design'}
 $('dsch').onclick=()=>{$('dpick').hidden=!$('dpick').hidden;$('dsch').textContent=$('dpick').hidden?'Change design':'Hide designs'};
-const F=['music','mS','mE','mV','fullA','fullB','gpA','gpB','comp','note','A','B','par','fam','iso','t24','time','venue','addr','mapq','dress','tagline','rsvp','bl','blsub','inv'];
+const F=['music','mS','mE','mV','fullA','fullB','gpA','gpB','comp','note','A','B','par','fam','iso','t24','time','venue','addr','mapq','mapurl','dress','tagline','rsvp','bl','blsub','inv'];
 async function pick(k,keep){cur=k;grid();txt=await tplText(k);base=parseD(txt);dsum();$('dpick').hidden=true;
  if(!keep){F.forEach(f=>{if(f==='rsvp')return;$(f).value=base[f]||''});evs=defEv();}
  else if(!evs.length)evs=defEv();
@@ -164,8 +165,10 @@ function cardD(){const D=JSON.parse(JSON.stringify(base));F.forEach(f=>{D[f]=$(f
  D.events=evs.filter(e=>e.n.trim()).map(e=>({n:e.n.trim(),w:e.w.trim(),d:e.d||D.iso,tm:e.tm.trim(),img:''}));if(!D.events.length)D.events=[{n:'Celebration',w:'',d:D.iso,tm:'',img:''}];
  if(!D.iso)D.iso=base.iso;if(!D.t24)D.t24='19:00';return D}
 let mFile=null,mUrl='',mData='';
+function stsMapSnip(u){var m=String(u||"").trim();if(!/^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(m))return"";var q=JSON.stringify(m).replace(/</g,"\\u003c");return "<script>(function(){var u="+q+";var R=/google\\.[a-z.]+\\/maps|maps\\.google\\.|goo\\.gl\\/maps|maps\\.app\\.goo\\.gl/i;function f(){var a=document.querySelectorAll('a[href]');for(var i=0;i<a.length;i++){var h=a[i].getAttribute('href')||'';if(R.test(h)&&h!==u){a[i].setAttribute('href',u);a[i].setAttribute('target','_blank');a[i].setAttribute('rel','noopener')}}}f();setTimeout(f,300);setTimeout(f,1500);setTimeout(f,4000);try{new MutationObserver(f).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']})}catch(e){}})();<\/script>"}
+function stsMapOk(u){return !u||!!stsMapSnip(u)}
 function html(mode){const D=cardD();if(mFile){const x=(mFile.name.split('.').pop()||'mp3').toLowerCase().replace(/[^a-z0-9]/g,'').slice(0,4)||'mp3';D.music=mode==='pub'?'/c/'+($('slug').value||'card')+'/music.'+x:mode==='dl'?mData:mUrl}let h=txt.replace(/\/\*D\*\/[\s\S]*?\/\*D\*\//,()=>'/*D*/'+JSON.stringify(D).replace(/</g,'\\u003c')+'/*D*/');
- h=h.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(D.A+' & '+D.B)+' | '+esc(D.cover)+'</title>');return h}
+ h=h.replace(/<title>[\s\S]*?<\/title>/,()=>'<title>'+esc(D.A+' & '+D.B)+' | '+esc(D.cover)+'</title>');{const sn=stsMapSnip(D.mapurl);if(sn){const bi=h.lastIndexOf('</body>');h=bi>-1?h.slice(0,bi)+sn+h.slice(bi):h+sn}}return h}
 let tm=null;function sched(){clearTimeout(tm);tm=setTimeout(upd,600);const s=slugify($('A').value+'-'+$('B').value);if(!$('slug').dataset.m){$('slug').value=s}$('hs').textContent=$('hs2').textContent=$('slug').value||'name'}
 function upd(){rsChk();if(!txt)return;let h=html();if(!h||h.indexOf('const D=')<0||h.indexOf('Card Maker')>-1){h='<body style="font:16px sans-serif;padding:24px;text-align:center;color:#7a1424"><h3>Preview could not load</h3><p>This design file is missing on the website. Upload all card files, then refresh (Ctrl+F5).</p></body>'}$('ifr').srcdoc=h;$('ifr2').srcdoc=h}
 F.forEach(f=>$(f).addEventListener('input',sched));$('slug').addEventListener('input',()=>{$('slug').dataset.m=1;sched()});
