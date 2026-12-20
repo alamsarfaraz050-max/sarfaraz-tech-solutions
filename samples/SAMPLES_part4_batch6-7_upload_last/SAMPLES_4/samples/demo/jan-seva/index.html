@@ -1,0 +1,944 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jan Seva — Citizen Welfare &amp; Ward Development | Ward Seva for Every Citizen</title>
+  <meta name="description" content="Jan Seva connects citizens directly to transparent ward development, 48-hour grievance resolution, health clinics, clean water, and volunteer karyakarta programs.">
+  <meta property="og:title" content="Jan Seva — Ward Seva for Every Citizen">
+  <meta property="og:description" content="Log ward civic issues, track community development works, and join local Jan Seva drives.">
+  <meta property="og:image" content="img/hero-1.jpg">
+  <meta name="theme-color" content="#0F1E3D">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Playfair Display', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            civicnavy: '#0F1E3D',
+            saffron: '#EA580C',
+            saffrondark: '#C2410C',
+            ivorybg: '#FCFBF8'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { overflow-x: hidden; background-color: #FCFBF8; color: #0F1E3D; }
+    .hero-slide { transition: opacity 0.8s ease; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="font-sans antialiased text-civicnavy bg-ivorybg">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Political Party website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Political Party" data-note="Website demo: Jan Seva" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur-md border-b border-orange-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-orange-100 text-civicnavy hover:bg-orange-50 shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-saffron text-white flex items-center justify-center font-serif font-bold text-lg shrink-0">JS</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif font-bold text-base sm:text-lg text-civicnavy truncate">Jan Seva</span>
+          <span class="hidden sm:block text-[10px] tracking-[0.2em] uppercase text-saffron font-bold">Ward Seva Portal</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <a href="#pillars" class="hover:text-saffron transition">Key Pillars</a>
+      <a href="#initiatives" class="hover:text-saffron transition">Seva Works</a>
+      <a href="#grievance" class="hover:text-saffron transition">Ward Helpdesk</a>
+      <a href="#how-it-works" class="hover:text-saffron transition">Process</a>
+      <a href="#reviews" class="hover:text-saffron transition">Citizens</a>
+      <a href="#contact" class="hover:text-saffron transition">Volunteer</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="hidden md:flex items-center bg-orange-50/70 rounded-full px-3.5 py-2 border border-orange-100 focus-within:border-saffron transition">
+        <svg class="w-4 h-4 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search roads, clinics..." class="bg-transparent text-xs font-medium text-civicnavy placeholder-slate-400 focus:outline-none w-36 xl:w-44">
+      </div>
+      <button id="cartBtn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-full bg-civicnavy hover:bg-saffron text-white text-sm font-semibold transition shadow-sm">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/></svg>
+        <span class="hidden sm:inline">Seva List</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-saffron text-white text-xs font-bold">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Menu Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBg" class="absolute inset-0 bg-civicnavy/60 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[82vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-orange-100">
+      <span class="font-serif font-bold text-lg text-civicnavy">Jan Seva</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl bg-orange-50 flex items-center justify-center text-civicnavy">&times;</button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search ward works, camps..." class="w-full px-3.5 py-2.5 rounded-xl bg-orange-50/70 border border-orange-100 text-sm focus:outline-none focus:border-saffron">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-sm font-semibold text-slate-700">
+      <a href="#pillars" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">Development Pillars</a>
+      <a href="#initiatives" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">Ward Seva Works</a>
+      <a href="#grievance" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">Log Ward Grievance</a>
+      <a href="#how-it-works" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">Resolution Process</a>
+      <a href="#about" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">About Mission</a>
+      <a href="#faq" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">Citizen FAQs</a>
+      <a href="#contact" class="mobile-link py-3 px-3 rounded-xl hover:bg-orange-50">Join as Volunteer</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-orange-100">
+      <a href="https://wa.me/919135041918?text=Namaste%20Jan%20Seva%2C%20I%20would%20like%20assistance%20from%20the%20Ward%20Seva%20Desk." target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center min-h-[44px] rounded-xl bg-saffron text-white font-bold text-sm">WhatsApp Ward Desk</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Carousel -->
+<section id="top" class="relative overflow-hidden bg-civicnavy">
+  <div class="relative h-[520px] sm:h-[580px] lg:h-[640px] w-full">
+    <div class="hero-slide absolute inset-0 opacity-100" data-slide="0">
+      <img src="img/hero-1.jpg" width="1920" height="823" alt="Clean Indian city boulevard with solar streetlights and gardens" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3D]/[0.92] via-[#0F1E3D]/[0.72] to-[#0F1E3D]/[0.20]"></div>
+    </div>
+    <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" data-slide="1">
+      <img src="img/hero-2.jpg" width="1920" height="823" alt="Jan Seva Community Hall and Citizen Town Auditorium" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3D]/[0.92] via-[#0F1E3D]/[0.72] to-[#0F1E3D]/[0.20]"></div>
+    </div>
+    <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" data-slide="2">
+      <img src="img/hero-3.jpg" width="1920" height="823" alt="Municipal green park with walking tracks and solar lamps" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#0F1E3D]/[0.92] via-[#0F1E3D]/[0.72] to-[#0F1E3D]/[0.20]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center">
+      <div class="max-w-2xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-bold tracking-wider uppercase text-orange-200 mb-5">
+          <span class="w-2 h-2 rounded-full bg-saffron"></span> 24 Wards &bull; Transparent Civic Governance
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-4">
+          Ward Seva for <span class="italic text-orange-300">Every Citizen</span>
+        </h1>
+        <p class="text-sm sm:text-lg text-slate-200 leading-relaxed mb-7 max-w-xl">
+          Dedicated to cleaner streets, 24&times;7 potable water, neighbourhood health clinics, and 48-hour citizen grievance resolution across every ward.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#grievance" class="inline-flex items-center justify-center min-h-[48px] px-6 sm:px-7 rounded-full bg-saffron hover:bg-saffrondark text-white font-bold text-sm transition shadow-lg">
+            Report a Ward Issue
+          </a>
+          <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 sm:px-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition">
+            Join as Volunteer
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+      <button type="button" class="hero-dot w-8 h-2 rounded-full bg-saffron transition-all" data-dot="0" aria-label="Slide 1"></button>
+      <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" data-dot="1" aria-label="Slide 2"></button>
+      <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" data-dot="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Trust / Impact Strip -->
+<section class="bg-white border-b border-orange-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-orange-50 text-saffron flex items-center justify-center shrink-0 font-bold text-sm">48h</span>
+      <div>
+        <h3 class="font-bold text-sm text-civicnavy">Fast Grievance SLA</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Direct WhatsApp tracking for civic issues</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-slate-100 text-civicnavy flex items-center justify-center shrink-0 font-bold text-sm">24/7</span>
+      <div>
+        <h3 class="font-bold text-sm text-civicnavy">Ward Ambulance</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Free emergency medical transport desk</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-orange-50 text-saffron flex items-center justify-center shrink-0 font-bold text-lg">&#10003;</span>
+      <div>
+        <h3 class="font-bold text-sm text-civicnavy">100% Open Budget</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Public ward progress report every quarter</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-slate-100 text-civicnavy flex items-center justify-center shrink-0 font-bold text-lg">&#9733;</span>
+      <div>
+        <h3 class="font-bold text-sm text-civicnavy">Weekly Jan Sunwai</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Open Sunday town hall at every ward office</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Core Civic Pillars -->
+<section id="pillars" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">People-First Agenda</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-civicnavy mt-1">Five Pillars of Ward Development</h2>
+    </div>
+    <p class="text-sm text-slate-500 max-w-md">Practical grassroots governance focused on roads, clean drinking water, healthcare, youth skills, and safe lit streets.</p>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
+    <a href="#initiatives" data-cat-jump="Infrastructure" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Paved Roads and Stormwater Drains" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-civicnavy/85 via-civicnavy/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">42 km Paved</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Roads &amp; Drains</h3>
+      </div>
+    </a>
+    <a href="#initiatives" data-cat-jump="Health & Water" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Community RO Clean Drinking Water ATM" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-civicnavy/85 via-civicnavy/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">18 RO Kiosks</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Clean Water</h3>
+      </div>
+    </a>
+    <a href="#initiatives" data-cat-jump="Health & Water" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Ward Mohalla Primary Health Clinic" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-civicnavy/85 via-civicnavy/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">Free OPD</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Health Clinics</h3>
+      </div>
+    </a>
+    <a href="#initiatives" data-cat-jump="Youth & Skills" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Public Library and Youth Digital Skill Centre" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-civicnavy/85 via-civicnavy/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">Free Wi-Fi</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Youth &amp; Library</h3>
+      </div>
+    </a>
+    <a href="#initiatives" data-cat-jump="Swachhata" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm col-span-2 md:col-span-1">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Solar LED Streetlights for Safe Wards" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-civicnavy/85 via-civicnavy/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-300 font-semibold">650+ Solar Poles</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Safe &amp; Green</h3>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Interactive Ward Seva Grievance Desk & SLA Estimator -->
+<section id="grievance" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
+  <div class="rounded-3xl bg-civicnavy text-white overflow-hidden shadow-xl border border-slate-700/70">
+    <div class="grid lg:grid-cols-12">
+      <div class="lg:col-span-7 p-6 sm:p-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-saffron/25 text-orange-300 text-xs font-bold uppercase tracking-wider mb-3">Direct Citizen Desk</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Ward Seva Grievance &amp; Assistance Ticket</h2>
+        <p class="text-sm text-slate-300 mt-2 mb-6">Log a neighbourhood civic issue or document help request. Your ticket routes directly to your Ward Coordinator on WhatsApp.</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-4">
+          <div>
+            <label for="wardNum" class="block text-xs font-semibold text-slate-300 mb-1.5">Select Your Ward</label>
+            <select id="wardNum" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-saffron">
+              <option value="Ward 01 - Civil Lines">Ward 01 &ndash; Civil Lines</option>
+              <option value="Ward 05 - Gandhi Nagar" selected>Ward 05 &ndash; Gandhi Nagar</option>
+              <option value="Ward 11 - Shastri Park">Ward 11 &ndash; Shastri Park</option>
+              <option value="Ward 16 - Subhash Chowk">Ward 16 &ndash; Subhash Chowk</option>
+              <option value="Ward 22 - New Colony">Ward 22 &ndash; New Colony</option>
+            </select>
+          </div>
+          <div>
+            <label for="issueDept" class="block text-xs font-semibold text-slate-300 mb-1.5">Department / Issue Type</label>
+            <select id="issueDept" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 border border-slate-700 text-white font-semibold text-sm focus:outline-none focus:border-saffron">
+              <option value="Streetlight Repair" data-sla="24 Hours">Streetlight &amp; Solar Pole Repair</option>
+              <option value="Water Pipeline / RO" data-sla="24 Hours">Drinking Water Supply / Pipeline</option>
+              <option value="Road & Drainage" data-sla="72 Hours" selected>Road Patching &amp; Covered Drain</option>
+              <option value="Sanitation & Fogging" data-sla="24 Hours">Waste Pickup &amp; Mosquito Fogging</option>
+              <option value="Pension / Ration / Ayushman" data-sla="48 Hours">Pension, Ration &amp; Health Card Help</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="citName" class="block text-xs font-semibold text-slate-300 mb-1.5">Citizen Name</label>
+            <input id="citName" type="text" placeholder="e.g. Ramesh Kumar" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-saffron">
+          </div>
+          <div>
+            <label for="citLoc" class="block text-xs font-semibold text-slate-300 mb-1.5">Street / Landmark</label>
+            <input id="citLoc" type="text" placeholder="e.g. Near Lane 4 Temple" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-900 border border-slate-700 text-white text-sm focus:outline-none focus:border-saffron">
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 bg-slate-900/90 p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-slate-700">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-orange-300 font-bold mb-4">Live Ticket Preview</p>
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="rounded-2xl bg-civicnavy p-4 border border-slate-700">
+              <span class="text-xs text-slate-400">Reference ID</span>
+              <p id="tktId" class="font-bold text-lg text-white mt-1">JS-W05-2026</p>
+            </div>
+            <div class="rounded-2xl bg-civicnavy p-4 border border-slate-700">
+              <span class="text-xs text-slate-400">Target Resolution</span>
+              <p id="tktSla" class="font-bold text-lg text-orange-300 mt-1">72 Hours</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-saffron/15 border border-saffron/40 p-4 mb-6">
+            <span class="text-xs text-orange-200 font-bold">Assigned Desk</span>
+            <p id="tktDesk" class="text-sm text-white font-semibold mt-1">Ward 05 &ndash; Gandhi Nagar &bull; Road &amp; Drainage</p>
+            <p class="text-[11px] text-slate-300 mt-1">Zero paperwork. Send photo + location pin on WhatsApp for fastest action.</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="tktAddBtn" type="button" class="flex-1 min-h-[46px] px-4 rounded-xl bg-saffron hover:bg-saffrondark text-white font-bold text-sm transition">
+            Add to Seva List
+          </button>
+          <a id="tktWaBtn" href="#" target="_blank" rel="noopener" class="flex-1 min-h-[46px] px-4 rounded-xl bg-white text-civicnavy hover:bg-orange-50 font-bold text-sm inline-flex items-center justify-center transition">
+            Send on WhatsApp
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Featured Ward Seva Initiatives & Citizen Services -->
+<section id="initiatives" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Ground-Level Work</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-civicnavy mt-1">Ward Seva Services &amp; Projects</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-cat="All" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-bold bg-civicnavy text-white shrink-0 transition">All (12)</button>
+      <button type="button" data-cat="Infrastructure" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-orange-100 text-slate-700 hover:border-saffron shrink-0 transition">Infrastructure</button>
+      <button type="button" data-cat="Health & Water" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-orange-100 text-slate-700 hover:border-saffron shrink-0 transition">Health &amp; Water</button>
+      <button type="button" data-cat="Youth & Skills" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-orange-100 text-slate-700 hover:border-saffron shrink-0 transition">Youth &amp; Skills</button>
+      <button type="button" data-cat="Swachhata" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-orange-100 text-slate-700 hover:border-saffron shrink-0 transition">Swachhata</button>
+      <button type="button" data-cat="Citizen Desk" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-orange-100 text-slate-700 hover:border-saffron shrink-0 transition">Citizen Desk</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-orange-100 mt-4">
+    <p class="font-serif text-lg font-bold text-civicnavy">No matching civic services found</p>
+    <p class="text-sm text-slate-500 mt-1">Try another search keyword or switch tabs.</p>
+  </div>
+</section>
+
+<!-- Jan Sunwai Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-6 reveal">
+  <div class="rounded-3xl bg-gradient-to-r from-saffron to-saffrondark text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">Every Sunday &bull; 10 AM to 1 PM</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold">Open Jan Sunwai &amp; Free Health Check-Up Camp</h2>
+      <p class="text-sm text-orange-100 mt-1.5">Walk in without appointment for pension updates, Ayushman Bharat cards, and free eye &amp; sugar screening.</p>
+    </div>
+    <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white text-civicnavy hover:bg-orange-50 font-bold text-sm shrink-0 transition shadow">
+      Register for Camp
+    </a>
+  </div>
+</section>
+
+<!-- How Ward Seva Works -->
+<section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Accountable Governance</span>
+    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-civicnavy mt-1">How Citizen Requests Get Resolved</h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-civicnavy text-white font-serif font-bold flex items-center justify-center mb-4">01</span>
+      <h3 class="font-bold text-base text-civicnavy">Log on Portal / WhatsApp</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Submit your ward number, landmark, and issue photo in under 30 seconds.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-civicnavy text-white font-serif font-bold flex items-center justify-center mb-4">02</span>
+      <h3 class="font-bold text-base text-civicnavy">Ward Officer Verification</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Our local Jan Seva coordinator inspects the site and coordinates with municipal staff.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-civicnavy text-white font-serif font-bold flex items-center justify-center mb-4">03</span>
+      <h3 class="font-bold text-base text-civicnavy">Time-Bound Action</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Urgent water, light, and sanitation tickets are prioritised within 24&ndash;48 hours.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-civicnavy text-white font-serif font-bold flex items-center justify-center mb-4">04</span>
+      <h3 class="font-bold text-base text-civicnavy">Photo Closure Proof</h3>
+      <p class="text-sm text-slate-600 mt-1.5">After-work photos are shared back with you on WhatsApp before closing the ticket.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About Mission -->
+<section id="about" class="bg-white border-y border-orange-100 py-14 sm:py-16 reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <div class="rounded-3xl overflow-hidden shadow-lg aspect-[4/3]">
+        <img src="img/hero-2.jpg" width="1920" height="823" loading="lazy" alt="Jan Seva Community Hall" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Our Commitment</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-civicnavy mt-1">Politics of Delivery, Not Just Promises</h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-4">
+        Jan Seva was founded on a simple principle: every resident deserves a responsive ward office without running from pillar to post. From interlocking residential lanes and installing solar LED poles to helping senior citizens access their pensions digitally, our volunteers work 365 days a year.
+      </p>
+      <div class="grid grid-cols-3 gap-4 mt-7 pt-6 border-t border-orange-100">
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-saffron">14,800+</p>
+          <p class="text-xs text-slate-500 mt-0.5">Tickets Resolved</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-saffron">650+</p>
+          <p class="text-xs text-slate-500 mt-0.5">Solar Streetlights</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-saffron">3,200+</p>
+          <p class="text-xs text-slate-500 mt-0.5">Active Volunteers</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Citizen Reviews -->
+<section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="text-center max-w-xl mx-auto mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Resident Voices</span>
+    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-civicnavy mt-1">Impact Felt Across Every Mohalla</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
+    <article class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <div class="text-saffron text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="text-sm text-slate-700 leading-relaxed">"Our street had waterlogging every monsoon for 6 years. After logging a ticket at the Jan Seva desk, the covered stormwater drain and interlocking tiles were completed before July."</p>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <p class="font-bold text-sm text-civicnavy">Suresh Chandra Tiwari</p>
+        <p class="text-xs text-slate-500">Resident &bull; Ward 05 Gandhi Nagar</p>
+      </div>
+    </article>
+    <article class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <div class="text-saffron text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="text-sm text-slate-700 leading-relaxed">"My mother's senior citizen pension was stuck for months due to KYC mismatch. The Jan Seva Kendra volunteers sorted the paperwork in a single Sunday camp without charging a rupee."</p>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <p class="font-bold text-sm text-civicnavy">Kavita Joshi</p>
+        <p class="text-xs text-slate-500">School Teacher &bull; Ward 11 Shastri Park</p>
+      </div>
+    </article>
+    <article class="bg-white rounded-2xl p-6 border border-orange-100 shadow-xs">
+      <div class="text-saffron text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="text-sm text-slate-700 leading-relaxed">"The new public reading hall with free high-speed Wi-Fi has helped dozens of local students prepare for SSC and banking exams right inside our neighbourhood."</p>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <p class="font-bold text-sm text-civicnavy">Imran Ansari</p>
+        <p class="text-xs text-slate-500">Youth Volunteer &bull; Ward 16</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 reveal">
+  <div class="text-center mb-8">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-saffron">Citizen Information</span>
+    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-civicnavy mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-orange-100 p-5" open>
+      <summary class="font-bold text-sm sm:text-base text-civicnavy cursor-pointer list-none flex items-center justify-between gap-4">
+        Is there any fee for citizen services at the Jan Seva Kendra?
+        <span class="text-saffron text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">No. All Jan Seva grievance filing, document assistance, ambulance dispatch, and Sunday health camps are 100% free for every resident.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-orange-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-civicnavy cursor-pointer list-none flex items-center justify-between gap-4">
+        How quickly are streetlight and sanitation complaints fixed?
+        <span class="text-saffron text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Routine streetlight replacements, garbage clearance, and fogging requests are resolved within 24 hours, with photo updates sent directly to your WhatsApp.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-orange-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-civicnavy cursor-pointer list-none flex items-center justify-between gap-4">
+        How can college students or residents join as Jan Seva Volunteers?
+        <span class="text-saffron text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Fill out the volunteer form below or message us on WhatsApp with your ward number. You can contribute 2 hours a week to cleanliness drives, literacy, or digital helpdesks.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-orange-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-civicnavy cursor-pointer list-none flex items-center justify-between gap-4">
+        When and where is the weekly Jan Sunwai held?
+        <span class="text-saffron text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Every Sunday from 10:00 AM to 1:00 PM at the Jan Seva Community Hall, where ward representatives and civic volunteers meet residents directly.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-orange-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-civicnavy cursor-pointer list-none flex items-center justify-between gap-4">
+        How do I book the free community ambulance in an emergency?
+        <span class="text-saffron text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Tap the WhatsApp Ward Desk button and share your live location pin and contact number — our nearest ward ambulance dispatches immediately 24&times;7.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Contact / Volunteer Registration -->
+<section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 reveal">
+  <div class="rounded-3xl bg-white border border-orange-100 shadow-sm overflow-hidden grid lg:grid-cols-12">
+    <div class="lg:col-span-5 bg-civicnavy text-white p-7 sm:p-10 flex flex-col justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">Karyakarta &amp; Citizen Office</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">Join Jan Seva or Visit Your Ward Office</h2>
+        <p class="text-sm text-slate-300 mt-3 leading-relaxed">Become a verified neighbourhood volunteer or share suggestions for upcoming ward budget priorities.</p>
+        <div class="mt-7 space-y-3 text-sm text-slate-200">
+          <p><strong class="text-orange-300">Central Seva Office:</strong> 14, Civic Square, Station Road (Sample Address)</p>
+          <p><strong class="text-orange-300">Helpdesk Hours:</strong> Mon &ndash; Sun, 9:00 AM &ndash; 7:00 PM</p>
+          <p><strong class="text-orange-300">WhatsApp Helpline:</strong> +91 91350 41918</p>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-slate-700">
+        <a href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Political Party" data-note="Website demo: Jan Seva" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-amber-400 text-civicnavy font-bold text-xs sm:text-sm hover:bg-amber-300 transition">
+          Get a Website Like This &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-7 sm:p-10">
+      <form id="contactForm" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-bold text-slate-600 mb-1.5">Full Name *</label>
+            <input id="cName" type="text" required placeholder="e.g. Deepak Srivastava" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-bold text-slate-600 mb-1.5">WhatsApp Number *</label>
+            <input id="cPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron">
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cRole" class="block text-xs font-bold text-slate-600 mb-1.5">How Would You Like to Connect?</label>
+            <select id="cRole" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron">
+              <option>Join as Ward Volunteer / Karyakarta</option>
+              <option>Attend Sunday Jan Sunwai</option>
+              <option>Submit Development Suggestion</option>
+              <option>Book Health / Document Camp</option>
+            </select>
+          </div>
+          <div>
+            <label for="cWard" class="block text-xs font-bold text-slate-600 mb-1.5">Ward / Locality</label>
+            <input id="cWard" type="text" placeholder="e.g. Ward 05, Gandhi Nagar" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-bold text-slate-600 mb-1.5">Message / Suggestions</label>
+          <textarea id="cMsg" rows="3" placeholder="Share how you would like to contribute or any ward issue you want highlighted..." class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-saffron"></textarea>
+        </div>
+        <button type="submit" class="w-full sm:w-auto min-h-[48px] px-8 rounded-full bg-saffron hover:bg-saffrondark text-white font-bold text-sm transition shadow-md">
+          Connect on WhatsApp &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-civicnavy text-slate-300 pt-12 pb-20 sm:pb-12 border-t border-slate-800">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-slate-800">
+    <div>
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-9 h-9 rounded-xl bg-saffron text-white flex items-center justify-center font-serif font-bold text-lg">JS</span>
+        <span class="font-serif font-bold text-xl text-white">Jan Seva</span>
+      </div>
+      <p class="text-xs leading-relaxed text-slate-400">Ward Seva for Every Citizen. Transparent neighbourhood development, 48-hour grievance resolution, and grassroots community empowerment.</p>
+    </div>
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3">Citizen Services</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="#grievance" class="hover:text-orange-300">Report Ward Issue</a></li>
+        <li><a href="#initiatives" class="hover:text-orange-300">Mohalla Health Clinics</a></li>
+        <li><a href="#initiatives" class="hover:text-orange-300">Youth Reading Library</a></li>
+        <li><a href="#initiatives" class="hover:text-orange-300">Pension &amp; Ration Desk</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3">Community</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="#pillars" class="hover:text-orange-300">5 Development Pillars</a></li>
+        <li><a href="#how-it-works" class="hover:text-orange-300">48-Hour Resolution SLA</a></li>
+        <li><a href="#reviews" class="hover:text-orange-300">Resident Testimonials</a></li>
+        <li><a href="#contact" class="hover:text-orange-300">Volunteer Registration</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3">Launch a Civic / Leader Portal</h4>
+      <p class="text-xs text-slate-400 mb-3">Build a citizen-first website with ward grievance tracking, manifesto showcase &amp; WhatsApp helpline.</p>
+      <a href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Political Party" data-note="Website demo: Jan Seva" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-saffron hover:bg-saffrondark text-white font-bold text-xs transition">
+        Get a Website Like This
+      </a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+    <p>&copy; 2026 Jan Seva. Sample civic portal content for demonstration only.</p>
+    <p class="font-semibold text-slate-200">Demo website by Sarfaraz Tech Solutions</p>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="quickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="quickModalBg" class="absolute inset-0 bg-civicnavy/70 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="closeQuickBtn" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-civicnavy font-bold text-xl flex items-center justify-center shadow">&times;</button>
+    <div class="aspect-[3/4] sm:aspect-auto bg-orange-50">
+      <img id="qmImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qmCat" class="text-[11px] font-bold uppercase tracking-wider text-saffron"></span>
+        <h3 id="qmTitle" class="font-serif text-2xl font-bold text-civicnavy mt-1"></h3>
+        <p id="qmStatus" class="text-sm font-extrabold text-emerald-700 mt-2"></p>
+        <p id="qmSpec" class="text-xs font-semibold text-slate-500 mt-1"></p>
+        <p id="qmDesc" class="text-sm text-slate-600 leading-relaxed mt-3"></p>
+      </div>
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button id="qmAddBtn" type="button" class="w-full min-h-[46px] rounded-xl bg-civicnavy hover:bg-saffron text-white font-bold text-sm transition">Add to Seva Request List</button>
+        <a id="qmWaBtn" href="#" target="_blank" rel="noopener" class="w-full min-h-[44px] rounded-xl border border-orange-200 text-civicnavy hover:bg-orange-50 font-bold text-sm inline-flex items-center justify-center transition">Request in My Ward via WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Seva Request List Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBg" class="absolute inset-0 bg-civicnavy/60 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-orange-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif font-bold text-xl text-civicnavy">Citizen Seva List</h3>
+        <p class="text-xs text-slate-500">Submit selected ward services or tickets via WhatsApp</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close list" class="w-11 h-11 rounded-xl bg-orange-50 text-civicnavy text-xl font-bold">&times;</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-orange-100 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="font-semibold text-slate-600">Selected Seva Items</span>
+        <span id="cartTotal" class="font-serif text-xl font-bold text-civicnavy">0 Requests</span>
+      </div>
+      <div id="orderPreviewBox" class="hidden rounded-xl bg-white border border-orange-100 p-3 text-xs text-slate-700 whitespace-pre-line max-h-32 overflow-y-auto"></div>
+      <button id="placeOrderBtn" type="button" class="w-full min-h-[48px] rounded-xl bg-civicnavy hover:bg-saffron text-white font-bold text-sm transition">
+        Prepare Citizen Request
+      </button>
+      <a id="waOrderLink" href="#" target="_blank" rel="noopener" class="hidden w-full min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm items-center justify-center gap-2 transition">
+        Send to Ward Desk on WhatsApp &rarr;
+      </a>
+    </div>
+  </aside>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-civicnavy text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+<script>
+const INITIATIVES = [
+  { id: 1, name: "Interlocking Lanes & Covered Drains", cat: "Infrastructure", status: "Active in 24 Wards", spec: "Zero Waterlogging • 42 km Completed", img: "img/prod-01.jpg", desc: "Heavy-duty interlocking paver lanes paired with silt-trap covered concrete stormwater drains across residential mohallas." },
+  { id: 2, name: "24x7 Free Ward Ambulance", cat: "Health & Water", status: "Free Citizen Service", spec: "Oxygen Equipped • 12-Min Response", img: "img/prod-02.jpg", desc: "Round-the-clock emergency medical transport stationed at every zonal clinic for senior citizens and urgent hospital referrals." },
+  { id: 3, name: "Open-Air Park Fitness Zones", cat: "Swachhata", status: "16 Parks Upgraded", spec: "All-Age Equipment • Rubberized Track", img: "img/prod-03.jpg", desc: "Safe morning-walk fitness stations installed in neighbourhood municipal parks with shaded benches for senior citizens." },
+  { id: 4, name: "Digital Citizen Seva Kendra", cat: "Citizen Desk", status: "Free Document Help", spec: "Pension, Ration, Ayushman & Voter ID", img: "img/prod-04.jpg", desc: "Dedicated helpdesk staffed by trained volunteers to process government welfare cards and KYC updates with zero agent fees." },
+  { id: 5, name: "Electric Swachhata Door-to-Door", cat: "Swachhata", status: "Daily 7 AM Pickup", spec: "Wet & Dry Segregated E-Carts", img: "img/prod-05.jpg", desc: "Silent zero-emission electric waste carts covering every lane every morning with twin segregated stainless-steel street bins." },
+  { id: 6, name: "Mahila Swavalamban Skill Centre", cat: "Youth & Skills", status: "Free 90-Day Batch", spec: "Tailoring, Computer & SHG Loans", img: "img/prod-06.jpg", desc: "Certified vocational training halls empowering neighbourhood women with modern sewing machines and micro-enterprise guidance." },
+  { id: 7, name: "Smart Municipal School Upgrade", cat: "Youth & Skills", status: "11 Schools Upgraded", spec: "Digital Boards • RO Water & Fans", img: "img/prod-07.jpg", desc: "Modernized government primary classrooms with interactive teaching panels, clean washrooms, and fresh library kits." },
+  { id: 8, name: "Solar Civic Hall & Rain Harvesting", cat: "Infrastructure", status: "Green Ward Mission", spec: "50 kW Solar • Ground Recharge Pits", img: "img/prod-08.jpg", desc: "Community halls powered by rooftop solar arrays with rainwater recharge gardens — available at nominal rates for local families." },
+  { id: 9, name: "Main Avenue Resurfacing Drive", cat: "Infrastructure", status: "Ongoing Phase II", spec: "Reflective Markings • Zebra Crossings", img: "img/cat-1.jpg", desc: "Pothole-free asphalt resurfacing of arterial connecting roads with clear lane signage and wheelchair-friendly footpaths." },
+  { id: 10, name: "Community RO Drinking Water ATM", cat: "Health & Water", status: "18 Kiosks Live", spec: "Chilled Purified Water • 24x7 Access", img: "img/cat-2.jpg", desc: "Stainless-steel solar-shaded drinking water kiosks providing tested safe drinking water at market junctions and parks." },
+  { id: 11, name: "Mohalla Primary Health Clinic", cat: "Health & Water", status: "Free OPD & Meds", spec: "Mon-Sat • Doctor & Lab Tests", img: "img/cat-3.jpg", desc: "Walk-in neighbourhood clinics offering free doctor consultations, essential generic medicines, and blood pressure/sugar checks." },
+  { id: 12, name: "Youth Study Hall & Free Wi-Fi", cat: "Youth & Skills", status: "Open 7 AM - 9 PM", spec: "120 Seats • Competitive Exam Books", img: "img/cat-4.jpg", desc: "Quiet air-cooled community reading library stocked with UPSC, SSC, and banking books plus high-speed study terminals." }
+];
+
+let activeCat = "All";
+let searchTerm = "";
+let cart = [];
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("opacity-0");
+  t.classList.add("opacity-100");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.classList.remove("opacity-100");
+    t.classList.add("opacity-0");
+  }, 2200);
+}
+
+function updateTicketPreview() {
+  const ward = document.getElementById("wardNum").value;
+  const deptSel = document.getElementById("issueDept");
+  const dept = deptSel.value;
+  const sla = deptSel.options[deptSel.selectedIndex].dataset.sla;
+  const name = document.getElementById("citName").value.trim() || "Citizen";
+  const loc = document.getElementById("citLoc").value.trim() || "Ward Locality";
+  const wCode = (ward.match(/Ward\s+(\d+)/) || ["", "05"])[1];
+  const refId = `JS-W${wCode}-2026`;
+
+  document.getElementById("tktId").textContent = refId;
+  document.getElementById("tktSla").textContent = sla;
+  document.getElementById("tktDesk").textContent = `${ward} • ${dept}`;
+
+  const msg = `Namaste Jan Seva Desk!\nTicket Ref: ${refId}\nWard: ${ward}\nDepartment: ${dept} (Target: ${sla})\nCitizen: ${name}\nLandmark: ${loc}\nPlease register this civic request and share updates.`;
+  document.getElementById("tktWaBtn").href = "https://wa.me/919135041918?text=" + encodeURIComponent(msg);
+  return { refId, ward, dept, sla };
+}
+
+["wardNum", "issueDept", "citName", "citLoc"].forEach(id => {
+  document.getElementById(id).addEventListener("input", updateTicketPreview);
+  document.getElementById(id).addEventListener("change", updateTicketPreview);
+});
+
+document.getElementById("tktAddBtn").addEventListener("click", () => {
+  const t = updateTicketPreview();
+  addToCart(null, {
+    id: "tkt-" + t.refId + "-" + t.dept,
+    name: `${t.dept} (${t.ward})`,
+    status: `SLA: ${t.sla}`,
+    img: "img/prod-04.jpg",
+    qty: 1
+  });
+});
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const empty = document.getElementById("emptyState");
+  const q = searchTerm.trim().toLowerCase();
+  const list = INITIATIVES.filter(p => {
+    const matchCat = activeCat === "All" || p.cat === activeCat;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = "";
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  grid.innerHTML = list.map(p => `
+    <article class="bg-white rounded-2xl overflow-hidden border border-orange-100 shadow-xs hover:shadow-md transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-orange-50 overflow-hidden group cursor-pointer" onclick="openQuickView(${p.id})">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-civicnavy/85 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider">${p.cat}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-civicnavy leading-snug line-clamp-2">${p.name}</h3>
+          <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${p.spec}</p>
+          <p class="text-xs font-extrabold text-saffron mt-2">${p.status}</p>
+        </div>
+        <div class="mt-3.5 flex gap-2">
+          <button type="button" onclick="addToCart(${p.id})" class="flex-1 min-h-[44px] rounded-xl bg-civicnavy hover:bg-saffron text-white text-xs font-bold transition">Request Seva</button>
+          <button type="button" onclick="openQuickView(${p.id})" aria-label="View ${p.name}" class="w-11 min-h-[44px] rounded-xl border border-orange-100 hover:border-saffron text-civicnavy text-xs font-bold flex items-center justify-center transition">View</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id, customItem) {
+  if (customItem) {
+    const ex = cart.find(c => c.id === customItem.id);
+    if (ex) ex.qty += 1;
+    else cart.push(customItem);
+    updateCartUI();
+    showToast("Ward ticket added to Seva List");
+    return;
+  }
+  const item = INITIATIVES.find(p => p.id === id);
+  if (!item) return;
+  const ex = cart.find(c => c.id === item.id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id: item.id, name: item.name, status: item.status, img: item.img, qty: 1 });
+  updateCartUI();
+  showToast(item.name + " added to Seva List");
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(c => String(c.id) === String(id));
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = count + (count === 1 ? " Request" : " Requests");
+  const box = document.getElementById("cartItems");
+  document.getElementById("orderPreviewBox").classList.add("hidden");
+  const waLink = document.getElementById("waOrderLink");
+  waLink.classList.add("hidden");
+  waLink.classList.remove("inline-flex");
+
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-slate-400 text-sm">Your Seva List is empty.<br>Select ward services or log a grievance ticket to submit on WhatsApp.</div>';
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-orange-100">
+      <img src="${item.img}" width="64" height="64" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover shrink-0">
+      <div class="flex-1 min-w-0">
+        <h4 class="font-bold text-xs sm:text-sm text-civicnavy truncate">${item.name}</h4>
+        <p class="text-[11px] text-saffron font-semibold">${item.status}</p>
+        <div class="flex items-center gap-2 mt-2">
+          <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-civicnavy">-</button>
+          <span class="text-xs font-bold w-6 text-center">${item.qty}</span>
+          <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-civicnavy">+</button>
+        </div>
+      </div>
+    </div>
+  `).join("");
+}
+
+function openQuickView(id) {
+  const p = INITIATIVES.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("qmImg").src = p.img;
+  document.getElementById("qmImg").alt = p.name;
+  document.getElementById("qmCat").textContent = p.cat;
+  document.getElementById("qmTitle").textContent = p.name;
+  document.getElementById("qmStatus").textContent = p.status;
+  document.getElementById("qmSpec").textContent = p.spec;
+  document.getElementById("qmDesc").textContent = p.desc;
+  document.getElementById("qmAddBtn").onclick = () => { addToCart(p.id); closeQuickView(); };
+  const waMsg = encodeURIComponent(`Namaste Jan Seva, I would like information / assistance regarding: ${p.name} (${p.spec}).`);
+  document.getElementById("qmWaBtn").href = `https://wa.me/919135041918?text=${waMsg}`;
+  const m = document.getElementById("quickModal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+function closeQuickView() {
+  const m = document.getElementById("quickModal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+document.getElementById("placeOrderBtn").addEventListener("click", () => {
+  if (!cart.length) { showToast("Add a seva request first"); return; }
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} (${i.status})`).join("\n");
+  const summary = `Jan Seva — Citizen Ward Request\n${lines}\nPlease connect me with our local Ward Coordinator.`;
+  const prev = document.getElementById("orderPreviewBox");
+  prev.textContent = summary;
+  prev.classList.remove("hidden");
+  const wa = document.getElementById("waOrderLink");
+  wa.href = "https://wa.me/919135041918?text=" + encodeURIComponent(summary);
+  wa.classList.remove("hidden");
+  wa.classList.add("inline-flex");
+});
+
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("cName").value.trim();
+  const ph = document.getElementById("cPhone").value.trim();
+  const rl = document.getElementById("cRole").value;
+  const wd = document.getElementById("cWard").value.trim() || "Local Ward";
+  const ms = document.getElementById("cMsg").value.trim() || "Looking forward to connecting.";
+  const text = `Namaste Jan Seva! Citizen / Volunteer Form:\nName: ${n}\nPhone: ${ph}\nPurpose: ${rl}\nWard: ${wd}\nMessage: ${ms}`;
+  window.open("https://wa.me/919135041918?text=" + encodeURIComponent(text), "_blank");
+  showToast("Opening WhatsApp Ward Desk...");
+});
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.classList.remove("bg-civicnavy", "text-white", "font-bold");
+      b.classList.add("bg-white", "text-slate-700", "font-semibold");
+    });
+    btn.classList.add("bg-civicnavy", "text-white", "font-bold");
+    btn.classList.remove("bg-white", "text-slate-700", "font-semibold");
+    renderProducts();
+  });
+});
+document.querySelectorAll("[data-cat-jump]").forEach(a => {
+  a.addEventListener("click", () => {
+    const btn = document.querySelector(`.filter-btn[data-cat="${a.dataset.catJump}"]`);
+    if (btn) btn.click();
+  });
+});
+["headerSearch", "mobileSearch"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", e => { searchTerm = e.target.value; renderProducts(); });
+});
+
+const toggleEl = (id, show) => document.getElementById(id).classList.toggle("hidden", !show);
+document.getElementById("cartBtn").onclick = () => toggleEl("cartDrawer", true);
+document.getElementById("closeCartBtn").onclick = () => toggleEl("cartDrawer", false);
+document.getElementById("cartBg").onclick = () => toggleEl("cartDrawer", false);
+document.getElementById("menuBtn").onclick = () => toggleEl("mobileMenu", true);
+document.getElementById("closeMenuBtn").onclick = () => toggleEl("mobileMenu", false);
+document.getElementById("mobileMenuBg").onclick = () => toggleEl("mobileMenu", false);
+document.querySelectorAll(".mobile-link").forEach(l => l.onclick = () => toggleEl("mobileMenu", false));
+document.getElementById("closeQuickBtn").onclick = closeQuickView;
+document.getElementById("quickModalBg").onclick = closeQuickView;
+
+let curSlide = 0;
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".hero-dot");
+function goSlide(n) {
+  curSlide = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => {
+    s.classList.toggle("opacity-100", i === curSlide);
+    s.classList.toggle("opacity-0", i !== curSlide);
+    s.classList.toggle("pointer-events-none", i !== curSlide);
+  });
+  dots.forEach((d, i) => {
+    d.classList.toggle("w-8", i === curSlide);
+    d.classList.toggle("bg-saffron", i === curSlide);
+    d.classList.toggle("w-2.5", i !== curSlide);
+    d.classList.toggle("bg-white/50", i !== curSlide);
+  });
+}
+dots.forEach(d => d.addEventListener("click", () => goSlide(Number(d.dataset.dot))));
+setInterval(() => goSlide(curSlide + 1), 5200);
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+updateTicketPreview();
+renderProducts();
+updateCartUI();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
