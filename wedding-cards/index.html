@@ -200,4 +200,5 @@ if(location.hash==='#order')setTimeout(()=>WCOrder.open({}),400);
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('a[data-req]');if(!t||(t.getAttribute('data-service')||'').indexOf('Digital Wedding Card')!==0)return;e.preventDefault();e.stopImmediatePropagation();var n=t.getAttribute('data-num');WCOrder.open(n?{num:n}:{})},true);
 const h=location.hash.replace('#','');if(/^\d+$/.test(h)){const k=I.findIndex(x=>x.n===+h);if(k>=0)openM(k)}
 </script><script src="/chat.js" defer></script>
+<script src="/site-nav.js" defer></script>
 </body></html>

@@ -1,0 +1,72 @@
+/* Sarfaraz Tech Solutions - shared menu + explore links for service pages, samples, demos, wedding cards */
+(function () {
+  if (window.__stsNav) return; window.__stsNav = 1;
+  var L = [
+    ["Home", "/", ""],
+    ["Digital Wedding Cards", "/wedding-cards/", "wc"],
+    ["Website Samples", "/samples/", ""],
+    ["ERP & Software Live Demos", "/#demos", ""],
+    ["Hospital & Clinic HMS", "/hospital-software/", ""],
+    ["School & Coaching Panel", "/school-software/", ""],
+    ["Retail & Mall POS", "/pos-billing/", ""],
+    ["Custom Android Apps", "/android-app/", ""],
+    ["Pricing", "/#pricing", ""]
+  ];
+  var path = location.pathname.replace(/index\.html$/, "");
+  function cur(h) { return h.charAt(0) === "/" && h.indexOf("#") < 0 && h !== "/" && path.indexOf(h) === 0; }
+  function lum(el) {
+    var c = getComputedStyle(el).backgroundColor, m = c.match(/[\d.]+/g) || [255, 255, 255];
+    if (m.length > 3 && +m[3] === 0) return 1;
+    return (0.299 * m[0] + 0.587 * m[1] + 0.114 * m[2]) / 255;
+  }
+  var css = ".stsn-b{flex:none;width:38px;height:38px;border-radius:10px;border:1.5px solid currentColor;background:transparent;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;padding:0;margin:0 8px 0 0;opacity:.9;-webkit-tap-highlight-color:transparent}" +
+    ".stsn{position:fixed;inset:0;z-index:2147483000;display:none;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif}.stsn.o{display:block}" +
+    ".stsn-bg{position:absolute;inset:0;background:rgba(8,18,45,.55)}" +
+    ".stsn-p{position:absolute;top:0;left:0;bottom:0;width:min(80vw,310px);background:#fff;color:#14213D;display:flex;flex-direction:column;overflow-y:auto;box-shadow:12px 0 40px rgba(0,0,0,.25);animation:stsin .2s ease-out}@keyframes stsin{from{transform:translateX(-100%)}to{transform:none}}" +
+    ".stsn-h{display:flex;align-items:center;justify-content:space-between;padding:12px 14px;border-bottom:1px solid #e8ecf4;font-weight:800;font-size:.8rem;letter-spacing:.3px}" +
+    ".stsn-x{width:34px;height:34px;border:1.5px solid #dfe5f0;background:#fff;border-radius:9px;font-size:1.2rem;line-height:1;cursor:pointer;color:#14213D}" +
+    ".stsn a.i{display:flex;justify-content:space-between;align-items:center;padding:12px 16px;font-size:.92rem;font-weight:600;color:#14213D;text-decoration:none;border-bottom:1px solid #f0f3f9}" +
+    ".stsn a.i:after{content:'\\203A';color:#9aa7c2;font-size:1.2rem}.stsn a.i.cur{background:#eef3ff;color:#1a56db}" +
+    ".stsn a.i.wc{background:linear-gradient(120deg,#7a1424,#a3243a);color:#ffecc0;margin:10px 12px 4px;border-radius:11px;border:0}.stsn a.i.wc:after{color:#ffecc0}" +
+    ".stsn-f{padding:14px;display:grid;gap:8px;margin-top:auto}.stsn-f a{display:block;text-align:center;padding:11px;border-radius:10px;font-weight:700;font-size:.9rem;text-decoration:none}" +
+    ".stsn-f .q{background:#1a56db;color:#fff}.stsn-f .w{background:#128c4a;color:#fff}" +
+    ".sts-ex{padding:16px 0 4px;font-family:Inter,system-ui,sans-serif;text-align:left}.sts-ex b{display:block;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;margin-bottom:8px}" +
+    ".sts-ex div{display:flex;flex-wrap:wrap;gap:7px}.sts-ex a{display:inline-block;padding:7px 12px;border:1px solid currentColor;border-radius:99px;font-size:.8rem;font-weight:600;text-decoration:none!important;color:inherit!important;opacity:.9}.sts-ex a.wc{background:#a3243a;border-color:#a3243a;color:#ffecc0!important;opacity:1}" +
+    "@media(max-width:640px){.chat-fab{padding:9px 14px!important;font-size:13px!important;right:12px!important}.chat-fab svg{width:17px!important;height:17px!important}}";
+  var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
+
+  var dr = document.createElement("div"); dr.className = "stsn"; dr.setAttribute("aria-hidden", "true");
+  var items = L.map(function (x) { return '<a class="i ' + x[2] + (cur(x[1]) ? " cur" : "") + '" href="' + x[1] + '">' + x[0].replace("&", "&amp;") + "</a>"; }).join("");
+  dr.innerHTML = '<div class="stsn-bg" data-c></div><div class="stsn-p" role="dialog" aria-modal="true" aria-label="Menu"><div class="stsn-h"><span>SARFARAZ TECH SOLUTIONS</span><button type="button" class="stsn-x" data-c aria-label="Close menu">&times;</button></div>' + items +
+    '<div class="stsn-f"><a class="q" href="/#inquiry">Get Free Quote</a><a class="w" href="https://wa.me/919135041918?text=' + encodeURIComponent("Hello Sarfaraz Tech Solutions, I would like to know more.") + '">WhatsApp Chat</a></div></div>';
+  function open(o) { dr.classList.toggle("o", o); dr.setAttribute("aria-hidden", o ? "false" : "true"); document.documentElement.style.overflow = o ? "hidden" : ""; }
+  dr.addEventListener("click", function (e) { var t = e.target; if (t.closest && (t.closest("[data-c]") || t.closest("a"))) open(false); });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") open(false); });
+
+  function ready() {
+    document.body.appendChild(dr);
+    var tgt = document.querySelector(".stsdb") || document.querySelector("header .hd") || document.querySelector("header nav.top") || document.querySelector(".nav-in") || document.querySelector("header");
+    var b = document.createElement("button"); b.type = "button"; b.className = "stsn-b"; b.setAttribute("aria-label", "Open menu");
+    b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
+    b.addEventListener("click", function () { open(true); });
+    if (tgt) {
+      var bgEl = tgt.matches && tgt.matches(".hd,.nav-in,nav.top") ? (tgt.closest("header") || tgt) : tgt;
+      b.style.color = lum(bgEl) < 0.5 ? "#fff" : "#14213D";
+      tgt.insertBefore(b, tgt.firstChild);
+    } else {
+      b.style.cssText += ";position:fixed;top:10px;left:10px;z-index:2147482000;background:#fff;color:#14213D";
+      document.body.appendChild(b);
+    }
+    var f = document.querySelector("footer");
+    if (f && !f.querySelector(".sts-ex")) {
+      var ex = document.createElement("div"); ex.className = "sts-ex";
+      var wcl = L.filter(function (x) { return x[1] !== "/"; }).map(function (x) { return '<a class="' + x[2] + '" href="' + x[1] + '">' + x[0].replace("&", "&amp;") + "</a>"; }).join("");
+      ex.innerHTML = "<b>Explore Sarfaraz Tech Solutions</b><div>" + '<a href="/">Home</a>' + wcl + "</div>";
+      var host = f.querySelector(".container,.footer-in,.in") || f; host.insertBefore(ex, host.firstChild);
+    }
+    if (window.matchMedia("(max-width:640px)").matches) {
+      var pb = parseFloat(getComputedStyle(document.body).paddingBottom) || 0; if (pb < 84) document.body.style.paddingBottom = "84px";
+    }
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", ready); else ready();
+})();
