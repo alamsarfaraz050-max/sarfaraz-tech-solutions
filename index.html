@@ -817,6 +817,34 @@
     .wcb h3{margin:8px 0 6px;font-size:1.3rem;color:var(--navy)}.wcb p{margin:0 0 14px;color:var(--muted)}
     .wcb .btn{display:inline-block}
     @media(max-width:640px){.wcb{flex-direction:column;text-align:center;padding:20px 16px}.wcb-ph img{width:74px}.wcb-ph img:nth-child(2){width:86px}}
+
+    /* smart header */
+    header{transition:box-shadow .2s}header.scrolled{box-shadow:0 6px 22px rgba(11,31,74,.12)}
+    .nav-links a.link.active{color:var(--primary);background:var(--primary-soft)}
+    .nav-links a.link.wcl{background:linear-gradient(120deg,#7a1424,#a3243a);color:#ffecc0;padding:8px 13px}
+    .nav-links a.link.wcl:hover{background:linear-gradient(120deg,#8c1a2d,#b52c44);color:#fff}
+    .nav-burger{display:none;width:42px;height:42px;border:1.5px solid var(--line);background:#fff;border-radius:11px;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0;color:var(--navy)}
+    .nav-burger svg{display:block}
+    .mnav{position:fixed;inset:0;z-index:9999;display:none}
+    .mnav.open{display:block}
+    .mnav-bg{position:absolute;inset:0;background:rgba(8,18,45,.55)}
+    .mnav-p{position:absolute;top:0;right:0;bottom:0;width:min(86vw,360px);background:#fff;box-shadow:-12px 0 40px rgba(0,0,0,.25);display:flex;flex-direction:column;overflow-y:auto;animation:mnin .22s ease-out}
+    @keyframes mnin{from{transform:translateX(100%)}to{transform:none}}
+    .mnav-h{display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-bottom:1px solid var(--line);font-weight:800;color:var(--navy)}
+    .mnav-x{width:38px;height:38px;border-radius:10px;border:1.5px solid var(--line);background:#fff;font-size:1.3rem;line-height:1;cursor:pointer;color:var(--navy)}
+    .mnav a.mi{display:flex;align-items:center;justify-content:space-between;padding:14px 18px;font-weight:700;font-size:1rem;color:var(--ink);border-bottom:1px solid #eef1f7}
+    .mnav a.mi.active{color:var(--primary);background:var(--primary-soft)}
+    .mnav a.mi:after{content:"\203A";color:#9aa7c2;font-size:1.3rem}
+    .mnav a.mi.wcl{background:linear-gradient(120deg,#7a1424,#a3243a);color:#ffecc0;margin:12px 14px 4px;border-radius:12px;border:0}
+    .mnav a.mi.wcl:after{color:#ffecc0}
+    .mnav-f{padding:14px 16px 22px;display:grid;gap:10px;margin-top:auto}
+    .mnav-f .btn{display:block;text-align:center}
+    .mnav-f select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;background:#fff}
+    @media (max-width: 1180px) { .nav-burger{display:inline-flex} .nav-links a.link{display:none!important} .nav .lang-sel{display:none} }
+    @media (min-width: 1181px) { .mnav{display:none!important} }
+    body.mn-lock{overflow:hidden}
+    .nav-links .lang-sel{flex:none;min-width:84px}
+    @media (min-width:1181px) and (max-width:1400px){.nav-links{gap:2px}.nav-links a.link{padding:8px 7px;font-size:.86rem}.nav-links a.link.wcl{padding:8px 10px}.brand small{display:none}}
 </style>
 </head>
 <body>
@@ -842,11 +870,35 @@
         <a class="link" href="#pricing">Pricing</a>
         <a class="link" href="#about">About</a>
         <a class="link" href="#faq">FAQ</a>
+        <a class="link wcl" href="/wedding-cards/">Wedding Cards</a>
         <select class="lang-sel" id="langSel" aria-label="Language" translate="no"><option value="en">English</option><option value="hi">हिन्दी</option><option value="ur">اردو</option><option value="bn">বাংলা</option><option value="pa">ਪੰਜਾਬੀ</option><option value="gu">ગુજરાતી</option><option value="mr">मराठी</option><option value="ta">தமிழ்</option><option value="te">తెలుగు</option></select>
         <a href="#inquiry" class="btn btn-primary btn-sm">Get Free Quote</a>
+        <button type="button" class="nav-burger" id="navBurger" aria-label="Open menu" aria-expanded="false" aria-controls="mnav"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
       </nav>
     </div>
   </header>
+
+
+  <div class="mnav" id="mnav" aria-hidden="true">
+    <div class="mnav-bg" data-mclose></div>
+    <div class="mnav-p" role="dialog" aria-modal="true" aria-label="Menu">
+      <div class="mnav-h"><span translate="no">SARFARAZ TECH SOLUTIONS</span><button type="button" class="mnav-x" data-mclose aria-label="Close menu">&times;</button></div>
+      <a class="mi wcl" href="/wedding-cards/">Digital Wedding Cards</a>
+      <a class="mi" href="#services">Services</a>
+      <a class="mi" href="#demos">Live Demos</a>
+      <a class="mi" href="#bizdemo">Business Demo</a>
+      <a class="mi" href="/samples/">Samples</a>
+      <a class="mi" href="#creatives">Creatives</a>
+      <a class="mi" href="#pricing">Pricing</a>
+      <a class="mi" href="#about">About</a>
+      <a class="mi" href="#faq">FAQ</a>
+      <div class="mnav-f">
+        <select id="langSel2" aria-label="Language" translate="no"></select>
+        <a href="#inquiry" class="btn btn-primary">Get Free Quote</a>
+        <a href="#" class="btn btn-wa" data-wa="Hello Sarfaraz Tech Solutions, I would like to discuss custom software.">WhatsApp Chat</a>
+      </div>
+    </div>
+  </div>
 
   <main id="top">
     <div class="hero">
@@ -2899,6 +2951,22 @@
 <script>
 /* Wedding card orders always use the full order form on the designs page */
 document.addEventListener("click",function(e){var t=e.target.closest&&e.target.closest('.rate[data-item^="Wedding card"],a[data-service^="Digital Wedding Card"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();location.href="/wedding-cards/#order"},true);
+</script>
+<script>
+(function(){
+  var hd=document.querySelector("header"),m=document.getElementById("mnav"),b=document.getElementById("navBurger");if(!hd||!m||!b)return;
+  function open(o){m.classList.toggle("open",o);m.setAttribute("aria-hidden",o?"false":"true");b.setAttribute("aria-expanded",o?"true":"false");document.body.classList.toggle("mn-lock",o)}
+  b.addEventListener("click",function(){open(true)});
+  m.addEventListener("click",function(e){var t=e.target;if(t.closest&&(t.closest("[data-mclose]")||t.closest("a.mi")||t.closest(".mnav-f a.btn")))open(false)});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")open(false)});
+  window.addEventListener("resize",function(){if(window.innerWidth>1180)open(false)});
+  var s1=document.getElementById("langSel"),s2=document.getElementById("langSel2");
+  if(s1&&s2){s2.innerHTML=s1.innerHTML;s2.value=s1.value;s2.addEventListener("change",function(){s1.value=s2.value;s1.dispatchEvent(new Event("change",{bubbles:true}))});s1.addEventListener("change",function(){s2.value=s1.value})}
+  function sc(){hd.classList.toggle("scrolled",window.scrollY>8)}window.addEventListener("scroll",sc,{passive:true});sc();
+  var ids=["services","demos","bizdemo","creatives","pricing","about","faq"],links=document.querySelectorAll('.nav-links a.link,.mnav a.mi');
+  function spy(){var y=window.scrollY+120,cur="";ids.forEach(function(i){var e=document.getElementById(i);if(e&&e.offsetTop<=y)cur=i});links.forEach(function(a){var h=a.getAttribute("href")||"";a.classList.toggle("active",!!cur&&h==="#"+cur)})}
+  window.addEventListener("scroll",spy,{passive:true});spy();
+})();
 </script>
 <script src="/order-flow.js" defer></script>
 </body>
