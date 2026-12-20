@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home Craft | Furniture — Furniture Made for Home</title>
+<meta name="description" content="Home Craft — Handcrafted solid Sheesham & Teak wood sofas, rattan cane beds, dining sets, fluted consoles and study desks with free assembly. Demo website by Sarfaraz Tech Solutions.">
+<meta property="og:title" content="Home Craft | Furniture Made for Home">
+<meta property="og:description" content="Kiln-dried solid Sheesham & Teak furniture, custom wood finishes, 5-year termite warranty and free white-glove assembly.">
+<meta name="theme-color" content="#4E342E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        walnut: {
+          DEFAULT: '#4E342E',
+          dark: '#32201C',
+          mid: '#6D4C41',
+          cream: '#FAF7F2'
+        },
+        sage: {
+          DEFAULT: '#4D7C5D',
+          dark: '#385E45',
+          soft: '#ECF3EE'
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #291D19; background: #FAF7F2; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-walnut-cream text-stone-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Furniture website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Furniture" data-note="Website demo: Home Craft" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-stone-700 hover:bg-stone-100 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-walnut text-stone-100 flex items-center justify-center font-display font-bold text-lg flex-none shadow-sm">H</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-walnut block truncate">Home Craft</span>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-sage font-bold block">Solid Wood Studio</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700">
+      <a href="#categories" class="hover:text-walnut transition">Rooms</a>
+      <a href="#products" class="hover:text-walnut transition">Furniture</a>
+      <a href="#customizer" class="hover:text-walnut transition">Wood &amp; Sets</a>
+      <a href="#how-it-works" class="hover:text-walnut transition">How it works</a>
+      <a href="#reviews" class="hover:text-walnut transition">Reviews</a>
+      <a href="#faq" class="hover:text-walnut transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-stone-100 border border-stone-200 rounded-full px-3.5 h-10 w-52 lg:w-60 focus-within:ring-2 focus-within:ring-sage/30">
+        <svg class="w-4 h-4 text-walnut-mid flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search sofas, beds, dining..." class="bg-transparent text-sm pl-2 w-full focus:outline-none text-stone-800 placeholder:text-stone-500">
+      </div>
+      <button id="cartBtn" type="button" class="relative h-11 px-3.5 sm:px-5 rounded-full bg-walnut hover:bg-walnut-dark text-white font-semibold text-sm inline-flex items-center gap-2 transition shadow-sm">
+        <svg class="w-5 h-5 flex-none text-stone-200" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="hidden sm:inline">My Cart</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-sage text-white text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-stone-200">
+      <span class="font-display font-bold text-xl text-walnut">Home Craft</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-stone-600 hover:bg-stone-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search solid wood furniture..." class="w-full h-11 px-3.5 rounded-xl bg-stone-100 border border-stone-200 text-sm focus:outline-none focus:ring-2 focus:ring-sage/30">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-stone-800">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">Shop by Room</a>
+      <a href="#products" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">Solid Wood Catalog</a>
+      <a href="#customizer" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">Wood Finish &amp; Room Sets</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">Homeowner Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-stone-100">Custom Size Enquiry</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-stone-200">
+      <a href="#customizer" class="mobile-nav-link w-full h-11 rounded-full bg-walnut text-white font-semibold text-sm inline-flex items-center justify-center">Customize Wood Finish</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section id="top" class="relative h-[500px] sm:h-[540px] lg:h-[600px] bg-walnut-dark overflow-hidden">
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Sunlit Indian living room with Home Craft solid walnut sofa and sage cushions" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#261714]/[0.92] via-[#261714]/[0.72] to-[#261714]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-200/20 border border-emerald-200/30 text-emerald-100 text-xs font-semibold tracking-wider uppercase mb-4">Handcrafted Solid Sheesham &amp; Teak</span>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Furniture Made <span class="italic text-emerald-200">for Home</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-stone-200 leading-relaxed max-w-lg">Heirloom solid wood sofas, cane beds, dining tables and fluted consoles built for Indian homes with free white-glove assembly.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Explore Furniture</a>
+          <a href="#customizer" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Room Sets &amp; Finishes</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Solid Sheesham 6-seater dining table in modern Indian dining room" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#261714]/[0.92] via-[#261714]/[0.72] to-[#261714]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-200/20 border border-emerald-200/30 text-emerald-100 text-xs font-semibold tracking-wider uppercase mb-4">Dining &amp; Gatherings</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Built for <span class="italic text-emerald-200">Every Feast</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-stone-200 leading-relaxed max-w-lg">Seasoned kiln-dried 6-seater dining tables with curved upholstered chairs and stain-resistant matte polish.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Dining Sets</a>
+          <a href="#contact" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Request Custom Size</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Handcrafted solid teak and rattan cane king bed in serene bedroom" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#261714]/[0.92] via-[#261714]/[0.72] to-[#261714]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-200/20 border border-emerald-200/30 text-emerald-100 text-xs font-semibold tracking-wider uppercase mb-4">Calm Bedroom Sanctuaries</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Natural Cane &amp; <span class="italic text-emerald-200">Warm Walnut</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-stone-200 leading-relaxed max-w-lg">Hydraulic storage beds and breathable rattan wardrobes backed by a 5-year termite &amp; structural warranty.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#customizer" class="h-12 px-6 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Build Bedroom Set</a>
+          <a href="#categories" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Browse Rooms</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-7 h-2 rounded-full bg-emerald-300 transition-all"></button>
+    <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+  </div>
+</section>
+
+<!-- Trust / USP Strip -->
+<section class="bg-white border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-walnut-dark">100% Solid Seasoned Wood</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Kiln-dried Sheesham &amp; Teak</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-walnut-dark">5-Year Termite Warranty</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Chemically treated timber</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-walnut-dark">Free Home Assembly</h3>
+        <p class="text-xs text-stone-600 mt-0.5">White-glove carpenter setup</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-sage-soft text-sage flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zm0 0h12a2 2 0 002-2v-4a2 2 0 00-2-2h-2.343M11 7.343l1.657-1.657a2 2 0 012.828 0l2.829 2.829a2 2 0 010 2.828l-8.486 8.485M7 17h.01"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-walnut-dark">Custom Polish &amp; Fabric</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Tailored to your floor plan</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Shop by Room</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-walnut-dark mt-1">Furniture Collections</h2>
+    </div>
+    <p class="text-sm text-stone-600 max-w-md">Timeless wooden silhouettes designed for Indian apartments, villas and warm family living.</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <button type="button" data-cat-pick="Living" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Living Room Sofas and Coffee Tables" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Sofas &amp; Tables</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Living Room</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Bedroom" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Solid Wood Beds and Wardrobes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Beds &amp; Storage</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Bedroom</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Dining" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Solid Sheesham Dining Tables" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">4 &amp; 6 Seaters</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Dining Sets</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Study" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Home Office Desks and Bookshelves" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Work From Home</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Study &amp; Office</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Storage" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Fluted Consoles and Accent Chairs" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-emerald-200 font-semibold">Fluted Units</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Storage &amp; Accents</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Room Set & Wood Finish Customizer -->
+<section id="customizer" class="bg-walnut text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-200/20 text-emerald-200 text-xs font-bold uppercase tracking-wider">Made-to-Order Studio</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Choose Wood Finish &amp; Room Set</h2>
+      <p class="text-sm text-stone-200 mt-3 leading-relaxed">Select your preferred matte wood stain and pair matching pieces for an instant 8% Room Set discount — delivered and assembled free by our carpenters.</p>
+
+      <div class="mt-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-emerald-200 mb-2.5">1. Pick Solid Wood Polish</p>
+        <div class="flex flex-wrap gap-2.5" id="finishButtons">
+          <button type="button" data-finish="Rich Walnut" class="finish-btn h-11 px-4 rounded-full text-xs font-bold bg-white text-walnut-dark inline-flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded-full border border-stone-300" style="background:#4E342E"></span>Rich Walnut
+          </button>
+          <button type="button" data-finish="Natural Teak" class="finish-btn h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-stone-100 hover:bg-white/20 inline-flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded-full border border-white/40" style="background:#8D5B3A"></span>Natural Teak
+          </button>
+          <button type="button" data-finish="Honey Sheesham" class="finish-btn h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-stone-100 hover:bg-white/20 inline-flex items-center gap-2 transition">
+            <span class="w-4 h-4 rounded-full border border-white/40" style="background:#B87D4B"></span>Honey Sheesham
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bg-white text-stone-900 rounded-3xl p-6 sm:p-8 shadow-2xl">
+      <p class="text-xs font-bold uppercase tracking-wider text-sage mb-2.5">2. Select Curated Room Package (Save 8%)</p>
+      <div class="flex flex-wrap gap-2" id="setButtons">
+        <button type="button" data-set="living" class="set-btn h-11 px-4 rounded-full text-xs font-bold bg-walnut text-white transition">Living Room Set</button>
+        <button type="button" data-set="bedroom" class="set-btn h-11 px-4 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Master Bedroom Set</button>
+        <button type="button" data-set="study" class="set-btn h-11 px-4 rounded-full text-xs font-bold bg-stone-100 text-stone-700 hover:bg-stone-200 transition">Executive Study Set</button>
+      </div>
+
+      <div class="mt-5 rounded-2xl bg-walnut-cream border border-stone-200 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3.5 border-b border-stone-200">
+          <div>
+            <h3 id="setTitle" class="font-display text-xl font-bold text-walnut-dark">Living Room Complete Set</h3>
+            <p id="setFinishNote" class="text-xs text-sage font-semibold mt-0.5">Selected Polish: Rich Walnut Matte Finish</p>
+          </div>
+          <div class="text-right">
+            <span id="setMrp" class="text-xs line-through text-stone-400 block">₹97,300</span>
+            <span id="setPrice" class="text-2xl font-extrabold text-walnut">₹89,500</span>
+          </div>
+        </div>
+        <ul id="setItems" class="mt-4 space-y-2 text-xs sm:text-sm text-stone-700"></ul>
+        <div class="mt-5 pt-4 border-t border-stone-200 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-sage font-semibold">&#10003; Free White-Glove Assembly &amp; 5-Yr Warranty</span>
+          <button id="addSetBtn" type="button" class="h-11 px-6 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-xs transition">+ Add Room Set to Cart</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Handcrafted Catalog</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-walnut-dark mt-1">Featured Solid Wood Pieces</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-walnut text-white flex-none transition">All</button>
+      <button type="button" data-filter="Living" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 flex-none transition">Living</button>
+      <button type="button" data-filter="Bedroom" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 flex-none transition">Bedroom</button>
+      <button type="button" data-filter="Dining" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 flex-none transition">Dining</button>
+      <button type="button" data-filter="Study" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 flex-none transition">Study</button>
+      <button type="button" data-filter="Storage" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-stone-200/70 text-stone-800 hover:bg-stone-300/70 flex-none transition">Storage</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-stone-200 mt-4">
+    <p class="font-display text-xl font-bold text-stone-800">No matching furniture found</p>
+    <p class="text-sm text-stone-600 mt-1">Try searching for sofa, bed, dining, console or wardrobe.</p>
+    <button id="resetFilterBtn" type="button" class="mt-4 h-11 px-6 rounded-full bg-walnut text-white text-sm font-semibold">Show All Furniture</button>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+  <div class="rounded-3xl bg-gradient-to-r from-[#32201C] via-[#4E342E] to-[#385E45] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-emerald-200/20 text-emerald-100 text-xs font-bold uppercase tracking-wider">New Home Moving Privilege</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Save 8% on Room Sets + Free Carpenter Installation</h2>
+      <p class="text-sm sm:text-base text-stone-200 mt-2">Custom dimensions and upholstery fabrics available on request for architects and homeowners.</p>
+    </div>
+    <a href="#customizer" class="h-12 px-7 rounded-full bg-white text-walnut-dark font-bold text-sm inline-flex items-center justify-center hover:bg-stone-100 transition flex-none">Customize Set</a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white border-y border-stone-200 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Workshop to Living Room</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-walnut-dark mt-1">How Ordering Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-walnut-cream rounded-2xl p-6 border border-stone-200">
+        <span class="w-10 h-10 rounded-full bg-walnut text-white font-bold text-sm inline-flex items-center justify-center">01</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-walnut-dark">Pick Design &amp; Wood Stain</h3>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Select ready-to-ship solid wood furniture or customize your wood finish and room package above.</p>
+      </div>
+      <div class="bg-walnut-cream rounded-2xl p-6 border border-stone-200">
+        <span class="w-10 h-10 rounded-full bg-walnut text-white font-bold text-sm inline-flex items-center justify-center">02</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-walnut-dark">Confirm Dimensions on WhatsApp</h3>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Our design advisor shares wood grain swatches, exact room dimensions and delivery timeline.</p>
+      </div>
+      <div class="bg-walnut-cream rounded-2xl p-6 border border-stone-200">
+        <span class="w-10 h-10 rounded-full bg-walnut text-white font-bold text-sm inline-flex items-center justify-center">03</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-walnut-dark">Delivery &amp; Free Assembly</h3>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Protected blanket-wrapped transit followed by neat in-room installation by our trained carpenters.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <img src="img/hero-1.jpg" width="1920" height="823" loading="lazy" alt="Home Craft solid wood living room interior" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-md">
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Our Craftsmanship</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-walnut-dark mt-1">Honest Solid Timber, Zero Particleboard Shortcuts</h2>
+      <p class="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">Home Craft partners with master Rajasthan &amp; Saharanpur woodworkers to build mortise-and-tenon solid wood furniture meant to outlast trends. Every timber plank is kiln-seasoned for Indian monsoon humidity and hand-finished with low-VOC matte polish.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-5 border-t border-stone-200">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-walnut">4,200+</p>
+          <p class="text-xs text-stone-600 mt-0.5">Homes Furnished</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-walnut">5 Years</p>
+          <p class="text-xs text-stone-600 mt-0.5">Termite Warranty</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-walnut">100%</p>
+          <p class="text-xs text-stone-600 mt-0.5">Solid Kiln Wood</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews (3) -->
+<section id="reviews" class="bg-white border-y border-stone-200 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Happy Homes</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-walnut-dark mt-1">What Homeowners Say</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-walnut-cream rounded-2xl p-6 border border-stone-200">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-stone-700 leading-relaxed">"The Malabar sage sofa and fluted walnut TV console completely transformed our living room. Solid heavy wood and smooth brass hardware."</p>
+        <div class="mt-4 pt-3 border-t border-stone-200">
+          <p class="font-bold text-sm text-walnut-dark">Shruti &amp; Devang Patel</p>
+          <p class="text-xs text-stone-500">Living Room Set Buyers</p>
+        </div>
+      </article>
+      <article class="bg-walnut-cream rounded-2xl p-6 border border-stone-200">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-stone-700 leading-relaxed">"Our Heritage Rattan Cane king bed arrived safely packed and the carpenters assembled the hydraulic storage in 40 minutes flat."</p>
+        <div class="mt-4 pt-3 border-t border-stone-200">
+          <p class="font-bold text-sm text-walnut-dark">Siddharth Rao</p>
+          <p class="text-xs text-stone-500">Master Bedroom Buyer</p>
+        </div>
+      </article>
+      <article class="bg-walnut-cream rounded-2xl p-6 border border-stone-200">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-stone-700 leading-relaxed">"Loved that we could customize the 6-seater Sheesham dining table to a lighter natural teak stain to match our curtains."</p>
+        <div class="mt-4 pt-3 border-t border-stone-200">
+          <p class="font-bold text-sm text-walnut-dark">Kavita Sengupta</p>
+          <p class="text-xs text-stone-500">Dining Set Customer</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5 Questions) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-sage">Care &amp; Delivery</span>
+    <h2 class="font-display text-2xl sm:text-4xl font-bold text-walnut-dark mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-walnut-dark flex items-center justify-between gap-4 hover:bg-stone-50">
+        <span>Is Home Craft furniture made of solid wood or engineered MDF?</span>
+        <span class="faq-icon text-sage text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">All structural frames, legs and tabletops are crafted from 100% kiln-dried solid Sheesham or Teak wood — zero particleboard or weak MDF cores.</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-walnut-dark flex items-center justify-between gap-4 hover:bg-stone-50">
+        <span>Is carpenter assembly included in the price?</span>
+        <span class="faq-icon text-sage text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Yes, complimentary white-glove delivery and carpenter installation are included on all beds, wardrobes, dining tables and room sets.</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-walnut-dark flex items-center justify-between gap-4 hover:bg-stone-50">
+        <span>Can I customize sofa fabric color or table length?</span>
+        <span class="faq-icon text-sage text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Yes! Share your room measurements or preferred upholstery shade on WhatsApp and our workshop will send fabric &amp; polish swatches before crafting.</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-walnut-dark flex items-center justify-between gap-4 hover:bg-stone-50">
+        <span>What does the 5-year warranty cover?</span>
+        <span class="faq-icon text-sage text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Our 5-year warranty covers termite/borer resistance, structural joinery integrity, and hydraulic/channel hardware functionality.</div>
+    </div>
+    <div class="bg-white border border-stone-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-walnut-dark flex items-center justify-between gap-4 hover:bg-stone-50">
+        <span>How long does delivery take?</span>
+        <span class="faq-icon text-sage text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Ready-stock items deliver within 3–5 days locally; custom-finished pieces and room sets are freshly crafted and delivered in 12–18 days.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-walnut-dark text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-300">Design Studio</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Need Custom Dimensions or Home Interior Package?</h2>
+      <p class="text-sm text-stone-300 mt-3 leading-relaxed">Message our furniture studio for custom sizes, fabric swatches or full-home furnishing quotes.</p>
+      <div class="mt-6 space-y-3 text-sm text-stone-300">
+        <p><strong class="text-white">Experience Centre:</strong> 10:30 AM – 8:30 PM (Tue – Sun)</p>
+        <p><strong class="text-white">Sample Address:</strong> Design Mile, Decor Avenue, Sample City, India</p>
+        <p><strong class="text-white">Services:</strong> Custom Woodwork, Free Assembly &amp; 5-Yr Warranty</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="contactForm" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold text-emerald-200 mb-1">Your Name</label>
+            <input id="cName" type="text" required placeholder="Full name" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-300">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-semibold text-emerald-200 mb-1">WhatsApp Number</label>
+            <input id="cPhone" type="tel" required placeholder="10-digit number" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-300">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-semibold text-emerald-200 mb-1">Furniture Requirement</label>
+          <textarea id="cMsg" rows="3" required placeholder="Room dimensions, preferred wood finish, or pieces you'd like quoted..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-emerald-300"></textarea>
+        </div>
+        <button type="submit" class="h-12 px-7 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-sm transition">Prepare WhatsApp Message</button>
+        <div id="contactResult" class="hidden rounded-2xl bg-stone-950/75 border border-emerald-400/40 p-4 text-sm">
+          <p class="font-semibold text-emerald-200">Message ready to send:</p>
+          <p id="contactPreview" class="text-xs text-stone-200 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-stone-950 text-stone-400 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-xl text-white">Home Craft</span>
+      <p class="text-xs text-stone-400 mt-1">Furniture Made for Home &middot; Sample Furniture Website</p>
+      <p class="text-xs text-stone-500 mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#products" class="text-xs hover:text-white transition">Furniture</a>
+      <a href="#customizer" class="text-xs hover:text-white transition">Room Sets</a>
+      <a href="#faq" class="text-xs hover:text-white transition">FAQ</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Furniture" data-title="Get a Website Like This" class="h-11 px-5 rounded-full bg-sage hover:bg-sage-dark text-white font-bold text-xs transition">Get a website like this</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-stone-950/65 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-stone-700 hover:bg-stone-100 inline-flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-stone-100 aspect-[3/4] sm:aspect-auto">
+      <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-sage-soft text-sage text-xs font-bold"></span>
+        <h3 id="qvTitle" class="font-display text-2xl font-bold text-walnut-dark mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-walnut mt-2"></p>
+        <p id="qvDesc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
+        <p id="qvMeta" class="text-xs text-stone-600 mt-3 bg-walnut-cream rounded-xl p-3 border border-stone-200"></p>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-stone-200 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-11 text-stone-700 font-bold hover:text-walnut">-</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-11 text-stone-700 font-bold hover:text-walnut">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-walnut hover:bg-walnut-dark text-white font-bold text-sm transition">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end">
+  <div id="cartBackdrop" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-stone-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-bold text-walnut-dark">Your Furniture Cart</h3>
+        <p class="text-xs text-stone-500">Free carpenter assembly included</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-stone-600 hover:bg-stone-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-stone-200 bg-walnut-cream space-y-3">
+      <div class="flex items-center justify-between text-base font-bold text-walnut-dark">
+        <span>Total Payable</span>
+        <span id="cartTotal" class="text-walnut">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-walnut/30">
+        <input id="orderPhone" type="tel" placeholder="Phone Number" class="h-11 px-3 rounded-xl border border-stone-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-walnut/30">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-walnut hover:bg-walnut-dark text-white font-bold text-sm transition shadow">Place Order</button>
+      <div id="orderConfirmation" class="hidden rounded-2xl bg-white border border-stone-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-walnut-dark">Sample Order Summary Ready</p>
+        <pre id="orderSummaryText" class="text-[11px] text-stone-700 whitespace-pre-wrap font-sans bg-walnut-cream p-2.5 rounded-xl max-h-36 overflow-y-auto"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '919135041918';
+const PRODUCTS = [
+  { id: 'hc1', name: 'Malabar Walnut & Sage 3-Seater Sofa', cat: 'Living', price: 42900, badge: 'Solid Teak', img: 'img/prod-01.jpg', short: 'Hand-sculpted solid walnut frame with high-density 40D sage linen cushions.', meta: '5-Yr Warranty • Removable Washable Covers • 78" × 33"' },
+  { id: 'hc2', name: 'Heritage Rattan Cane King Storage Bed', cat: 'Bedroom', price: 48500, badge: 'Hydraulic Box', img: 'img/prod-02.jpg', short: 'Curved natural cane headboard with easy-lift hydraulic under-bed storage.', meta: 'Fits 78" × 72" King Mattress • Free Carpenter Assembly' },
+  { id: 'hc3', name: 'Jodhpur 6-Seater Sheesham Dining Set', cat: 'Dining', price: 56900, badge: 'Family Classic', img: 'img/prod-03.jpg', short: 'Seasoned solid Sheesham table with 6 ergonomic cream-upholstered chairs.', meta: 'Table 70" × 36" • Scratch-Resistant Matte Polish' },
+  { id: 'hc4', name: 'Fluted Walnut Media & TV Console', cat: 'Storage', price: 28900, badge: 'Brass Pulls', img: 'img/prod-04.jpg', short: 'Sliding fluted tambour doors with hidden cable routing for up to 75" TVs.', meta: '66" Wide • Soft-Close Channels • Solid Wood Legs' },
+  { id: 'hc5', name: 'Oslo Sage Velvet Lounge Armchair', cat: 'Living', price: 18500, badge: 'Reading Chair', img: 'img/prod-05.jpg', short: 'Sculpted mid-century walnut armrests paired with plush olive-sage velvet.', meta: 'Kiln-Dried Frame • Ready to Use Out of Box' },
+  { id: 'hc6', name: 'Artisan 3-Drawer Executive Study Desk', cat: 'Study', price: 24900, badge: 'WFH Bestseller', img: 'img/prod-06.jpg', short: 'Spacious solid walnut writing desk with brass grommet & 3 smooth drawers.', meta: '54" × 26" Surface • Brass-Capped Tapered Legs' },
+  { id: 'hc7', name: 'Nested Marble & Walnut Coffee Tables', cat: 'Living', price: 25500, badge: 'Set of 2', img: 'img/prod-07.jpg', short: 'Honed Indian white marble tops inlaid into curved solid walnut frames.', meta: '32" + 24" Diameter • Space-Saving Nesting Design' },
+  { id: 'hc8', name: '3-Door Solid Sheesham & Cane Wardrobe', cat: 'Bedroom', price: 54900, badge: 'Breathable Cane', img: 'img/prod-08.jpg', short: 'Full hanging rail, adjustable shelves and woven cane doors for airflow.', meta: '74" H × 54" W • Soft-Close Hinges • 5-Yr Warranty' }
+];
+
+const ROOM_SETS = {
+  living: { id: 'set-living', title: 'Living Room Complete Set', mrp: 97300, price: 89500, img: 'img/cat-1.jpg', items: ['Malabar Walnut & Sage 3-Seater Sofa', 'Fluted Walnut Media & TV Console (66")', 'Nested Marble & Walnut Coffee Table Duo'] },
+  bedroom: { id: 'set-bedroom', title: 'Master Bedroom Sanctuary Set', mrp: 103400, price: 95100, img: 'img/cat-2.jpg', items: ['Heritage Rattan Cane King Storage Bed', '3-Door Solid Sheesham & Cane Wardrobe', 'Complimentary Matching Bedside Stool'] },
+  study: { id: 'set-study', title: 'Executive Home Office Set', mrp: 43400, price: 39900, img: 'img/cat-4.jpg', items: ['Artisan 3-Drawer Executive Study Desk', 'Oslo Sage Velvet Lounge Armchair', 'Matching Solid Wood Desk Organizer'] }
+};
+
+const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+let activeCat = 'All';
+let activeFinish = 'Rich Walnut';
+let activeSet = 'living';
+let searchTerm = '';
+let cart = [];
+let qvProduct = null;
+let qvCount = 1;
+
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCat === 'All' || p.cat === activeCat;
+    const q = searchTerm.trim().toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  if (!list.length) {
+    productGrid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+  productGrid.innerHTML = list.map(p => `
+    <article class="group bg-white rounded-2xl border border-stone-200 overflow-hidden shadow-2xs hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-stone-100 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-walnut text-[11px] font-bold shadow-xs">${p.badge}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-sage">${p.cat}</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-walnut-dark mt-0.5 leading-snug cursor-pointer hover:text-sage" onclick="openQuickView('${p.id}')">${p.name}</h3>
+        <p class="text-xs text-stone-600 mt-1 line-clamp-2 flex-1">${p.short}</p>
+        <div class="mt-3 pt-3 border-t border-stone-100 flex items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-bold text-walnut-dark">${formatINR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-walnut hover:bg-walnut-dark text-white text-xs font-bold transition">+ Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderSet() {
+  const s = ROOM_SETS[activeSet];
+  document.getElementById('setTitle').textContent = s.title;
+  document.getElementById('setFinishNote').textContent = `Selected Polish: ${activeFinish} Matte Finish`;
+  document.getElementById('setMrp').textContent = formatINR(s.mrp);
+  document.getElementById('setPrice').textContent = formatINR(s.price);
+  document.getElementById('setItems').innerHTML = s.items.map(i => `<li class="flex items-start gap-2"><span class="text-sage font-bold">&#10003;</span><span>${i}</span></li>`).join('');
+}
+document.querySelectorAll('.finish-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeFinish = btn.dataset.finish;
+    document.querySelectorAll('.finish-btn').forEach(b => {
+      const on = b === btn;
+      b.className = 'finish-btn h-11 px-4 rounded-full text-xs font-bold inline-flex items-center gap-2 transition ' + (on ? 'bg-white text-walnut-dark' : 'bg-white/10 text-stone-100 hover:bg-white/20');
+    });
+    renderSet();
+  });
+});
+document.querySelectorAll('.set-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    activeSet = btn.dataset.set;
+    document.querySelectorAll('.set-btn').forEach(b => {
+      const on = b === btn;
+      b.className = 'set-btn h-11 px-4 rounded-full text-xs font-bold transition ' + (on ? 'bg-walnut text-white' : 'bg-stone-100 text-stone-700 hover:bg-stone-200');
+    });
+    renderSet();
+  });
+});
+document.getElementById('addSetBtn').addEventListener('click', () => {
+  const s = ROOM_SETS[activeSet];
+  const fullId = `${s.id}-${activeFinish}`;
+  const ex = cart.find(c => c.id === fullId);
+  if (ex) ex.qty += 1;
+  else cart.push({ id: fullId, name: `${s.title} (${activeFinish})`, price: s.price, img: s.img, qty: 1 });
+  renderCart();
+  openCart();
+});
+
+function setCategory(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.className = 'filter-tab h-11 px-4 rounded-full text-sm font-semibold flex-none transition ' + (on ? 'bg-walnut text-white' : 'bg-stone-200/70 text-stone-800 hover:bg-stone-300/70');
+  });
+  renderProducts();
+}
+
+document.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-cat-pick]').forEach(b => b.addEventListener('click', () => {
+  setCategory(b.dataset.catPick);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}));
+
+function syncSearch(val) {
+  searchTerm = val;
+  document.getElementById('headerSearch').value = val;
+  document.getElementById('mobileSearch').value = val;
+  renderProducts();
+}
+document.getElementById('headerSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => { syncSearch(''); setCategory('All'); });
+
+function openQuickView(id) {
+  qvProduct = PRODUCTS.find(p => p.id === id);
+  if (!qvProduct) return;
+  qvCount = 1;
+  document.getElementById('qvImg').src = qvProduct.img;
+  document.getElementById('qvImg').alt = qvProduct.name;
+  document.getElementById('qvBadge').textContent = qvProduct.badge;
+  document.getElementById('qvTitle').textContent = qvProduct.name;
+  document.getElementById('qvPrice').textContent = formatINR(qvProduct.price);
+  document.getElementById('qvDesc').textContent = qvProduct.short;
+  document.getElementById('qvMeta').textContent = qvProduct.meta;
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeQuickView() {
+  const m = document.getElementById('qvModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvCount = Math.max(1, qvCount - 1); document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvCount += 1; document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvAddBtn').addEventListener('click', () => {
+  if (qvProduct) addToCart(qvProduct.id, qvCount);
+  closeQuickView();
+});
+
+function addToCart(id, qty) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...prod, qty });
+  renderCart();
+  openCart();
+}
+function updateCartQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-stone-500 text-sm">Your furniture cart is empty.<br>Add solid wood pieces or a room set to place a sample order.</div>';
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex gap-3 p-3 rounded-2xl border border-stone-200 bg-white">
+      <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-walnut-dark truncate">${item.name}</p>
+        <p class="text-xs font-bold text-sage mt-0.5">${formatINR(item.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-stone-200 rounded-full">
+          <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 text-xs font-bold text-stone-700">-</button>
+          <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+          <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 text-xs font-bold text-stone-700">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-sm text-walnut-dark">${formatINR(item.price * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.remove('hidden');
+  d.classList.add('flex');
+}
+function closeCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.add('hidden');
+  d.classList.remove('flex');
+}
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const name = document.getElementById('orderName').value.trim() || 'Guest Customer';
+  const phone = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Home Craft,\nI would like to place a sample furniture order:\n\n${lines}\n\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('orderConfirmation').classList.remove('hidden');
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Home Craft,\nCustom Furniture Enquiry from ${name} (${phone}):\n${m}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = !ans.classList.contains('hidden');
+    document.querySelectorAll('.faq-ans').forEach(a => a.classList.add('hidden'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { ans.classList.remove('hidden'); icon.textContent = '−'; }
+  });
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goSlide(idx) {
+  curSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => {
+    d.classList.toggle('w-7', i === idx);
+    d.classList.toggle('bg-emerald-300', i === idx);
+    d.classList.toggle('w-2.5', i !== idx);
+    d.classList.toggle('bg-white/50', i !== idx);
+  });
+}
+dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5500);
+
+renderSet();
+renderProducts();
+renderCart();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

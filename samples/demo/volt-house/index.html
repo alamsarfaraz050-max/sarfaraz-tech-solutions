@@ -1,0 +1,953 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Volt House | Electricals — Power Up Every Home</title>
+<meta name="description" content="Volt House — Architectural LED chandeliers, silent BLDC ceiling fans, glass modular switches, FR copper wires, MCBs and water geysers. Demo website by Sarfaraz Tech Solutions.">
+<meta property="og:title" content="Volt House | Power Up Every Home">
+<meta property="og:description" content="ISI-marked home electricals, luxury lighting, silent BLDC fans and certified electrician installation.">
+<meta name="theme-color" content="#0F172A">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        navy: {
+          DEFAULT: '#0F172A',
+          mid: '#1E293B',
+          soft: '#F8FAFC'
+        },
+        volt: {
+          DEFAULT: '#D97706',
+          bright: '#F59E0B',
+          light: '#FEF3C7'
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-navy-soft text-slate-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Electricals website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Electricals" data-note="Website demo: Volt House" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-700 hover:bg-slate-100 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-navy text-volt-bright flex items-center justify-center font-bold text-lg flex-none shadow-sm">&#9889;</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-navy block truncate">Volt House</span>
+          <span class="text-[10px] tracking-[0.2em] uppercase text-amber-700 font-bold block">Electricals</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+      <a href="#categories" class="hover:text-volt transition">Categories</a>
+      <a href="#products" class="hover:text-volt transition">Catalog</a>
+      <a href="#estimator" class="hover:text-volt transition">Room Estimator</a>
+      <a href="#how-it-works" class="hover:text-volt transition">How it works</a>
+      <a href="#reviews" class="hover:text-volt transition">Reviews</a>
+      <a href="#faq" class="hover:text-volt transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-slate-100 border border-slate-200 rounded-full px-3.5 h-10 w-52 lg:w-60 focus-within:ring-2 focus-within:ring-volt/30">
+        <svg class="w-4 h-4 text-slate-500 flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search fans, switches, wires..." class="bg-transparent text-sm pl-2 w-full focus:outline-none text-slate-800 placeholder:text-slate-500">
+      </div>
+      <button id="cartBtn" type="button" class="relative h-11 px-3.5 sm:px-5 rounded-full bg-navy hover:bg-navy-mid text-white font-semibold text-sm inline-flex items-center gap-2 transition shadow-sm">
+        <svg class="w-5 h-5 flex-none text-volt-bright" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="hidden sm:inline">My Cart</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-volt-bright text-navy text-xs font-extrabold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-200">
+      <span class="font-display font-bold text-xl text-navy">Volt House</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-slate-600 hover:bg-slate-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search fans, LEDs, MCBs..." class="w-full h-11 px-3.5 rounded-xl bg-slate-100 border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-volt/30">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-slate-800">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">Categories</a>
+      <a href="#products" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">Electrical Catalog</a>
+      <a href="#estimator" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">Room Load Estimator</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-amber-50">Book Electrician</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-slate-200">
+      <a href="#estimator" class="mobile-nav-link w-full h-11 rounded-full bg-navy text-volt-bright font-bold text-sm inline-flex items-center justify-center">Estimate Room Lighting</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section id="top" class="relative h-[500px] sm:h-[540px] lg:h-[600px] bg-navy overflow-hidden">
+  <!-- Slide 1 -->
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Luxury modern Indian living room with Volt House architectural LED chandelier" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120]/[0.92] via-[#0B1120]/[0.72] to-[#0B1120]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-4">ISI-Marked Home Electricals</span>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Power Up <span class="italic text-amber-400">Every Home</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">Architectural LED chandeliers, 28W silent BLDC fans, glass touch switches and flame-retardant copper wiring with certified installation.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Electricals</a>
+          <a href="#estimator" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Room Load Estimator</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 2 -->
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Tempered glass touch modular switches and silent BLDC ceiling fan" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120]/[0.92] via-[#0B1120]/[0.72] to-[#0B1120]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-4">Smart Switches &amp; BLDC Fans</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Cut Power Bills <span class="italic text-amber-400">Up to 65%</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">Upgrade to remote-controlled BLDC fans and shockproof tempered glass touch panels with 5-year motor warranty.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-sm inline-flex items-center justify-center transition shadow-lg">Explore Smart Tech</a>
+          <a href="#categories" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">View Categories</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- Slide 3 -->
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Certified Volt House electrician installing warm architectural pendant light" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#0B1120]/[0.92] via-[#0B1120]/[0.72] to-[#0B1120]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-amber-400/20 border border-amber-300/30 text-amber-200 text-xs font-semibold tracking-wider uppercase mb-4">Certified Technician Support</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Safe Wiring &amp; <span class="italic text-amber-400">Pro Fitting</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-slate-200 leading-relaxed max-w-lg">From complete 3BHK concealed wiring to chandelier mounting and MCB board upgrades — done neatly on schedule.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#estimator" class="h-12 px-6 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-sm inline-flex items-center justify-center transition shadow-lg">Book Installation</a>
+          <a href="#contact" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Contractor Bulk Quote</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Slider Dots -->
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-7 h-2 rounded-full bg-amber-400 transition-all"></button>
+    <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+  </div>
+</section>
+
+<!-- Trust / USP Row -->
+<section class="bg-white border-b border-slate-200">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-volt flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">100% ISI Certified</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Original FR copper &amp; switchgear</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-volt flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">5-Star Energy Saving</h3>
+        <p class="text-xs text-slate-600 mt-0.5">28W BLDC fans &amp; warm LEDs</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-volt flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">Pro Electrician Fitting</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Trained home installation crew</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-amber-50 border border-amber-200 text-volt flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">GST &amp; Brand Warranty</h3>
+        <p class="text-xs text-slate-600 mt-0.5">2–7 yr replacement guarantee</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-volt">Showroom Departments</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-navy mt-1">Electrical Categories</h2>
+    </div>
+    <p class="text-sm text-slate-600 max-w-md">Architectural lighting, silent ceiling fans, modular switches, copper wires and home appliances under one roof.</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <button type="button" data-cat-pick="Lighting" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="LED Chandeliers and Architectural Lighting" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Warm 3000K</span>
+        <h3 class="font-display text-lg font-bold leading-snug">LED Lighting</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Fans" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Silent BLDC Ceiling Fans" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">5-Star Rated</span>
+        <h3 class="font-display text-lg font-bold leading-snug">BLDC Fans</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Switches" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="Tempered Glass Modular Switches" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Touch &amp; Glass</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Modular Switches</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Wires & Safety" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Flame-Retardant Copper Wires and MCBs" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">ISI FR-LSH</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Wires &amp; MCBs</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Appliances" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Storage Water Geysers and Stabilizers" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-amber-300 font-semibold">Home Comfort</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Geysers &amp; More</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Room-Wise Lighting & Load Estimator + Electrician Booking -->
+<section id="estimator" class="bg-navy text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <!-- Left: Interactive Room Estimator -->
+    <div class="lg:col-span-7 bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Smart Home Planner</span>
+      <h2 class="font-display text-2xl sm:text-3xl font-bold mt-1">Room-Wise Lighting &amp; Load Estimator</h2>
+      <p class="text-xs sm:text-sm text-slate-300 mt-1.5">Pick a room type to see recommended fixtures, total wattage load, and add the curated room bundle in one tap.</p>
+
+      <div class="mt-5 flex flex-wrap gap-2" id="roomTabs">
+        <button type="button" data-room="living" class="room-tab h-11 px-4 rounded-full text-xs font-bold bg-volt-bright text-navy transition">Living Room</button>
+        <button type="button" data-room="bedroom" class="room-tab h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">Master Bedroom</button>
+        <button type="button" data-room="kitchen" class="room-tab h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">Modular Kitchen</button>
+        <button type="button" data-room="3bhk" class="room-tab h-11 px-4 rounded-full text-xs font-bold bg-white/10 text-slate-200 hover:bg-white/20 transition">Full 3BHK Pack</button>
+      </div>
+
+      <div class="mt-6 rounded-2xl bg-slate-950/60 border border-amber-400/25 p-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-white/10">
+          <div>
+            <h3 id="estTitle" class="font-display text-xl font-bold text-white">Luxury Living Room Electrical Pack</h3>
+            <p id="estLoad" class="text-xs text-amber-300 font-semibold mt-0.5">Recommended Load: 165W &middot; 16A Circuit + 1.5 sq.mm FR Wire</p>
+          </div>
+          <span id="estPrice" class="text-2xl font-extrabold text-volt-bright">₹23,850</span>
+        </div>
+        <ul id="estList" class="mt-4 space-y-2 text-xs sm:text-sm text-slate-200"></ul>
+        <div class="mt-5 pt-4 border-t border-white/10 flex flex-wrap items-center justify-between gap-3">
+          <span class="text-xs text-emerald-300 font-semibold">&#10003; Includes 5% Bundle Discount + Free Site Check</span>
+          <button id="addRoomBundleBtn" type="button" class="h-11 px-6 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-xs transition">+ Add Room Bundle to Cart</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Certified Electrician Installation Form -->
+    <div class="lg:col-span-5 bg-white text-slate-900 rounded-3xl p-6 sm:p-7 shadow-xl">
+      <span class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-[11px] font-bold uppercase">ISI Warranty &amp; Fitting</span>
+      <h3 class="font-display text-xl sm:text-2xl font-bold mt-2 text-navy">Book Certified Electrician Visit</h3>
+      <p class="text-xs text-slate-600 mt-1">Need chandelier installation, MCB safety check, or 3BHK wiring estimate? Send your slot on WhatsApp.</p>
+      <form id="elecForm" class="mt-4 space-y-3.5">
+        <div>
+          <label for="elName" class="block text-xs font-semibold text-slate-700 mb-1">Your Name</label>
+          <input id="elName" type="text" required placeholder="e.g. Amit Kulkarni" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-volt/30">
+        </div>
+        <div>
+          <label for="elPhone" class="block text-xs font-semibold text-slate-700 mb-1">Mobile Number</label>
+          <input id="elPhone" type="tel" required placeholder="10-digit WhatsApp number" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm focus:outline-none focus:ring-2 focus:ring-volt/30">
+        </div>
+        <div>
+          <label for="elService" class="block text-xs font-semibold text-slate-700 mb-1">Service Needed</label>
+          <select id="elService" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-volt/30">
+            <option value="Chandelier & BLDC Fan Installation">Chandelier &amp; BLDC Fan Installation</option>
+            <option value="Smart Touch Switchboard Upgrade">Smart Touch Switchboard Upgrade</option>
+            <option value="Complete Home Wiring & MCB Load Audit">Complete Home Wiring &amp; MCB Load Audit</option>
+            <option value="Geyser & AC Stabilizer Fitting">Geyser &amp; AC Stabilizer Fitting</option>
+          </select>
+        </div>
+        <button type="submit" class="w-full h-12 rounded-full bg-navy hover:bg-navy-mid text-volt-bright font-bold text-sm transition">Prepare Electrician Booking</button>
+        <div id="elResult" class="hidden rounded-2xl bg-amber-50 border border-amber-200 p-3.5 text-xs">
+          <p class="font-bold text-navy">Booking summary ready:</p>
+          <p id="elSummary" class="text-slate-700 mt-1 whitespace-pre-line"></p>
+          <a id="elWaLink" href="#" target="_blank" rel="noopener" class="mt-2.5 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Confirm on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-volt">Genuine Electricals</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-navy mt-1">Featured Showroom Products</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-navy text-white flex-none transition">All</button>
+      <button type="button" data-filter="Lighting" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-slate-200/70 text-slate-800 hover:bg-amber-100 flex-none transition">Lighting</button>
+      <button type="button" data-filter="Fans" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-slate-200/70 text-slate-800 hover:bg-amber-100 flex-none transition">Fans</button>
+      <button type="button" data-filter="Switches" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-slate-200/70 text-slate-800 hover:bg-amber-100 flex-none transition">Switches</button>
+      <button type="button" data-filter="Wires & Safety" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-slate-200/70 text-slate-800 hover:bg-amber-100 flex-none transition">Wires &amp; Safety</button>
+      <button type="button" data-filter="Appliances" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-slate-200/70 text-slate-800 hover:bg-amber-100 flex-none transition">Appliances</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-slate-200 mt-4">
+    <p class="font-display text-xl font-bold text-slate-800">No matching electrical items</p>
+    <p class="text-sm text-slate-600 mt-1">Try searching for chandelier, BLDC fan, wire, geyser or MCB.</p>
+    <button id="resetFilterBtn" type="button" class="mt-4 h-11 px-6 rounded-full bg-navy text-white text-sm font-semibold">Show All Products</button>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+  <div class="rounded-3xl bg-gradient-to-r from-[#0F172A] via-[#1E293B] to-[#334155] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl border border-amber-400/20">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-amber-400/20 text-amber-300 text-xs font-bold uppercase tracking-wider">New Home &amp; Renovation Offer</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Flat 10% Off Complete Flat Wiring + Lighting Packages</h2>
+      <p class="text-sm sm:text-base text-slate-300 mt-2">Special contractor &amp; interior designer GST billing with doorstep site delivery.</p>
+    </div>
+    <a href="#estimator" class="h-12 px-7 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-sm inline-flex items-center justify-center transition flex-none">View Room Packs</a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white border-y border-slate-200 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-volt">Smooth Purchase &amp; Fitting</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-navy mt-1">How Volt House Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-navy-soft rounded-2xl p-6 border border-slate-200">
+        <span class="w-10 h-10 rounded-full bg-navy text-volt-bright font-bold text-sm inline-flex items-center justify-center">01</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-navy">Browse or Estimate Room</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Select individual ISI electricals or use our Room Load Estimator to pick a balanced lighting and fan bundle.</p>
+      </div>
+      <div class="bg-navy-soft rounded-2xl p-6 border border-slate-200">
+        <span class="w-10 h-10 rounded-full bg-navy text-volt-bright font-bold text-sm inline-flex items-center justify-center">02</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-navy">Confirm on WhatsApp</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Send your cart list on WhatsApp for instant stock confirmation, bulk slab discount and GST invoice.</p>
+      </div>
+      <div class="bg-navy-soft rounded-2xl p-6 border border-slate-200">
+        <span class="w-10 h-10 rounded-full bg-navy text-volt-bright font-bold text-sm inline-flex items-center justify-center">03</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-navy">Same-Day Delivery &amp; Fitting</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Get safe doorstep dispatch and optional installation by our certified electrical technician.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <img src="img/hero-1.jpg" width="1920" height="823" loading="lazy" alt="Volt House luxury architectural lighting showroom" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-md">
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-volt">About Volt House</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-navy mt-1">Modern Electricals Built for Indian Homes &amp; Safety</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">Volt House bridges the gap between a technical electrical distributor and a luxury lighting studio. Whether you're wiring a new 3BHK, upgrading to silent BLDC fans, or choosing a statement chandelier, we supply genuine ISI-certified products with transparent pricing and dependable warranty support.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-5 border-t border-slate-200">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-navy">3,500+</p>
+          <p class="text-xs text-slate-600 mt-0.5">Homes Wired &amp; Lit</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-navy">65%</p>
+          <p class="text-xs text-slate-600 mt-0.5">Energy Saved (BLDC)</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-navy">100%</p>
+          <p class="text-xs text-slate-600 mt-0.5">ISI &amp; GST Billed</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews (3) -->
+<section id="reviews" class="bg-white border-y border-slate-200 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-volt">Homeowners &amp; Architects</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-navy mt-1">Client Testimonials</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-navy-soft rounded-2xl p-6 border border-slate-200">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Bought the Full 3BHK pack — crystal chandelier, 4 BLDC fans and glass touch switches. Zero counterfeit worries and their technician mounted everything cleanly."</p>
+        <div class="mt-4 pt-3 border-t border-slate-200">
+          <p class="font-bold text-sm text-navy">Rohit Malhotra</p>
+          <p class="text-xs text-slate-500">Homeowner, New 3BHK</p>
+        </div>
+      </article>
+      <article class="bg-navy-soft rounded-2xl p-6 border border-slate-200">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"As an interior designer, I rely on Volt House for warm 3000K architectural sconces and matte charcoal switch plates. Fast WhatsApp quotes save hours."</p>
+        <div class="mt-4 pt-3 border-t border-slate-200">
+          <p class="font-bold text-sm text-navy">Priyanka Joshi</p>
+          <p class="text-xs text-slate-500">Interior Designer</p>
+        </div>
+      </article>
+      <article class="bg-navy-soft rounded-2xl p-6 border border-slate-200">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Replaced our old geyser and added a digital AC stabilizer before summer. Genuine sealed stock with full warranty cards and polite fitting."</p>
+        <div class="mt-4 pt-3 border-t border-slate-200">
+          <p class="font-bold text-sm text-navy">Suresh Menon</p>
+          <p class="text-xs text-slate-500">Repeat Customer</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5 Questions) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-volt">Technical Help</span>
+    <h2 class="font-display text-2xl sm:text-4xl font-bold text-navy mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-navy flex items-center justify-between gap-4 hover:bg-amber-50/50">
+        <span>How much electricity do BLDC ceiling fans actually save?</span>
+        <span class="faq-icon text-volt text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">A 28W BLDC fan consumes up to 65% less power than a regular 75W induction fan — saving roughly ₹1,200 to ₹1,500 per fan per year and running 3x longer on home inverter backup.</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-navy flex items-center justify-between gap-4 hover:bg-amber-50/50">
+        <span>Are all wires, MCBs and switchgear ISI-certified?</span>
+        <span class="faq-icon text-volt text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes. Every coil of copper wire is 99.97% pure electrolytic copper with FR-LSH insulation and ISI certification, supplied with full GST invoice for warranty claims.</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-navy flex items-center justify-between gap-4 hover:bg-amber-50/50">
+        <span>Do you provide electrician installation for chandeliers and switches?</span>
+        <span class="faq-icon text-volt text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes, you can book a certified Volt House electrician directly using the installation form above for chandelier hanging, BLDC fan mounting, or switchboard upgrades.</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-navy flex items-center justify-between gap-4 hover:bg-amber-50/50">
+        <span>Do you offer contractor or builder bulk pricing?</span>
+        <span class="faq-icon text-volt text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes, we supply complete flat wiring, lighting and switchgear BOQs for builders, architects and electrical contractors at wholesale project rates.</div>
+    </div>
+    <div class="bg-white border border-slate-200 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-navy flex items-center justify-between gap-4 hover:bg-amber-50/50">
+        <span>How do warranty replacements work?</span>
+        <span class="faq-icon text-volt text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">All LED fixtures carry 2-year replacement warranty, BLDC fans carry 3–5 years, and geysers carry up to 7-year inner tank warranty handled smoothly with your Volt House invoice.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-navy text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-amber-400">Showroom &amp; Project Desk</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Planning a Renovation or Bulk BOQ?</h2>
+      <p class="text-sm text-slate-300 mt-3 leading-relaxed">Send your electrical list or lighting requirements on WhatsApp for a fast itemised quote.</p>
+      <div class="mt-6 space-y-3 text-sm text-slate-300">
+        <p><strong class="text-white">Showroom Hours:</strong> 9:30 AM – 8:30 PM (Tue – Sun)</p>
+        <p><strong class="text-white">Sample Location:</strong> Electrical Trade Centre, Sample City, India</p>
+        <p><strong class="text-white">Billing:</strong> Retail &amp; B2B GST Invoices Available</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="contactForm" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold text-amber-300 mb-1">Your Name</label>
+            <input id="cName" type="text" required placeholder="Full name" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-semibold text-amber-300 mb-1">WhatsApp Number</label>
+            <input id="cPhone" type="tel" required placeholder="10-digit number" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-semibold text-amber-300 mb-1">Requirement Details</label>
+          <textarea id="cMsg" rows="3" required placeholder="Share room count, wire coils, fan quantity or lighting enquiry..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-amber-400"></textarea>
+        </div>
+        <button type="submit" class="h-12 px-7 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-sm transition">Prepare WhatsApp Quote</button>
+        <div id="contactResult" class="hidden rounded-2xl bg-slate-950/80 border border-amber-400/40 p-4 text-sm">
+          <p class="font-semibold text-amber-300">Message ready to send:</p>
+          <p id="contactPreview" class="text-xs text-slate-200 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-950 text-slate-400 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-xl text-white">Volt House</span>
+      <p class="text-xs text-slate-400 mt-1">Power Up Every Home &middot; Sample Electricals Website</p>
+      <p class="text-xs text-slate-500 mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#products" class="text-xs hover:text-white transition">Catalog</a>
+      <a href="#estimator" class="text-xs hover:text-white transition">Estimator</a>
+      <a href="#faq" class="text-xs hover:text-white transition">FAQ</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Electricals" data-title="Get a Website Like This" class="h-11 px-5 rounded-full bg-volt-bright hover:bg-amber-400 text-navy font-extrabold text-xs transition">Get a website like this</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-slate-950/65 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slate-700 hover:bg-amber-50 inline-flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-slate-100 aspect-[3/4] sm:aspect-auto">
+      <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-amber-100 text-amber-900 text-xs font-bold"></span>
+        <h3 id="qvTitle" class="font-display text-2xl font-bold text-navy mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-volt mt-2"></p>
+        <p id="qvDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+        <p id="qvMeta" class="text-xs text-slate-600 mt-3 bg-amber-50/70 rounded-xl p-3 border border-amber-200/70"></p>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-slate-200 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-11 text-slate-700 font-bold hover:text-volt">-</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-11 text-slate-700 font-bold hover:text-volt">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-navy hover:bg-navy-mid text-volt-bright font-bold text-sm transition">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end">
+  <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-slate-200 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-bold text-navy">Your Electrical Cart</h3>
+        <p class="text-xs text-slate-500">GST invoice &amp; warranty card included</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-slate-600 hover:bg-slate-100">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-base font-bold text-navy">
+        <span>Total Payable</span>
+        <span id="cartTotal" class="text-volt">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-volt/30">
+        <input id="orderPhone" type="tel" placeholder="Phone Number" class="h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-volt/30">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-navy hover:bg-navy-mid text-volt-bright font-bold text-sm transition shadow">Place Order</button>
+      <div id="orderConfirmation" class="hidden rounded-2xl bg-white border border-amber-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-navy">Sample Order Summary Ready</p>
+        <pre id="orderSummaryText" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans bg-amber-50/70 p-2.5 rounded-xl max-h-36 overflow-y-auto"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '919135041918';
+const PRODUCTS = [
+  { id: 'vh1', name: '2-Tier Brass & Crystal LED Chandelier', cat: 'Lighting', price: 14900, badge: 'Statement Piece', img: 'img/prod-01.jpg', short: 'Warm 3000K / 4000K / 6000K tri-color LED chandelier with cut crystal prisms.', meta: '2-Year LED Driver Warranty • Adjustable 1.2m Suspension' },
+  { id: 'vh2', name: 'AeroSilent 28W BLDC Ceiling Fan', cat: 'Fans', price: 4650, badge: '5-Star BLDC', img: 'img/prod-02.jpg', short: 'Matte black & champagne gold fan with remote, boost mode & integrated LED ring.', meta: '5-Year Motor Warranty • Saves up to 65% Electricity' },
+  { id: 'vh3', name: '8-Module Obsidian Glass Touch Switch', cat: 'Switches', price: 3290, badge: 'Shockproof', img: 'img/prod-03.jpg', short: 'Tempered glass capacitive touch panel with amber LED indicators & gold bezel.', meta: 'Fits Standard 8M Box • Moisture-Safe Feather Touch' },
+  { id: 'vh4', name: 'FR-LSH Pure Copper Wire (2.5 sq.mm, 90m)', cat: 'Wires & Safety', price: 2480, badge: 'ISI Marked', img: 'img/prod-04.jpg', short: '99.97% pure electrolytic copper house wire with flame-retardant low-smoke PVC.', meta: 'IS:694 Certified • High Thermal Stability for AC & Power' },
+  { id: 'vh5', name: '15L Digital Storage Water Geyser', cat: 'Appliances', price: 8950, badge: '5-Star BEE', img: 'img/prod-05.jpg', short: 'Glass-lined anti-rust tank with digital temperature readout & 8-bar pressure rating.', meta: '7-Year Tank Warranty • High-Rise Building Ready' },
+  { id: 'vh6', name: '4kVA Digital AC Voltage Stabilizer', cat: 'Appliances', price: 3450, badge: 'Up to 1.5 Ton', img: 'img/prod-06.jpg', short: 'Wide 130V–300V working range with thermal overload & intelligent time delay.', meta: '3-Year Warranty • Wall-Mountable Matte Charcoal Body' },
+  { id: 'vh7', name: '8-Way Double-Door MCB Distribution Box', cat: 'Wires & Safety', price: 2150, badge: 'IP43 Safe', img: 'img/prod-07.jpg', short: 'Powder-coated CRCA steel enclosure with copper busbar & neutral link.', meta: 'Shock-Protected Shrouded Busbar • Neat Flush Mount' },
+  { id: 'vh8', name: 'Fluted Glass & Brass Wall Sconce (Pair)', cat: 'Lighting', price: 4200, badge: 'Warm Glow', img: 'img/prod-08.jpg', short: 'Architectural up-and-down warm LED wall lamps for living rooms & foyers.', meta: '2-Year Warranty • Integrated Warm 3000K COB LED' }
+];
+
+const ROOMS = {
+  living: {
+    id: 'bundle-living',
+    title: 'Luxury Living Room Electrical Pack',
+    load: 'Recommended Load: 165W • 16A Circuit + 1.5 sq.mm FR Wire',
+    price: 23850,
+    img: 'img/cat-1.jpg',
+    items: ['1 × 2-Tier Brass & Crystal LED Chandelier (60W)', '2 × AeroSilent 28W BLDC Ceiling Fans', '1 × 8-Module Obsidian Glass Touch Switch Plate', '1 × Fluted Glass & Brass Wall Sconce Pair']
+  },
+  bedroom: {
+    id: 'bundle-bedroom',
+    title: 'Master Bedroom Comfort Pack',
+    load: 'Recommended Load: 110W + AC Point • 2.5 sq.mm FR Wire',
+    price: 14650,
+    img: 'img/cat-2.jpg',
+    items: ['1 × AeroSilent 28W BLDC Ceiling Fan with Remote', '1 × 8-Module Obsidian Glass Touch Switch Plate', '1 × 4kVA Digital AC Voltage Stabilizer', '1 × Fluted Glass & Brass Wall Sconce Pair']
+  },
+  kitchen: {
+    id: 'bundle-kitchen',
+    title: 'Modular Kitchen Safety & Power Pack',
+    load: 'Recommended Load: 2,400W Peak • 2.5 sq.mm FR Wire + 20A MCB',
+    price: 13800,
+    img: 'img/cat-5.jpg',
+    items: ['1 × 15L Digital Storage Water Geyser', '1 × FR-LSH Pure Copper Wire Coil (2.5 sq.mm, 90m)', '1 × 8-Way Double-Door MCB Distribution Box', '1 × 16A Heavy-Duty Appliance Switch Module']
+  },
+  '3bhk': {
+    id: 'bundle-3bhk',
+    title: 'Complete 3BHK Smart Electrical Package',
+    load: 'Recommended Load: 5 kW Sanctioned • 3-Phase Balanced DB',
+    price: 54900,
+    img: 'img/hero-1.jpg',
+    items: ['1 × 2-Tier Brass & Crystal LED Chandelier + 2 Sconce Pairs', '4 × AeroSilent 28W BLDC Ceiling Fans', '4 × 8-Module Obsidian Glass Touch Switch Plates', '4 × FR-LSH Copper Wire Coils + 8-Way MCB Distribution Box']
+  }
+};
+
+const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+let activeCat = 'All';
+let activeRoom = 'living';
+let searchTerm = '';
+let cart = [];
+let qvProduct = null;
+let qvCount = 1;
+
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCat === 'All' || p.cat === activeCat;
+    const q = searchTerm.trim().toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  if (!list.length) {
+    productGrid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+  productGrid.innerHTML = list.map(p => `
+    <article class="group bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-2xs hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-navy/90 text-amber-300 text-[11px] font-bold shadow-xs">${p.badge}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-volt">${p.cat}</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-navy mt-0.5 leading-snug cursor-pointer hover:text-volt" onclick="openQuickView('${p.id}')">${p.name}</h3>
+        <p class="text-xs text-slate-600 mt-1 line-clamp-2 flex-1">${p.short}</p>
+        <div class="mt-3 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-bold text-navy">${formatINR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-navy hover:bg-navy-mid text-volt-bright text-xs font-bold transition">+ Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function renderRoom(key) {
+  activeRoom = key;
+  const r = ROOMS[key];
+  document.querySelectorAll('.room-tab').forEach(b => {
+    const on = b.dataset.room === key;
+    b.className = 'room-tab h-11 px-4 rounded-full text-xs font-bold transition ' + (on ? 'bg-volt-bright text-navy' : 'bg-white/10 text-slate-200 hover:bg-white/20');
+  });
+  document.getElementById('estTitle').textContent = r.title;
+  document.getElementById('estLoad').textContent = r.load;
+  document.getElementById('estPrice').textContent = formatINR(r.price);
+  document.getElementById('estList').innerHTML = r.items.map(i => `<li class="flex items-start gap-2"><span class="text-amber-400 font-bold">&#9889;</span><span>${i}</span></li>`).join('');
+}
+document.querySelectorAll('.room-tab').forEach(b => b.addEventListener('click', () => renderRoom(b.dataset.room)));
+document.getElementById('addRoomBundleBtn').addEventListener('click', () => {
+  const r = ROOMS[activeRoom];
+  const ex = cart.find(c => c.id === r.id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id: r.id, name: r.title, price: r.price, img: r.img, qty: 1 });
+  renderCart();
+  openCart();
+});
+
+function setCategory(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.className = 'filter-tab h-11 px-4 rounded-full text-sm font-semibold flex-none transition ' + (on ? 'bg-navy text-white' : 'bg-slate-200/70 text-slate-800 hover:bg-amber-100');
+  });
+  renderProducts();
+}
+
+document.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-cat-pick]').forEach(b => b.addEventListener('click', () => {
+  setCategory(b.dataset.catPick);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}));
+
+function syncSearch(val) {
+  searchTerm = val;
+  document.getElementById('headerSearch').value = val;
+  document.getElementById('mobileSearch').value = val;
+  renderProducts();
+}
+document.getElementById('headerSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => { syncSearch(''); setCategory('All'); });
+
+function openQuickView(id) {
+  qvProduct = PRODUCTS.find(p => p.id === id);
+  if (!qvProduct) return;
+  qvCount = 1;
+  document.getElementById('qvImg').src = qvProduct.img;
+  document.getElementById('qvImg').alt = qvProduct.name;
+  document.getElementById('qvBadge').textContent = qvProduct.badge;
+  document.getElementById('qvTitle').textContent = qvProduct.name;
+  document.getElementById('qvPrice').textContent = formatINR(qvProduct.price);
+  document.getElementById('qvDesc').textContent = qvProduct.short;
+  document.getElementById('qvMeta').textContent = qvProduct.meta;
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeQuickView() {
+  const m = document.getElementById('qvModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvCount = Math.max(1, qvCount - 1); document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvCount += 1; document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvAddBtn').addEventListener('click', () => {
+  if (qvProduct) addToCart(qvProduct.id, qvCount);
+  closeQuickView();
+});
+
+function addToCart(id, qty) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...prod, qty });
+  renderCart();
+  openCart();
+}
+function updateCartQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm">Your electrical cart is empty.<br>Add lighting, fans or a room pack to place a sample order.</div>';
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex gap-3 p-3 rounded-2xl border border-slate-200 bg-white">
+      <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-navy truncate">${item.name}</p>
+        <p class="text-xs font-bold text-volt mt-0.5">${formatINR(item.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-slate-200 rounded-full">
+          <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 text-xs font-bold text-slate-700">-</button>
+          <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+          <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 text-xs font-bold text-slate-700">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-sm text-navy">${formatINR(item.price * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.remove('hidden');
+  d.classList.add('flex');
+}
+function closeCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.add('hidden');
+  d.classList.remove('flex');
+}
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const name = document.getElementById('orderName').value.trim() || 'Guest Customer';
+  const phone = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Volt House,\nI would like to place a sample electricals order:\n\n${lines}\n\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('orderConfirmation').classList.remove('hidden');
+});
+
+// Electrician Booking Form
+document.getElementById('elecForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('elName').value.trim();
+  const phone = document.getElementById('elPhone').value.trim();
+  const srv = document.getElementById('elService').value;
+  const msg = `Hello Volt House,\nElectrician Installation Request:\nName: ${name}\nPhone: ${phone}\nService: ${srv}`;
+  document.getElementById('elSummary').textContent = msg;
+  document.getElementById('elWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('elResult').classList.remove('hidden');
+});
+
+// Contact Form
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Volt House,\nProject / Quote Enquiry from ${name} (${phone}):\n${m}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+// FAQ Accordion
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = !ans.classList.contains('hidden');
+    document.querySelectorAll('.faq-ans').forEach(a => a.classList.add('hidden'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { ans.classList.remove('hidden'); icon.textContent = '−'; }
+  });
+});
+
+// Mobile Menu
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+// Hero Slider
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goSlide(idx) {
+  curSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => {
+    d.classList.toggle('w-7', i === idx);
+    d.classList.toggle('bg-amber-400', i === idx);
+    d.classList.toggle('w-2.5', i !== idx);
+    d.classList.toggle('bg-white/50', i !== idx);
+  });
+}
+dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5500);
+
+renderRoom('living');
+renderProducts();
+renderCart();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

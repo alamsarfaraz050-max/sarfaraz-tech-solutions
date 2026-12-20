@@ -1,0 +1,911 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bake House | Bakery &amp; Cafe — Baked Fresh Every Morning</title>
+<meta name="description" content="Bake House — Artisanal Belgian truffle cakes, custom celebration cakes, French butter croissants, macarons, sourdough breads and specialty coffee. Demo website by Sarfaraz Tech Solutions.">
+<meta property="og:title" content="Bake House | Baked Fresh Every Morning">
+<meta property="og:description" content="100% eggless custom celebration cakes, flaky French croissants, Parisian macarons and fresh-roasted cafe brews.">
+<meta name="theme-color" content="#3E2723">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        cocoa: {
+          DEFAULT: '#3E2723',
+          dark: '#261714',
+          mid: '#5D4037',
+          cream: '#FFFBF7'
+        },
+        berry: {
+          DEFAULT: '#DB2777',
+          dark: '#BE185D',
+          soft: '#FDF2F8',
+          blush: '#FCE7F3'
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #261714; background: #FFFBF7; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-cocoa-cream text-stone-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Bakery &amp; Cafe website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Bakery & Cafe" data-note="Website demo: Bake House" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur border-b border-pink-100">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-cocoa hover:bg-pink-50 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-full bg-cocoa text-pink-200 flex items-center justify-center font-display italic font-bold text-lg flex-none shadow-sm">B</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-cocoa block truncate">Bake House</span>
+          <span class="text-[10px] tracking-[0.22em] uppercase text-berry font-bold block">Bakery &amp; Cafe</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-stone-700">
+      <a href="#categories" class="hover:text-berry transition">Menu</a>
+      <a href="#products" class="hover:text-berry transition">Fresh Bakes</a>
+      <a href="#cake-builder" class="hover:text-berry transition">Custom Cake</a>
+      <a href="#how-it-works" class="hover:text-berry transition">How it works</a>
+      <a href="#reviews" class="hover:text-berry transition">Reviews</a>
+      <a href="#faq" class="hover:text-berry transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-pink-50/70 border border-pink-200/70 rounded-full px-3.5 h-10 w-52 lg:w-60 focus-within:ring-2 focus-within:ring-berry/30">
+        <svg class="w-4 h-4 text-berry flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search cakes, croissants..." class="bg-transparent text-sm pl-2 w-full focus:outline-none text-stone-800 placeholder:text-stone-500">
+      </div>
+      <button id="cartBtn" type="button" class="relative h-11 px-3.5 sm:px-5 rounded-full bg-cocoa hover:bg-cocoa-dark text-white font-semibold text-sm inline-flex items-center gap-2 transition shadow-sm">
+        <svg class="w-5 h-5 flex-none text-pink-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="hidden sm:inline">My Box</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-berry text-white text-xs font-bold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-pink-100">
+      <span class="font-display font-bold text-xl text-cocoa">Bake House</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-stone-600 hover:bg-pink-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search cakes, brownies..." class="w-full h-11 px-3.5 rounded-xl bg-pink-50 border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-berry/30">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-stone-800">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Patisserie Menu</a>
+      <a href="#products" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Fresh Bakes</a>
+      <a href="#cake-builder" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Custom Cake Builder</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Cafe Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-pink-50">Order / Catering</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-pink-100">
+      <a href="#cake-builder" class="mobile-nav-link w-full h-11 rounded-full bg-berry text-white font-bold text-sm inline-flex items-center justify-center">Build Custom Cake</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section id="top" class="relative h-[500px] sm:h-[540px] lg:h-[600px] bg-cocoa-dark overflow-hidden">
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Bake House artisanal bakery counter with chocolate truffle cakes and macarons" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#241310]/[0.92] via-[#241310]/[0.72] to-[#241310]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-400/20 border border-pink-300/30 text-pink-200 text-xs font-semibold tracking-wider uppercase mb-4">Artisanal Patisserie &amp; Cafe</span>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Baked Fresh <span class="italic text-pink-300">Every Morning</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-pink-50/90 leading-relaxed max-w-lg">Belgian dark chocolate cakes, 100% eggless celebration bakes, flaky French croissants and specialty coffee delivered warm.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-berry hover:bg-berry-dark text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Order Fresh Bakes</a>
+          <a href="#cake-builder" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Build Custom Cake</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Belgian dark chocolate ganache truffle cake with fresh strawberries" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#241310]/[0.92] via-[#241310]/[0.72] to-[#241310]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-400/20 border border-pink-300/30 text-pink-200 text-xs font-semibold tracking-wider uppercase mb-4">Same-Day Celebration Cakes</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">54% Belgian <span class="italic text-pink-300">Truffle Magic</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-pink-50/90 leading-relaxed max-w-lg">Handcrafted birthday, anniversary and wedding cakes using real couverture chocolate and zero artificial premixes.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#cake-builder" class="h-12 px-6 rounded-full bg-berry hover:bg-berry-dark text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Customize Your Cake</a>
+          <a href="#products" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">View All Flavours</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Morning latte art cappuccino with flaky butter croissants and berry tart" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#241310]/[0.92] via-[#241310]/[0.72] to-[#241310]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-pink-400/20 border border-pink-300/30 text-pink-200 text-xs font-semibold tracking-wider uppercase mb-4">Cafe &amp; Viennoiserie</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Warm Croissants &amp; <span class="italic text-pink-300">Estate Coffee</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-pink-50/90 leading-relaxed max-w-lg">Laminated French butter croissants, 24-hour fermented sourdough loaves and single-origin Chikmagalur brews.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-berry hover:bg-berry-dark text-white font-bold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Cafe Menu</a>
+          <a href="#contact" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Party Hampers</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-7 h-2 rounded-full bg-pink-300 transition-all"></button>
+    <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+  </div>
+</section>
+
+<!-- Trust / USP Strip -->
+<section class="bg-white border-b border-pink-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-berry-soft text-berry flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-cocoa">100% Eggless Available</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Dedicated veg baking trays</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-berry-soft text-berry flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-cocoa">2-Hour Cake Delivery</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Chilled van local dispatch</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-berry-soft text-berry flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-cocoa">Real Belgian Couverture</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Zero compound or premix</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-full bg-berry-soft text-berry flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-cocoa">Festive Gift Hampers</h3>
+        <p class="text-xs text-stone-600 mt-0.5">Ribbon-tied macaron boxes</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">From Our Oven</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-cocoa mt-1">Patisserie Categories</h2>
+    </div>
+    <p class="text-sm text-stone-600 max-w-md">Handcrafted celebration cakes, buttery croissants, Parisian macarons, sourdough loaves and cafe brews.</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <button type="button" data-cat-pick="Cakes" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Celebration and Custom Designer Cakes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Eggless Ready</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Celebration Cakes</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Pastries" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Gourmet Pastries and Cupcakes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Daily Fresh</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Pastries &amp; Tarts</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Breads" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="French Butter Croissants and Sourdough" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">7 AM Batch</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Croissants &amp; Bread</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Cafe" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Specialty Coffee and Cold Brews" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">100% Arabica</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Cafe &amp; Brews</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Gifting" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Macaron and Brownie Gift Boxes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-stone-950/85 via-stone-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-pink-200 font-semibold">Ribbon Boxes</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Gift Hampers</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Custom Celebration Cake Builder -->
+<section id="cake-builder" class="bg-cocoa text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pink-400/20 text-pink-200 text-xs font-bold uppercase tracking-wider">Made-to-Order Patisserie</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Custom Celebration Cake Builder</h2>
+      <p class="text-sm text-pink-100/85 mt-3 leading-relaxed">Design your birthday or anniversary cake in seconds — choose weight, gourmet flavour, 100% eggless preference and your custom message on top.</p>
+      <div class="mt-6 grid grid-cols-2 gap-3.5 text-xs">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="font-bold text-pink-300">Free Candles &amp; Knife</p>
+          <p class="text-pink-100/80 mt-1">Packed with every celebration cake box.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="font-bold text-pink-300">Same-Day 2-Hr Slot</p>
+          <p class="text-pink-100/80 mt-1">Freshly frosted right before dispatch.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bg-white text-stone-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-4">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="cakeFlavour" class="block text-xs font-bold text-stone-700 mb-1.5">Choose Flavour</label>
+          <select id="cakeFlavour" class="w-full h-11 px-3.5 rounded-xl border border-pink-200 bg-pink-50/40 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-berry/30">
+            <option value="Belgian Dark Truffle|1150">Belgian Dark Truffle (₹1,150/kg)</option>
+            <option value="Red Velvet Cream Cheese|1250">Red Velvet Cream Cheese (₹1,250/kg)</option>
+            <option value="Lotus Biscoff Caramel|1390">Lotus Biscoff Caramel (₹1,390/kg)</option>
+            <option value="Kesar Rasmalai Pistachio|1290">Kesar Rasmalai Pistachio (₹1,290/kg)</option>
+          </select>
+        </div>
+        <div>
+          <label for="cakeWeight" class="block text-xs font-bold text-stone-700 mb-1.5">Cake Weight</label>
+          <select id="cakeWeight" class="w-full h-11 px-3.5 rounded-xl border border-pink-200 bg-pink-50/40 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-berry/30">
+            <option value="0.5">Half Kg (Serves 4–5)</option>
+            <option value="1" selected>1 Kg (Serves 8–10)</option>
+            <option value="1.5">1.5 Kg (Serves 12–15)</option>
+            <option value="2">2 Kg Two-Tier (Serves 18–22)</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="grid sm:grid-cols-2 gap-4 items-center">
+        <div>
+          <label for="cakeMsg" class="block text-xs font-bold text-stone-700 mb-1.5">Message on Cake</label>
+          <input id="cakeMsg" type="text" maxlength="40" placeholder="e.g. Happy Birthday Ananya!" class="w-full h-11 px-3.5 rounded-xl border border-pink-200 text-sm focus:outline-none focus:ring-2 focus:ring-berry/30">
+        </div>
+        <label class="flex items-center gap-2.5 bg-emerald-50 border border-emerald-200 rounded-xl px-4 h-11 mt-5 sm:mt-5 cursor-pointer">
+          <input id="cakeEggless" type="checkbox" checked class="w-4 h-4 accent-emerald-600 rounded">
+          <span class="text-xs font-bold text-emerald-800">100% Eggless Preparation</span>
+        </label>
+      </div>
+
+      <div class="rounded-2xl bg-cocoa-cream border border-pink-200 p-4 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p id="cakePreviewLabel" class="text-xs font-semibold text-stone-600">1 Kg Belgian Dark Truffle • Eggless</p>
+          <p id="cakeLivePrice" class="text-2xl font-extrabold text-berry mt-0.5">₹1,150</p>
+        </div>
+        <div class="flex flex-wrap gap-2.5">
+          <button id="addCustomCakeBtn" type="button" class="h-11 px-5 rounded-full bg-cocoa hover:bg-cocoa-dark text-white font-bold text-xs transition">+ Add to Box</button>
+          <a id="cakeWaBtn" href="#" target="_blank" rel="noopener" class="h-11 px-5 rounded-full bg-berry hover:bg-berry-dark text-white font-bold text-xs inline-flex items-center justify-center transition">WhatsApp Order &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Baked Today</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-cocoa mt-1">Bestselling Cakes &amp; Bakes</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-cocoa text-white flex-none transition">All</button>
+      <button type="button" data-filter="Cakes" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-cocoa hover:bg-pink-200/70 flex-none transition">Cakes</button>
+      <button type="button" data-filter="Pastries" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-cocoa hover:bg-pink-200/70 flex-none transition">Pastries</button>
+      <button type="button" data-filter="Breads" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-cocoa hover:bg-pink-200/70 flex-none transition">Breads</button>
+      <button type="button" data-filter="Gifting" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-cocoa hover:bg-pink-200/70 flex-none transition">Gifting</button>
+      <button type="button" data-filter="Cafe" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-pink-100/70 text-cocoa hover:bg-pink-200/70 flex-none transition">Cafe</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-pink-100 mt-4">
+    <p class="font-display text-xl font-bold text-cocoa">No bakes matched your search</p>
+    <p class="text-sm text-stone-600 mt-1">Try searching for truffle, croissant, brownie, macaron or tiramisu.</p>
+    <button id="resetFilterBtn" type="button" class="mt-4 h-11 px-6 rounded-full bg-cocoa text-white text-sm font-semibold">Show Full Menu</button>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+  <div class="rounded-3xl bg-gradient-to-r from-[#261714] via-[#4E342E] to-[#9D174D] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-pink-300/20 text-pink-200 text-xs font-bold uppercase tracking-wider">Morning Cafe Combo</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Free Box of 2 Belgian Brownies on Cake Orders Above ₹1,499</h2>
+      <p class="text-sm sm:text-base text-pink-100/90 mt-2">Corporate gifting, wedding favours and custom ribbon hampers available on pre-order.</p>
+    </div>
+    <a href="#cake-builder" class="h-12 px-7 rounded-full bg-white text-cocoa font-bold text-sm inline-flex items-center justify-center hover:bg-pink-50 transition flex-none">Design Cake</a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white border-y border-pink-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Oven to Celebration</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-cocoa mt-1">How Ordering Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-cocoa-cream rounded-2xl p-6 border border-pink-100">
+        <span class="w-10 h-10 rounded-full bg-cocoa text-pink-200 font-bold text-sm inline-flex items-center justify-center">01</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-cocoa">Choose Bakes or Build Cake</h3>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Pick from our daily fresh counter or customize a celebration cake with your exact flavour and message.</p>
+      </div>
+      <div class="bg-cocoa-cream rounded-2xl p-6 border border-pink-100">
+        <span class="w-10 h-10 rounded-full bg-cocoa text-pink-200 font-bold text-sm inline-flex items-center justify-center">02</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-cocoa">Confirm Slot on WhatsApp</h3>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Send your order box to confirm your preferred delivery slot or warm cafe pickup time.</p>
+      </div>
+      <div class="bg-cocoa-cream rounded-2xl p-6 border border-pink-100">
+        <span class="w-10 h-10 rounded-full bg-cocoa text-pink-200 font-bold text-sm inline-flex items-center justify-center">03</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-cocoa">Chilled Safe Delivery</h3>
+        <p class="text-sm text-stone-600 mt-2 leading-relaxed">Delivered fresh in temperature-safe cake boxes with complimentary candles and greeting card.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <img src="img/hero-1.jpg" width="1920" height="823" loading="lazy" alt="Inside Bake House patisserie and cafe" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-md">
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Our Patisserie</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-cocoa mt-1">Small-Batch Baking With Real Butter &amp; Belgian Cocoa</h2>
+      <p class="text-sm sm:text-base text-stone-600 mt-4 leading-relaxed">At Bake House, our ovens fire up at 5:30 AM every morning. We bake exclusively in small batches using real cultured butter, 54% Belgian couverture chocolate, seasonal berries and wild-fermented sourdough starters — with 100% eggless options crafted with the exact same airy richness.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-5 border-t border-pink-100">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-cocoa">25,000+</p>
+          <p class="text-xs text-stone-600 mt-0.5">Cakes Baked</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-cocoa">5:30 AM</p>
+          <p class="text-xs text-stone-600 mt-0.5">Daily Oven Start</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-cocoa">100%</p>
+          <p class="text-xs text-stone-600 mt-0.5">Real Couverture</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews (3) -->
+<section id="reviews" class="bg-white border-y border-pink-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Sweet Words</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-cocoa mt-1">Loved by Dessert Lovers</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-cocoa-cream rounded-2xl p-6 border border-pink-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-stone-700 leading-relaxed">"Ordered a 1.5 kg eggless Belgian truffle cake for my parents' anniversary. Rich dark chocolate without being overly sweet — everyone asked where it was from!"</p>
+        <div class="mt-4 pt-3 border-t border-pink-100">
+          <p class="font-bold text-sm text-cocoa">Aditi Malhotra</p>
+          <p class="text-xs text-stone-500">Custom Cake Buyer</p>
+        </div>
+      </article>
+      <article class="bg-cocoa-cream rounded-2xl p-6 border border-pink-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-stone-700 leading-relaxed">"Their morning butter croissants have genuine crisp honeycomb layers and the hazelnut cold brew with tiramisu jar is our weekend ritual."</p>
+        <div class="mt-4 pt-3 border-t border-pink-100">
+          <p class="font-bold text-sm text-cocoa">Rohan Khanna</p>
+          <p class="text-xs text-stone-500">Cafe Regular</p>
+        </div>
+      </article>
+      <article class="bg-cocoa-cream rounded-2xl p-6 border border-pink-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-stone-700 leading-relaxed">"Gifted 15 pastel macaron boxes for Diwali and every single box arrived intact with gorgeous satin ribbons."</p>
+        <div class="mt-4 pt-3 border-t border-pink-100">
+          <p class="font-bold text-sm text-cocoa">Neha Agarwal</p>
+          <p class="text-xs text-stone-500">Festive Gifting Client</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5 Questions) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-berry">Patisserie Info</span>
+    <h2 class="font-display text-2xl sm:text-4xl font-bold text-cocoa mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-cocoa flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>Are all your celebration cakes available 100% eggless?</span>
+        <span class="faq-icon text-berry text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Yes! Every flavour — including Belgian Truffle, Red Velvet, Lotus Biscoff and Rasmalai — is baked 100% eggless on dedicated vegetarian trays.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-cocoa flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>How far in advance should I order a custom cake?</span>
+        <span class="faq-icon text-berry text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Standard 0.5 kg to 1.5 kg custom message cakes are ready in 2 hours. Multi-tier fondant or theme wedding cakes require 24–48 hours advance notice.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-cocoa flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>Do you bake croissants and sourdough fresh daily?</span>
+        <span class="faq-icon text-berry text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Yes, our first batch of French butter croissants and multigrain sourdough comes out of the deck oven at 7:00 AM daily, with a second warm batch at 4:00 PM.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-cocoa flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>Do you accept bulk corporate or wedding hamper orders?</span>
+        <span class="faq-icon text-berry text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Yes, we curate custom macaron, brownie and tea-cake hampers with branded sleeves or wedding monogram cards starting from 15 boxes.</div>
+    </div>
+    <div class="bg-white border border-pink-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-cocoa flex items-center justify-between gap-4 hover:bg-pink-50/50">
+        <span>How should I store my cake before cutting?</span>
+        <span class="faq-icon text-berry text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-stone-600 leading-relaxed">Keep refrigerated in the box until 20 minutes before celebration so the Belgian ganache softens to a silky, melt-in-the-mouth texture.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-cocoa-dark text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-pink-300">Bakery &amp; Cafe Desk</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Planning a Birthday, Wedding Cake or Cafe Catering?</h2>
+      <p class="text-sm text-pink-100/85 mt-3 leading-relaxed">Send us your theme idea, guest count or hamper quantity on WhatsApp for a quick patisserie quote.</p>
+      <div class="mt-6 space-y-3 text-sm text-pink-100/85">
+        <p><strong class="text-white">Cafe Hours:</strong> 7:30 AM – 10:30 PM (Open All Days)</p>
+        <p><strong class="text-white">Sample Location:</strong> Courtyard Lane, High Street, Sample City, India</p>
+        <p><strong class="text-white">Specialties:</strong> 100% Eggless Cakes, Croissants &amp; Gift Hampers</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="contactForm" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold text-pink-200 mb-1">Your Name</label>
+            <input id="cName" type="text" required placeholder="Full name" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-pink-400">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-semibold text-pink-200 mb-1">WhatsApp Number</label>
+            <input id="cPhone" type="tel" required placeholder="10-digit number" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-pink-400">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-semibold text-pink-200 mb-1">Order or Theme Details</label>
+          <textarea id="cMsg" rows="3" required placeholder="Event date, cake theme, eggless preference or hamper quantity..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-pink-400"></textarea>
+        </div>
+        <button type="submit" class="h-12 px-7 rounded-full bg-berry hover:bg-berry-dark text-white font-bold text-sm transition">Prepare WhatsApp Message</button>
+        <div id="contactResult" class="hidden rounded-2xl bg-stone-950/75 border border-pink-400/40 p-4 text-sm">
+          <p class="font-semibold text-pink-200">Message ready to send:</p>
+          <p id="contactPreview" class="text-xs text-stone-200 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-stone-950 font-bold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-stone-950 text-stone-400 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-xl text-white">Bake House</span>
+      <p class="text-xs text-stone-400 mt-1">Baked Fresh Every Morning &middot; Sample Bakery &amp; Cafe Website</p>
+      <p class="text-xs text-stone-500 mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#products" class="text-xs hover:text-white transition">Menu</a>
+      <a href="#cake-builder" class="text-xs hover:text-white transition">Custom Cake</a>
+      <a href="#faq" class="text-xs hover:text-white transition">FAQ</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Bakery & Cafe" data-title="Get a Website Like This" class="h-11 px-5 rounded-full bg-berry hover:bg-berry-dark text-white font-bold text-xs transition">Get a website like this</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-stone-950/65 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-stone-700 hover:bg-pink-50 inline-flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-pink-50 aspect-[3/4] sm:aspect-auto">
+      <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-berry-soft text-berry text-xs font-bold"></span>
+        <h3 id="qvTitle" class="font-display text-2xl font-bold text-cocoa mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-berry mt-2"></p>
+        <p id="qvDesc" class="text-sm text-stone-600 mt-3 leading-relaxed"></p>
+        <p id="qvMeta" class="text-xs text-stone-600 mt-3 bg-cocoa-cream rounded-xl p-3 border border-pink-100"></p>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-pink-200 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-11 text-stone-700 font-bold hover:text-berry">-</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-11 text-stone-700 font-bold hover:text-berry">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-cocoa hover:bg-cocoa-dark text-white font-bold text-sm transition">Add to Box</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end">
+  <div id="cartBackdrop" class="absolute inset-0 bg-stone-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-pink-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-bold text-cocoa">Your Bakery Box</h3>
+        <p class="text-xs text-stone-500">Freshly packed with candles &amp; knife</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close box" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-stone-600 hover:bg-pink-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-pink-100 bg-cocoa-cream space-y-3">
+      <div class="flex items-center justify-between text-base font-bold text-cocoa">
+        <span>Total Payable</span>
+        <span id="cartTotal" class="text-berry">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry/30">
+        <input id="orderPhone" type="tel" placeholder="Phone Number" class="h-11 px-3 rounded-xl border border-pink-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-berry/30">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-cocoa hover:bg-cocoa-dark text-white font-bold text-sm transition shadow">Place Order</button>
+      <div id="orderConfirmation" class="hidden rounded-2xl bg-white border border-pink-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-cocoa">Sample Order Summary Ready</p>
+        <pre id="orderSummaryText" class="text-[11px] text-stone-700 whitespace-pre-wrap font-sans bg-pink-50/70 p-2.5 rounded-xl max-h-36 overflow-y-auto"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '919135041918';
+const PRODUCTS = [
+  { id: 'bh1', name: 'Belgian 54% Dark Truffle Cake (1 kg)', cat: 'Cakes', price: 1150, badge: '100% Eggless', img: 'img/prod-01.jpg', short: 'Rich dark couverture ganache layered over moist cocoa sponge with curls.', meta: 'Serves 8–10 • Free Candles & Cake Knife Included' },
+  { id: 'bh2', name: 'Classic Red Velvet Cream Cheese Cake', cat: 'Cakes', price: 1250, badge: 'Celebration Pick', img: 'img/prod-02.jpg', short: 'Velvety crimson sponge frosted with tangy whipped mascarpone cream cheese.', meta: '1 kg • 100% Eggless • Freshly Frosted to Order' },
+  { id: 'bh3', name: 'Lotus Biscoff Baked Cheesecake Slice', cat: 'Pastries', price: 320, badge: 'Cafe Favourite', img: 'img/prod-03.jpg', short: 'Creamy slow-baked cheesecake on spiced Biscoff crust with warm caramel drip.', meta: '100% Eggless • Served Chilled' },
+  { id: 'bh4', name: 'French Butter Croissants (Box of 4)', cat: 'Breads', price: 480, badge: '7 AM Batch', img: 'img/prod-04.jpg', short: 'Hand-laminated golden flaky croissants baked with real cultured butter.', meta: 'Best Enjoyed Warm • Zero Margarine' },
+  { id: 'bh5', name: 'Parisian Rose & Pistachio Macarons (12)', cat: 'Gifting', price: 890, badge: 'Ribbon Box', img: 'img/prod-05.jpg', short: 'Almond meringue shells filled with rose, pistachio, caramel & dark ganache.', meta: 'Gluten-Free Almond Flour • Gift-Ready Box' },
+  { id: 'bh6', name: 'Walnut & Hazelnut Fudge Brownies (6)', cat: 'Gifting', price: 590, badge: 'Gooey Crinkle', img: 'img/prod-06.jpg', short: 'Crackly-top dark chocolate brownies studded with roasted Kashmiri walnuts.', meta: '100% Eggless • Warm 15 Sec Before Serving' },
+  { id: 'bh7', name: 'Country Multigrain Sourdough Loaf', cat: 'Breads', price: 290, badge: '24-Hr Ferment', img: 'img/prod-07.jpg', short: 'Wild-yeast crusty boule topped with flax, sunflower & toasted pumpkin seeds.', meta: 'Zero Preservatives • Naturally Gut-Friendly' },
+  { id: 'bh8', name: 'Hazelnut Cold Brew & Tiramisu Jar', cat: 'Cafe', price: 460, badge: 'Cafe Combo', img: 'img/prod-08.jpg', short: '18-hour steeped estate cold brew paired with espresso mascarpone tiramisu.', meta: 'Chilled Glass Jar • Zero Artificial Syrups' }
+];
+
+const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+let activeCat = 'All';
+let searchTerm = '';
+let cart = [];
+let qvProduct = null;
+let qvCount = 1;
+
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCat === 'All' || p.cat === activeCat;
+    const q = searchTerm.trim().toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  if (!list.length) {
+    productGrid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+  productGrid.innerHTML = list.map(p => `
+    <article class="group bg-white rounded-2xl border border-pink-100 overflow-hidden shadow-2xs hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-pink-50 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-white/95 text-cocoa text-[11px] font-bold shadow-xs">${p.badge}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-berry">${p.cat}</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-cocoa mt-0.5 leading-snug cursor-pointer hover:text-berry" onclick="openQuickView('${p.id}')">${p.name}</h3>
+        <p class="text-xs text-stone-600 mt-1 line-clamp-2 flex-1">${p.short}</p>
+        <div class="mt-3 pt-3 border-t border-pink-50 flex items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-bold text-cocoa">${formatINR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-cocoa hover:bg-cocoa-dark text-white text-xs font-bold transition">+ Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function getCustomCake() {
+  const [flav, baseStr] = document.getElementById('cakeFlavour').value.split('|');
+  const weight = Number(document.getElementById('cakeWeight').value);
+  const eggless = document.getElementById('cakeEggless').checked;
+  const note = document.getElementById('cakeMsg').value.trim();
+  const price = Math.round(Number(baseStr) * weight);
+  return { flav, weight, eggless, note, price };
+}
+function updateCakeBuilder() {
+  const c = getCustomCake();
+  const diet = c.eggless ? '100% Eggless' : 'Classic';
+  document.getElementById('cakePreviewLabel').textContent = `${c.weight} Kg ${c.flav} • ${diet}`;
+  document.getElementById('cakeLivePrice').textContent = formatINR(c.price);
+  const msg = `Hello Bake House,\nCustom Celebration Cake Order:\nFlavour: ${c.flav}\nWeight: ${c.weight} Kg\nDiet: ${diet}\nMessage on Cake: ${c.note || 'None'}\nEstimated Price: ${formatINR(c.price)}`;
+  document.getElementById('cakeWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+document.getElementById('cakeFlavour').addEventListener('change', updateCakeBuilder);
+document.getElementById('cakeWeight').addEventListener('change', updateCakeBuilder);
+document.getElementById('cakeEggless').addEventListener('change', updateCakeBuilder);
+document.getElementById('cakeMsg').addEventListener('input', updateCakeBuilder);
+document.getElementById('addCustomCakeBtn').addEventListener('click', () => {
+  const c = getCustomCake();
+  const diet = c.eggless ? 'Eggless' : 'Classic';
+  const msgTag = c.note ? ` — "${c.note}"` : '';
+  const id = `custom-${c.flav}-${c.weight}-${diet}-${c.note}`;
+  const ex = cart.find(i => i.id === id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id, name: `Custom ${c.weight}kg ${c.flav} (${diet})${msgTag}`, price: c.price, img: 'img/cat-1.jpg', qty: 1 });
+  renderCart();
+  openCart();
+});
+
+function setCategory(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.className = 'filter-tab h-11 px-4 rounded-full text-sm font-semibold flex-none transition ' + (on ? 'bg-cocoa text-white' : 'bg-pink-100/70 text-cocoa hover:bg-pink-200/70');
+  });
+  renderProducts();
+}
+
+document.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-cat-pick]').forEach(b => b.addEventListener('click', () => {
+  setCategory(b.dataset.catPick);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}));
+
+function syncSearch(val) {
+  searchTerm = val;
+  document.getElementById('headerSearch').value = val;
+  document.getElementById('mobileSearch').value = val;
+  renderProducts();
+}
+document.getElementById('headerSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => { syncSearch(''); setCategory('All'); });
+
+function openQuickView(id) {
+  qvProduct = PRODUCTS.find(p => p.id === id);
+  if (!qvProduct) return;
+  qvCount = 1;
+  document.getElementById('qvImg').src = qvProduct.img;
+  document.getElementById('qvImg').alt = qvProduct.name;
+  document.getElementById('qvBadge').textContent = qvProduct.badge;
+  document.getElementById('qvTitle').textContent = qvProduct.name;
+  document.getElementById('qvPrice').textContent = formatINR(qvProduct.price);
+  document.getElementById('qvDesc').textContent = qvProduct.short;
+  document.getElementById('qvMeta').textContent = qvProduct.meta;
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeQuickView() {
+  const m = document.getElementById('qvModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvCount = Math.max(1, qvCount - 1); document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvCount += 1; document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvAddBtn').addEventListener('click', () => {
+  if (qvProduct) addToCart(qvProduct.id, qvCount);
+  closeQuickView();
+});
+
+function addToCart(id, qty) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...prod, qty });
+  renderCart();
+  openCart();
+}
+function updateCartQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-stone-500 text-sm">Your bakery box is empty.<br>Add cakes, croissants or a custom cake to place a sample order.</div>';
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex gap-3 p-3 rounded-2xl border border-pink-100 bg-white">
+      <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-cocoa truncate">${item.name}</p>
+        <p class="text-xs font-bold text-berry mt-0.5">${formatINR(item.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-pink-200 rounded-full">
+          <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 text-xs font-bold text-stone-700">-</button>
+          <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+          <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 text-xs font-bold text-stone-700">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-sm text-cocoa">${formatINR(item.price * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.remove('hidden');
+  d.classList.add('flex');
+}
+function closeCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.add('hidden');
+  d.classList.remove('flex');
+}
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const name = document.getElementById('orderName').value.trim() || 'Guest Customer';
+  const phone = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Bake House,\nI would like to place a sample bakery order:\n\n${lines}\n\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('orderConfirmation').classList.remove('hidden');
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Bake House,\nBakery / Catering Enquiry from ${name} (${phone}):\n${m}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = !ans.classList.contains('hidden');
+    document.querySelectorAll('.faq-ans').forEach(a => a.classList.add('hidden'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { ans.classList.remove('hidden'); icon.textContent = '−'; }
+  });
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goSlide(idx) {
+  curSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => {
+    d.classList.toggle('w-7', i === idx);
+    d.classList.toggle('bg-pink-300', i === idx);
+    d.classList.toggle('w-2.5', i !== idx);
+    d.classList.toggle('bg-white/50', i !== idx);
+  });
+}
+dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5500);
+
+updateCakeBuilder();
+renderProducts();
+renderCart();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>

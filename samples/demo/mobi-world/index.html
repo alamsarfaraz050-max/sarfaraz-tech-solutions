@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mobi World | Mobile Shop — Latest Phones, Best Prices</title>
+<meta name="description" content="Mobi World — Latest 5G smartphones, foldables, tablets, ANC audio, smartwatches and GaN fast chargers with instant exchange and 0% EMI. Demo website by Sarfaraz Tech Solutions.">
+<meta property="og:title" content="Mobi World | Latest Phones, Best Prices">
+<meta property="og:description" content="100% sealed GST-billed 5G phones, instant old-phone exchange, 0% EMI plans and genuine accessories.">
+<meta name="theme-color" content="#312E81">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      fontFamily: {
+        display: ['"Playfair Display"', 'Georgia', 'serif'],
+        sans: ['Inter', 'system-ui', 'sans-serif']
+      },
+      colors: {
+        indigoTech: {
+          DEFAULT: '#312E81',
+          dark: '#1E1B4B',
+          mid: '#4338CA',
+          soft: '#EEF2FF'
+        },
+        cyanTech: {
+          DEFAULT: '#06B6D4',
+          dark: '#0891B2',
+          light: '#CFFAFE'
+        }
+      }
+    }
+  }
+}
+</script>
+<style>
+html, body { overflow-x: hidden; max-width: 100%; }
+body { font-family: 'Inter', system-ui, sans-serif; color: #0F172A; background: #F8FAFC; }
+.font-display { font-family: 'Playfair Display', Georgia, serif; }
+.hero-slide { position: absolute; inset: 0; opacity: 0; transition: opacity 0.8s ease; pointer-events: none; }
+.hero-slide.active { opacity: 1; pointer-events: auto; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+</style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 antialiased">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Mobile Shop website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Mobile Shop" data-note="Website demo: Mobi World" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur border-b border-indigo-100">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden w-11 h-11 inline-flex items-center justify-center rounded-xl text-slate-700 hover:bg-indigo-50 flex-none">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-indigoTech text-cyan-300 flex items-center justify-center font-bold text-lg flex-none shadow-sm">M</span>
+        <div class="leading-tight truncate">
+          <span class="font-display font-bold text-lg sm:text-xl text-indigoTech block truncate">Mobi World</span>
+          <span class="text-[10px] tracking-[0.2em] uppercase text-cyanTech-dark font-bold block">Mobile Shop</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-7 text-sm font-medium text-slate-700">
+      <a href="#categories" class="hover:text-indigoTech-mid transition">Categories</a>
+      <a href="#products" class="hover:text-indigoTech-mid transition">Devices</a>
+      <a href="#emi-calc" class="hover:text-indigoTech-mid transition">Exchange &amp; EMI</a>
+      <a href="#how-it-works" class="hover:text-indigoTech-mid transition">How it works</a>
+      <a href="#reviews" class="hover:text-indigoTech-mid transition">Reviews</a>
+      <a href="#faq" class="hover:text-indigoTech-mid transition">FAQ</a>
+    </nav>
+
+    <div class="flex items-center gap-2 flex-none">
+      <div class="hidden md:flex items-center bg-indigo-50/70 border border-indigo-200/80 rounded-full px-3.5 h-10 w-52 lg:w-60 focus-within:ring-2 focus-within:ring-cyanTech/40">
+        <svg class="w-4 h-4 text-indigoTech-mid flex-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m1.35-5.65a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search 5G phones, buds..." class="bg-transparent text-sm pl-2 w-full focus:outline-none text-slate-800 placeholder:text-slate-500">
+      </div>
+      <button id="cartBtn" type="button" class="relative h-11 px-3.5 sm:px-5 rounded-full bg-indigoTech hover:bg-indigoTech-dark text-white font-semibold text-sm inline-flex items-center gap-2 transition shadow-sm">
+        <svg class="w-5 h-5 flex-none text-cyan-300" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"/></svg>
+        <span class="hidden sm:inline">My Cart</span>
+        <span id="cartCount" class="min-w-[22px] h-[22px] px-1.5 rounded-full bg-cyanTech text-slate-950 text-xs font-extrabold inline-flex items-center justify-center">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[85vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-indigo-100">
+      <span class="font-display font-bold text-xl text-indigoTech">Mobi World</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-slate-600 hover:bg-indigo-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search phones, tablets..." class="w-full h-11 px-3.5 rounded-xl bg-indigo-50 border border-indigo-200 text-sm focus:outline-none focus:ring-2 focus:ring-cyanTech/40">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-base font-medium text-slate-800">
+      <a href="#categories" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">Categories</a>
+      <a href="#products" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">Featured Devices</a>
+      <a href="#emi-calc" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">Exchange &amp; 0% EMI</a>
+      <a href="#how-it-works" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">How It Works</a>
+      <a href="#reviews" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">Buyer Reviews</a>
+      <a href="#faq" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">FAQ</a>
+      <a href="#contact" class="mobile-nav-link py-3 px-3 rounded-xl hover:bg-indigo-50">Contact Store</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-indigo-100">
+      <a href="#emi-calc" class="mobile-nav-link w-full h-11 rounded-full bg-indigoTech text-cyan-300 font-bold text-sm inline-flex items-center justify-center">Check 0% EMI &amp; Exchange</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Slider -->
+<section id="top" class="relative h-[500px] sm:h-[540px] lg:h-[600px] bg-indigoTech-dark overflow-hidden">
+  <div class="hero-slide active">
+    <img src="img/hero-1.jpg" width="1920" height="823" alt="Mobi World flagship Indian smartphone experience showroom" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#13113A]/[0.92] via-[#13113A]/[0.72] to-[#13113A]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/20 border border-cyan-300/30 text-cyan-200 text-xs font-semibold tracking-wider uppercase mb-4">Authorized Multi-Brand Hub</span>
+        <h1 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Latest Phones, <span class="italic text-cyan-300">Best Prices</span></h1>
+        <p class="mt-4 text-sm sm:text-base text-indigo-100/90 leading-relaxed max-w-lg">Sealed-box 5G flagships, foldables, tablets, ANC earbuds and genuine GaN chargers with instant exchange and 0% EMI.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#products" class="h-12 px-6 rounded-full bg-cyanTech hover:bg-cyan-400 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition shadow-lg">Shop Devices</a>
+          <a href="#emi-calc" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Calculate 0% EMI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="img/hero-2.jpg" width="1920" height="823" alt="Brushed titanium flagship 5G smartphone and wireless earbuds" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#13113A]/[0.92] via-[#13113A]/[0.72] to-[#13113A]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/20 border border-cyan-300/30 text-cyan-200 text-xs font-semibold tracking-wider uppercase mb-4">Pro Camera Flagships</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Titanium Power, <span class="italic text-cyan-300">Instant Upgrade</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-indigo-100/90 leading-relaxed max-w-lg">Get up to ₹25,000 instant trade-in bonus on your old smartphone plus free data transfer at pickup or delivery.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#emi-calc" class="h-12 px-6 rounded-full bg-cyanTech hover:bg-cyan-400 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition shadow-lg">Check Exchange Value</a>
+          <a href="#products" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Browse Flagships</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-slide">
+    <img src="img/hero-3.jpg" width="1920" height="823" alt="Mobi World tech specialist assisting customer in store" class="w-full h-full object-cover object-center">
+    <div class="absolute inset-0 bg-gradient-to-r from-[#13113A]/[0.92] via-[#13113A]/[0.72] to-[#13113A]/[0.20]"></div>
+    <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-6 flex items-center">
+      <div class="max-w-xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-400/20 border border-cyan-300/30 text-cyan-200 text-xs font-semibold tracking-wider uppercase mb-4">GST Invoice &amp; Brand Warranty</span>
+        <h2 class="font-display text-3xl sm:text-5xl lg:text-6xl font-bold leading-tight">Expert Advice, <span class="italic text-cyan-300">Zero Hassle</span></h2>
+        <p class="mt-4 text-sm sm:text-base text-indigo-100/90 leading-relaxed max-w-lg">Live unboxing, screen guard fitting and WhatsApp-assisted setup by our in-store smartphone specialists.</p>
+        <div class="mt-7 flex flex-wrap items-center gap-3">
+          <a href="#contact" class="h-12 px-6 rounded-full bg-cyanTech hover:bg-cyan-400 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition shadow-lg">Ask a Specialist</a>
+          <a href="#categories" class="h-12 px-6 rounded-full bg-white/10 hover:bg-white/20 border border-white/40 text-white font-semibold text-sm inline-flex items-center justify-center transition backdrop-blur-xs">Explore Audio &amp; Wearables</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2">
+    <button type="button" data-slide="0" aria-label="Slide 1" class="hero-dot w-7 h-2 rounded-full bg-cyan-300 transition-all"></button>
+    <button type="button" data-slide="1" aria-label="Slide 2" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+    <button type="button" data-slide="2" aria-label="Slide 3" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all"></button>
+  </div>
+</section>
+
+<!-- Trust / USP Strip -->
+<section class="bg-white border-b border-indigo-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-6 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-indigoTech-soft text-indigoTech-mid flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">100% Sealed Indian Units</h3>
+        <p class="text-xs text-slate-600 mt-0.5">IMEI verified + GST bill</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-indigoTech-soft text-indigoTech-mid flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">Instant Old Phone Exchange</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Best buyback value on spot</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-indigoTech-soft text-indigoTech-mid flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">No-Cost EMI Available</h3>
+        <p class="text-xs text-slate-600 mt-0.5">3 to 12 month flexible plans</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <div class="w-10 h-10 rounded-xl bg-indigoTech-soft text-indigoTech-mid flex items-center justify-center flex-none">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+      </div>
+      <div>
+        <h3 class="font-semibold text-sm text-slate-900">2-Hour Local Express</h3>
+        <p class="text-xs text-slate-600 mt-0.5">Free data transfer &amp; setup</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Categories (5) -->
+<section id="categories" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanTech-dark">Shop Tech Ecosystem</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigoTech-dark mt-1">Device Categories</h2>
+    </div>
+    <p class="text-sm text-slate-600 max-w-md">Flagship 5G smartphones, pro tablets, noise-cancelling audio, smartwatches and GaN charging gear.</p>
+  </div>
+  <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+    <button type="button" data-cat-pick="Smartphones" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Flagship 5G Smartphones" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">5G &amp; Foldables</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Smartphones</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Tablets" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Pro Tablets and Stylus" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">OLED &amp; Stylus</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Pro Tablets</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Audio" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="ANC Earbuds and Wireless Headphones" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">Active ANC</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Audio &amp; Buds</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Wearables" class="group relative rounded-2xl overflow-hidden aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="AMOLED Titanium Smartwatches" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">GPS &amp; Health</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Smartwatches</h3>
+      </div>
+    </button>
+    <button type="button" data-cat-pick="Accessories" class="col-span-2 sm:col-span-1 group relative rounded-2xl overflow-hidden aspect-[16/9] sm:aspect-[4/5] text-left shadow-sm hover:shadow-xl transition">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="GaN Fast Chargers and MagSafe Powerbanks" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-900/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-cyan-300 font-semibold">100W GaN</span>
+        <h3 class="font-display text-lg font-bold leading-snug">Accessories</h3>
+      </div>
+    </button>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Interactive Exchange & 0% EMI Estimator -->
+<section id="emi-calc" class="bg-indigoTech-dark text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-400/20 text-cyan-200 text-xs font-bold uppercase tracking-wider">Instant Upgrade Calculator</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Trade-In &amp; 0% EMI Planner</h2>
+      <p class="text-sm text-indigo-100/85 mt-3 leading-relaxed">Select your target phone and estimate your old device's exchange value to see your exact zero-interest monthly EMI before you visit or order.</p>
+      <div class="mt-6 grid grid-cols-2 gap-3.5 text-xs">
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="font-bold text-cyan-300">Zero Down Payment</p>
+          <p class="text-indigo-100/80 mt-1">Available on major bank credit &amp; debit EMI cards.</p>
+        </div>
+        <div class="bg-white/5 border border-white/10 rounded-2xl p-4">
+          <p class="font-bold text-cyan-300">Free Data Migration</p>
+          <p class="text-indigo-100/80 mt-1">WhatsApp chats, photos &amp; contacts moved securely.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl space-y-5">
+      <div class="grid sm:grid-cols-2 gap-4">
+        <div>
+          <label for="emiDevice" class="block text-xs font-bold text-slate-700 mb-1.5">Choose New Device</label>
+          <select id="emiDevice" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigoTech-mid/30">
+            <option value="84999">Titanium Pro Max 5G — ₹84,999</option>
+            <option value="124999">Ultra Fold 5G (512GB) — ₹1,24,999</option>
+            <option value="69999">Apex Note 5G + Stylus — ₹69,999</option>
+            <option value="54999">ProTab 12.4" OLED Bundle — ₹54,999</option>
+          </select>
+        </div>
+        <div>
+          <label for="emiTenure" class="block text-xs font-bold text-slate-700 mb-1.5">0% EMI Tenure</label>
+          <select id="emiTenure" class="w-full h-11 px-3.5 rounded-xl border border-slate-200 bg-slate-50 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-indigoTech-mid/30">
+            <option value="3">3 Months (No-Cost)</option>
+            <option value="6" selected>6 Months (No-Cost)</option>
+            <option value="9">9 Months (No-Cost)</option>
+            <option value="12">12 Months (No-Cost)</option>
+          </select>
+        </div>
+      </div>
+
+      <div>
+        <div class="flex items-center justify-between text-xs font-bold text-slate-700 mb-1.5">
+          <label for="emiExchange">Estimated Old Phone Exchange Value</label>
+          <span id="exchangeLabel" class="text-indigoTech-mid text-sm">₹12,000</span>
+        </div>
+        <input id="emiExchange" type="range" min="0" max="35000" step="1000" value="12000" class="w-full accent-indigo-700 h-2 bg-indigo-100 rounded-lg cursor-pointer">
+        <div class="flex justify-between text-[11px] text-slate-500 mt-1">
+          <span>No Exchange (₹0)</span>
+          <span>Up to ₹35,000</span>
+        </div>
+      </div>
+
+      <div class="rounded-2xl bg-indigoTech-soft border border-indigo-200/80 p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <p class="text-xs font-semibold text-slate-600">Net Payable After Exchange</p>
+          <p id="emiNet" class="text-2xl font-extrabold text-indigoTech-dark mt-0.5">₹72,999</p>
+        </div>
+        <div class="sm:text-right">
+          <p class="text-xs font-semibold text-slate-600">Estimated Monthly EMI</p>
+          <p id="emiMonthly" class="text-2xl font-extrabold text-cyanTech-dark mt-0.5">₹12,167 / mo</p>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <span class="text-xs text-slate-500">Exact trade-in price verified after quick 2-min IMEI check.</span>
+        <a id="emiWaBtn" href="#" target="_blank" rel="noopener" class="h-11 px-6 rounded-full bg-indigoTech hover:bg-indigoTech-dark text-cyan-300 font-bold text-xs inline-flex items-center justify-center transition">Get This EMI Quote on WhatsApp &rarr;</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Featured Products -->
+<section id="products" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanTech-dark">In-Stock Flagship Catalog</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigoTech-dark mt-1">Featured Phones &amp; Gear</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-filter="All" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-indigoTech text-white flex-none transition">All</button>
+      <button type="button" data-filter="Smartphones" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-indigo-50 text-slate-700 hover:bg-indigo-100 flex-none transition">Smartphones</button>
+      <button type="button" data-filter="Tablets" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-indigo-50 text-slate-700 hover:bg-indigo-100 flex-none transition">Tablets</button>
+      <button type="button" data-filter="Audio" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-indigo-50 text-slate-700 hover:bg-indigo-100 flex-none transition">Audio</button>
+      <button type="button" data-filter="Wearables" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-indigo-50 text-slate-700 hover:bg-indigo-100 flex-none transition">Wearables</button>
+      <button type="button" data-filter="Accessories" class="filter-tab h-11 px-4 rounded-full text-sm font-semibold bg-indigo-50 text-slate-700 hover:bg-indigo-100 flex-none transition">Accessories</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-indigo-100 mt-4">
+    <p class="font-display text-xl font-bold text-slate-800">No matching devices found</p>
+    <p class="text-sm text-slate-600 mt-1">Try searching for 5G, fold, tablet, earbuds or charger.</p>
+    <button id="resetFilterBtn" type="button" class="mt-4 h-11 px-6 rounded-full bg-indigoTech text-white text-sm font-semibold">Show All Devices</button>
+  </div>
+</section>
+
+<!-- Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 pb-14 sm:pb-16">
+  <div class="rounded-3xl bg-gradient-to-r from-[#1E1B4B] via-[#312E81] to-[#0E7490] text-white p-7 sm:p-10 lg:p-12 flex flex-col lg:flex-row lg:items-center justify-between gap-6 shadow-xl">
+    <div class="max-w-2xl">
+      <span class="inline-block px-3 py-1 rounded-full bg-cyan-300/20 text-cyan-200 text-xs font-bold uppercase tracking-wider">Festive Upgrade Bonus</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-3">Free Tempered Glass + 20W Fast Adapter on Every 5G Phone</h2>
+      <p class="text-sm sm:text-base text-indigo-100/90 mt-2">Plus instant bank cashback and GST input credit billing for business buyers.</p>
+    </div>
+    <a href="#emi-calc" class="h-12 px-7 rounded-full bg-cyanTech hover:bg-cyan-400 text-slate-950 font-extrabold text-sm inline-flex items-center justify-center transition flex-none">Estimate Upgrade</a>
+  </div>
+</section>
+
+<!-- How It Works -->
+<section id="how-it-works" class="bg-white border-y border-indigo-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanTech-dark">Fast &amp; Transparent</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigoTech-dark mt-1">How Buying Works</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <div class="bg-slate-50 rounded-2xl p-6 border border-indigo-100">
+        <span class="w-10 h-10 rounded-full bg-indigoTech text-cyan-300 font-bold text-sm inline-flex items-center justify-center">01</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-indigoTech-dark">Pick Model &amp; Storage</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Browse sealed 5G smartphones and accessories, or calculate your trade-in bonus and 0% EMI above.</p>
+      </div>
+      <div class="bg-slate-50 rounded-2xl p-6 border border-indigo-100">
+        <span class="w-10 h-10 rounded-full bg-indigoTech text-cyan-300 font-bold text-sm inline-flex items-center justify-center">02</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-indigoTech-dark">Lock Price on WhatsApp</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Send your order or EMI quote to confirm live color stock, bank cashback and GST invoice details.</p>
+      </div>
+      <div class="bg-slate-50 rounded-2xl p-6 border border-indigo-100">
+        <span class="w-10 h-10 rounded-full bg-indigoTech text-cyan-300 font-bold text-sm inline-flex items-center justify-center">03</span>
+        <h3 class="font-display text-xl font-bold mt-4 text-indigoTech-dark">2-Hour Delivery or Pickup</h3>
+        <p class="text-sm text-slate-600 mt-2 leading-relaxed">Open-box IMEI verification at your doorstep or store counter with complimentary data transfer.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- About Us -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <img src="img/hero-1.jpg" width="1920" height="823" loading="lazy" alt="Inside Mobi World smartphone showroom" class="w-full h-72 sm:h-80 object-cover rounded-3xl shadow-md">
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanTech-dark">About Mobi World</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigoTech-dark mt-1">Trusted Smartphone Destination With Online-Beating Deals</h2>
+      <p class="text-sm sm:text-base text-slate-600 mt-4 leading-relaxed">Mobi World brings you brand-sealed Indian units with transparent offline service — zero fake warranty worries, instant spot exchange valuation, live unboxing and dedicated after-sales assistance whenever you need it.</p>
+      <div class="mt-6 grid grid-cols-3 gap-4 pt-5 border-t border-indigo-100">
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-indigoTech">18,000+</p>
+          <p class="text-xs text-slate-600 mt-0.5">Phones Delivered</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-indigoTech">2 Hr</p>
+          <p class="text-xs text-slate-600 mt-0.5">Local Express Drop</p>
+        </div>
+        <div>
+          <p class="font-display text-2xl sm:text-3xl font-bold text-indigoTech">100%</p>
+          <p class="text-xs text-slate-600 mt-0.5">Sealed GST Units</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Customer Reviews (3) -->
+<section id="reviews" class="bg-white border-y border-indigo-100 py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6">
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanTech-dark">Verified Buyers</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigoTech-dark mt-1">Customer Reviews</h2>
+    </div>
+    <div class="grid md:grid-cols-3 gap-6">
+      <article class="bg-slate-50 rounded-2xl p-6 border border-indigo-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Got ₹4,500 more for my old phone than online exchange apps, plus 6-month no-cost EMI and free WhatsApp backup transfer in 20 minutes."</p>
+        <div class="mt-4 pt-3 border-t border-indigo-100">
+          <p class="font-bold text-sm text-indigoTech-dark">Karanveer Singh</p>
+          <p class="text-xs text-slate-500">Titanium Pro Max Buyer</p>
+        </div>
+      </article>
+      <article class="bg-slate-50 rounded-2xl p-6 border border-indigo-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Ordered SonicBuds Pro and a 100W GaN charger on WhatsApp. Sealed box arrived in 90 minutes with a proper GST invoice."</p>
+        <div class="mt-4 pt-3 border-t border-indigo-100">
+          <p class="font-bold text-sm text-indigoTech-dark">Sneha Chatterjee</p>
+          <p class="text-xs text-slate-500">Accessories Customer</p>
+        </div>
+      </article>
+      <article class="bg-slate-50 rounded-2xl p-6 border border-indigo-100">
+        <div class="text-amber-500 text-sm tracking-widest mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="text-sm text-slate-700 leading-relaxed">"Bought the ProTab OLED with keyboard folio for college notes. Genuine brand warranty verified live before payment."</p>
+        <div class="mt-4 pt-3 border-t border-indigo-100">
+          <p class="font-bold text-sm text-indigoTech-dark">Arjun Reddy</p>
+          <p class="text-xs text-slate-500">Tablet Buyer</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ (5 Questions) -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-14 sm:py-16">
+  <div class="text-center mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyanTech-dark">Buyer Helpdesk</span>
+    <h2 class="font-display text-2xl sm:text-4xl font-bold text-indigoTech-dark mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <div class="bg-white border border-indigo-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-indigoTech-dark flex items-center justify-between gap-4 hover:bg-indigo-50/50">
+        <span>Are all phones brand-sealed with official Indian manufacturer warranty?</span>
+        <span class="faq-icon text-cyanTech-dark text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes, every smartphone, tablet and wearable is a brand-sealed Indian unit carrying 1-year official manufacturer warranty and GST invoice with IMEI/serial printed.</div>
+    </div>
+    <div class="bg-white border border-indigo-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-indigoTech-dark flex items-center justify-between gap-4 hover:bg-indigo-50/50">
+        <span>How does old smartphone exchange work?</span>
+        <span class="faq-icon text-cyanTech-dark text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Share your old phone model and condition on WhatsApp for an instant quote. The exchange amount is deducted straight from your new device bill at delivery or pickup.</div>
+    </div>
+    <div class="bg-white border border-indigo-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-indigoTech-dark flex items-center justify-between gap-4 hover:bg-indigo-50/50">
+        <span>Is 0% EMI available without a credit card?</span>
+        <span class="faq-icon text-cyanTech-dark text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes, we support major bank credit cards, debit card EMI and instant paperless consumer finance options with 3 to 12-month tenures.</div>
+    </div>
+    <div class="bg-white border border-indigo-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-indigoTech-dark flex items-center justify-between gap-4 hover:bg-indigo-50/50">
+        <span>Can I get a GST invoice for business input tax credit?</span>
+        <span class="faq-icon text-cyanTech-dark text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Absolutely. Just share your company GSTIN when placing your order on WhatsApp and we will issue a compliant B2B GST tax invoice.</div>
+    </div>
+    <div class="bg-white border border-indigo-100 rounded-2xl overflow-hidden">
+      <button type="button" class="faq-btn w-full min-h-[52px] px-5 py-4 text-left font-semibold text-sm sm:text-base text-indigoTech-dark flex items-center justify-between gap-4 hover:bg-indigo-50/50">
+        <span>Do you offer open-box inspection on local delivery?</span>
+        <span class="faq-icon text-cyanTech-dark text-xl font-bold flex-none">+</span>
+      </button>
+      <div class="faq-ans hidden px-5 pb-4 text-sm text-slate-600 leading-relaxed">Yes, our local delivery specialist lets you verify the unbroken factory seal and IMEI number before completing your payment.</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact Section -->
+<section id="contact" class="bg-indigoTech-dark text-white py-14 sm:py-16">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-start">
+    <div class="lg:col-span-5">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-cyan-300">Mobile Showroom Desk</span>
+      <h2 class="font-display text-2xl sm:text-4xl font-bold mt-2">Looking for a Specific Model or Bulk Corporate Order?</h2>
+      <p class="text-sm text-indigo-100/85 mt-3 leading-relaxed">Message our store desk for live color availability, exchange valuation or corporate GST pricing.</p>
+      <div class="mt-6 space-y-3 text-sm text-indigo-100/85">
+        <p><strong class="text-white">Store Hours:</strong> 10:00 AM – 9:30 PM (Open All Days)</p>
+        <p><strong class="text-white">Sample Location:</strong> Tech Plaza, Main Market, Sample City, India</p>
+        <p><strong class="text-white">Services:</strong> New 5G Phones, Exchange, 0% EMI &amp; Data Transfer</p>
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <form id="contactForm" class="bg-white/5 border border-white/10 rounded-3xl p-6 sm:p-8 space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-semibold text-cyan-200 mb-1">Your Name</label>
+            <input id="cName" type="text" required placeholder="Full name" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-semibold text-cyan-200 mb-1">WhatsApp Number</label>
+            <input id="cPhone" type="tel" required placeholder="10-digit number" class="w-full h-11 px-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-cyan-400">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-semibold text-cyan-200 mb-1">Model / Exchange Enquiry</label>
+          <textarea id="cMsg" rows="3" required placeholder="Model name, storage variant, or old phone details for exchange..." class="w-full p-3.5 rounded-xl bg-white/10 border border-white/15 text-sm text-white placeholder:text-indigo-200/50 focus:outline-none focus:ring-2 focus:ring-cyan-400"></textarea>
+        </div>
+        <button type="submit" class="h-12 px-7 rounded-full bg-cyanTech hover:bg-cyan-400 text-slate-950 font-extrabold text-sm transition">Prepare WhatsApp Message</button>
+        <div id="contactResult" class="hidden rounded-2xl bg-slate-950/75 border border-cyan-400/40 p-4 text-sm">
+          <p class="font-semibold text-cyan-300">Message ready to send:</p>
+          <p id="contactPreview" class="text-xs text-slate-200 mt-1 whitespace-pre-line"></p>
+          <a id="contactWaLink" href="#" target="_blank" rel="noopener" class="mt-3 inline-flex items-center justify-center h-11 px-5 rounded-full bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs">Send on WhatsApp &rarr;</a>
+        </div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-slate-950 text-slate-400 border-t border-white/10">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+    <div>
+      <span class="font-display font-bold text-xl text-white">Mobi World</span>
+      <p class="text-xs text-slate-400 mt-1">Latest Phones, Best Prices &middot; Sample Mobile Shop Website</p>
+      <p class="text-xs text-slate-500 mt-2">Demo website by Sarfaraz Tech Solutions</p>
+    </div>
+    <div class="flex flex-wrap items-center gap-3">
+      <a href="#products" class="text-xs hover:text-white transition">Devices</a>
+      <a href="#emi-calc" class="text-xs hover:text-white transition">0% EMI</a>
+      <a href="#faq" class="text-xs hover:text-white transition">FAQ</a>
+      <button type="button" data-req data-service="Custom Software / Web Portal" data-biz="Mobile Shop" data-title="Get a Website Like This" class="h-11 px-5 rounded-full bg-cyanTech hover:bg-cyan-400 text-slate-950 font-extrabold text-xs transition">Get a website like this</button>
+    </div>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="qvModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="qvBackdrop" class="absolute inset-0 bg-slate-950/65 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="qvClose" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-slate-700 hover:bg-indigo-50 inline-flex items-center justify-center shadow">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+    </button>
+    <div class="bg-slate-100 aspect-[3/4] sm:aspect-auto">
+      <img id="qvImg" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qvBadge" class="inline-block px-2.5 py-1 rounded-full bg-indigo-50 text-indigoTech text-xs font-bold"></span>
+        <h3 id="qvTitle" class="font-display text-2xl font-bold text-indigoTech-dark mt-2"></h3>
+        <p id="qvPrice" class="text-xl font-bold text-cyanTech-dark mt-2"></p>
+        <p id="qvDesc" class="text-sm text-slate-600 mt-3 leading-relaxed"></p>
+        <p id="qvMeta" class="text-xs text-slate-600 mt-3 bg-indigo-50/70 rounded-xl p-3 border border-indigo-100"></p>
+      </div>
+      <div class="mt-6 flex items-center gap-3">
+        <div class="inline-flex items-center border border-slate-200 rounded-full h-11">
+          <button id="qvMinus" type="button" class="w-10 h-11 text-slate-700 font-bold hover:text-indigoTech">-</button>
+          <span id="qvQty" class="w-8 text-center text-sm font-bold">1</span>
+          <button id="qvPlus" type="button" class="w-10 h-11 text-slate-700 font-bold hover:text-indigoTech">+</button>
+        </div>
+        <button id="qvAddBtn" type="button" class="flex-1 h-11 rounded-full bg-indigoTech hover:bg-indigoTech-dark text-cyan-300 font-bold text-sm transition">Add to Cart</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden justify-end">
+  <div id="cartBackdrop" class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs"></div>
+  <div class="relative w-full max-w-md bg-white h-full shadow-2xl flex flex-col">
+    <div class="px-5 py-4 border-b border-indigo-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-display text-xl font-bold text-indigoTech-dark">Your Tech Cart</h3>
+        <p class="text-xs text-slate-500">Sealed GST units + free screen guard</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close cart" class="w-11 h-11 rounded-xl inline-flex items-center justify-center text-slate-600 hover:bg-indigo-50">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+    <div class="p-5 border-t border-indigo-100 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-base font-bold text-indigoTech-dark">
+        <span>Total Payable</span>
+        <span id="cartTotal" class="text-cyanTech-dark">₹0</span>
+      </div>
+      <div class="grid grid-cols-2 gap-2.5">
+        <input id="orderName" type="text" placeholder="Your Name" class="h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigoTech/30">
+        <input id="orderPhone" type="tel" placeholder="Phone Number" class="h-11 px-3 rounded-xl border border-slate-200 bg-white text-sm focus:outline-none focus:ring-2 focus:ring-indigoTech/30">
+      </div>
+      <button id="placeOrderBtn" type="button" class="w-full h-12 rounded-full bg-indigoTech hover:bg-indigoTech-dark text-cyan-300 font-bold text-sm transition shadow">Place Order</button>
+      <div id="orderConfirmation" class="hidden rounded-2xl bg-white border border-indigo-200 p-3.5 space-y-2.5">
+        <p class="text-xs font-bold text-indigoTech-dark">Sample Order Summary Ready</p>
+        <pre id="orderSummaryText" class="text-[11px] text-slate-700 whitespace-pre-wrap font-sans bg-indigo-50/70 p-2.5 rounded-xl max-h-36 overflow-y-auto"></pre>
+        <a id="orderWaBtn" href="#" target="_blank" rel="noopener" class="w-full h-11 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs inline-flex items-center justify-center transition">Send on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const WA_NUMBER = '919135041918';
+const PRODUCTS = [
+  { id: 'mw1', name: 'Titanium Pro Max 5G (256GB)', cat: 'Smartphones', price: 84999, badge: 'Flagship 5G', img: 'img/prod-01.jpg', short: 'Aerospace titanium frame, 48MP 5x telephoto pro camera & 120Hz OLED.', meta: '1-Year Indian Warranty • Sealed Box • 0% EMI Available' },
+  { id: 'mw2', name: 'Ultra Fold 5G Foldable (512GB)', cat: 'Smartphones', price: 124999, badge: 'Dual OLED', img: 'img/prod-02.jpg', short: 'Ultra-thin 7.6" foldable canvas with zero-gap hinge & multitasking dock.', meta: '1-Year Warranty • Free Fold Care Cover Included' },
+  { id: 'mw3', name: 'Apex Note 5G + Precision Stylus', cat: 'Smartphones', price: 69999, badge: '200MP Quad', img: 'img/prod-03.jpg', short: 'Built-in low-latency stylus, 200MP nightography sensor & 5000mAh battery.', meta: '1-Year Warranty • 45W Fast Charge Support' },
+  { id: 'mw4', name: 'ProTab 12.4" OLED + Keyboard Folio', cat: 'Tablets', price: 54999, badge: 'Work Ready', img: 'img/prod-04.jpg', short: '120Hz anti-reflective OLED screen paired with backlit trackpad keyboard.', meta: 'Wi-Fi + 5G Ready • 14-Hour Battery Life' },
+  { id: 'mw5', name: 'SonicBuds Pro 48dB ANC Earbuds', cat: 'Audio', price: 8999, badge: 'Hi-Res ANC', img: 'img/prod-05.jpg', short: 'Adaptive active noise cancellation, spatial audio & 36-hour battery case.', meta: 'IP54 Sweat Resistant • Dual-Device Multipoint' },
+  { id: 'mw6', name: 'ChronoFit Titanium AMOLED Watch', cat: 'Wearables', price: 16999, badge: 'Dual-Band GPS', img: 'img/prod-06.jpg', short: 'Sapphire glass display, SpO2 + ECG health sensors & 7-day battery.', meta: '5ATM Swim Proof • Bluetooth Calling Included' },
+  { id: 'mw7', name: 'VoltMax 100W 3-Port GaN Charger', cat: 'Accessories', price: 3499, badge: 'BIS Certified', img: 'img/prod-07.jpg', short: 'Charges laptop + 5G phone + earbuds simultaneously with braided USB-C cable.', meta: '2-Year Replacement Warranty • Surge Protected' },
+  { id: 'mw8', name: 'MagSlim 10,000mAh Magnetic Powerbank', cat: 'Accessories', price: 2999, badge: '15W Qi2 Snap', img: 'img/prod-08.jpg', short: 'Anodized aluminum pocket-slim magnetic wireless powerbank + 20W USB-C.', meta: 'Airline Safe • Pass-Through Charging Supported' }
+];
+
+const formatINR = n => '₹' + Number(n).toLocaleString('en-IN');
+let activeCat = 'All';
+let searchTerm = '';
+let cart = [];
+let qvProduct = null;
+let qvCount = 1;
+
+const productGrid = document.getElementById('productGrid');
+const emptyState = document.getElementById('emptyState');
+
+function renderProducts() {
+  const list = PRODUCTS.filter(p => {
+    const matchCat = activeCat === 'All' || p.cat === activeCat;
+    const q = searchTerm.trim().toLowerCase();
+    const matchSearch = !q || p.name.toLowerCase().includes(q) || p.short.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q);
+    return matchCat && matchSearch;
+  });
+  if (!list.length) {
+    productGrid.innerHTML = '';
+    emptyState.classList.remove('hidden');
+    return;
+  }
+  emptyState.classList.add('hidden');
+  productGrid.innerHTML = list.map(p => `
+    <article class="group bg-white rounded-2xl border border-indigo-100 overflow-hidden shadow-2xs hover:shadow-xl transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-slate-100 overflow-hidden cursor-pointer" onclick="openQuickView('${p.id}')">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-indigoTech/90 text-cyan-300 text-[11px] font-bold shadow-xs">${p.badge}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col">
+        <span class="text-[11px] font-semibold uppercase tracking-wider text-cyanTech-dark">${p.cat}</span>
+        <h3 class="font-display text-base sm:text-lg font-bold text-indigoTech-dark mt-0.5 leading-snug cursor-pointer hover:text-indigoTech-mid" onclick="openQuickView('${p.id}')">${p.name}</h3>
+        <p class="text-xs text-slate-600 mt-1 line-clamp-2 flex-1">${p.short}</p>
+        <div class="mt-3 pt-3 border-t border-indigo-50 flex items-center justify-between gap-2">
+          <span class="text-base sm:text-lg font-bold text-indigoTech-dark">${formatINR(p.price)}</span>
+          <button type="button" onclick="addToCart('${p.id}', 1)" class="h-11 px-3.5 sm:px-4 rounded-full bg-indigoTech hover:bg-indigoTech-dark text-cyan-300 text-xs font-bold transition">+ Add</button>
+        </div>
+      </div>
+    </article>
+  `).join('');
+}
+
+function updateEmi() {
+  const sel = document.getElementById('emiDevice');
+  const price = Number(sel.value);
+  const label = sel.options[sel.selectedIndex].text;
+  const ex = Number(document.getElementById('emiExchange').value);
+  const months = Number(document.getElementById('emiTenure').value);
+  const net = Math.max(0, price - ex);
+  const monthly = Math.ceil(net / months);
+  document.getElementById('exchangeLabel').textContent = formatINR(ex);
+  document.getElementById('emiNet').textContent = formatINR(net);
+  document.getElementById('emiMonthly').textContent = formatINR(monthly) + ' / mo';
+  const msg = `Hello Mobi World,\nI'd like a 0% EMI & Exchange quote:\nDevice: ${label}\nEst. Old Phone Exchange: ${formatINR(ex)}\nNet Payable: ${formatINR(net)}\nTenure: ${months} Months (~${formatINR(monthly)}/mo)`;
+  document.getElementById('emiWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+}
+document.getElementById('emiDevice').addEventListener('change', updateEmi);
+document.getElementById('emiTenure').addEventListener('change', updateEmi);
+document.getElementById('emiExchange').addEventListener('input', updateEmi);
+
+function setCategory(cat) {
+  activeCat = cat;
+  document.querySelectorAll('.filter-tab').forEach(btn => {
+    const on = btn.dataset.filter === cat;
+    btn.className = 'filter-tab h-11 px-4 rounded-full text-sm font-semibold flex-none transition ' + (on ? 'bg-indigoTech text-white' : 'bg-indigo-50 text-slate-700 hover:bg-indigo-100');
+  });
+  renderProducts();
+}
+
+document.querySelectorAll('.filter-tab').forEach(b => b.addEventListener('click', () => setCategory(b.dataset.filter)));
+document.querySelectorAll('[data-cat-pick]').forEach(b => b.addEventListener('click', () => {
+  setCategory(b.dataset.catPick);
+  document.getElementById('products').scrollIntoView({ behavior: 'smooth' });
+}));
+
+function syncSearch(val) {
+  searchTerm = val;
+  document.getElementById('headerSearch').value = val;
+  document.getElementById('mobileSearch').value = val;
+  renderProducts();
+}
+document.getElementById('headerSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('mobileSearch').addEventListener('input', e => syncSearch(e.target.value));
+document.getElementById('resetFilterBtn').addEventListener('click', () => { syncSearch(''); setCategory('All'); });
+
+function openQuickView(id) {
+  qvProduct = PRODUCTS.find(p => p.id === id);
+  if (!qvProduct) return;
+  qvCount = 1;
+  document.getElementById('qvImg').src = qvProduct.img;
+  document.getElementById('qvImg').alt = qvProduct.name;
+  document.getElementById('qvBadge').textContent = qvProduct.badge;
+  document.getElementById('qvTitle').textContent = qvProduct.name;
+  document.getElementById('qvPrice').textContent = formatINR(qvProduct.price);
+  document.getElementById('qvDesc').textContent = qvProduct.short;
+  document.getElementById('qvMeta').textContent = qvProduct.meta;
+  document.getElementById('qvQty').textContent = '1';
+  const m = document.getElementById('qvModal');
+  m.classList.remove('hidden');
+  m.classList.add('flex');
+}
+function closeQuickView() {
+  const m = document.getElementById('qvModal');
+  m.classList.add('hidden');
+  m.classList.remove('flex');
+}
+document.getElementById('qvClose').addEventListener('click', closeQuickView);
+document.getElementById('qvBackdrop').addEventListener('click', closeQuickView);
+document.getElementById('qvMinus').addEventListener('click', () => { qvCount = Math.max(1, qvCount - 1); document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvPlus').addEventListener('click', () => { qvCount += 1; document.getElementById('qvQty').textContent = qvCount; });
+document.getElementById('qvAddBtn').addEventListener('click', () => {
+  if (qvProduct) addToCart(qvProduct.id, qvCount);
+  closeQuickView();
+});
+
+function addToCart(id, qty) {
+  const prod = PRODUCTS.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === id);
+  if (ex) ex.qty += qty;
+  else cart.push({ ...prod, qty });
+  renderCart();
+  openCart();
+}
+function updateCartQty(id, delta) {
+  const item = cart.find(c => c.id === id);
+  if (!item) return;
+  item.qty += delta;
+  if (item.qty <= 0) cart = cart.filter(c => c.id !== id);
+  renderCart();
+}
+function renderCart() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById('cartCount').textContent = count;
+  document.getElementById('cartTotal').textContent = formatINR(total);
+  const box = document.getElementById('cartItems');
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-slate-500 text-sm">Your tech cart is empty.<br>Add a phone, tablet or accessory to place a sample order.</div>';
+    document.getElementById('orderConfirmation').classList.add('hidden');
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex gap-3 p-3 rounded-2xl border border-indigo-100 bg-white">
+      <img src="${item.img}" width="64" height="80" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover flex-none">
+      <div class="flex-1 min-w-0">
+        <p class="font-semibold text-sm text-indigoTech-dark truncate">${item.name}</p>
+        <p class="text-xs font-bold text-cyanTech-dark mt-0.5">${formatINR(item.price)}</p>
+        <div class="mt-2 inline-flex items-center border border-slate-200 rounded-full">
+          <button type="button" onclick="updateCartQty('${item.id}', -1)" class="w-8 h-8 text-xs font-bold text-slate-700">-</button>
+          <span class="w-7 text-center text-xs font-bold">${item.qty}</span>
+          <button type="button" onclick="updateCartQty('${item.id}', 1)" class="w-8 h-8 text-xs font-bold text-slate-700">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-sm text-indigoTech-dark">${formatINR(item.price * item.qty)}</div>
+    </div>
+  `).join('');
+}
+
+function openCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.remove('hidden');
+  d.classList.add('flex');
+}
+function closeCart() {
+  const d = document.getElementById('cartDrawer');
+  d.classList.add('hidden');
+  d.classList.remove('flex');
+}
+document.getElementById('cartBtn').addEventListener('click', openCart);
+document.getElementById('closeCartBtn').addEventListener('click', closeCart);
+document.getElementById('cartBackdrop').addEventListener('click', closeCart);
+
+document.getElementById('placeOrderBtn').addEventListener('click', () => {
+  if (!cart.length) return;
+  const name = document.getElementById('orderName').value.trim() || 'Guest Customer';
+  const phone = document.getElementById('orderPhone').value.trim() || 'Not provided';
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} x${i.qty} — ${formatINR(i.price * i.qty)}`).join('\n');
+  const msg = `Hello Mobi World,\nI would like to place a sample order:\n\n${lines}\n\nTotal: ${formatINR(total)}\nName: ${name}\nPhone: ${phone}`;
+  document.getElementById('orderSummaryText').textContent = msg;
+  document.getElementById('orderWaBtn').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('orderConfirmation').classList.remove('hidden');
+});
+
+document.getElementById('contactForm').addEventListener('submit', e => {
+  e.preventDefault();
+  const name = document.getElementById('cName').value.trim();
+  const phone = document.getElementById('cPhone').value.trim();
+  const m = document.getElementById('cMsg').value.trim();
+  const msg = `Hello Mobi World,\nEnquiry from ${name} (${phone}):\n${m}`;
+  document.getElementById('contactPreview').textContent = msg;
+  document.getElementById('contactWaLink').href = `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(msg)}`;
+  document.getElementById('contactResult').classList.remove('hidden');
+});
+
+document.querySelectorAll('.faq-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const ans = btn.nextElementSibling;
+    const icon = btn.querySelector('.faq-icon');
+    const isOpen = !ans.classList.contains('hidden');
+    document.querySelectorAll('.faq-ans').forEach(a => a.classList.add('hidden'));
+    document.querySelectorAll('.faq-icon').forEach(i => i.textContent = '+');
+    if (!isOpen) { ans.classList.remove('hidden'); icon.textContent = '−'; }
+  });
+});
+
+const mobileMenu = document.getElementById('mobileMenu');
+document.getElementById('menuBtn').addEventListener('click', () => mobileMenu.classList.remove('hidden'));
+document.getElementById('closeMenuBtn').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.getElementById('mobileMenuBackdrop').addEventListener('click', () => mobileMenu.classList.add('hidden'));
+document.querySelectorAll('.mobile-nav-link').forEach(l => l.addEventListener('click', () => mobileMenu.classList.add('hidden')));
+
+let curSlide = 0;
+const slides = document.querySelectorAll('.hero-slide');
+const dots = document.querySelectorAll('.hero-dot');
+function goSlide(idx) {
+  curSlide = idx;
+  slides.forEach((s, i) => s.classList.toggle('active', i === idx));
+  dots.forEach((d, i) => {
+    d.classList.toggle('w-7', i === idx);
+    d.classList.toggle('bg-cyan-300', i === idx);
+    d.classList.toggle('w-2.5', i !== idx);
+    d.classList.toggle('bg-white/50', i !== idx);
+  });
+}
+dots.forEach(d => d.addEventListener('click', () => goSlide(Number(d.dataset.slide))));
+setInterval(() => goSlide((curSlide + 1) % slides.length), 5500);
+
+updateEmi();
+renderProducts();
+renderCart();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
