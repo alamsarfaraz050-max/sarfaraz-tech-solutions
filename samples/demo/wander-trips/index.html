@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wander Trips — Curated Holidays &amp; Tours | Go Where Your Heart Wants</title>
+  <meta name="description" content="Explore handpicked domestic and international holiday packages with Wander Trips. Estimate custom trip costs instantly and receive bespoke day-by-day itineraries on WhatsApp.">
+  <meta property="og:title" content="Wander Trips — Go Where Your Heart Wants">
+  <meta property="og:description" content="Maldives, Kashmir, Bali, Dubai, Swiss Alps &amp; Kerala luxury tours with instant cost calculator.">
+  <meta property="og:image" content="img/hero-1.jpg">
+  <meta name="theme-color" content="#0C4A6E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,700;1,9..144,500&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['Fraunces', 'Georgia', 'serif'],
+            sans: ['Plus Jakarta Sans', 'system-ui', 'sans-serif']
+          },
+          colors: {
+            ocean: '#0C4A6E',
+            oceandeep: '#082F49',
+            coral: '#E85D4A',
+            coraldark: '#C94432',
+            sandbg: '#FAF9F6'
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    html, body { overflow-x: hidden; background-color: #FAF9F6; color: #082F49; }
+    .hero-slide { transition: opacity 0.8s ease; }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.65s ease, transform 0.65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+<style>
+:root{--primary:#14213D;--primary-soft:#e8ecf5;--ink:#1d2330;--line:#e5e1d8;--muted:#667085;--dbh:46px}
+dialog.stsq{margin:auto}@media(max-width:560px){dialog.stsq{margin:auto 0 0}}
+.stsdb{position:sticky;top:0;z-index:60;height:var(--dbh);background:#14213D;color:#fff;display:flex;align-items:center;gap:10px;padding:0 14px;font:500 13.5px Inter,system-ui,sans-serif;white-space:nowrap}
+.stsdb img{border-radius:50%;display:block;flex:none}
+.stsdb .pill{background:#F5B82E;color:#14213D;font-weight:800;padding:4px 10px;border-radius:99px;font-size:11.5px;letter-spacing:.8px}
+.stsdb .t{overflow:hidden;text-overflow:ellipsis;min-width:0}.stsdb .sp{flex:1}
+.stsdb a{color:#fff;text-decoration:none;opacity:.85}
+.stsdb .sub{background:#F5B82E;color:#14213D;font-weight:800;padding:8px 14px;border-radius:99px;opacity:1;font-size:13px}
+header.sticky{top:var(--dbh)!important}
+@media(max-width:640px){.stsdb{gap:8px;padding:0 10px;font-size:12px}.stsdb .t{display:none}.stsdb .pill{font-size:10.5px;padding:4px 8px}.stsdb .sub{padding:8px 11px;font-size:12px}}
+@media(max-width:400px){.stsdb{gap:6px;padding:0 8px}.stsdb .pill{display:none}.stsdb .sub{padding:8px 10px}}
+@media(max-width:920px){.chat-fab{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;height:40px!important;width:148px!important;padding:0 14px!important;font-size:13px!important;font-weight:700!important;border-radius:999px!important;bottom:12px!important;right:10px!important;left:auto!important;white-space:nowrap!important}}
+</style>
+</head>
+<body class="font-sans antialiased text-oceandeep bg-sandbg">
+<div class="stsdb"><a href="/" aria-label="Sarfaraz Tech Solutions home" style="opacity:1;display:flex"><img src="/logo-sts.png" width="30" height="30" alt="Sarfaraz Tech Solutions logo"></a><span class="pill">LIVE DEMO</span><span class="t">Travel &amp; Tours website demo</span><span class="sp"></span><a href="../../#web">&larr; All samples</a><a class="sub" href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Travel &amp; Tours" data-note="Website demo: Wander Trips" data-title="Submit Your Requirement Request">Submit Requirement</a></div>
+
+<!-- Sticky Header -->
+<header class="sticky z-40 bg-white/95 backdrop-blur-md border-b border-sky-100 shadow-sm">
+  <div class="max-w-7xl mx-auto px-3 sm:px-6 h-16 flex items-center justify-between gap-2 sm:gap-4">
+    <div class="flex items-center gap-2 min-w-0">
+      <button id="menuBtn" type="button" aria-label="Open menu" class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-xl border border-sky-100 text-oceandeep hover:bg-sky-50 shrink-0">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+      </button>
+      <a href="#top" class="flex items-center gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-xl bg-ocean text-white flex items-center justify-center font-serif font-bold text-lg shrink-0">WT</span>
+        <div class="leading-tight truncate">
+          <span class="block font-serif font-bold text-base sm:text-lg text-oceandeep truncate">Wander Trips</span>
+          <span class="hidden sm:block text-[10px] tracking-[0.2em] uppercase text-coral font-bold">Holidays &amp; Tours</span>
+        </div>
+      </a>
+    </div>
+
+    <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-600">
+      <a href="#collections" class="hover:text-coral transition">Destinations</a>
+      <a href="#packages" class="hover:text-coral transition">Tour Packages</a>
+      <a href="#estimator" class="hover:text-coral transition">Trip Estimator</a>
+      <a href="#how-it-works" class="hover:text-coral transition">How It Works</a>
+      <a href="#reviews" class="hover:text-coral transition">Reviews</a>
+      <a href="#contact" class="hover:text-coral transition">Plan Trip</a>
+    </nav>
+
+    <div class="flex items-center gap-2 shrink-0">
+      <div class="hidden md:flex items-center bg-sky-50/80 rounded-full px-3.5 py-2 border border-sky-100 focus-within:border-ocean transition">
+        <svg class="w-4 h-4 text-slate-400 mr-2 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 1010.5 18a7.5 7.5 0 006.15-3.35z"/></svg>
+        <input id="headerSearch" type="search" placeholder="Search Bali, Kashmir..." class="bg-transparent text-xs font-medium text-oceandeep placeholder-slate-400 focus:outline-none w-36 xl:w-44">
+      </div>
+      <button id="cartBtn" type="button" class="inline-flex items-center justify-center gap-2 min-h-[44px] px-3.5 sm:px-4 rounded-full bg-ocean hover:bg-coral text-white text-sm font-semibold transition shadow-sm">
+        <svg class="w-5 h-5 shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        <span class="hidden sm:inline">Trip Bag</span>
+        <span id="cartCount" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 rounded-full bg-coral text-white text-xs font-bold">0</span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- Mobile Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden">
+  <div id="mobileMenuBg" class="absolute inset-0 bg-oceandeep/60 backdrop-blur-xs"></div>
+  <div class="relative w-72 max-w-[82vw] h-full bg-white shadow-2xl p-6 flex flex-col">
+    <div class="flex items-center justify-between pb-4 border-b border-sky-100">
+      <span class="font-serif font-bold text-lg text-oceandeep">Wander Trips</span>
+      <button id="closeMenuBtn" type="button" aria-label="Close menu" class="w-11 h-11 rounded-xl bg-sky-50 flex items-center justify-center text-oceandeep">&times;</button>
+    </div>
+    <div class="mt-4">
+      <input id="mobileSearch" type="search" placeholder="Search destinations..." class="w-full px-3.5 py-2.5 rounded-xl bg-sky-50 border border-sky-100 text-sm focus:outline-none focus:border-ocean">
+    </div>
+    <nav class="mt-5 flex flex-col gap-1 text-sm font-semibold text-slate-700">
+      <a href="#collections" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">Destinations</a>
+      <a href="#packages" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">Tour Packages</a>
+      <a href="#estimator" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">Custom Trip Estimator</a>
+      <a href="#how-it-works" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">How Booking Works</a>
+      <a href="#about" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">About Wander Trips</a>
+      <a href="#faq" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">Travel FAQs</a>
+      <a href="#contact" class="mobile-link py-3 px-3 rounded-xl hover:bg-sky-50">Custom Enquiry</a>
+    </nav>
+    <div class="mt-auto pt-4 border-t border-sky-100">
+      <a href="https://wa.me/919135041918?text=Hi%20Wander%20Trips%2C%20I%20want%20to%20plan%20a%20custom%20holiday." target="_blank" rel="noopener" class="w-full inline-flex items-center justify-center min-h-[44px] rounded-xl bg-coral text-white font-bold text-sm">WhatsApp Travel Expert</a>
+    </div>
+  </div>
+</div>
+
+<!-- Hero Carousel -->
+<section id="top" class="relative overflow-hidden bg-oceandeep">
+  <div class="relative h-[520px] sm:h-[580px] lg:h-[640px] w-full">
+    <div class="hero-slide absolute inset-0 opacity-100" data-slide="0">
+      <img src="img/hero-1.jpg" width="1920" height="823" alt="Maldives overwater villas at sunrise" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#082F49]/[0.92] via-[#082F49]/[0.72] to-[#082F49]/[0.20]"></div>
+    </div>
+    <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" data-slide="1">
+      <img src="img/hero-2.jpg" width="1920" height="823" alt="Himalayan alpine lake Pangong Tso in Ladakh" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#082F49]/[0.92] via-[#082F49]/[0.72] to-[#082F49]/[0.20]"></div>
+    </div>
+    <div class="hero-slide absolute inset-0 opacity-0 pointer-events-none" data-slide="2">
+      <img src="img/hero-3.jpg" width="1920" height="823" alt="Luxury wooden houseboat in Kerala backwaters at sunset" class="w-full h-full object-cover">
+      <div class="absolute inset-0 bg-gradient-to-r from-[#082F49]/[0.92] via-[#082F49]/[0.72] to-[#082F49]/[0.20]"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 h-full flex items-center">
+      <div class="max-w-2xl text-white">
+        <span class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/15 backdrop-blur-sm border border-white/25 text-xs font-bold tracking-wider uppercase text-orange-200 mb-5">
+          <span class="w-2 h-2 rounded-full bg-coral"></span> IATA Accredited &bull; Handcrafted Holidays
+        </span>
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold leading-[1.1] tracking-tight mb-4">
+          Go Where Your <span class="italic text-orange-300">Heart Wants</span>
+        </h1>
+        <p class="text-sm sm:text-lg text-sky-100 leading-relaxed mb-7 max-w-xl">
+          From Kashmir houseboats and Goa pool villas to Bali, Dubai, and Swiss Alps — enjoy seamless flights, curated boutique stays, visa support, and 24/7 trip concierge.
+        </p>
+        <div class="flex flex-wrap items-center gap-3">
+          <a href="#packages" class="inline-flex items-center justify-center min-h-[48px] px-6 sm:px-7 rounded-full bg-coral hover:bg-coraldark text-white font-bold text-sm transition shadow-lg">
+            Explore Packages
+          </a>
+          <a href="#estimator" class="inline-flex items-center justify-center min-h-[48px] px-6 sm:px-7 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-sm border border-white/30 text-white font-bold text-sm transition">
+            Estimate Trip Cost
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-20 flex items-center gap-2.5">
+      <button type="button" class="hero-dot w-8 h-2 rounded-full bg-coral transition-all" data-dot="0" aria-label="Slide 1"></button>
+      <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" data-dot="1" aria-label="Slide 2"></button>
+      <button type="button" class="hero-dot w-2.5 h-2 rounded-full bg-white/50 hover:bg-white transition-all" data-dot="2" aria-label="Slide 3"></button>
+    </div>
+  </div>
+</section>
+
+<!-- Trust Strip -->
+<section class="bg-white border-b border-sky-100">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 py-7 grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-sky-50 text-ocean flex items-center justify-center shrink-0 font-bold text-lg">&#9992;</span>
+      <div>
+        <h3 class="font-bold text-sm text-oceandeep">Zero Hidden Costs</h3>
+        <p class="text-xs text-slate-500 mt-0.5">All taxes, transfers &amp; breakfasts clearly listed</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-orange-50 text-coral flex items-center justify-center shrink-0 font-bold text-lg">&#10003;</span>
+      <div>
+        <h3 class="font-bold text-sm text-oceandeep">99% Visa Success</h3>
+        <p class="text-xs text-slate-500 mt-0.5">End-to-end documentation &amp; forex help</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-sky-50 text-ocean flex items-center justify-center shrink-0 font-bold text-lg">&#9733;</span>
+      <div>
+        <h3 class="font-bold text-sm text-oceandeep">Handpicked Stays</h3>
+        <p class="text-xs text-slate-500 mt-0.5">4.5+ rated resorts &amp; private AC transfers</p>
+      </div>
+    </div>
+    <div class="flex items-start gap-3">
+      <span class="w-10 h-10 rounded-xl bg-orange-50 text-coral flex items-center justify-center shrink-0 font-bold text-lg">24/7</span>
+      <div>
+        <h3 class="font-bold text-sm text-oceandeep">Live WhatsApp Concierge</h3>
+        <p class="text-xs text-slate-500 mt-0.5">Real human support throughout your journey</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 Travel Collections -->
+<section id="collections" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Pick Your Vibe</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-oceandeep mt-1">Browse by Travel Mood</h2>
+    </div>
+    <p class="text-sm text-slate-500 max-w-md">Whether it is a 4-day beach reset, a Himalayan road trip, or a European honeymoon, we tailor every night.</p>
+  </div>
+  <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-3.5 sm:gap-5">
+    <a href="#packages" data-cat-jump="Beach" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-1.jpg" width="840" height="1050" loading="lazy" alt="Tropical Goa and Andaman Beach Escapes" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-oceandeep/85 via-oceandeep/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-200 font-semibold">Goa &bull; Andaman</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Beach Escapes</h3>
+      </div>
+    </a>
+    <a href="#packages" data-cat-jump="Mountains" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-2.jpg" width="840" height="1050" loading="lazy" alt="Munnar and Himalayan Mountain Retreats" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-oceandeep/85 via-oceandeep/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-200 font-semibold">Kashmir &bull; Munnar</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Hill Retreats</h3>
+      </div>
+    </a>
+    <a href="#packages" data-cat-jump="International" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-3.jpg" width="840" height="1050" loading="lazy" alt="International Holidays Bali Dubai Europe" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-oceandeep/85 via-oceandeep/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-200 font-semibold">Visa Assisted</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">International</h3>
+      </div>
+    </a>
+    <a href="#packages" data-cat-jump="Heritage" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm">
+      <img src="img/cat-4.jpg" width="840" height="1050" loading="lazy" alt="Royal Rajasthan Palaces and Heritage Tours" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-oceandeep/85 via-oceandeep/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-200 font-semibold">Udaipur &bull; Thar</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Royal Heritage</h3>
+      </div>
+    </a>
+    <a href="#packages" data-cat-jump="Honeymoon" class="group relative rounded-2xl overflow-hidden aspect-[4/5] shadow-sm col-span-2 md:col-span-1">
+      <img src="img/cat-5.jpg" width="840" height="1050" loading="lazy" alt="Luxury Honeymoon Pool Villas" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+      <div class="absolute inset-0 bg-gradient-to-t from-oceandeep/85 via-oceandeep/20 to-transparent"></div>
+      <div class="absolute bottom-3.5 left-3.5 right-3.5 text-white">
+        <span class="text-[11px] uppercase tracking-wider text-orange-200 font-semibold">Private Villas</span>
+        <h3 class="font-serif font-bold text-base sm:text-lg leading-tight mt-0.5">Honeymoon</h3>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- Business-Specific Block: Interactive Custom Trip & Package Cost Estimator -->
+<section id="estimator" class="max-w-7xl mx-auto px-4 sm:px-6 py-10 reveal">
+  <div class="rounded-3xl bg-oceandeep text-white overflow-hidden shadow-xl border border-sky-800/70">
+    <div class="grid lg:grid-cols-12">
+      <div class="lg:col-span-7 p-6 sm:p-10">
+        <span class="inline-block px-3 py-1 rounded-full bg-coral/25 text-orange-200 text-xs font-bold uppercase tracking-wider mb-3">Instant Holiday Budgeter</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold leading-tight">Custom Trip Cost Estimator</h2>
+        <p class="text-sm text-sky-200 mt-2 mb-6">Configure your destination, group size, nights, and hotel category to see an instant all-inclusive estimate.</p>
+
+        <div class="grid sm:grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="tripDest" class="block text-xs font-semibold text-sky-200 mb-1.5">Destination</label>
+            <select id="tripDest" class="w-full min-h-[44px] px-4 rounded-xl bg-sky-950 border border-sky-700 text-white font-semibold text-sm focus:outline-none focus:border-coral">
+              <option value="Kashmir Paradise" data-base="4200" data-flight="9500">Kashmir (Srinagar &amp; Gulmarg)</option>
+              <option value="Bali Luxury Villa" data-base="6500" data-flight="28000" selected>Bali, Indonesia (Ubud &amp; Seminyak)</option>
+              <option value="Dubai Skyline & Desert" data-base="7200" data-flight="22000">Dubai, UAE (Marina &amp; Desert)</option>
+              <option value="Goa & South Beaches" data-base="3800" data-flight="8500">Goa Boutique Beach Escape</option>
+              <option value="Maldives Water Villa" data-base="14500" data-flight="24000">Maldives Overwater Resort</option>
+              <option value="Swiss Alps Panorama" data-base="16000" data-flight="58000">Switzerland (Interlaken &amp; Lucerne)</option>
+            </select>
+          </div>
+          <div>
+            <label for="tripHotel" class="block text-xs font-semibold text-sky-200 mb-1.5">Hotel Category</label>
+            <select id="tripHotel" class="w-full min-h-[44px] px-4 rounded-xl bg-sky-950 border border-sky-700 text-white font-semibold text-sm focus:outline-none focus:border-coral">
+              <option value="3-Star Boutique" data-mult="1">3-Star Boutique Stay</option>
+              <option value="4-Star Premium" data-mult="1.35" selected>4-Star Premium Resort (+35%)</option>
+              <option value="5-Star Luxury" data-mult="1.85">5-Star Luxury &amp; Pool Villa (+85%)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-2 gap-4 mb-5">
+          <div>
+            <label for="tripPax" class="block text-xs font-semibold text-sky-200 mb-1.5">Travellers: <span id="paxVal" class="text-orange-300 font-bold">2 Adults</span></label>
+            <input id="tripPax" type="range" min="1" max="10" value="2" class="w-full accent-coral cursor-pointer mt-2">
+          </div>
+          <div>
+            <label for="tripNights" class="block text-xs font-semibold text-sky-200 mb-1.5">Duration: <span id="nightsVal" class="text-orange-300 font-bold">5 Nights</span></label>
+            <input id="tripNights" type="range" min="3" max="8" value="5" class="w-full accent-coral cursor-pointer mt-2">
+          </div>
+        </div>
+
+        <label class="inline-flex items-center gap-3 px-4 py-3 rounded-xl bg-sky-950/80 border border-sky-700 cursor-pointer">
+          <input id="tripFlights" type="checkbox" checked class="w-5 h-5 accent-coral">
+          <span class="text-xs font-semibold text-sky-100">Include Return Economy Flights from Major Indian Cities</span>
+        </label>
+      </div>
+
+      <div class="lg:col-span-5 bg-sky-950/90 p-6 sm:p-10 flex flex-col justify-between border-t lg:border-t-0 lg:border-l border-sky-800">
+        <div>
+          <p class="text-xs uppercase tracking-widest text-orange-300 font-bold mb-4">Estimated Holiday Budget</p>
+          <div class="grid grid-cols-2 gap-3 mb-5">
+            <div class="rounded-2xl bg-oceandeep p-4 border border-sky-800">
+              <span class="text-xs text-sky-300">Per Person</span>
+              <p id="estPerPerson" class="text-xl sm:text-2xl font-bold text-white mt-1">&#8377;71,875</p>
+            </div>
+            <div class="rounded-2xl bg-oceandeep p-4 border border-sky-800">
+              <span class="text-xs text-sky-300">Package Span</span>
+              <p id="estSpan" class="text-xl sm:text-2xl font-bold text-orange-300 mt-1">5N / 6D</p>
+            </div>
+          </div>
+          <div class="rounded-2xl bg-coral/15 border border-coral/40 p-4 mb-6">
+            <span class="text-xs text-orange-200">Total Group Estimate</span>
+            <p id="estTotal" class="font-serif text-3xl font-bold text-white mt-1">&#8377;1,43,750</p>
+            <p id="estNote" class="text-[11px] text-sky-200 mt-1">Includes breakfast, private transfers, sightseeing &amp; return flights</p>
+          </div>
+        </div>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <button id="tripAddBag" type="button" class="flex-1 min-h-[46px] px-4 rounded-xl bg-coral hover:bg-coraldark text-white font-bold text-sm transition">
+            Add to Trip Bag
+          </button>
+          <a id="tripWaBtn" href="#" target="_blank" rel="noopener" class="flex-1 min-h-[46px] px-4 rounded-xl bg-white text-oceandeep hover:bg-sky-50 font-bold text-sm inline-flex items-center justify-center transition">
+            Get Itinerary
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 12 Featured Tour Packages -->
+<section id="packages" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+    <div>
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Bestselling Departures</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-oceandeep mt-1">Signature Tour Packages</h2>
+    </div>
+    <div id="filterTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+      <button type="button" data-cat="All" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-bold bg-ocean text-white shrink-0 transition">All (12)</button>
+      <button type="button" data-cat="Beach" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-100 text-slate-700 hover:border-ocean shrink-0 transition">Beach</button>
+      <button type="button" data-cat="Mountains" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-100 text-slate-700 hover:border-ocean shrink-0 transition">Mountains</button>
+      <button type="button" data-cat="International" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-100 text-slate-700 hover:border-ocean shrink-0 transition">International</button>
+      <button type="button" data-cat="Heritage" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-100 text-slate-700 hover:border-ocean shrink-0 transition">Heritage</button>
+      <button type="button" data-cat="Honeymoon" class="filter-btn min-h-[44px] px-4 rounded-full text-xs sm:text-sm font-semibold bg-white border border-sky-100 text-slate-700 hover:border-ocean shrink-0 transition">Honeymoon</button>
+    </div>
+  </div>
+
+  <div id="productGrid" class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-3.5 sm:gap-6"></div>
+  <div id="emptyState" class="hidden text-center py-12 bg-white rounded-2xl border border-sky-100 mt-4">
+    <p class="font-serif text-lg font-bold text-oceandeep">No matching holiday packages found</p>
+    <p class="text-sm text-slate-500 mt-1">Try another destination or reset your filters.</p>
+  </div>
+</section>
+
+<!-- Seasonal Offer Banner -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 py-6 reveal">
+  <div class="rounded-3xl bg-gradient-to-r from-coral to-coraldark text-white p-7 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-lg">
+    <div>
+      <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-xs font-bold uppercase tracking-wider mb-2">Early Bird Holiday Sale</span>
+      <h2 class="font-serif text-2xl sm:text-3xl font-bold">Flat &#8377;10,000 Off Couple Packages + Free Candlelight Dinner</h2>
+      <p class="text-sm text-orange-100 mt-1.5">Lock your dates with just 15% booking token and enjoy flexible zero-penalty rescheduling.</p>
+    </div>
+    <a href="#contact" class="inline-flex items-center justify-center min-h-[48px] px-6 rounded-full bg-white text-oceandeep hover:bg-sky-50 font-bold text-sm shrink-0 transition shadow">
+      Claim Offer on WhatsApp
+    </a>
+  </div>
+</section>
+
+<!-- How Booking Works -->
+<section id="how-it-works" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="text-center max-w-2xl mx-auto mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Effortless Planning</span>
+    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-oceandeep mt-1">From Dreaming to Boarding in 4 Steps</h2>
+  </div>
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-ocean text-white font-serif font-bold flex items-center justify-center mb-4">01</span>
+      <h3 class="font-bold text-base text-oceandeep">Pick or Estimate</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Choose a curated package or build your custom trip budget in seconds.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-ocean text-white font-serif font-bold flex items-center justify-center mb-4">02</span>
+      <h3 class="font-bold text-base text-oceandeep">Bespoke Day-by-Day Plan</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Receive a custom PDF itinerary with hotel photos, flight options &amp; local food picks.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-ocean text-white font-serif font-bold flex items-center justify-center mb-4">03</span>
+      <h3 class="font-bold text-base text-oceandeep">Visas &amp; Vouchers</h3>
+      <p class="text-sm text-slate-600 mt-1.5">We handle e-visas, travel insurance, airport pickups, and priority attraction passes.</p>
+    </div>
+    <div class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <span class="w-10 h-10 rounded-full bg-ocean text-white font-serif font-bold flex items-center justify-center mb-4">04</span>
+      <h3 class="font-bold text-base text-oceandeep">Travel Stress-Free</h3>
+      <p class="text-sm text-slate-600 mt-1.5">Enjoy 24/7 live WhatsApp assistance from your first airport check-in till return home.</p>
+    </div>
+  </div>
+</section>
+
+<!-- About Wander Trips -->
+<section id="about" class="bg-white border-y border-sky-100 py-14 sm:py-16 reveal">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid lg:grid-cols-12 gap-8 items-center">
+    <div class="lg:col-span-5">
+      <div class="rounded-3xl overflow-hidden shadow-lg aspect-[4/3]">
+        <img src="img/hero-3.jpg" width="1920" height="823" loading="lazy" alt="Kerala luxury backwater houseboat experience" class="w-full h-full object-cover">
+      </div>
+    </div>
+    <div class="lg:col-span-7">
+      <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">About Wander Trips</span>
+      <h2 class="font-serif text-2xl sm:text-4xl font-bold text-oceandeep mt-1">Real Local Experts, Not Automated Call Centres</h2>
+      <p class="text-sm sm:text-base text-slate-600 leading-relaxed mt-4">
+        Every Wander Trips itinerary is personally vetted by destination specialists who have stayed at the resorts, tested the private chauffeurs, and timed the scenic routes. From multi-generational Indian family holidays with vegetarian meal preferences to private honeymoon pool villas, we obsess over every detail so you only collect memories.
+      </p>
+      <div class="grid grid-cols-3 gap-4 mt-7 pt-6 border-t border-sky-100">
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-coral">12,500+</p>
+          <p class="text-xs text-slate-500 mt-0.5">Happy Travellers</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-coral">38+</p>
+          <p class="text-xs text-slate-500 mt-0.5">Destinations Covered</p>
+        </div>
+        <div>
+          <p class="font-serif text-2xl sm:text-3xl font-bold text-coral">4.9/5</p>
+          <p class="text-xs text-slate-500 mt-0.5">Verified Rating</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Reviews -->
+<section id="reviews" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 sm:py-16 reveal">
+  <div class="text-center max-w-xl mx-auto mb-10">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Traveller Stories</span>
+    <h2 class="font-serif text-2xl sm:text-4xl font-bold text-oceandeep mt-1">Loved by Couples &amp; Families</h2>
+  </div>
+  <div class="grid md:grid-cols-3 gap-5">
+    <article class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <div class="text-coral text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="text-sm text-slate-700 leading-relaxed">"Our 6-night Bali honeymoon was pure magic. Private Ubud pool villa, floating breakfast, Nusa Penida boat transfer — everything ran like clockwork without a single hiccup."</p>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <p class="font-bold text-sm text-oceandeep">Karan &amp; Simran Kapoor</p>
+        <p class="text-xs text-slate-500">Bali Honeymoon &bull; Mumbai</p>
+      </div>
+    </article>
+    <article class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <div class="text-coral text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="text-sm text-slate-700 leading-relaxed">"Booked a 5-night Kashmir family trip for 8 people including my parents. Heated Dal Lake houseboat, Gondola priority tickets, and a super courteous Innova driver throughout."</p>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <p class="font-bold text-sm text-oceandeep">Prashant Agarwal</p>
+        <p class="text-xs text-slate-500">Kashmir Family Tour &bull; Delhi NCR</p>
+      </div>
+    </article>
+    <article class="bg-white rounded-2xl p-6 border border-sky-100 shadow-xs">
+      <div class="text-coral text-sm mb-3">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+      <p class="text-sm text-slate-700 leading-relaxed">"They sorted our Dubai visas in 72 hours and got us a Burj-view suite upgrade! Having a live WhatsApp group with our trip manager made international travel effortless."</p>
+      <div class="mt-4 pt-4 border-t border-slate-100">
+        <p class="font-bold text-sm text-oceandeep">Ayesha &amp; Tariq Khan</p>
+        <p class="text-xs text-slate-500">Dubai Luxury Tour &bull; Hyderabad</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="max-w-4xl mx-auto px-4 sm:px-6 py-12 reveal">
+  <div class="text-center mb-8">
+    <span class="text-xs font-bold uppercase tracking-[0.2em] text-coral">Travel Helpdesk</span>
+    <h2 class="font-serif text-2xl sm:text-3xl font-bold text-oceandeep mt-1">Frequently Asked Questions</h2>
+  </div>
+  <div class="space-y-3">
+    <details class="group bg-white rounded-2xl border border-sky-100 p-5" open>
+      <summary class="font-bold text-sm sm:text-base text-oceandeep cursor-pointer list-none flex items-center justify-between gap-4">
+        Can I customize any tour package to match my travel dates and flight city?
+        <span class="text-coral text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes! Every package is 100% customizable — you can add nights, upgrade room categories, depart from any Indian airport, and swap sightseeing activities.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-sky-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-oceandeep cursor-pointer list-none flex items-center justify-between gap-4">
+        Do international packages include visa processing and travel insurance?
+        <span class="text-coral text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Yes, our visa desk handles end-to-end documentation, appointments, and comprehensive overseas medical &amp; baggage insurance for Dubai, Singapore, Bali, Maldives, and Schengen Europe.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-sky-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-oceandeep cursor-pointer list-none flex items-center justify-between gap-4">
+        What is the booking token amount and cancellation policy?
+        <span class="text-coral text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">You can confirm land packages with a 15&ndash;20% token amount, with the balance due 21 days before departure. Free date changes are available up to 15 days prior on most hotels.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-sky-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-oceandeep cursor-pointer list-none flex items-center justify-between gap-4">
+        Can you arrange vegetarian or Jain meal options abroad?
+        <span class="text-coral text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">Absolutely. We pre-brief partner hotels, cruises, and airlines on your vegetarian, Jain, or halal dining preferences and share curated Indian restaurant guides at every stop.</p>
+    </details>
+    <details class="group bg-white rounded-2xl border border-sky-100 p-5">
+      <summary class="font-bold text-sm sm:text-base text-oceandeep cursor-pointer list-none flex items-center justify-between gap-4">
+        Are transfers private or shared group buses?
+        <span class="text-coral text-xl group-open:rotate-45 transition">+</span>
+      </summary>
+      <p class="text-sm text-slate-600 mt-3 leading-relaxed">All our standard and luxury packages include private AC sedan/SUV airport transfers and sightseeing vehicles unless you specifically opt for a fixed group departure.</p>
+    </details>
+  </div>
+</section>
+
+<!-- Contact / Custom Trip Enquiry -->
+<section id="contact" class="max-w-7xl mx-auto px-4 sm:px-6 py-14 reveal">
+  <div class="rounded-3xl bg-white border border-sky-100 shadow-sm overflow-hidden grid lg:grid-cols-12">
+    <div class="lg:col-span-5 bg-oceandeep text-white p-7 sm:p-10 flex flex-col justify-between">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-[0.2em] text-orange-300">Bespoke Travel Desk</span>
+        <h2 class="font-serif text-2xl sm:text-3xl font-bold mt-2">Plan Your Next Escape With Us</h2>
+        <p class="text-sm text-sky-200 mt-3 leading-relaxed">Tell us your dream destination and travel month. Our holiday specialist will send 3 tailored itinerary options on WhatsApp within 2 hours.</p>
+        <div class="mt-7 space-y-3 text-sm text-sky-100">
+          <p><strong class="text-orange-300">Lounge Office:</strong> Suite 308, Horizon Plaza, MG Road (Sample Address)</p>
+          <p><strong class="text-orange-300">Concierge Hours:</strong> Mon &ndash; Sun, 9:30 AM &ndash; 9:00 PM</p>
+          <p><strong class="text-orange-300">WhatsApp Desk:</strong> +91 91350 41918</p>
+        </div>
+      </div>
+      <div class="mt-8 pt-6 border-t border-sky-800">
+        <a href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Travel &amp; Tours" data-note="Website demo: Wander Trips" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-amber-400 text-oceandeep font-bold text-xs sm:text-sm hover:bg-amber-300 transition">
+          Get a Website Like This &rarr;
+        </a>
+      </div>
+    </div>
+
+    <div class="lg:col-span-7 p-7 sm:p-10">
+      <form id="contactForm" class="space-y-4">
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cName" class="block text-xs font-bold text-slate-600 mb-1.5">Your Name *</label>
+            <input id="cName" type="text" required placeholder="e.g. Siddharth Menon" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-ocean">
+          </div>
+          <div>
+            <label for="cPhone" class="block text-xs font-bold text-slate-600 mb-1.5">WhatsApp Number *</label>
+            <input id="cPhone" type="tel" required placeholder="+91 98XXX XXXXX" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-ocean">
+          </div>
+        </div>
+        <div class="grid sm:grid-cols-2 gap-4">
+          <div>
+            <label for="cDest" class="block text-xs font-bold text-slate-600 mb-1.5">Dream Destination</label>
+            <input id="cDest" type="text" placeholder="e.g. Bali, Kashmir, Europe..." class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-ocean">
+          </div>
+          <div>
+            <label for="cMonth" class="block text-xs font-bold text-slate-600 mb-1.5">Travel Month &amp; Group</label>
+            <input id="cMonth" type="text" placeholder="e.g. May 2026 • 2 Adults" class="w-full min-h-[44px] px-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-ocean">
+          </div>
+        </div>
+        <div>
+          <label for="cMsg" class="block text-xs font-bold text-slate-600 mb-1.5">Preferences &amp; Budget</label>
+          <textarea id="cMsg" rows="3" placeholder="Tell us your departure city, hotel star preference, honeymoon/family needs..." class="w-full p-4 rounded-xl bg-slate-50 border border-slate-200 text-sm focus:outline-none focus:border-ocean"></textarea>
+        </div>
+        <button type="submit" class="w-full sm:w-auto min-h-[48px] px-8 rounded-full bg-coral hover:bg-coraldark text-white font-bold text-sm transition shadow-md">
+          Request Custom Itinerary on WhatsApp &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-oceandeep text-sky-100 pt-12 pb-20 sm:pb-12 border-t border-sky-900">
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 grid sm:grid-cols-2 lg:grid-cols-4 gap-8 pb-10 border-b border-sky-900">
+    <div>
+      <div class="flex items-center gap-2.5 mb-3">
+        <span class="w-9 h-9 rounded-xl bg-coral text-white flex items-center justify-center font-serif font-bold text-lg">WT</span>
+        <span class="font-serif font-bold text-xl text-white">Wander Trips</span>
+      </div>
+      <p class="text-xs leading-relaxed text-sky-200">Go Where Your Heart Wants. Handcrafted domestic and international holidays with transparent pricing and 24/7 WhatsApp concierge.</p>
+    </div>
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3">Popular Escapes</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="#packages" class="hover:text-orange-300">Kashmir &amp; Ladakh</a></li>
+        <li><a href="#packages" class="hover:text-orange-300">Bali &amp; Maldives Villas</a></li>
+        <li><a href="#packages" class="hover:text-orange-300">Dubai &amp; Singapore</a></li>
+        <li><a href="#packages" class="hover:text-orange-300">Swiss Alps &amp; Europe</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3">Travel Tools</h4>
+      <ul class="space-y-2 text-xs">
+        <li><a href="#estimator" class="hover:text-orange-300">Custom Trip Cost Estimator</a></li>
+        <li><a href="#how-it-works" class="hover:text-orange-300">Visa &amp; Insurance Desk</a></li>
+        <li><a href="#reviews" class="hover:text-orange-300">Verified Guest Reviews</a></li>
+        <li><a href="#faq" class="hover:text-orange-300">Booking &amp; Cancellation Policy</a></li>
+      </ul>
+    </div>
+    <div>
+      <h4 class="font-bold text-white text-sm mb-3">Own a Travel Agency?</h4>
+      <p class="text-xs text-sky-200 mb-3">Launch a premium holiday portal with live trip cost estimator &amp; WhatsApp itinerary booking.</p>
+      <a href="#contact" data-req data-service="Custom Software / Web Portal" data-biz="Travel &amp; Tours" data-note="Website demo: Wander Trips" data-title="Get a Website Like This" class="inline-flex items-center justify-center min-h-[44px] px-5 rounded-full bg-coral hover:bg-coraldark text-white font-bold text-xs transition">
+        Get a Website Like This
+      </a>
+    </div>
+  </div>
+  <div class="max-w-7xl mx-auto px-4 sm:px-6 pt-6 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-sky-200">
+    <p>&copy; 2026 Wander Trips. Sample holiday packages for demonstration only.</p>
+    <p class="font-semibold text-white">Demo website by Sarfaraz Tech Solutions</p>
+  </div>
+</footer>
+
+<!-- Quick View Modal -->
+<div id="quickModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4">
+  <div id="quickModalBg" class="absolute inset-0 bg-oceandeep/70 backdrop-blur-xs"></div>
+  <div class="relative bg-white rounded-3xl max-w-2xl w-full overflow-hidden shadow-2xl grid sm:grid-cols-2 max-h-[90vh] overflow-y-auto">
+    <button id="closeQuickBtn" type="button" aria-label="Close quick view" class="absolute top-3 right-3 z-10 w-10 h-10 rounded-full bg-white/90 text-oceandeep font-bold text-xl flex items-center justify-center shadow">&times;</button>
+    <div class="aspect-[3/4] sm:aspect-auto bg-sky-50">
+      <img id="qmImg" src="img/prod-01.jpg" width="900" height="1200" alt="" class="w-full h-full object-cover">
+    </div>
+    <div class="p-6 flex flex-col justify-between">
+      <div>
+        <span id="qmCat" class="text-[11px] font-bold uppercase tracking-wider text-coral"></span>
+        <h3 id="qmTitle" class="font-serif text-2xl font-bold text-oceandeep mt-1"></h3>
+        <p id="qmPrice" class="text-xl font-extrabold text-ocean mt-2"></p>
+        <p id="qmSpec" class="text-xs font-semibold text-slate-500 mt-1"></p>
+        <p id="qmDesc" class="text-sm text-slate-600 leading-relaxed mt-3"></p>
+      </div>
+      <div class="mt-6 flex flex-col gap-2.5">
+        <button id="qmAddBtn" type="button" class="w-full min-h-[46px] rounded-xl bg-ocean hover:bg-coral text-white font-bold text-sm transition">Add to Trip Bag</button>
+        <a id="qmWaBtn" href="#" target="_blank" rel="noopener" class="w-full min-h-[44px] rounded-xl border border-sky-200 text-oceandeep hover:bg-sky-50 font-bold text-sm inline-flex items-center justify-center transition">Get Day-by-Day PDF on WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Trip Bag Drawer -->
+<div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+  <div id="cartBg" class="absolute inset-0 bg-oceandeep/60 backdrop-blur-xs"></div>
+  <aside class="absolute right-0 top-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col">
+    <div class="p-5 border-b border-sky-100 flex items-center justify-between">
+      <div>
+        <h3 class="font-serif font-bold text-xl text-oceandeep">Your Trip Bag</h3>
+        <p class="text-xs text-slate-500">Adjust travellers &amp; send booking enquiry on WhatsApp</p>
+      </div>
+      <button id="closeCartBtn" type="button" aria-label="Close bag" class="w-11 h-11 rounded-xl bg-sky-50 text-oceandeep text-xl font-bold">&times;</button>
+    </div>
+    <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+    <div class="p-5 border-t border-sky-100 bg-slate-50 space-y-3">
+      <div class="flex items-center justify-between text-sm">
+        <span class="font-semibold text-slate-600">Estimated Total</span>
+        <span id="cartTotal" class="font-serif text-xl font-bold text-oceandeep">&#8377;0</span>
+      </div>
+      <div id="orderPreviewBox" class="hidden rounded-xl bg-white border border-sky-100 p-3 text-xs text-slate-700 whitespace-pre-line max-h-32 overflow-y-auto"></div>
+      <button id="placeOrderBtn" type="button" class="w-full min-h-[48px] rounded-xl bg-ocean hover:bg-coral text-white font-bold text-sm transition">
+        Prepare Trip Enquiry
+      </button>
+      <a id="waOrderLink" href="#" target="_blank" rel="noopener" class="hidden w-full min-h-[48px] rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm items-center justify-center gap-2 transition">
+        Send Trip Request on WhatsApp &rarr;
+      </a>
+    </div>
+  </aside>
+</div>
+
+<!-- Toast -->
+<div id="toast" class="fixed bottom-16 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-oceandeep text-white text-xs sm:text-sm font-semibold shadow-xl opacity-0 pointer-events-none transition-opacity duration-300"></div>
+
+<script>
+const PACKAGES = [
+  { id: 1, name: "Kashmir Dal Lake & Gulmarg", cat: "Mountains", price: 24500, unit: "per person", spec: "5N/6D • Houseboat + Gondola", img: "img/prod-01.jpg", desc: "Shikara sunset cruise, deluxe Dal Lake houseboat, Gulmarg cable car, Pahalgam valley drive, and daily Kashmiri breakfasts." },
+  { id: 2, name: "Bali Ubud Pool Villa Escape", cat: "Honeymoon", price: 54900, unit: "per person", spec: "5N/6D • Private Pool Villa", img: "img/prod-02.jpg", desc: "3 nights in a Ubud rice-terrace pool villa + 2 nights Seminyak beach resort, Nusa Penida day tour, and floating breakfast." },
+  { id: 3, name: "Dubai Marina & Desert Safari", cat: "International", price: 46500, unit: "per person", spec: "4N/5D • Visa + Burj Khalifa", img: "img/prod-03.jpg", desc: "4-star Downtown stay, 124th-floor Burj Khalifa, Marina luxury dhow cruise, dune bashing BBQ safari, and UAE tourist visa." },
+  { id: 4, name: "South Goa Boutique Beach Stay", cat: "Beach", price: 16900, unit: "per person", spec: "3N/4D • Heritage Pool Resort", img: "img/prod-04.jpg", desc: "Portuguese-style beach resort steps from serene South Goa sands, airport transfers, and curated Fontainhas heritage walk." },
+  { id: 5, name: "Swiss Alps Scenic Rail Tour", cat: "International", price: 138000, unit: "per person", spec: "6N/7D • Swiss Travel Pass", img: "img/prod-05.jpg", desc: "Panoramic Glacier Express train, Mt. Titlis Ice Flyer, Jungfraujoch Top of Europe, Lucerne lake cruise, and Schengen visa support." },
+  { id: 6, name: "Andaman Havelock Lagoon", cat: "Beach", price: 28900, unit: "per person", spec: "5N/6D • Ferry + Snorkelling", img: "img/prod-06.jpg", desc: "Radhanagar Beach beachfront cottages, Makruzz luxury ferry, Elephant Beach coral reef snorkelling, and Cellular Jail sound show." },
+  { id: 7, name: "Jaisalmer Royal Desert Camp", cat: "Heritage", price: 18500, unit: "per person", spec: "3N/4D • Luxury Swiss Tents", img: "img/prod-07.jpg", desc: "Golden Sam Sand Dunes glamping under the stars, camel sunset ride, Rajasthani folk music evening, and Sonar Quila guided walk." },
+  { id: 8, name: "Singapore Sentosa & Bay", cat: "International", price: 58900, unit: "per person", spec: "4N/5D • Universal Studios", img: "img/prod-08.jpg", desc: "Gardens by the Bay Cloud Forest, Universal Studios full-day pass, Night Safari, Sentosa cable car, and e-visa included." },
+  { id: 9, name: "Maldives Overwater Romance", cat: "Honeymoon", price: 89500, unit: "per person", spec: "4N/5D • All-Inclusive Villa", img: "img/cat-5.jpg", desc: "Speedboat transfer, private lagoon water villa, sunset dolphin cruise, snorkelling gear, and romantic beach candlelight dinner." },
+  { id: 10, name: "Munnar & Alleppey Backwaters", cat: "Mountains", price: 21900, unit: "per person", spec: "4N/5D • Tea Hills + Houseboat", img: "img/cat-2.jpg", desc: "Misty Munnar tea estate chalet paired with an overnight private luxury wooden houseboat gliding through Kerala's emerald canals." },
+  { id: 11, name: "Udaipur Lake Palace Heritage", cat: "Heritage", price: 23400, unit: "per person", spec: "3N/4D • Lake Pichola View", img: "img/cat-4.jpg", desc: "Boutique heritage haveli stay, sunset boat ride on Lake Pichola, City Palace tour, and royal rooftop dining experience." },
+  { id: 12, name: "Santorini & Athens Odyssey", cat: "Honeymoon", price: 124000, unit: "per person", spec: "6N/7D • Caldera Cave Suite", img: "img/cat-3.jpg", desc: "Iconic Oia whitewashed caldera suite with plunge pool, catamaran sunset cruise, Acropolis guided tour, and inter-island ferry." }
+];
+
+let activeCat = "All";
+let searchTerm = "";
+let cart = [];
+
+const fmtINR = n => "\u20B9" + Math.round(n).toLocaleString("en-IN");
+
+function showToast(msg) {
+  const t = document.getElementById("toast");
+  t.textContent = msg;
+  t.classList.remove("opacity-0");
+  t.classList.add("opacity-100");
+  clearTimeout(window._toastTimer);
+  window._toastTimer = setTimeout(() => {
+    t.classList.remove("opacity-100");
+    t.classList.add("opacity-0");
+  }, 2200);
+}
+
+function recalcTrip() {
+  const destSel = document.getElementById("tripDest");
+  const dOpt = destSel.options[destSel.selectedIndex];
+  const basePerNight = parseFloat(dOpt.dataset.base);
+  const flightCost = parseFloat(dOpt.dataset.flight);
+  const hotelSel = document.getElementById("tripHotel");
+  const mult = parseFloat(hotelSel.options[hotelSel.selectedIndex].dataset.mult);
+  const pax = parseInt(document.getElementById("tripPax").value, 10);
+  const nights = parseInt(document.getElementById("tripNights").value, 10);
+  const incFlights = document.getElementById("tripFlights").checked;
+
+  document.getElementById("paxVal").textContent = pax + (pax === 1 ? " Adult" : " Adults");
+  document.getElementById("nightsVal").textContent = nights + " Nights";
+
+  const perPerson = Math.round(basePerNight * nights * mult + (incFlights ? flightCost : 0));
+  const total = perPerson * pax;
+
+  document.getElementById("estPerPerson").textContent = fmtINR(perPerson);
+  document.getElementById("estSpan").textContent = `${nights}N / ${nights + 1}D`;
+  document.getElementById("estTotal").textContent = fmtINR(total);
+  document.getElementById("estNote").textContent = `${hotelSel.value} • Breakfast, transfers & sightseeing${incFlights ? " + return flights" : " (land only)"}`;
+
+  const msg = `Hi Wander Trips! Custom Trip Estimate:\n• Destination: ${destSel.value}\n• Duration: ${nights}N / ${nights + 1}D\n• Travellers: ${pax} Adults\n• Hotel: ${hotelSel.value}\n• Return Flights: ${incFlights ? "Included" : "Land Only"}\n• Estimated Total: ${fmtINR(total)} (${fmtINR(perPerson)}/person)\nPlease send a custom day-by-day itinerary.`;
+  document.getElementById("tripWaBtn").href = "https://wa.me/919135041918?text=" + encodeURIComponent(msg);
+
+  return { dest: destSel.value, nights, pax, perPerson, hotel: hotelSel.value };
+}
+
+["tripDest", "tripHotel", "tripPax", "tripNights", "tripFlights"].forEach(id => {
+  document.getElementById(id).addEventListener("input", recalcTrip);
+  document.getElementById(id).addEventListener("change", recalcTrip);
+});
+
+document.getElementById("tripAddBag").addEventListener("click", () => {
+  const t = recalcTrip();
+  addToCart(null, {
+    id: `custom-${t.dest}-${t.nights}n`,
+    name: `Custom ${t.dest} (${t.nights}N • ${t.hotel})`,
+    price: t.perPerson,
+    unit: "per person",
+    img: "img/hero-1.jpg",
+    qty: t.pax
+  });
+});
+
+function renderProducts() {
+  const grid = document.getElementById("productGrid");
+  const empty = document.getElementById("emptyState");
+  const q = searchTerm.trim().toLowerCase();
+  const list = PACKAGES.filter(p => {
+    const matchCat = activeCat === "All" || p.cat === activeCat;
+    const matchQ = !q || p.name.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q);
+    return matchCat && matchQ;
+  });
+
+  if (!list.length) {
+    grid.innerHTML = "";
+    empty.classList.remove("hidden");
+    return;
+  }
+  empty.classList.add("hidden");
+  grid.innerHTML = list.map(p => `
+    <article class="bg-white rounded-2xl overflow-hidden border border-sky-100 shadow-xs hover:shadow-md transition flex flex-col">
+      <div class="relative aspect-[3/4] bg-sky-50 overflow-hidden group cursor-pointer" onclick="openQuickView(${p.id})">
+        <img src="${p.img}" width="900" height="1200" loading="lazy" alt="${p.name}" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
+        <span class="absolute top-2.5 left-2.5 px-2.5 py-1 rounded-full bg-oceandeep/85 backdrop-blur-xs text-white text-[10px] font-bold uppercase tracking-wider">${p.cat}</span>
+      </div>
+      <div class="p-3.5 sm:p-4 flex-1 flex flex-col justify-between">
+        <div>
+          <h3 class="font-serif font-bold text-sm sm:text-base text-oceandeep leading-snug line-clamp-2">${p.name}</h3>
+          <p class="text-[11px] text-slate-500 mt-1 line-clamp-1">${p.spec}</p>
+          <p class="text-sm sm:text-base font-extrabold text-coral mt-2">${fmtINR(p.price)} <span class="text-[11px] font-medium text-slate-400">/ ${p.unit}</span></p>
+        </div>
+        <div class="mt-3.5 flex gap-2">
+          <button type="button" onclick="addToCart(${p.id})" class="flex-1 min-h-[44px] rounded-xl bg-ocean hover:bg-coral text-white text-xs font-bold transition">Add Trip</button>
+          <button type="button" onclick="openQuickView(${p.id})" aria-label="View ${p.name}" class="w-11 min-h-[44px] rounded-xl border border-sky-100 hover:border-ocean text-oceandeep text-xs font-bold flex items-center justify-center transition">View</button>
+        </div>
+      </div>
+    </article>
+  `).join("");
+}
+
+function addToCart(id, customItem) {
+  if (customItem) {
+    const ex = cart.find(c => c.id === customItem.id);
+    if (ex) ex.qty += customItem.qty;
+    else cart.push(customItem);
+    updateCartUI();
+    showToast("Custom trip added to Trip Bag");
+    return;
+  }
+  const prod = PACKAGES.find(p => p.id === id);
+  if (!prod) return;
+  const ex = cart.find(c => c.id === prod.id);
+  if (ex) ex.qty += 1;
+  else cart.push({ id: prod.id, name: prod.name, price: prod.price, unit: prod.unit, img: prod.img, qty: 2 });
+  updateCartUI();
+  showToast(prod.name + " added for 2 adults");
+}
+
+function changeQty(id, delta) {
+  const idx = cart.findIndex(c => String(c.id) === String(id));
+  if (idx === -1) return;
+  cart[idx].qty += delta;
+  if (cart[idx].qty <= 0) cart.splice(idx, 1);
+  updateCartUI();
+}
+
+function updateCartUI() {
+  const count = cart.reduce((s, i) => s + i.qty, 0);
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  document.getElementById("cartCount").textContent = count;
+  document.getElementById("cartTotal").textContent = fmtINR(total);
+  const box = document.getElementById("cartItems");
+  document.getElementById("orderPreviewBox").classList.add("hidden");
+  const waLink = document.getElementById("waOrderLink");
+  waLink.classList.add("hidden");
+  waLink.classList.remove("inline-flex");
+
+  if (!cart.length) {
+    box.innerHTML = '<div class="text-center py-12 text-slate-400 text-sm">Your Trip Bag is empty.<br>Add a tour package or use the Trip Cost Estimator.</div>';
+    return;
+  }
+  box.innerHTML = cart.map(item => `
+    <div class="flex items-center gap-3 p-3 rounded-2xl bg-slate-50 border border-sky-100">
+      <img src="${item.img}" width="64" height="64" alt="${item.name}" class="w-14 h-16 rounded-xl object-cover shrink-0">
+      <div class="flex-1 min-w-0">
+        <h4 class="font-bold text-xs sm:text-sm text-oceandeep truncate">${item.name}</h4>
+        <p class="text-[11px] text-slate-500">${fmtINR(item.price)} / pax</p>
+        <div class="flex items-center gap-2 mt-2">
+          <button type="button" onclick="changeQty('${item.id}', -1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-oceandeep">-</button>
+          <span class="text-xs font-bold w-6 text-center">${item.qty}</span>
+          <button type="button" onclick="changeQty('${item.id}', 1)" class="w-7 h-7 rounded-lg bg-white border border-slate-300 font-bold text-oceandeep">+</button>
+        </div>
+      </div>
+      <div class="text-right font-bold text-xs sm:text-sm text-coral">${fmtINR(item.price * item.qty)}</div>
+    </div>
+  `).join("");
+}
+
+function openQuickView(id) {
+  const p = PACKAGES.find(x => x.id === id);
+  if (!p) return;
+  document.getElementById("qmImg").src = p.img;
+  document.getElementById("qmImg").alt = p.name;
+  document.getElementById("qmCat").textContent = p.cat;
+  document.getElementById("qmTitle").textContent = p.name;
+  document.getElementById("qmPrice").textContent = fmtINR(p.price) + " / " + p.unit;
+  document.getElementById("qmSpec").textContent = p.spec;
+  document.getElementById("qmDesc").textContent = p.desc;
+  document.getElementById("qmAddBtn").onclick = () => { addToCart(p.id); closeQuickView(); };
+  const waMsg = encodeURIComponent(`Hi Wander Trips, please send the detailed itinerary PDF for ${p.name} (${p.spec}) priced at ${fmtINR(p.price)}/person.`);
+  document.getElementById("qmWaBtn").href = `https://wa.me/919135041918?text=${waMsg}`;
+  const m = document.getElementById("quickModal");
+  m.classList.remove("hidden");
+  m.classList.add("flex");
+}
+function closeQuickView() {
+  const m = document.getElementById("quickModal");
+  m.classList.add("hidden");
+  m.classList.remove("flex");
+}
+
+document.getElementById("placeOrderBtn").addEventListener("click", () => {
+  if (!cart.length) { showToast("Add a trip package first"); return; }
+  const total = cart.reduce((s, i) => s + i.price * i.qty, 0);
+  const lines = cart.map((i, idx) => `${idx + 1}. ${i.name} (${i.qty} Pax) — ${fmtINR(i.price * i.qty)}`).join("\n");
+  const summary = `Wander Trips — Holiday Booking Enquiry\n${lines}\nEstimated Total: ${fmtINR(total)}\nPlease confirm availability & share full day-by-day itinerary.`;
+  const prev = document.getElementById("orderPreviewBox");
+  prev.textContent = summary;
+  prev.classList.remove("hidden");
+  const wa = document.getElementById("waOrderLink");
+  wa.href = "https://wa.me/919135041918?text=" + encodeURIComponent(summary);
+  wa.classList.remove("hidden");
+  wa.classList.add("inline-flex");
+});
+
+document.getElementById("contactForm").addEventListener("submit", e => {
+  e.preventDefault();
+  const n = document.getElementById("cName").value.trim();
+  const ph = document.getElementById("cPhone").value.trim();
+  const ds = document.getElementById("cDest").value.trim() || "Open to suggestions";
+  const mo = document.getElementById("cMonth").value.trim() || "Flexible";
+  const ms = document.getElementById("cMsg").value.trim() || "Please share best itinerary options.";
+  const text = `Hi Wander Trips! Custom Holiday Enquiry:\nName: ${n}\nPhone: ${ph}\nDestination: ${ds}\nTravel Month & Group: ${mo}\nNotes: ${ms}`;
+  window.open("https://wa.me/919135041918?text=" + encodeURIComponent(text), "_blank");
+  showToast("Opening WhatsApp travel desk...");
+});
+
+document.querySelectorAll(".filter-btn").forEach(btn => {
+  btn.addEventListener("click", () => {
+    activeCat = btn.dataset.cat;
+    document.querySelectorAll(".filter-btn").forEach(b => {
+      b.classList.remove("bg-ocean", "text-white", "font-bold");
+      b.classList.add("bg-white", "text-slate-700", "font-semibold");
+    });
+    btn.classList.add("bg-ocean", "text-white", "font-bold");
+    btn.classList.remove("bg-white", "text-slate-700", "font-semibold");
+    renderProducts();
+  });
+});
+document.querySelectorAll("[data-cat-jump]").forEach(a => {
+  a.addEventListener("click", () => {
+    const btn = document.querySelector(`.filter-btn[data-cat="${a.dataset.catJump}"]`);
+    if (btn) btn.click();
+  });
+});
+["headerSearch", "mobileSearch"].forEach(id => {
+  const el = document.getElementById(id);
+  if (el) el.addEventListener("input", e => { searchTerm = e.target.value; renderProducts(); });
+});
+
+const toggleEl = (id, show) => document.getElementById(id).classList.toggle("hidden", !show);
+document.getElementById("cartBtn").onclick = () => toggleEl("cartDrawer", true);
+document.getElementById("closeCartBtn").onclick = () => toggleEl("cartDrawer", false);
+document.getElementById("cartBg").onclick = () => toggleEl("cartDrawer", false);
+document.getElementById("menuBtn").onclick = () => toggleEl("mobileMenu", true);
+document.getElementById("closeMenuBtn").onclick = () => toggleEl("mobileMenu", false);
+document.getElementById("mobileMenuBg").onclick = () => toggleEl("mobileMenu", false);
+document.querySelectorAll(".mobile-link").forEach(l => l.onclick = () => toggleEl("mobileMenu", false));
+document.getElementById("closeQuickBtn").onclick = closeQuickView;
+document.getElementById("quickModalBg").onclick = closeQuickView;
+
+let curSlide = 0;
+const slides = document.querySelectorAll(".hero-slide");
+const dots = document.querySelectorAll(".hero-dot");
+function goSlide(n) {
+  curSlide = (n + slides.length) % slides.length;
+  slides.forEach((s, i) => {
+    s.classList.toggle("opacity-100", i === curSlide);
+    s.classList.toggle("opacity-0", i !== curSlide);
+    s.classList.toggle("pointer-events-none", i !== curSlide);
+  });
+  dots.forEach((d, i) => {
+    d.classList.toggle("w-8", i === curSlide);
+    d.classList.toggle("bg-coral", i === curSlide);
+    d.classList.toggle("w-2.5", i !== curSlide);
+    d.classList.toggle("bg-white/50", i !== curSlide);
+  });
+}
+dots.forEach(d => d.addEventListener("click", () => goSlide(Number(d.dataset.dot))));
+setInterval(() => goSlide(curSlide + 1), 5200);
+
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add("visible"); obs.unobserve(e.target); } });
+}, { threshold: 0.08 });
+document.querySelectorAll(".reveal").forEach(el => obs.observe(el));
+
+renderProducts();
+updateCartUI();
+recalcTrip();
+</script>
+<script src="/req.js"></script>
+<script src="/chat.js" defer></script>
+</body>
+</html>
