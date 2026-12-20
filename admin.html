@@ -1309,6 +1309,8 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
     document.addEventListener("click", function (e) { var b = e.target.closest && e.target.closest("#musicBtn,#soundBtn,#btnAudio,#guestAudioBtn"); if (st && b) { if (a.paused) a.play().catch(function () {}); else a.pause(); } else go(); }, true);
     document.addEventListener("keydown", go, true);
   }
+function stsMapSnip(u){var m=String(u||"").trim();if(!/^https:\/\/(www\.)?(google\.[a-z.]+\/maps|maps\.google\.[a-z.]+|maps\.app\.goo\.gl|goo\.gl\/maps)/i.test(m))return"";var q=JSON.stringify(m).replace(/</g,"\\u003c");return "<script>(function(){var u="+q+";var R=/google\\.[a-z.]+\\/maps|maps\\.google\\.|goo\\.gl\\/maps|maps\\.app\\.goo\\.gl/i;function f(){var a=document.querySelectorAll('a[href]');for(var i=0;i<a.length;i++){var h=a[i].getAttribute('href')||'';if(R.test(h)&&h!==u){a[i].setAttribute('href',u);a[i].setAttribute('target','_blank');a[i].setAttribute('rel','noopener')}}}f();setTimeout(f,300);setTimeout(f,1500);setTimeout(f,4000);try{new MutationObserver(f).observe(document.documentElement,{subtree:true,childList:true,attributes:true,attributeFilter:['href']})}catch(e){}})();<\/script>"}
+function stsMapOk(u){return !u||!!stsMapSnip(u)}
   function premBuild(x, f, texts, slug, demo, mus) {
     var o = { groom: f.groom, bride: f.bride, venue: f.venue, city: f.city || "", wa: "91" + f.wa, date: f.date + "T" + (f.time || "19:00") + ":00+05:30" };
     var m = []; (demo.t || []).forEach(function (d, i) { var v = texts[i]; if (v != null && v !== "" && v !== d) m.push([d, v]); });
@@ -1339,7 +1341,7 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
       var head = "<script>" + pre2 + "window.__STS_OVERRIDE__=" + jsonSafe(o) + ";window.__PREM={cfg:" + jsonSafe(cfg) + ",d:/*D*/" + jsonSafe(marker) + "/*D*/};" + (mus && mus.k !== "default" ? "window.__PREM_MUS=" + jsonSafe({ src: mus.k === "none" ? "" : mus.src }) + ";(" + premMusicFn.toString() + ")();" : "") + "<\/script>";
       var ix = h.search(/<head[^>]*>/i); if (ix < 0) throw new Error("Unexpected design file");
       h = h.replace(/<head[^>]*>/i, function (t) { return t + head; });
-      var bi = h.lastIndexOf("</body>"); var ld = "<script>" + PREM_LOADER + "<\/script>";
+      var bi = h.lastIndexOf("</body>"); var ld = "<script>" + PREM_LOADER + "<\/script>" + stsMapSnip(f.map);
       h = bi > -1 ? h.slice(0, bi) + ld + h.slice(bi) : h + ld;
       var ti = f.groom + " & " + f.bride; h = h.replace(/<title>[\s\S]*?<\/title>/i, "<title>" + esc(ti) + " | Wedding Invitation</title>");
       return h;
@@ -1391,14 +1393,15 @@ dialog.odlg .owarn{margin-top:10px;background:#fff4dc;border:1px solid #f0c45a;b
     var F = [{ k: "groom", l: "Groom name", req: 1, def: pf.groom || o.groom || "" }, { k: "bride", l: "Bride name", req: 1, def: pf.bride || o.bride || "" },
       { k: "date", l: "Wedding date", t: "date", req: 1, def: pf.date || od }, { k: "time", l: "Time (main event)", t: "time", def: tm },
       { k: "venue", l: "Venue name", req: 1, def: pf.venue || o.venue || "" }, { k: "city", l: "City / area", req: 1, def: pf.city || "" },
-      { k: "wa", l: "RSVP WhatsApp number (10 digits) - replies come here", req: 1, def: pf.wa || rs }];
+      { k: "wa", l: "RSVP WhatsApp number (10 digits) - replies come here", req: 1, def: pf.wa || rs },
+      { k: "map", l: "Google Maps link of venue (optional) - Maps app > Share > Copy link", def: pf.map || "" }];
     var pm0 = pre && pre.music, mo = Object.keys(MUS_OPTS), mdef = "Built-in tune (default)";
     if (pm0 && pm0.k === "none") mdef = "No music"; else if (pm0 && pm0.k === "preset") { mo.forEach(function (n) { if (MUS_OPTS[n].src === pm0.src) mdef = n; }); } else if (pm0 && pm0.k === "file") { mo.unshift("Keep current (own song)"); mdef = "Keep current (own song)"; }
     F.push({ k: "music", l: "Background music (plays when guest opens the card)", t: "select", o: mo, def: mdef });
     (demo.t || []).forEach(function (d, i) { F.push({ k: "t" + i, l: "Card text: " + d.slice(0, 40) + (d.length > 40 ? "..." : ""), t: d.length > 60 ? "area" : "text", def: pt[i] != null && pt[i] !== "" ? pt[i] : d }); });
     lgForm((pre ? "Edit card" : "Make card") + " - #" + x.n + " " + x.name, F, {}, function (v) {
       var wa = (v.wa || "").replace(/\D/g, "").slice(-10); if (wa.length !== 10) throw new Error("Enter a valid 10-digit RSVP number");
-      var f = { groom: v.groom, bride: v.bride, date: v.date, time: v.time || "19:30", venue: v.venue, city: v.city, wa: wa };
+      var mp0 = (v.map || "").trim(); if (!stsMapOk(mp0)) throw new Error("Maps link must start with https://maps.app.goo.gl/ or https://www.google.com/maps/..."); var f = { groom: v.groom, bride: v.bride, date: v.date, time: v.time || "19:30", venue: v.venue, city: v.city, wa: wa, map: mp0 };
       var texts = (demo.t || []).map(function (d, i) { var s = v["t" + i]; return s == null || s === "" ? d : s; });
       var cu = pre && pre.url ? pre.url.match(/\/c\/([a-z0-9-]+)\/?/) : null;
       var slug = pre && pre.slug || (cu && cu[1]) || (slugOf(f.groom + "-" + f.bride) + "-" + Math.random().toString(36).slice(2, 5));
