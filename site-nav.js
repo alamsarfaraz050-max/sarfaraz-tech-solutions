@@ -32,7 +32,9 @@
     ".stsn-f .q{background:#1a56db;color:#fff}.stsn-f .w{background:#128c4a;color:#fff}" +
     ".sts-ex{padding:16px 0 4px;font-family:Inter,system-ui,sans-serif;text-align:left}.sts-ex b{display:block;font-size:.72rem;letter-spacing:1.2px;text-transform:uppercase;opacity:.7;margin-bottom:8px}" +
     ".sts-ex div{display:flex;flex-wrap:wrap;gap:7px}.sts-ex a{display:inline-block;padding:7px 12px;border:1px solid currentColor;border-radius:99px;font-size:.8rem;font-weight:600;text-decoration:none!important;color:inherit!important;opacity:.9}.sts-ex a.wc{background:#a3243a;border-color:#a3243a;color:#ffecc0!important;opacity:1}" +
-    "@media(max-width:640px){.chat-fab{padding:9px 14px!important;font-size:13px!important;right:12px!important}.chat-fab svg{width:17px!important;height:17px!important}}";
+    ".stsn-b{display:none}.sts-ex{margin-bottom:18px;padding-bottom:18px;border-bottom:1px solid rgba(128,128,128,.28)}" +
+    "@media(max-width:900px){.stsn-b{display:inline-flex}}" +
+    "@media(max-width:640px){.chat-fab{width:48px!important;height:48px!important;min-width:0!important;padding:0!important;justify-content:center;font-size:0!important;gap:0!important;right:12px!important;bottom:84px!important}.chat-fab svg{width:22px!important;height:22px!important;margin:0!important}header > div > div > a[data-req]{display:none!important}}";
   var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
 
   var dr = document.createElement("div"); dr.className = "stsn"; dr.setAttribute("aria-hidden", "true");
@@ -50,15 +52,15 @@
       L.forEach(function (x) { if (x[1] === "/" || x[1] === "/#pricing" || cur(x[1])) return; h += x[2] === "wc" ? '<a href="' + x[1] + '" style="display:block;margin:6px 0;padding:12px;border-radius:12px;background:linear-gradient(120deg,#7a1424,#a3243a);color:#ffecc0">' + x[0] + "</a>" : '<a href="' + x[1] + '" class="' + cls + '">' + x[0].replace("&", "&amp;") + "</a>"; });
       mm.insertAdjacentHTML("beforeend", h);
     } else { document.body.appendChild(dr); }
-    var tgt = mm ? null : document.querySelector(".stsdb") || document.querySelector("header .hd") || document.querySelector("header nav.top") || document.querySelector(".nav-in") || document.querySelector("header > div") || document.querySelector("header");
+    var demo = !!document.querySelector(".stsdb"); var tgt = (mm || demo) ? null : document.querySelector(".stsdb") || document.querySelector("header .hd") || document.querySelector("header nav.top") || document.querySelector(".nav-in") || document.querySelector("header > div") || document.querySelector("header");
     var b = document.createElement("button"); b.type = "button"; b.className = "stsn-b"; b.setAttribute("aria-label", "Open menu");
     b.innerHTML = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>';
     b.addEventListener("click", function () { open(true); });
     if (tgt) {
       var bgEl = tgt.closest("header") || tgt;
-      b.style.color = lum(bgEl) < 0.5 ? "#fff" : "#14213D";
+      var ref = tgt.querySelector("a,span,div") || tgt; b.style.color = getComputedStyle(ref).color || "#14213D";
       tgt.insertBefore(b, tgt.firstChild);
-    } else if (!mm) {
+    } else if (!mm && !demo) {
       b.style.cssText += ";position:fixed;top:10px;left:10px;z-index:2147482000;background:#fff;color:#14213D";
       document.body.appendChild(b);
     }
@@ -69,6 +71,7 @@
       ex.innerHTML = "<b>Explore Sarfaraz Tech Solutions</b><div>" + '<a href="/">Home</a>' + wcl + "</div>";
       var host = f.querySelector(".container,.footer-in,.in"); if (host) { host.insertBefore(ex, host.firstChild); } else { ex.style.cssText += ";max-width:80rem;margin:0 auto;padding:16px 16px 0"; f.insertBefore(ex, f.firstChild); }
     }
+    if (f) { var fp = parseFloat(getComputedStyle(f).paddingBottom) || 0; if (fp < 96) f.style.paddingBottom = "96px"; }
     if (window.matchMedia("(max-width:640px)").matches) {
       var pb = parseFloat(getComputedStyle(document.body).paddingBottom) || 0; if (pb < 84) document.body.style.paddingBottom = "84px";
     }
