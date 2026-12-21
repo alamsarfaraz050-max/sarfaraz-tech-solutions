@@ -359,4 +359,4 @@
     })();
 
 })();
-(function(){var s=document.createElement("script");s.src="/chat-guide.js";s.defer=true;document.head.appendChild(s)})();
+(function(){var s=document.createElement("script");s.src="/chat-guide.js?v=5";s.defer=true;document.head.appendChild(s)})();
