@@ -205,7 +205,7 @@
     panel = $("chatPanel"); log = $("chatLog"); inp = $("chatIn"); form = $("chatForm"); fab = $("chatFab");
     if (!panel || !log || !inp || !form) return false;
     var st = document.createElement("style"); st.textContent = css; document.head.appendChild(st);
-    var sm = panel.querySelector(".chat-h small"); if (sm) sm.textContent = "Automated assistant \u00b7 Sarfaraz ji se direct baat bhi ho sakti hai";
+    var sm = panel.querySelector(".chat-h small"); if (sm) sm.style.display = "none";
     document.addEventListener("submit", onSubmit, true);
     new MutationObserver(function () {
       if (panel.classList.contains("open") && !opened) {
