@@ -840,9 +840,10 @@
     .mnav-f{padding:14px 16px 22px;display:grid;gap:10px;margin-top:auto}
     .mnav-f .btn{display:block;text-align:center}
     .mnav-f select{width:100%;padding:11px;border:1.5px solid var(--line);border-radius:10px;font-size:.95rem;background:#fff}
-    @media (max-width: 1599px) { .nav-burger{display:inline-flex} .nav-links a.link{display:none!important} .nav .lang-sel{display:none} }
-    @media (min-width: 1600px) { .mnav{display:none!important} }
-    @media (max-width: 1599px) { .nav-links{display:contents} .nav-burger{order:-1} .nav .brand{flex:1 1 auto;min-width:0} .nav .btn-sm{margin-left:auto} .nav{justify-content:flex-start} }
+    @media (max-width: 1279px) { .nav-burger{display:inline-flex} .nav-links a.link{display:none!important} .nav .lang-sel{display:none} }
+    @media (min-width: 1280px) { .mnav{display:none!important} }
+    @media (max-width: 1279px) { .nav-links{display:contents} .nav-burger{order:-1} .nav .brand{flex:1 1 auto;min-width:0} .nav .btn-sm{margin-left:auto} .nav{justify-content:flex-start} }
+    @media (min-width:1280px) and (max-width:1599px){.nav-links{gap:0}.nav-links a.link{padding:8px 6px;font-size:.8rem}.nav-links a.link.wcl{padding:7px 10px}.brand small{display:none}.brand-name{font-size:.9rem}.nav-links .lang-sel{min-width:0;width:74px;max-width:74px;font-size:.74rem;padding:6px 2px;margin:0 4px}.nav-links .btn-sm{padding:9px 12px;font-size:.8rem}.nav-links{flex-wrap:nowrap}}
     body.mn-lock{overflow:hidden}
     .nav-links .lang-sel{flex:none;min-width:84px}
 
