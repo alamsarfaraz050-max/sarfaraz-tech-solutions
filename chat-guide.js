@@ -81,8 +81,7 @@
       { t: "Software / ERP / POS", go: softMenu },
       { t: "Android app", go: function () { service("apk"); } },
       { t: "Poster, reel, social media", go: function () { service("creatives"); } },
-      { t: "Prices jaanne hain", go: prices },
-      { t: "Sarfaraz ji se baat karni hai", cls: "wa", go: human });
+      { t: "Prices jaanne hain", go: prices });
     bot(line + "<br>Aapko kis cheez me help chahiye?", btns);
   }
   function softMenu() {
