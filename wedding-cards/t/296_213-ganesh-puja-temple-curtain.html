@@ -1,0 +1,729 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0" />
+  <title>Ganesh Puja — Royal Temple Curtain Invitation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,600&family=Great+Vibes&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --sandstone: #b88346;
+      --gold: #c99748;
+      --gold-light: #edd294;
+      --maroon: #7b1e2b;
+      --maroon-deep: #5a131e;
+      --blush: #f9e8e4;
+      --ivory: #fffaf4;
+      --ink: #331b16;
+      --muted: #6f4f47;
+      --border-gold: rgba(184, 131, 70, 0.36);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; background: #edd9d1; overflow-x: hidden; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--ink);
+      background: radial-gradient(circle at top, #faece6 0%, #e8d2c8 100%);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      overflow-x: hidden;
+    }
+
+    .card-shell {
+      width: 100%;
+      max-width: 430px;
+      background: var(--ivory);
+      box-shadow: 0 24px 70px rgba(90, 19, 30, 0.22);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* OPENING BAMBOO CHIK CURTAIN OVERLAY */
+    .curtain-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 80;
+      display: flex;
+      justify-content: center;
+      background: rgba(51, 27, 22, 0.5);
+      backdrop-filter: blur(4px);
+      transition: opacity 0.7s ease 0.45s, visibility 0.7s ease 0.45s;
+    }
+
+    .curtain-overlay.opened {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+
+    .curtain-stage {
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      position: relative;
+      overflow: hidden;
+      background-image: url('/wedding-cards/s/213-temple-curtain-closed.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.95s cubic-bezier(0.22, 1, 0.36, 1);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .curtain-overlay.opened .curtain-stage {
+      transform: translateY(-100%);
+    }
+
+    .curtain-btn {
+      margin-top: -36px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      border: 1.5px solid var(--gold-light);
+      background: linear-gradient(135deg, #7b1e2b 0%, #a52d3d 100%);
+      color: #fff;
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.18rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      cursor: pointer;
+      box-shadow: 0 14px 32px rgba(90, 19, 30, 0.38);
+      animation: glowPulse 2.1s ease-in-out infinite;
+    }
+
+    @keyframes glowPulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.04); }
+    }
+
+    /* FLOATING PETALS */
+    .petals-layer {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 100%;
+      max-width: 430px;
+      height: 100vh;
+      pointer-events: none;
+      z-index: 25;
+      overflow: hidden;
+    }
+
+    .petal {
+      position: absolute;
+      top: -20px;
+      width: 11px;
+      height: 15px;
+      background: radial-gradient(circle at 35% 35%, #ffe0e8 0%, #f18ea5 70%, #cf526e 100%);
+      border-radius: 75% 15% 75% 15%;
+      opacity: 0.68;
+      animation: petalFall linear infinite;
+    }
+
+    @keyframes petalFall {
+      0% { transform: translateY(-10px) translateX(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.74; }
+      85% { opacity: 0.58; }
+      100% { transform: translateY(104vh) translateX(36px) rotate(300deg); opacity: 0; }
+    }
+
+    /* FLOATING SOUND & SHARE */
+    .top-float {
+      position: fixed;
+      top: 14px;
+      right: max(14px, calc(50% - 201px));
+      z-index: 55;
+      display: flex;
+      gap: 8px;
+    }
+
+    .icon-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: rgba(255, 250, 244, 0.92);
+      backdrop-filter: blur(8px);
+      color: var(--maroon);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 6px 18px rgba(90, 19, 30, 0.16);
+    }
+
+    .icon-btn.playing {
+      background: var(--maroon);
+      color: #fff;
+      border-color: var(--gold-light);
+      animation: soundWave 1.9s ease-in-out infinite;
+    }
+
+    @keyframes soundWave {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(123, 30, 43, 0.45); }
+      50% { box-shadow: 0 0 0 9px rgba(123, 30, 43, 0); }
+    }
+
+    /* SECTION 1: LORD GANESHA DARSHAN HERO */
+    .darshan-hero {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 700px;
+      background-image: url('/wedding-cards/s/213-ganesha-darshan-temple.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-end;
+      padding: 24px 20px 20px;
+    }
+
+    .darshan-scroll-pill {
+      background: rgba(255, 250, 244, 0.92);
+      border: 1px solid var(--border-gold);
+      color: var(--maroon);
+      font-size: 0.76rem;
+      font-weight: 700;
+      padding: 8px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      box-shadow: 0 8px 20px rgba(90, 19, 30, 0.18);
+    }
+
+    /* SECTION 2: TEMPLE ARCH INVITATION SCROLL */
+    .temple-scroll-section {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 9 / 16;
+      min-height: 740px;
+      background-image: url('/wedding-cards/s/213-temple-frame-scroll.webp');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 158px 58px 185px;
+      text-align: center;
+    }
+
+    .shlok-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: var(--maroon);
+      letter-spacing: 0.08em;
+    }
+
+    .puja-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.35rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      line-height: 1.08;
+      margin-top: 4px;
+    }
+
+    .puja-invite-copy {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      line-height: 1.48;
+      color: var(--ink);
+      margin-top: 10px;
+    }
+
+    .couple-script {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-style: italic;
+      font-size: 2.05rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-top: 10px;
+      line-height: 1.1;
+    }
+
+    .gold-divider {
+      width: 110px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      margin: 12px auto;
+    }
+
+    .date-line {
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .time-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .venue-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.12rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      margin-top: 4px;
+    }
+
+    .morya-line {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--maroon);
+      margin-top: 10px;
+    }
+
+    /* INNER BANDS */
+    .band {
+      padding: 36px 20px;
+      text-align: center;
+      border-top: 1px solid rgba(184, 131, 70, 0.22);
+      background: linear-gradient(180deg, var(--ivory) 0%, #f9efe7 100%);
+    }
+
+    .eyebrow {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--sandstone);
+      margin-bottom: 6px;
+    }
+
+    .band-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      margin-bottom: 16px;
+    }
+
+    .card-box {
+      background: #fff;
+      border: 1.5px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 20px 16px;
+      box-shadow: 0 10px 26px rgba(90, 19, 30, 0.08);
+    }
+
+    .cd-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .cd-cell {
+      background: linear-gradient(180deg, #fffaf4 0%, #f7e7dc 100%);
+      border: 1px solid var(--border-gold);
+      border-radius: 12px;
+      padding: 10px 4px;
+    }
+
+    .cd-num {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--maroon);
+      line-height: 1;
+    }
+
+    .cd-lbl {
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 14px;
+    }
+
+    .btn-outline {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-gold);
+      background: var(--ivory);
+      color: var(--maroon);
+      font-size: 0.76rem;
+      font-weight: 600;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .btn-outline:hover { background: var(--blush); }
+
+    /* RSVP FORM */
+    .field { margin-bottom: 12px; text-align: left; }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--maroon-deep);
+      margin-bottom: 4px;
+    }
+
+    .ctrl {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(184, 131, 70, 0.4);
+      background: var(--ivory);
+      font-family: inherit;
+      font-size: 0.85rem;
+      color: var(--ink);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 12px 16px;
+      border-radius: 12px;
+      border: 1px solid var(--gold);
+      background: linear-gradient(135deg, #7b1e2b 0%, #9f2938 100%);
+      color: #fff;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 22px rgba(90, 19, 30, 0.24);
+    }
+
+    footer {
+      text-align: center;
+      padding: 24px 20px 28px;
+      background: linear-gradient(180deg, #f9efe7 0%, #f1dfd3 100%);
+      border-top: 1px solid var(--border-gold);
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%) translateY(16px);
+      background: var(--maroon-deep);
+      color: #fff;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 90;
+    }
+
+    .toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+  </style>
+</head>
+<body>
+  <audio id="bgMusic" loop preload="auto" src="/wedding-cards/s/213-ganesh-puja-music.mp3"></audio>
+
+  <!-- OPENING BAMBOO CHIK CURTAIN -->
+  <div class="curtain-overlay" id="curtainOverlay">
+    <div class="curtain-stage">
+      <button type="button" class="curtain-btn" id="openBtn">&#10022; Lift Temple Curtain &amp; Play Music</button>
+    </div>
+  </div>
+
+  <div class="petals-layer" id="petalsLayer" aria-hidden="true"></div>
+
+  <div class="top-float">
+    <button type="button" class="icon-btn" id="musicBtn" title="Toggle Music" aria-label="Toggle Music">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"></path><circle cx="6" cy="18" r="3"></circle><circle cx="18" cy="16" r="3"></circle></svg>
+    </button>
+    <button type="button" class="icon-btn" id="shareBtn" title="Copy Link" aria-label="Copy Link">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"></line><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"></line></svg>
+    </button>
+  </div>
+
+  <main class="card-shell">
+    <!-- SECTION 1: LORD GANESHA DARSHAN -->
+    <section class="darshan-hero" id="top">
+      <a href="#invitation" class="darshan-scroll-pill">View Ganesh Puja Invitation &darr;</a>
+    </section>
+
+    <!-- SECTION 2: TEMPLE ARCH INVITATION SCROLL -->
+    <section class="temple-scroll-section" id="invitation">
+      <div class="shlok-line">श्री गणेशाय नमः</div>
+      <h1 class="puja-title">Ganesh Puja</h1>
+      <p class="puja-invite-copy">
+        With the blessings of Lord Ganesha, we warmly invite you to the auspicious beginning of the wedding celebrations of
+      </p>
+      <div class="couple-script" id="coupleDisplay">Anuja &amp; Atharva</div>
+      <div class="gold-divider"></div>
+      <div class="date-line" id="dateWeekdayLine">Sunday | 14 February 2027</div>
+      <div class="time-line" id="timeDisplayLine">10:00 AM onwards</div>
+      <div class="venue-line" id="venueDisplayLine">Pune, Maharashtra</div>
+      <div class="morya-line">गणपति बाप्पा मोरया!</div>
+    </section>
+
+    <!-- SECTION 3: LIVE IST COUNTDOWN & VENUE ACTIONS -->
+    <section class="band" id="countdown">
+      <div class="eyebrow">Auspicious Muhurat Countdown</div>
+      <h2 class="band-title">Counting Down to the Blessings</h2>
+      <div class="card-box">
+        <p style="font-size:0.84rem;color:var(--muted);line-height:1.5;">
+          Join our families as we seek Lord Ganesha's blessings for a lifetime of joy and togetherness.
+        </p>
+        <div class="cd-grid">
+          <div class="cd-cell"><div class="cd-num" id="cdDays">00</div><div class="cd-lbl">Days</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdHours">00</div><div class="cd-lbl">Hours</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdMins">00</div><div class="cd-lbl">Mins</div></div>
+          <div class="cd-cell"><div class="cd-num" id="cdSecs">00</div><div class="cd-lbl">Secs</div></div>
+        </div>
+        <div class="action-row">
+          <a class="btn-outline" id="mapsBtn" href="https://www.google.com/maps/search/?api=1&query=Pune,+Maharashtra" target="_blank" rel="noopener">Open in Maps</a>
+          <button type="button" class="btn-outline" id="icsBtn">Add to Calendar (.ics)</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: WHATSAPP RSVP -->
+    <section class="band" id="rsvp">
+      <div class="eyebrow">With Love &amp; Blessings</div>
+      <h2 class="band-title">Confirm Your Presence</h2>
+      <div class="card-box">
+        <form id="rsvpForm">
+          <div class="field">
+            <label for="guestName">Your Full Name</label>
+            <input class="ctrl" id="guestName" type="text" placeholder="e.g., Deshmukh Family" required />
+          </div>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field">
+              <label for="guestStatus">Attendance</label>
+              <select class="ctrl" id="guestStatus">
+                <option value="Joyfully Attending">Joyfully Attending</option>
+                <option value="Sending Blessings">Sending Blessings</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="guestCount">Guests</label>
+              <select class="ctrl" id="guestCount">
+                <option value="1">1 Guest</option>
+                <option value="2" selected>2 Guests</option>
+                <option value="3">3 Guests</option>
+                <option value="4+">4+ Guests</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="guestWish">Blessings / Message</label>
+            <textarea class="ctrl" id="guestWish" rows="2" placeholder="Ganpati Bappa Morya! Wishing you a blessed start..."></textarea>
+          </div>
+          <button type="submit" class="btn-primary">Send RSVP on WhatsApp &rarr;</button>
+        </form>
+      </div>
+    </section>
+
+    <footer>
+      <div style="font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.7rem;font-weight:700;color:var(--maroon);" id="footerCouple">Anuja &amp; Atharva</div>
+      <div style="font-size:0.78rem;color:var(--muted);margin-top:4px;" id="footerVenue">Pune, Maharashtra</div>
+      <div style="font-size:0.7rem;color:var(--muted);opacity:0.75;margin-top:10px;">Digital Invitation by Sarfaraz Tech Solutions</div>
+    </footer>
+  </main>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    (function () {
+      // STS Admin Launch Guide v3 CLIENT override block
+      const o = window.__STS_OVERRIDE__ || {};
+      const q = new URLSearchParams(window.location.search);
+
+      const bride = o.bride || q.get('bride') || 'Anuja';
+      const groom = o.groom || q.get('groom') || 'Atharva';
+      const venue = o.venue !== undefined ? o.venue : (q.get('venue') || 'Pune, Maharashtra');
+      const city = o.venue !== undefined ? (o.city || '') : (o.city || q.get('city') || '');
+      const wa = String(o.wa || q.get('wa') || '919135041918').replace(/[^0-9]/g, '');
+      const targetIso = o.date || q.get('date') || q.get('targetIso') || '2027-02-14T10:00:00+05:30';
+
+      // Build IST date parts (+19800000 ms offset via getUTC*)
+      const rawDate = new Date(targetIso);
+      const target = isNaN(rawDate.getTime()) ? new Date('2027-02-14T10:00:00+05:30') : rawDate;
+      const ist = new Date(target.getTime() + 19800000);
+      const months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
+      const weekdays = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
+
+      const istDay = ist.getUTCDate();
+      const istMonth = months[ist.getUTCMonth()];
+      const istYear = ist.getUTCFullYear();
+      const istWeekday = weekdays[ist.getUTCDay()];
+      let istHour = ist.getUTCHours();
+      const istMin = String(ist.getUTCMinutes()).padStart(2, '0');
+      const ampm = istHour >= 12 ? 'PM' : 'AM';
+      istHour = istHour % 12 || 12;
+
+      const cfg = {
+        bride,
+        groom,
+        venue,
+        city,
+        wa,
+        targetIso,
+        target,
+        dateText: istDay + ' ' + istMonth + ' ' + istYear,
+        weekday: istWeekday,
+        timeText: istHour + ':' + istMin + ' ' + ampm
+      };
+
+      const fullVenue = cfg.city ? (cfg.venue ? cfg.venue + ', ' + cfg.city : cfg.city) : cfg.venue;
+      const coupleLabel = cfg.bride + ' & ' + cfg.groom;
+
+      document.getElementById('coupleDisplay').textContent = coupleLabel;
+      document.getElementById('dateWeekdayLine').textContent = cfg.weekday + ' | ' + cfg.dateText;
+      document.getElementById('timeDisplayLine').textContent = cfg.timeText + ' onwards';
+      document.getElementById('venueDisplayLine').textContent = fullVenue;
+      document.getElementById('footerCouple').textContent = coupleLabel;
+      document.getElementById('footerVenue').textContent = fullVenue;
+      document.getElementById('mapsBtn').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullVenue);
+
+      const toast = document.getElementById('toast');
+      let toastTimer = null;
+      function showToast(msg) {
+        toast.textContent = msg;
+        toast.classList.add('show');
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
+      }
+
+      // Music & Curtain Open
+      const bgMusic = document.getElementById('bgMusic');
+      const musicBtn = document.getElementById('musicBtn');
+      const curtainOverlay = document.getElementById('curtainOverlay');
+      let isPlaying = false;
+
+      function startMusic() {
+        bgMusic.play().then(() => {
+          isPlaying = true;
+          musicBtn.classList.add('playing');
+        }).catch(() => {
+          showToast('Tap the music icon to play');
+        });
+      }
+
+      document.getElementById('openBtn').addEventListener('click', () => {
+        curtainOverlay.classList.add('opened');
+        startMusic();
+      });
+
+      musicBtn.addEventListener('click', () => {
+        if (!isPlaying) {
+          startMusic();
+          showToast('Music playing');
+        } else {
+          bgMusic.pause();
+          isPlaying = false;
+          musicBtn.classList.remove('playing');
+          showToast('Music paused');
+        }
+      });
+
+      // Petals
+      const petalsLayer = document.getElementById('petalsLayer');
+      for (let i = 0; i < 10; i++) {
+        const p = document.createElement('div');
+        p.className = 'petal';
+        p.style.left = (Math.random() * 94 + 3) + '%';
+        p.style.animationDuration = (8 + Math.random() * 6) + 's';
+        p.style.animationDelay = (Math.random() * 5) + 's';
+        petalsLayer.appendChild(p);
+      }
+
+      // Dynamic Countdown from cfg.target
+      function tick() {
+        const diff = Math.max(0, cfg.target.getTime() - Date.now());
+        document.getElementById('cdDays').textContent = String(Math.floor(diff / 86400000)).padStart(2, '0');
+        document.getElementById('cdHours').textContent = String(Math.floor((diff % 86400000) / 3600000)).padStart(2, '0');
+        document.getElementById('cdMins').textContent = String(Math.floor((diff % 3600000) / 60000)).padStart(2, '0');
+        document.getElementById('cdSecs').textContent = String(Math.floor((diff % 60000) / 1000)).padStart(2, '0');
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      // .ics Calendar Export
+      document.getElementById('icsBtn').addEventListener('click', () => {
+        const end = new Date(cfg.target.getTime() + 3 * 3600000);
+        const fmt = d => d.toISOString().replace(/[-:]/g, '').split('.')[0] + 'Z';
+        const ics = [
+          'BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Sarfaraz Tech Solutions//Ganesh Puja//EN',
+          'BEGIN:VEVENT',
+          'SUMMARY:Ganesh Puja - ' + coupleLabel,
+          'DTSTART:' + fmt(cfg.target),
+          'DTEND:' + fmt(end),
+          'LOCATION:' + fullVenue,
+          'END:VEVENT','END:VCALENDAR'
+        ].join('\r\n');
+        const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'ganesh-puja-invitation.ics';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Calendar invite downloaded!');
+      });
+
+      // WhatsApp RSVP
+      document.getElementById('rsvpForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('guestName').value.trim();
+        if (!name) return;
+        const status = document.getElementById('guestStatus').value;
+        const cnt = document.getElementById('guestCount').value;
+        const wish = document.getElementById('guestWish').value.trim();
+        const msg =
+          'Ganpati Bappa Morya! Ganesh Puja RSVP for ' + coupleLabel + ' (' + cfg.dateText + ')\n' +
+          'Guest: ' + name + '\n' +
+          'Status: ' + status + '\n' +
+          'Guests: ' + cnt +
+          (wish ? '\nBlessings: ' + wish : '');
+        window.open('https://wa.me/' + cfg.wa + '?text=' + encodeURIComponent(msg), '_blank', 'noopener');
+        showToast('Opening WhatsApp RSVP...');
+      });
+
+      // Share link
+      document.getElementById('shareBtn').addEventListener('click', () => {
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => showToast('Invitation link copied!')).catch(() => showToast('Ready to share!'));
+        } else {
+          const inp = document.createElement('input');
+          inp.value = url;
+          document.body.appendChild(inp);
+          inp.select();
+          document.execCommand('copy');
+          document.body.removeChild(inp);
+          showToast('Invitation link copied!');
+        }
+      });
+    })();
+  </script>
+<!--STSWM--><style>.stswm{position:fixed;left:-60%;top:-60%;width:220%;height:220%;z-index:9999;pointer-events:none;transform:rotate(-24deg);background:url(/wedding-cards/wm.png) 0 0/150px 150px repeat;opacity:.11}.stswm2{position:fixed;inset:0;z-index:9999;pointer-events:none;background:url(/wedding-cards/wm.png) center/min(46%,150px) no-repeat;opacity:.22}@media print{.stswm,.stswm2{display:none}}</style><div class="stswm"></div><div class="stswm2"></div><!--/STSWM--></body>
+</html>
